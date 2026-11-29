@@ -268,6 +268,7 @@ export default function RoomScreen({
                     <button
                       type="button"
                       disabled={!canBuy}
+                      data-tut={canBuy ? "buy" : undefined}
                       onClick={() => onPurchaseUpgrade(u.id)}
                       className={`w-full py-3.5 text-[13px] font-bold ${canBuy ? "ds-btn-primary h-12" : "ds-btn-secondary ds-btn-disabled h-12"}`}
                     >

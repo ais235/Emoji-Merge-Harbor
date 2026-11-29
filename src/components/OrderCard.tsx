@@ -104,6 +104,7 @@ export function OrderCard({
         {allMet ? (
           <button
             type="button"
+            data-tut="deliver"
             className="absolute left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-[20px] border-none px-[18px] py-[5px] text-xs font-extrabold text-white shadow-[0_3px_0_#2E7D32] outline-none"
             style={{
               top: -14,

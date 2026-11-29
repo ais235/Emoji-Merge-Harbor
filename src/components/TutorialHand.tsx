@@ -1,0 +1,165 @@
+/**
+ * Рука-указатель обучения.
+ *
+ * Держится за цель покадрово (requestAnimationFrame), а не по событиям: цели двигаются
+ * анимациями и сменой раскладки без всякого `resize`. Прячется, если цели нет на экране
+ * или её закрыло окно — проверка `elementFromPoint` по центру цели.
+ *
+ * Для автотеста и для отладки цель помечается атрибутами: `data-tut-active` (нажать),
+ * `data-tut-from` / `data-tut-to` (перетащить). Бот обучения умеет ровно это.
+ *
+ * Если основной цели нет, рука ищет запасную (`fallback`), а если и та закрыта —
+ * кнопку открытого окна с `data-tut-fallback` (выбор в диалоге, «Забрать» бонуса):
+ * так рука не пропадает, пока игрок не закроет окно, о котором обучение не знает.
+ */
+
+import { useEffect, useRef, useState } from "react";
+import type { TutorialTarget, TutorialTargetBase } from "../tutorial";
+
+interface Props {
+  target: TutorialTarget | null;
+  onSkip: () => void;
+}
+
+type Pt = { x: number; y: number };
+type Resolved =
+  | { mode: "tap"; at: Pt; el: Element; caption: string }
+  | { mode: "drag"; from: Pt; to: Pt; elFrom: Element; elTo: Element; caption: string };
+
+const MARKS = ["data-tut-active", "data-tut-from", "data-tut-to"];
+
+function center(el: Element): Pt | null {
+  const r = el.getBoundingClientRect();
+  if (r.width < 2 || r.height < 2) return null;
+  const p = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  if (p.x < 0 || p.y < 0 || p.x > window.innerWidth || p.y > window.innerHeight) return null;
+  return p;
+}
+
+/** Цель видна и ничем не закрыта (рука и подпись сами сквозные: pointer-events:none). */
+function visibleAt(el: Element): Pt | null {
+  const p = center(el);
+  if (!p) return null;
+  const hit = document.elementFromPoint(p.x, p.y);
+  if (!hit || !(el === hit || el.contains(hit))) return null;
+  return p;
+}
+
+function resolveOne(t: TutorialTargetBase): Resolved | null {
+  if (t.mode === "tap") {
+    const el = document.querySelector(t.selector);
+    const at = el && visibleAt(el);
+    return el && at ? { mode: "tap", at, el, caption: t.caption } : null;
+  }
+  const a = document.querySelector(t.from);
+  const b = document.querySelector(t.to);
+  const pa = a && visibleAt(a);
+  const pb = b && visibleAt(b);
+  return a && b && pa && pb ? { mode: "drag", from: pa, to: pb, elFrom: a, elTo: b, caption: t.caption } : null;
+}
+
+function resolve(t: TutorialTarget): Resolved | null {
+  const main = resolveOne(t) ?? (t.fallback ? resolveOne(t.fallback) : null);
+  if (main) return main;
+  // Цель закрыта посторонним окном — ведём к его кнопке.
+  for (const el of document.querySelectorAll("[data-tut-fallback]")) {
+    const at = visibleAt(el);
+    if (at) return { mode: "tap", at, el, caption: "" };
+  }
+  return null;
+}
+
+function clearMarks() {
+  for (const m of MARKS) document.querySelectorAll(`[${m}]`).forEach((n) => n.removeAttribute(m));
+}
+
+export default function TutorialHand({ target, onSkip }: Props) {
+  const [state, setState] = useState<Resolved | null>(null);
+  const [now, setNow] = useState(0);
+  const lastKey = useRef("");
+
+  useEffect(() => {
+    if (!target) {
+      clearMarks();
+      setState(null);
+      return;
+    }
+    let raf = 0;
+    const tick = (t: number) => {
+      const r = resolve(target);
+      const key = r
+        ? r.mode === "tap"
+          ? `t${Math.round(r.at.x)},${Math.round(r.at.y)}`
+          : `d${Math.round(r.from.x)},${Math.round(r.from.y)},${Math.round(r.to.x)},${Math.round(r.to.y)}`
+        : "";
+      if (key !== lastKey.current) {
+        lastKey.current = key;
+        clearMarks();
+        if (r?.mode === "tap") r.el.setAttribute("data-tut-active", "1");
+        if (r?.mode === "drag") {
+          r.elFrom.setAttribute("data-tut-from", "1");
+          r.elTo.setAttribute("data-tut-to", "1");
+        }
+        setState(r);
+      }
+      if (r?.mode === "drag") setNow(t);
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(raf);
+      clearMarks();
+      lastKey.current = "";
+    };
+  }, [target]);
+
+  if (!state) return null;
+
+  let hand: Pt;
+  if (state.mode === "tap") {
+    hand = state.at;
+  } else {
+    // Цикл 1,6 с: пауза на старте, ведём, пауза на месте.
+    const ph = (now % 1600) / 1600;
+    const k = ph < 0.2 ? 0 : ph > 0.8 ? 1 : (ph - 0.2) / 0.6;
+    const e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+    hand = { x: state.from.x + (state.to.x - state.from.x) * e, y: state.from.y + (state.to.y - state.from.y) * e };
+  }
+  const anchor = state.mode === "tap" ? state.at : state.to;
+  const captionBelow = anchor.y < window.innerHeight * 0.6;
+
+  return (
+    <div className="tut-layer" aria-hidden={false}>
+      {state.mode === "tap" ? <div className="tut-ripple" style={{ left: state.at.x, top: state.at.y }} /> : null}
+      <div
+        className={`tut-hand${state.mode === "tap" ? " tut-hand--tap" : ""}`}
+        style={{ left: hand.x, top: hand.y }}
+      >
+        <svg viewBox="0 0 48 56" width="44" height="52" aria-hidden>
+          <path
+            d="M18 6c0-3 5-3 5 0v20l2-1V16c0-3 5-3 5 0v10l2-1v-6c0-3 5-3 5 0v8l2-1v-3c0-3 5-3 5 0v14c0 10-6 17-15 17h-3c-6 0-10-3-13-8L6 34c-2-3 2-6 5-3l7 7z"
+            fill="#fffaf2"
+            stroke="#6b4428"
+            strokeWidth="2.6"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </div>
+      {state.caption ? (
+        <div
+          className="tut-caption"
+          style={{
+            left: Math.min(Math.max(anchor.x, 110), window.innerWidth - 110),
+            top: captionBelow ? anchor.y + 56 : anchor.y - 56,
+            transform: captionBelow ? "translate(-50%, 0)" : "translate(-50%, -100%)",
+          }}
+        >
+          <span>{state.caption}</span>
+          <button type="button" className="tut-skip" onClick={onSkip}>
+            Пропустить
+          </button>
+        </div>
+      ) : null}
+    </div>
+  );
+}

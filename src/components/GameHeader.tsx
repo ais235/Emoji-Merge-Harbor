@@ -55,7 +55,7 @@ export function GameHeader({
     <div className="ds-card-peach mb-1.5 w-full flex-shrink-0 overflow-hidden">
       <div className="flex items-center gap-1 sm:gap-1.5">
         <div className="flex min-w-0 flex-1 items-center justify-start">
-          <button type="button" onClick={onGoHome} className="ds-pill-home shrink-0">
+          <button type="button" onClick={onGoHome} className="ds-pill-home shrink-0" data-tut="home">
             ← Дом
           </button>
         </div>

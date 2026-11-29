@@ -80,6 +80,7 @@ export default function CafeHubScreen({
           type="button"
           whileTap={{ scale: 0.97 }}
           onClick={onPlay}
+          data-tut="play"
           animate={
             pulsePlayButton
               ? { scale: [1, 1.04, 1] }
@@ -287,6 +288,7 @@ export default function CafeHubScreen({
                 <button
                   type="button"
                   disabled={!isOpen}
+                  data-tut={`room-${zone.id}`}
                   onClick={() => onNavigateRoom(zone.id)}
                   className={
                     isOpen

@@ -62,6 +62,15 @@ import CoinShopModal from "./components/CoinShopModal";
 import SettingsModal from "./components/SettingsModal";
 import DialogModal from "./components/DialogModal";
 import DailyBonusModal from "./components/DailyBonusModal";
+import TutorialHand from "./components/TutorialHand";
+import {
+  advanceTutorial,
+  loadTutorialStep,
+  saveTutorialStep,
+  tutorialOnField,
+  tutorialTarget,
+  type TutorialStep,
+} from "./tutorial";
 import DailyScreen from "./screens/DailyScreen";
 import {
   applyQuestProgress,
@@ -670,6 +679,26 @@ function createInitialOrders(
   return out;
 }
 
+/**
+ * Первые заказы нового игрока подведены под обучение: один просит предмет 2-го уровня
+ * (его получают первым слиянием), второй — 1-го. Так первый заказ гарантированно
+ * выполним за минуту, и первое же слияние сразу на что-то годится.
+ * Предполагается, что на 1-м уровне активных заказов два (`activeOrderSlots`).
+ */
+function createTutorialOrders(grid: GridCell[]): Order[] {
+  const base = createInitialOrders(grid, "hall", 1, 1);
+  const chain = mergeableItemsInChain(ITEM_CHAINS.hall_tea);
+  const wanted = [chain[1]?.id, chain[0]?.id];
+  // Монеты двух первых заказов вместе покрывают первую мебель (стул, 50).
+  const coins = [30, 25];
+  return base.map((o, i) => {
+    const id = wanted[i];
+    if (!id) return o;
+    const patched = patchOrderRewardsFromRequirements({ ...o, requirements: [{ itemId: id, count: 1 }], delivered: {} });
+    return { ...patched, rewardCoins: coins[i] ?? patched.rewardCoins };
+  });
+}
+
 function generateNewOrder(
   level: number,
   maxSeenItemLevel: number,
@@ -862,6 +891,16 @@ export default function App() {
   /** Разработка: без ограничений энергии там, где она ещё используется. */
   const [devMode, setDevMode] = useState(false);
   const [currentScreen, setCurrentScreen] = useState<AppScreen>("menu");
+  const [tutorialStep, setTutorialStep] = useState<TutorialStep>(() => {
+    let hasSave = false;
+    try {
+      hasSave = localStorage.getItem(STORAGE_KEY) != null;
+    } catch {
+      /* ignore */
+    }
+    return loadTutorialStep(hasSave);
+  });
+  useEffect(() => saveTutorialStep(tutorialStep), [tutorialStep]);
   const [activeZone, setActiveZone] = useState<ActiveZone>("hall");
   const [currentBeat, setCurrentBeat] = useState<StoryBeat | null>(null);
   // Читаем сразу в инициализаторе: эффект записи ниже срабатывает и на монтировании,
@@ -1019,6 +1058,22 @@ export default function App() {
           })
         : null,
     [progState?.level, progState?.purchasedUpgrades, progState?.unlockedZones]
+  );
+
+  useEffect(() => {
+    if (!state || !progState || tutorialStep === "done") return;
+    const next = advanceTutorial(tutorialStep, {
+      grid: state.grid,
+      prog: progState,
+      ordersCompleted,
+      cheapestFurnitureCost: nextVisualUpgradeOffer?.cost ?? null,
+    });
+    if (next !== tutorialStep) setTutorialStep(next);
+  }, [state?.grid, progState, ordersCompleted, nextVisualUpgradeOffer, tutorialStep]);
+
+  const tutorialHandTarget = useMemo(
+    () => (state ? tutorialTarget(tutorialStep, currentScreen, state.grid) : null),
+    [tutorialStep, currentScreen, state?.grid]
   );
 
   useEffect(() => {
@@ -1209,7 +1264,7 @@ export default function App() {
       energy: startEnergy,
       maxEnergy: startEnergy,
       lastEnergyRegenAt: Date.now(),
-      orders: createInitialOrders(startGrid, "hall", 1, 1),
+      orders: createTutorialOrders(startGrid),
       isFirstLaunch: true,
       playZone: "hall",
       fieldProgress: startFieldProgress,
@@ -1223,6 +1278,7 @@ export default function App() {
     setShownBeats([]);
     setOrdersCompleted(0);
     setCurrentBeat(null);
+    setTutorialStep("spawn");
     try {
       localStorage.setItem(SHOWN_BEATS_KEY, "[]");
     } catch {
@@ -1304,6 +1360,8 @@ export default function App() {
       }
       setSaveLoadedFromDisk(false);
       resetGame();
+      // Новый игрок попадает сразу на поле: стартовый экран с кнопкой «Начать» — лишний шаг.
+      setCurrentScreen("game");
     } catch (e) {
       console.error("Failed to load state:", e);
       setSaveLoadedFromDisk(false);
@@ -1535,12 +1593,14 @@ export default function App() {
     if (currentScreen !== "hub" || !progState) return;
     // Диалог Лены и модалка бонуса не должны наезжать друг на друга.
     if (currentBeat) return;
+    // Пока обучение ведёт по полю, бонус не перебивает его окном.
+    if (tutorialOnField(tutorialStep)) return;
     const last = localStorage.getItem(LAST_DAILY_BONUS_KEY);
     const now = Date.now();
     if (last && now - Number(last) <= DAILY_BONUS_COOLDOWN_MS) return;
     setDailyBonusDay(dailyStreakDayForNextClaim(last ? Number(last) : null, now));
     setShowDailyBonus(true);
-  }, [currentScreen, progState, currentBeat]);
+  }, [currentScreen, progState, currentBeat, tutorialStep]);
 
   const handleBackToMainMenu = useCallback(() => {
     setCoinShopOpen(false);
@@ -2044,9 +2104,6 @@ export default function App() {
   const handlePlayFromHub = useCallback(() => {
     setHubPulsePlayButton(false);
     setCurrentScreen("game");
-    if (state?.isFirstLaunch) {
-      setShowTutorial(true);
-    }
     setState((s) => {
       if (!s) return s;
       let next = { ...s };
@@ -2274,8 +2331,11 @@ export default function App() {
           onWatchAdEnergy={handleWatchAdEnergy}
           energyAdCooldownMs={energyAdCooldownMs}
           lenaHint={lenaHint}
+          quietHints={tutorialOnField(tutorialStep)}
         />
       )}
+
+      <TutorialHand target={tutorialHandTarget} onSkip={() => setTutorialStep("done")} />
 
       {currentScreen === "hub" && currentBeat ? (
         <DialogModal beat={currentBeat} onChoice={handleStoryChoice} />

@@ -10,8 +10,9 @@ p.on('pageerror', e => errors.push(e.message));
 const fails = [];
 const check = (ok, msg) => { console.log(`${ok ? '  ok ' : 'FAIL '} ${msg}`); if (!ok) fails.push(msg); };
 
-await p.goto(URL);
-await p.getByRole('button', { name: /Начать игру/ }).click();
+await p.goto(URL, { timeout: 90000 });
+// Новый игрок начинает на поле; сюжет показывается дома.
+await p.locator('[data-tut="home"]').click();
 await p.waitForTimeout(800);
 check((await p.locator('body').innerText()).includes('Наконец-то'), 'новому игроку показана первая реплика Лены');
 await p.getByRole('button', { name: 'Да, давай!' }).click();

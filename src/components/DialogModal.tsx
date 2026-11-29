@@ -225,6 +225,7 @@ export default function DialogModal({ beat, onChoice, onDismiss }: DialogModalPr
                     key={i}
                     type="button"
                     className="dm-choice"
+                    data-tut-fallback={i === 0 ? "1" : undefined}
                     onClick={() => onChoice(choice.nextBeatId)}
                   >
                     {choice.label}

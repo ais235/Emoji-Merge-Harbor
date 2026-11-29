@@ -92,6 +92,7 @@ export default function DailyBonusModal({
         <button
           type="button"
           disabled={!canClaim}
+          data-tut-fallback="1"
           onClick={() => {
             if (canClaim) onClaim(reward.coins, reward.energy);
           }}

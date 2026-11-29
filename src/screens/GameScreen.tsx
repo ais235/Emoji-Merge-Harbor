@@ -5,7 +5,7 @@
 import type React from "react";
 import { adsAvailable } from "../services/AbstractAdService";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "motion/react";
 import { useUiScaling } from "../hooks/useUiScaling";
@@ -110,6 +110,8 @@ export interface GameScreenProps {
   energyAdCooldownMs: number;
   /** Редкие подсказки от Лены (покупка/новая комната). */
   lenaHint: { id: number; text: string } | null;
+  /** Обучение ведёт по полю: реплики-панели молчат, чтобы не закрывать нижние ряды. */
+  quietHints?: boolean;
 }
 
 function GameScreenContent({
@@ -142,6 +144,7 @@ function GameScreenContent({
   onWatchAdEnergy,
   energyAdCooldownMs,
   lenaHint,
+  quietHints = false,
 }: GameScreenProps) {
   const [selectionInfoOpen, setSelectionInfoOpen] = useState(false);
   const [orderItemInfoId, setOrderItemInfoId] = useState<string | null>(null);
@@ -164,7 +167,15 @@ function GameScreenContent({
     return () => ro.disconnect();
   }, [gridWidth, gameColumnRef]);
 
-  const { showPanel } = useFieldDialog();
+  const { showPanel: showPanelRaw } = useFieldDialog();
+  const quietRef = useRef(quietHints);
+  quietRef.current = quietHints;
+  const showPanel = useCallback(
+    (p: Parameters<typeof showPanelRaw>[0]) => {
+      if (!quietRef.current) showPanelRaw(p);
+    },
+    [showPanelRaw]
+  );
   const prevLevelForDialogRef = useRef(progState.level);
   const enteredRoomZoneRef = useRef<string | null>(null);
   const noMovesDialogShownRef = useRef(false);
