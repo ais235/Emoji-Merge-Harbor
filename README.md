@@ -1,20 +1,43 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Emoji Merge Harbor
 
-# Run and deploy your AI Studio app
+Казуальная merge-игра про кафе бабушки: соединяешь одинаковые предметы на поле,
+выполняешь заказы гостей, на монеты обставляешь комнаты, по пути раскрывается
+история Лены и её соседей. Браузерная, под ПК и телефон сразу, без сервера —
+прогресс хранится в `localStorage`.
 
-This contains everything you need to run your app locally.
+Рабочее название в `<title>` — «Кафе Лены». В самом интерфейсе названия нет
+нарочно: оно утверждается последним и живёт только на площадке.
 
-View your app in AI Studio: https://ai.studio/apps/f2f37baf-f2e5-4d65-9952-237a3e6a7332
+## Запуск
 
-## Run Locally
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # самостоятельная веб-сборка в dist/
+```
 
-**Prerequisites:**  Node.js
+## Проверки
 
+```bash
+npm run check      # типы + 16 проверок игровой логики (scripts/smoke.ts)
+npm run qa:story   # браузерный тест: сюжет переживает перезагрузку
+```
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+Браузерные тесты (`scripts/qa-*.mjs`) запускаются через `scripts/with-server.mjs`:
+он поднимает dev-сервер внутри процесса проверки и гасит его вместе с ней.
+
+## Инструменты разработчика
+
+- `?dev=1` — показывает в настройках тумблер режима разработчика (все комнаты открыты);
+- `?roomEditor=1` — редактор раскладки мебели в комнате;
+- `npm run icons` — нарезка спрайтов предметов из `art/sheets` в `public/items`.
+
+Реклама включается только на площадке с настоящим SDK (Яндекс Игры, iOS-обёртка).
+В самостоятельной сборке кнопок рекламы нет.
+
+## Версия
+
+Номер версии — `version` в `package.json`. Игрок видит его на стартовом экране
+и в настройках; поднимай его на каждой сборке, которая уходит наружу.
+
+Документация по системам игры — в [docs/](docs/README.md).

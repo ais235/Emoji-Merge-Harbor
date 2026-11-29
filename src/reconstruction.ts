@@ -18,18 +18,19 @@ export interface ReconstructionStage {
 
 export const RECONSTRUCTION_STAGES: ReconstructionStage[] = [
   {
+    // id сохранён ради старых сохранений. Комнату этап больше не открывает:
+    // комнаты открываются уровнем, а этап открывал кухню на 3-м уровне при мебели с 8-го.
     id: "restore_kitchen",
-    title: "Восстановить кухню",
-    description: "Выполняйте заказы — так накапливается прогресс ремонта.",
+    title: "Первые гости",
+    description: "Выполните заказы — пусть о кафе узнают соседи.",
     requirement: { type: "orders", count: 6 },
     rewardCoins: 200,
     rewardXp: 80,
-    unlockZones: ["kitchen"],
   },
   {
     id: "open_secret_room",
-    title: "Открыть тайную комнату",
-    description: "Передайте предметы с поля, чтобы завершить отделку.",
+    title: "Чайный сервиз для зала",
+    description: "Передайте предметы с поля — зал встретит гостей как при бабушке.",
     // Предметы цепочки зала: её генератор стоит на поле с самого старта.
     // Раньше здесь были f4/s3 (фрукты и сладости) — у этих цепочек генератора нет,
     // предметы падали только из ящиков, и этап был практически недостижим.
@@ -42,7 +43,6 @@ export const RECONSTRUCTION_STAGES: ReconstructionStage[] = [
     },
     rewardCoins: 450,
     rewardXp: 150,
-    unlockZones: ["secret_room"],
   },
 ];
 

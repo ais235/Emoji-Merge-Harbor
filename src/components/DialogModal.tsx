@@ -60,7 +60,7 @@ function avatarSrc(npc: StoryBeat["npc"], beatId: string): string {
   return `/avatars/${npc}_${emotion}.png`;
 }
 
-const FONT_UI = `"Nunito", system-ui, -apple-system, "Segoe UI", sans-serif`;
+const FONT_UI = `"Nunito Variable", system-ui, -apple-system, "Segoe UI", sans-serif`;
 
 const STYLES = `
   @keyframes dm-fade-in {

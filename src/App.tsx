@@ -144,6 +144,17 @@ function dailyStreakDayForNextClaim(lastClaimAt: number | null, now: number): nu
 }
 
 const SHOWN_BEATS_KEY = "shownBeats";
+
+function readShownBeats(): string[] {
+  try {
+    const raw = localStorage.getItem(SHOWN_BEATS_KEY);
+    if (!raw) return [];
+    const p = JSON.parse(raw);
+    return Array.isArray(p) ? p.filter((x): x is string => typeof x === "string") : [];
+  } catch {
+    return [];
+  }
+}
 const LAST_DAILY_BONUS_KEY = "lastDailyBonus";
 const DAILY_STREAK_KEY = "dailyStreak";
 const SHOWN_UPGRADE_HINTS_KEY = "shownUpgradeHints";
@@ -853,7 +864,10 @@ export default function App() {
   const [currentScreen, setCurrentScreen] = useState<AppScreen>("menu");
   const [activeZone, setActiveZone] = useState<ActiveZone>("hall");
   const [currentBeat, setCurrentBeat] = useState<StoryBeat | null>(null);
-  const [shownBeats, setShownBeats] = useState<string[]>([]);
+  // Читаем сразу в инициализаторе: эффект записи ниже срабатывает и на монтировании,
+  // и в StrictMode успевал затереть сохранённый список пустым до повторного чтения —
+  // после перезагрузки первая реплика Лены показывалась снова.
+  const [shownBeats, setShownBeats] = useState<string[]>(readShownBeats);
   const [ordersCompleted, setOrdersCompleted] = useState(0);
   const [showDailyBonus, setShowDailyBonus] = useState(false);
   const [dailyBonusDay, setDailyBonusDay] = useState(1);
@@ -1230,12 +1244,7 @@ export default function App() {
   // Initialize or load state
   useEffect(() => {
     try {
-      let sb: string[] = [];
-      const rawShown = localStorage.getItem(SHOWN_BEATS_KEY);
-      if (rawShown) {
-        const p = JSON.parse(rawShown);
-        if (Array.isArray(p)) sb = p.filter((x): x is string => typeof x === "string");
-      }
+      const sb = readShownBeats();
 
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {

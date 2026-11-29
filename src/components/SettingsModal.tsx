@@ -5,6 +5,12 @@
 
 import { X } from "lucide-react";
 
+/** Режим разработчика игроку не показывается: только с ?dev=1 в адресе. */
+function devToggleAllowed(): boolean {
+  if (typeof window === "undefined") return false;
+  return new URLSearchParams(window.location.search).get("dev") === "1";
+}
+
 export interface SettingsModalProps {
   open: boolean;
   onClose: () => void;
@@ -88,6 +94,7 @@ export default function SettingsModal({
             </button>
           </label>
 
+          {devToggleAllowed() ? (
           <label className="flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-amber-200/80 bg-amber-50/90 px-3 py-3">
             <div>
               <span className="text-sm font-bold text-amber-950">DEV MODE</span>
@@ -109,6 +116,8 @@ export default function SettingsModal({
               />
             </button>
           </label>
+          ) : null}
+          <p className="text-center text-[12px] text-gray-500">Версия {__APP_VERSION__}</p>
         </div>
         <div className="border-t border-gray-100 p-4 pt-0">
           <button

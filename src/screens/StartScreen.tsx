@@ -1,5 +1,5 @@
 /**
- * Стартовый экран «Кафе Лены»: типографика Playfair Display + Lora, портрет Лены (public/avatars/lena_neutral.png).
+ * Стартовый экран: типографика Playfair Display + Lora, портрет Лены (public/avatars/lena_neutral.png).
  */
 
 import { useUiScaling } from "../hooks/useUiScaling";
@@ -64,12 +64,13 @@ export default function StartScreen({
             />
           </div>
           <div className="ss-header">
-            <div className="ss-sup">добро пожаловать</div>
+            {/* Названия игры в интерфейсе нет: оно живёт только в <title> и на площадке. */}
+            <div className="ss-sup">кафе бабушки ждёт</div>
             <div className="ss-ornament">✦</div>
             <div className="ss-title">
-              Кафе
+              Добро
               <br />
-              <em>Лены</em>
+              <em>пожаловать</em>
             </div>
             <div className="ss-tagline">История одного маленького места</div>
           </div>
@@ -108,7 +109,7 @@ export default function StartScreen({
             </button>
           ) : null}
 
-          <div className="ss-footer">Кафе Лены · 2026</div>
+          <div className="ss-footer">Версия {__APP_VERSION__}</div>
         </div>
       </div>
     </div>

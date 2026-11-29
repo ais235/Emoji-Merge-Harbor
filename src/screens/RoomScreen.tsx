@@ -4,6 +4,7 @@
  */
 
 import { useCallback, useLayoutEffect, useState } from "react";
+import { adsAvailable } from "../services/AbstractAdService";
 import { Home, Coins } from "lucide-react";
 import RoomCanvas from "../components/RoomCanvas";
 import RoomLayoutEditorPanel from "../components/RoomLayoutEditorPanel";
@@ -18,7 +19,7 @@ function zoneTitle(z: ActiveZone): string {
 }
 
 function isRoomLayoutEditorEnabled(): boolean {
-  if (import.meta.env.DEV) return true;
+  // Только по ?roomEditor=1: инструмент разработчика, игроку его видеть незачем.
   if (typeof window === "undefined") return false;
   return new URLSearchParams(window.location.search).get("roomEditor") === "1";
 }
@@ -128,6 +129,7 @@ export default function RoomScreen({
         </p>
       ) : null}
 
+      {adsAvailable() ? (
       <section className="ds-card mb-2 p-3">
         <div className="mb-2 text-[12px] font-medium" style={{ color: "var(--c-brown)" }}>
           Реклама
@@ -140,9 +142,10 @@ export default function RoomScreen({
             adCoinsCooldownMs > 0 ? "ds-btn-secondary ds-btn-disabled" : "ds-btn-primary"
           }`}
         >
-          {adCooldownLabel ? `Доступно через ${adCooldownLabel}` : `Получить +${adCoinsReward} монет`}
+          {adCooldownLabel ? `Доступно через ${adCooldownLabel}` : `Смотреть рекламу и получить +${adCoinsReward} монет`}
         </button>
       </section>
+      ) : null}
 
       {totalLayers > 0 ? (
         <>

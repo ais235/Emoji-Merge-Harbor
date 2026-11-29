@@ -1,7 +1,7 @@
 {
-  "name": "react-example",
+  "name": "emoji-merge-harbor",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.9.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -11,7 +11,8 @@
     "lint": "tsc --noEmit",
     "test": "tsx scripts/smoke.ts",
     "check": "tsc --noEmit && tsx scripts/smoke.ts",
-    "icons": "tsx scripts/slice-icons.ts"
+    "icons": "tsx scripts/slice-icons.ts",
+    "qa:story": "node scripts/with-server.mjs scripts/qa-story.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.14",
@@ -23,10 +24,14 @@
     "vite": "^6.2.0"
   },
   "devDependencies": {
+    "@fontsource-variable/lora": "^5.3.0",
+    "@fontsource-variable/nunito": "^5.3.0",
+    "@fontsource-variable/playfair-display": "^5.3.0",
     "@types/node": "^22.14.0",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.5",
     "autoprefixer": "^10.4.21",
+    "playwright": "^1.62.1",
     "sharp": "^0.35.4",
     "tailwindcss": "^4.1.14",
     "tsx": "^4.21.0",

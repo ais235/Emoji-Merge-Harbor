@@ -16,10 +16,19 @@ function detectAdPlatform(): AdPlatform {
   if (w.YaGames || w.ysdk || host.includes("yandex") || ua.includes("yabrowser")) {
     return "yandex";
   }
-  if (w.webkit?.messageHandlers?.rewardedVideo || /iphone|ipad|ipod/.test(ua)) {
+  if (w.webkit?.messageHandlers?.rewardedVideo) {
     return "ios";
   }
   return "itch";
+}
+
+/**
+ * Есть ли на этой площадке настоящая реклама. В самостоятельной веб-сборке её нет,
+ * и кнопки «смотреть рекламу» игроку не показываются вовсе — раньше они молча
+ * выдавали награду без ролика.
+ */
+export function adsAvailable(): boolean {
+  return detectAdPlatform() !== "itch";
 }
 
 async function loadYandexSdk(): Promise<unknown | null> {
@@ -50,8 +59,7 @@ export class AbstractAdService {
     if (platform === "ios") {
       return this.showIosRewarded(onRewarded);
     }
-    onRewarded();
-    return true;
+    return false;
   }
 
   private async showYandexRewarded(onRewarded: RewardedAdCallback): Promise<boolean> {

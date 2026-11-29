@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 import type React from "react";
+import { adsAvailable } from "../services/AbstractAdService";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -33,7 +34,7 @@ import OrderItemInfoModal from "../components/OrderItemInfoModal";
 import MergeBurstParticles from "../components/MergeBurstParticles";
 import { OrderCard } from "../components/OrderCard";
 import { ItemIcon } from "../components/ItemIcon";
-import { ENERGY_AD_REWARD } from "../gameBalance";
+import { ENERGY_AD_REWARD, ENERGY_REGEN_INTERVAL_MS } from "../gameBalance";
 
 const GRID_DRAG_THRESHOLD_PX = 12;
 
@@ -687,6 +688,7 @@ function GameScreenContent({
               style={{ background: "rgba(92, 61, 34, 0.55)" }}
             >
               <span className="mb-2 text-sm font-medium text-white">Энергия закончилась</span>
+              {adsAvailable() ? (
               <button
                 type="button"
                 onClick={onWatchAdEnergy}
@@ -697,8 +699,10 @@ function GameScreenContent({
                   ? `Реклама через ${formatCooldown(energyAdCooldownMs)}`
                   : `Смотреть рекламу → +${ENERGY_AD_REWARD} ⚡`}
               </button>
+              ) : null}
               <span className="max-w-[220px] text-[11px] font-medium leading-snug text-white/90">
-                Или подождите: +1 энергии каждые 3 минуты
+                {adsAvailable() ? "Или подождите" : "Подождите"}: +1 энергии каждые{" "}
+                {Math.round(ENERGY_REGEN_INTERVAL_MS / 60000)} мин
               </span>
             </div>
           ) : null}

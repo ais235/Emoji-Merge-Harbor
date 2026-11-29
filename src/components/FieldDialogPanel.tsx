@@ -56,7 +56,7 @@ function avatarSrc(npc: FieldNPC, emotion: NPCEmotion = "neutral"): string {
   return `/avatars/${npc}_${emotion}.png`;
 }
 
-const FONT_UI = `"Nunito", system-ui, -apple-system, "Segoe UI", sans-serif`;
+const FONT_UI = `"Nunito Variable", system-ui, -apple-system, "Segoe UI", sans-serif`;
 
 const STYLES = `
   @keyframes vn-slide-up {
