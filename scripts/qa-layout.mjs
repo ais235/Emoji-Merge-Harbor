@@ -1,0 +1,234 @@
+// Раскладка на матрице окон: каждый экран, каждое окно.
+//
+// Окна — из реальных отказов модерации и из правил (окно, которое игре остаётся
+// внутри рамки площадки и браузера, а не размер экрана). Экраны обходятся нажатиями,
+// как их открывает игрок; список сверяется с AppScreen в types.ts.
+//
+// Что считается дефектом:
+//  - страница прокручивается сама (вместо прокрутки внутри своей рамки);
+//  - нажимаемое мельче MIN_TAP (по меньшей стороне) — кнопки, ссылки, cursor:pointer;
+//  - нажимаемое за краем окна, и докрутить нельзя (нет прокручиваемого предка, который
+//    вмещает его целиком);
+//  - нажимаемое закрыто чужим элементом (elementFromPoint по центру);
+//  - текст вылез из своей коробки (scrollWidth > clientWidth + 4, без намеренных усечений);
+//  - текст мельче MIN_FONT (на окнах шире 900 px — MIN_FONT_DESKTOP);
+//  - клетка поля мельче MIN_CELL.
+//
+// Пороги переопределяются: MIN_TAP=60 node ... — прогон обязан упасть.
+//
+//   node scripts/with-server.mjs scripts/qa-layout.mjs
+//   QA_ONLY=360x487 QA_SCREENS=game,hub node scripts/with-server.mjs scripts/qa-layout.mjs
+import { chromium } from 'playwright';
+import { mkdirSync } from 'node:fs';
+
+const URL = process.env.GAME_URL ?? 'http://127.0.0.1:5174/';
+const MIN_TAP = Number(process.env.MIN_TAP ?? 44);
+const MIN_FONT = Number(process.env.MIN_FONT ?? 11);
+const MIN_FONT_DESKTOP = Number(process.env.MIN_FONT_DESKTOP ?? 12);
+const MIN_CELL = Number(process.env.MIN_CELL ?? 34);
+const SHOTS = process.env.QA_SHOTS ?? 'qa-shots';
+
+const WINDOWS = [
+  [320, 430], [360, 487], [360, 603], [360, 636], [375, 503], [390, 523], [390, 760], [412, 915],
+  [568, 260], [712, 292], [743, 360], [767, 330], [844, 320],
+  [768, 1024], [1186, 700], [1366, 768], [1600, 900], [1920, 1080],
+];
+const only = process.env.QA_ONLY?.split(',');
+const windows = only ? WINDOWS.filter(([w, h]) => only.includes(`${w}x${h}`)) : WINDOWS;
+const SCREENS = (process.env.QA_SCREENS ?? 'newgame,menu,settings,game,hub,room,daily,collection,shop').split(',');
+
+mkdirSync(SHOTS, { recursive: true });
+const b = await chromium.launch();
+const findings = [];
+const pageErrors = [];
+
+// Сохранение «игрок прошёл обучение»: экраны открыты, окна не всплывают.
+const seed = () => {
+  localStorage.setItem('tutorialStep', 'done');
+  localStorage.setItem('shownBeats', JSON.stringify(['start', 'start_b', 'first_order', 'first_upgrade', 'tom_garage']));
+  localStorage.setItem('lastDailyBonus', String(Date.now()));
+};
+
+async function newPlayerPage(w, h, fresh = false) {
+  const ctx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: w < 768 });
+  const p = await ctx.newPage();
+  p.on('pageerror', e => pageErrors.push(`${w}x${h}: ${e.message}`));
+  await p.goto(URL, { timeout: 90_000 });
+  await p.waitForSelector('[data-grid-cell-index]', { timeout: 30_000 });
+  if (!fresh) {
+    // Сохранение из localStorage игра читает при запуске — после записи перезагружаем.
+    await p.evaluate(seed);
+    await p.reload();
+    await p.getByRole('button', { name: /Продолжить/ }).click({ timeout: 15_000 });
+    await p.waitForTimeout(500);
+    await closeOverlays(p);
+  }
+  return { ctx, p };
+}
+
+const click = async (p, sel) => { await p.locator(sel).first().click({ timeout: 5000 }); await p.waitForTimeout(450); };
+const clickText = async (p, re) => { await p.getByRole('button', { name: re }).first().click({ timeout: 5000 }); await p.waitForTimeout(450); };
+const closeOverlays = async p => {
+  for (let i = 0; i < 4; i++) {
+    const fb = p.locator('[data-tut-fallback]');
+    if (await fb.count() && await fb.first().isVisible()) { await fb.first().click(); await p.waitForTimeout(350); } else break;
+  }
+};
+
+const NAV = {
+  // Новый игрок: сразу поле, рука обучения поверх.
+  newgame: async () => {},
+  game: async p => { if (!(await p.locator('[data-grid-cell-index]').count())) { await click(p, '[data-tut="play"]'); } },
+  hub: async p => { await NAV.game(p); await click(p, '[data-tut="home"]'); await closeOverlays(p); },
+  room: async p => { await NAV.hub(p); await click(p, '[data-tut="room-hall"]'); },
+  daily: async p => { await NAV.hub(p); await clickText(p, /Задания/); },
+  collection: async p => { await NAV.hub(p); await clickText(p, /Коллекция/); },
+  shop: async p => { await NAV.hub(p); await clickText(p, /Улучшения/); },
+  menu: async p => { await NAV.hub(p); await clickText(p, /Меню/); },
+  settings: async p => { await NAV.menu(p); await clickText(p, /^Настройки$/); },
+};
+
+async function audit(p, w, h) {
+  return p.evaluate(({ MIN_TAP, MIN_FONT, MIN_FONT_DESKTOP, MIN_CELL, w }) => {
+    const out = [];
+    const vw = innerWidth, vh = innerHeight;
+    const name = el => (el.getAttribute('aria-label') || el.innerText || el.getAttribute('title') || el.className?.toString?.() || el.tagName).trim().replace(/\s+/g, ' ').slice(0, 40);
+    const visible = el => {
+      const cs = getComputedStyle(el);
+      if (cs.visibility === 'hidden' || cs.display === 'none' || Number(cs.opacity) === 0) return false;
+      const r = el.getBoundingClientRect();
+      return r.width > 1 && r.height > 1;
+    };
+    const scroller = el => {
+      for (let a = el.parentElement; a && a !== document.documentElement; a = a.parentElement) {
+        const cs = getComputedStyle(a);
+        if (/(auto|scroll)/.test(cs.overflowY + cs.overflowX) && (a.scrollHeight > a.clientHeight + 1 || a.scrollWidth > a.clientWidth + 1)) return a;
+      }
+      return null;
+    };
+    const clipRect = el => {
+      // Видимая часть: пересечение с окном и с рамками прокручиваемых предков.
+      let r = el.getBoundingClientRect();
+      let x1 = Math.max(0, r.left), y1 = Math.max(0, r.top), x2 = Math.min(vw, r.right), y2 = Math.min(vh, r.bottom);
+      for (let a = el.parentElement; a && a !== document.documentElement; a = a.parentElement) {
+        const cs = getComputedStyle(a);
+        if (/(auto|scroll|hidden|clip)/.test(cs.overflowY + cs.overflowX)) {
+          const ar = a.getBoundingClientRect();
+          x1 = Math.max(x1, ar.left); y1 = Math.max(y1, ar.top); x2 = Math.min(x2, ar.right); y2 = Math.min(y2, ar.bottom);
+        }
+      }
+      return { x1, y1, x2, y2, w: x2 - x1, h: y2 - y1 };
+    };
+
+    // Открытое окно (fixed-слой размером почти с экран): всё под ним закрыто по замыслу,
+    // проверяем только его содержимое. Сквозные слои (pointer-events:none) не считаются.
+    let overlay = null;
+    for (let a = document.elementFromPoint(vw / 2, vh / 2); a && a !== document.body; a = a.parentElement) {
+      const cs = getComputedStyle(a), r = a.getBoundingClientRect();
+      if (cs.position === 'fixed' && r.width >= vw * 0.9 && r.height >= vh * 0.9) overlay = a;
+    }
+    const inScope = el => !overlay || overlay.contains(el);
+
+    const de = document.documentElement;
+    if (de.scrollHeight > vh + 1) out.push(['page-scroll', `страница прокручивается: ${de.scrollHeight} > ${vh}`]);
+    if (de.scrollWidth > vw + 1) out.push(['page-scroll-x', `страница шире окна: ${de.scrollWidth} > ${vw}`]);
+
+    const taps = [...document.querySelectorAll('button, a[href], [role="button"], input, select, [data-grid-cell-index]')]
+      // cursor:pointer, унаследованный от родителя, — часть родительской кнопки (подпись в строке).
+      .concat([...document.querySelectorAll('body *')].filter(el => getComputedStyle(el).cursor === 'pointer'
+        && !(el.parentElement && getComputedStyle(el.parentElement).cursor === 'pointer')
+        && !el.closest('button, a, [role="button"], [data-grid-cell-index]')))
+      .filter(el => visible(el) && !el.disabled && !el.closest('.tut-layer') && inScope(el));
+    const seen = new Set();
+    for (const el of taps) {
+      if (seen.has(el)) continue; seen.add(el);
+      const r = el.getBoundingClientRect();
+      const isCell = el.hasAttribute('data-grid-cell-index');
+      const label = isCell ? 'клетка поля' : name(el);
+      const short = Math.min(r.width, r.height);
+      if (isCell) {
+        // Поле 9 колонок: на 320 px ширины физически выходит 30 px. Порог там снижен
+        // и записан в docs как известное ограничение (вопрос «7 колонок» — к автору).
+        const minCell = vw < 340 ? Math.min(MIN_CELL, 30) : MIN_CELL;
+        if (short < minCell - 0.5 && !seen.has('cell')) { seen.add('cell'); out.push(['cell', `клетка поля ${Math.round(short)} px < ${MIN_CELL}`]); }
+      } else if (short < MIN_TAP - 0.5) out.push(['tap', `«${label}» ${Math.round(r.width)}×${Math.round(r.height)} < ${MIN_TAP}`]);
+
+      const c = clipRect(el);
+      const outside = r.bottom > vh + 1 || r.top < -1 || r.right > vw + 1 || r.left < -1;
+      if (c.w < 2 || c.h < 2 || outside) {
+        const s = scroller(el);
+        const fits = s && r.height <= s.clientHeight + 1 && r.width <= s.clientWidth + 1;
+        const sr = s?.getBoundingClientRect();
+        const scrollerOnScreen = sr && sr.bottom > 0 && sr.top < vh && sr.right > 0 && sr.left < vw;
+        if (!fits || !scrollerOnScreen) { if (!isCell) out.push(['unreachable', `«${label}» за краем окна, докрутить нельзя`]); }
+        continue;
+      }
+      if (isCell) continue;
+      const cx = (c.x1 + c.x2) / 2, cy = (c.y1 + c.y2) / 2;
+      const hit = document.elementFromPoint(cx, cy);
+      if (hit && !(el === hit || el.contains(hit) || hit.contains(el)) && getComputedStyle(hit).pointerEvents !== 'none') {
+        out.push(['covered', `«${label}» закрыт элементом «${name(hit)}»`]);
+      }
+    }
+
+    const minFont = w >= 900 ? MIN_FONT_DESKTOP : MIN_FONT;
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const fontHits = new Map();
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      const t = n.textContent.trim();
+      if (!t || !/[\p{L}\d]/u.test(t)) continue;
+      const el = n.parentElement;
+      if (!el || !visible(el) || el.closest('.tut-layer') || !inScope(el)) continue;
+      const c = clipRect(el);
+      if (c.w < 2 || c.h < 2) continue;
+      const fs = parseFloat(getComputedStyle(el).fontSize);
+      if (fs < minFont - 0.1) {
+        const k = `${Math.round(fs)}px`;
+        const list = fontHits.get(k) ?? []; if (list.length < 4) list.push(t.slice(0, 24)); fontHits.set(k, list);
+      }
+      const cs = getComputedStyle(el);
+      const truncated = cs.textOverflow === 'ellipsis' || cs.webkitLineClamp !== 'none' && cs.webkitLineClamp;
+      if (!truncated && cs.overflow !== 'visible' && el.scrollWidth > el.clientWidth + 4 && el.clientWidth > 0) {
+        out.push(['overflow', `текст «${t.slice(0, 30)}» вылез из коробки: ${el.scrollWidth} > ${el.clientWidth}`]);
+      }
+    }
+    for (const [k, list] of fontHits) out.push(['font', `кегль ${k} < ${minFont}: ${list.map(s => `«${s}»`).join(', ')}`]);
+    return out;
+  }, { MIN_TAP, MIN_FONT, MIN_FONT_DESKTOP, MIN_CELL, w });
+}
+
+for (const [w, h] of windows) {
+  for (const screen of SCREENS) {
+    let ctx = null;
+    try {
+      const opened = await newPlayerPage(w, h, screen === 'newgame');
+      ctx = opened.ctx;
+      const p = opened.p;
+      await NAV[screen](p);
+      await p.waitForTimeout(700);
+      const res = await audit(p, w, h);
+      await p.screenshot({ path: `${SHOTS}/${w}x${h}-${screen}.png` });
+      const uniq = [...new Map(res.map(r => [r.join('|'), r])).values()];
+      for (const [kind, msg] of uniq) findings.push({ win: `${w}x${h}`, screen, kind, msg });
+      console.log(`${uniq.length ? 'FAIL' : '  ok'} ${w}x${h} ${screen}${uniq.length ? ` — ${uniq.length}` : ''}`);
+    } catch (e) {
+      findings.push({ win: `${w}x${h}`, screen, kind: 'nav', msg: `не дошёл до экрана: ${e.message.split('\n')[0]}` });
+      console.log(`FAIL ${w}x${h} ${screen} — не дошёл до экрана`);
+    }
+    await ctx?.close().catch(() => {});
+  }
+}
+
+// Сводка: одинаковые находки на разных окнах — одной строкой.
+const groups = new Map();
+for (const f of findings) {
+  const k = `${f.screen} | ${f.kind} | ${f.msg.replace(/\d+(?=\s*(px|×|>|<))/g, 'N')}`;
+  const g = groups.get(k) ?? { ...f, wins: [] }; g.wins.push(f.win); groups.set(k, g);
+}
+console.log(`\nНаходок: ${findings.length}, разных: ${groups.size}`);
+for (const g of [...groups.values()].sort((a, b) => a.screen.localeCompare(b.screen) || a.kind.localeCompare(b.kind))) {
+  console.log(`[${g.screen}] ${g.kind}: ${g.msg}  ← ${g.wins.length === windows.length ? 'все окна' : g.wins.join(' ')}`);
+}
+for (const e of pageErrors) console.log(`PAGEERROR ${e}`);
+await b.close();
+process.exit(findings.length || pageErrors.length ? 1 : 0);

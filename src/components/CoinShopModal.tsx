@@ -87,7 +87,7 @@ export default function CoinShopModal({
           <button
             type="button"
             onClick={onClose}
-            className="flex h-10 w-10 items-center justify-center rounded-[var(--ds-radius-btn)] border transition-transform active:scale-[0.97]"
+            className="flex h-11 w-11 items-center justify-center rounded-[var(--ds-radius-btn)] border transition-transform active:scale-[0.97]"
             style={{ borderColor: "var(--c-peach2)", color: "var(--c-brown)" }}
             aria-label="Закрыть"
           >
@@ -115,7 +115,7 @@ export default function CoinShopModal({
                   <div className="mb-1 text-[13px] font-medium" style={{ color: "var(--c-browndark)" }}>
                     {u.name}
                   </div>
-                  <div className="mb-1 inline-flex rounded-full border px-2 py-0.5 text-[10px] font-bold" style={{ borderColor: "var(--c-peach2)", color: "var(--c-brown)", background: "var(--c-peach)" }}>
+                  <div className="mb-1 inline-flex rounded-full border px-2 py-0.5 text-[11px] font-bold" style={{ borderColor: "var(--c-peach2)", color: "var(--c-brown)", background: "var(--c-peach)" }}>
                     {groupLabel(u)}
                   </div>
                   <p className="mb-2 text-[11px] font-medium leading-snug" style={{ color: "var(--c-brown)" }}>

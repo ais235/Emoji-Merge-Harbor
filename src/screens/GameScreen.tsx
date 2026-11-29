@@ -8,7 +8,6 @@ import { adsAvailable } from "../services/AbstractAdService";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "motion/react";
-import { useUiScaling } from "../hooks/useUiScaling";
 import { CircleAlert, Coins, HelpCircle } from "lucide-react";
 import {
   ALL_ITEMS,
@@ -49,10 +48,30 @@ const GRID_WRAP_CHROME_PX = 14;
 const GRID_CELL_MAX_PX = 58;
 const GRID_GAP_PX = 2;
 
-function computeGridCellSize(columnContentWidth: number, gridW: number): number {
-  const usable = Math.max(120, columnContentWidth - GRID_WRAP_CHROME_PX);
-  const raw = Math.floor((usable - (gridW - 1) * GRID_GAP_PX) / gridW);
-  return Math.max(24, Math.min(GRID_CELL_MAX_PX, raw));
+/** Держать синхронно с `.game-col` в index.css: в этом окне шапка и заказы слева, поле справа. */
+const GAME_LANDSCAPE_MQ = "(max-height: 520px) and (min-width: 480px)";
+const GAME_SIDE_MIN_PX = 214;
+
+/** Ниже этого поле не сжимается, а прокручивается внутри своей рамки. */
+const GRID_CELL_MIN_PX = 36;
+
+/**
+ * Клетка — остаток, а не доля экрана: по ширине колонки и по высоте, которая осталась
+ * полю после шапки и заказов. Если по высоте выходит мельче GRID_CELL_MIN_PX
+ * (телефон поперёк, браузер с панелями), поле прокручивается внутри рамки —
+ * мельче клетку под палец не делаем.
+ */
+function computeGridCellSize(
+  columnContentWidth: number,
+  regionHeight: number,
+  gridW: number,
+  gridH: number
+): number {
+  const usableW = Math.max(120, columnContentWidth - GRID_WRAP_CHROME_PX);
+  const byWidth = Math.floor((usableW - (gridW - 1) * GRID_GAP_PX) / gridW);
+  const byHeight = Math.floor((regionHeight - GRID_WRAP_CHROME_PX - (gridH - 1) * GRID_GAP_PX) / gridH);
+  const floor = Math.min(byWidth, GRID_CELL_MIN_PX);
+  return Math.max(24, Math.min(GRID_CELL_MAX_PX, byWidth, Math.max(byHeight, floor)));
 }
 
 /**
@@ -149,23 +168,38 @@ function GameScreenContent({
   const [selectionInfoOpen, setSelectionInfoOpen] = useState(false);
   const [orderItemInfoId, setOrderItemInfoId] = useState<string | null>(null);
   const [cellSize, setCellSize] = useState(36);
-  const { containerRef: gameColumnRef, scalingStyle } = useUiScaling();
+  // Без transform: scale — он ломал координаты для всего, что позиционируется скриптом
+  // (рука обучения, летящие монеты). Поле само подбирает клетку под остаток высоты.
+  const gameColumnRef = useRef<HTMLDivElement>(null);
+  const fieldRegionRef = useRef<HTMLDivElement>(null);
 
-  // Вычисляем размер ячейки по ширине колонки
   useLayoutEffect(() => {
     const el = gameColumnRef.current;
-    if (!el) return;
+    const region = fieldRegionRef.current;
+    if (!el || !region) return;
     const measure = () => {
       const cs = getComputedStyle(el);
       const padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) || 16;
       const innerW = Math.max(0, el.clientWidth - padX);
-      setCellSize(computeGridCellSize(innerW, gridWidth));
+      // Низкий ландшафт: поле во второй колонке, слева шапка и заказы (GAME_SIDE_MIN_PX).
+      const sideBySide = window.matchMedia(GAME_LANDSCAPE_MQ).matches;
+      const fieldW = sideBySide ? innerW - GAME_SIDE_MIN_PX : innerW;
+      setCellSize(computeGridCellSize(fieldW, region.clientHeight, gridWidth, gridHeight));
     };
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
+    ro.observe(region);
     return () => ro.disconnect();
-  }, [gridWidth, gameColumnRef]);
+  }, [gridWidth, gridHeight]);
+
+  // Если поле прокручивается, открытая середина должна быть на виду с первого кадра.
+  useLayoutEffect(() => {
+    const region = fieldRegionRef.current;
+    if (!region) return;
+    region.scrollTop = Math.max(0, (region.scrollHeight - region.clientHeight) / 2);
+    region.scrollLeft = Math.max(0, (region.scrollWidth - region.clientWidth) / 2);
+  }, [cellSize]);
 
   const { showPanel: showPanelRaw } = useFieldDialog();
   const quietRef = useRef(quietHints);
@@ -387,10 +421,9 @@ function GameScreenContent({
     >
       <div
         ref={gameColumnRef}
-        className="relative box-border flex h-auto w-full max-w-[min(100%,var(--app-content-max))] flex-col bg-[var(--c-cream)] px-2 py-2"
-        style={scalingStyle}
+        className="game-col relative box-border flex h-full min-h-0 w-full max-w-[min(100%,var(--app-content-max))] flex-col bg-[var(--c-cream)] px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
       >
-      <div className="relative z-[1] mb-1 w-full flex-shrink-0">
+      <div className="game-head relative z-[1] mb-1 w-full flex-shrink-0">
         {showOrderCoinBonus ? (
           <div
             className="order-bonus-toast pointer-events-none absolute bottom-full left-1/2 z-20 mb-1 w-max -translate-x-1/2 rounded-[var(--ds-radius-btn)] border px-3 py-1.5 text-center text-[11px] font-medium"
@@ -417,8 +450,8 @@ function GameScreenContent({
         />
       </div>
 
-      <div className="mb-1.5 w-full shrink-0">
-        <div className="orders-row justify-start px-1.5 py-2">
+      <div className="game-orders mb-1.5 flex w-full shrink-0 items-start gap-1.5">
+        <div className="orders-row min-w-0 flex-1 justify-start px-1.5 py-2">
           {state.orders.map((order) => (
             <OrderCard
               key={order.instanceId}
@@ -431,6 +464,28 @@ function GameScreenContent({
               onDeliver={(id, inst, rect) => onCompleteOrder(id, inst, rect)}
             />
           ))}
+        </div>
+        {/* Справка — сбоку от заказов, а не отдельной полосой внизу: та отнимала у поля 50 px. */}
+        <div className="flex shrink-0 flex-col gap-1.5 py-2 pr-0.5">
+          <button
+            type="button"
+            onClick={() => setSelectionInfoOpen(true)}
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--ds-radius-btn)] border transition-transform active:scale-[0.97]"
+            style={{ borderColor: "var(--c-peach2)", background: "var(--c-cream)", color: "var(--c-rosedark)" }}
+            aria-label="Информация о выделенной клетке"
+            title="О выделенном предмете или генераторе"
+          >
+            <CircleAlert className="h-5 w-5" strokeWidth={2.25} />
+          </button>
+          <button
+            type="button"
+            onClick={onOpenTutorial}
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--ds-radius-btn)] border transition-transform active:scale-[0.97]"
+            style={{ borderColor: "var(--c-peach2)", background: "var(--c-cream)", color: "var(--c-muted)" }}
+            aria-label="Справка по игре"
+          >
+            <HelpCircle className="h-5 w-5" />
+          </button>
         </div>
       </div>
 
@@ -460,7 +515,7 @@ function GameScreenContent({
                     className="flex min-w-[48px] flex-col items-center rounded-lg border border-[var(--c-peach2)] bg-[var(--c-cream)] px-1.5 py-1"
                   >
                     <ItemIcon itemId={it.id} size={24} />
-                    <span className="mt-0.5 text-[9px] font-medium" style={{ color: "var(--c-brown)" }}>
+                    <span className="mt-0.5 text-[11px] font-medium" style={{ color: "var(--c-brown)" }}>
                       Ур. {it.level}
                     </span>
                   </div>
@@ -478,9 +533,9 @@ function GameScreenContent({
         </div>
       ) : null}
 
-      {/* Поле: квадратные ячейки по ширине. Всё поле масштабируется через uiScale */}
-      <div className="flex w-full shrink-0 justify-center px-0.5 pb-1">
-        <div className="flex shrink-0 items-center justify-center">
+      {/* Поле берёт остаток высоты; не влезает с клеткой под палец — прокрутка внутри рамки. */}
+      <div ref={fieldRegionRef} className="game-field scroll-touch-y flex min-h-0 w-full flex-1 overflow-auto px-0.5 pb-1">
+        <div className="m-auto flex shrink-0 items-center justify-center">
         <div
           className="relative shrink-0 rounded-[12px] border p-1"
           style={{ borderColor: "var(--c-peach2)", background: "var(--c-peach)" }}
@@ -590,7 +645,7 @@ function GameScreenContent({
                       ) : null}
                       {isHintBox ? (
                         <span
-                          className="pointer-events-none absolute inset-0 z-[2] flex items-center justify-center text-[9px] font-medium"
+                          className="pointer-events-none absolute inset-0 z-[2] flex items-center justify-center text-[11px] font-medium"
                           style={{ color: "var(--c-muted)" }}
                           aria-hidden
                         >
@@ -599,7 +654,7 @@ function GameScreenContent({
                       ) : null}
                       {cell.boxIsGenerator ? (
                         <span
-                          className="pointer-events-none absolute right-0.5 top-0.5 z-[2] text-[10px] leading-none drop-shadow-sm"
+                          className="pointer-events-none absolute right-0.5 top-0.5 z-[2] text-[11px] leading-none drop-shadow-sm"
                           title="Здесь новый генератор"
                           aria-hidden
                         >
@@ -610,7 +665,7 @@ function GameScreenContent({
                   ) : null}
                   {showFreeSpawnBadge ? (
                     <span
-                      className="pointer-events-none absolute -top-1 left-1/2 z-[6] -translate-x-1/2 whitespace-nowrap rounded-full border border-[var(--c-peach2)] bg-[var(--c-cream)] px-1 text-[8px] font-bold"
+                      className="pointer-events-none absolute -top-1 left-1/2 z-[6] -translate-x-1/2 whitespace-nowrap rounded-full border border-[var(--c-peach2)] bg-[var(--c-cream)] px-1 text-[11px] font-bold"
                       style={{ color: "var(--c-greendark)" }}
                       aria-hidden
                     >
@@ -653,7 +708,7 @@ function GameScreenContent({
                   </div>
                   {item && itemIsResourcePickup(item) ? (
                     <div
-                      className="absolute bottom-0.5 right-0.5 z-10 rounded border px-0.5 text-[6px] font-medium tabular-nums text-white"
+                      className="absolute bottom-0.5 right-0.5 z-10 rounded border px-0.5 text-[11px] font-medium tabular-nums text-white"
                       style={{
                         borderColor: "var(--c-peach2)",
                         background: item.grantsCoins > 0 ? "var(--c-golddark)" : "var(--c-bluedark)",
@@ -662,17 +717,10 @@ function GameScreenContent({
                     >
                       {item.grantsCoins > 0 ? `+${item.grantsCoins}` : `+${item.grantsEnergy}`}
                     </div>
-                  ) : item && !itemIsGenerator(item) && !itemIsResourcePickup(item) ? (
-                    <div
-                      className="absolute bottom-0.5 right-0.5 z-10 rounded px-0.5 text-[6px] font-medium tabular-nums"
-                      style={{ background: "var(--c-cream)", color: "var(--c-muted)", border: "1px solid var(--c-peach2)" }}
-                    >
-                      L{isCobweb ? cell.itemLevel : item.level}
-                    </div>
                   ) : null}
                   {showOrderReadyOnGrid ? (
                     <span
-                      className="pointer-events-none absolute bottom-0.5 left-0.5 z-[11] flex h-3.5 w-3.5 items-center justify-center rounded-full border-[1.5px] border-white text-[8px] font-black text-white"
+                      className="pointer-events-none absolute bottom-0.5 left-0.5 z-[11] flex h-3.5 w-3.5 items-center justify-center rounded-full border-[1.5px] border-white text-[11px] font-black text-white"
                       style={{ background: "#4CAF50" }}
                       aria-hidden
                       title="По заказам на поле хватает таких предметов"
@@ -680,15 +728,7 @@ function GameScreenContent({
                       ✓
                     </span>
                   ) : null}
-                  {isGen ? (
-                    <div
-                      className="pointer-events-none absolute bottom-0.5 right-0.5 z-10 rounded px-0.5 text-[7px] font-medium leading-none tabular-nums text-white"
-                      style={{ background: "var(--c-bluedark)" }}
-                      title={genBlocked ? "Нужна энергия ⚡" : "Тап по генератору — создать предмет (−1 ⚡)"}
-                    >
-                      ⚡{state.energy}
-                    </div>
-                  ) : null}
+
                 </div>
               );
             })}
@@ -719,37 +759,6 @@ function GameScreenContent({
           ) : null}
         </div>
       </div>
-      </div>
-
-      <div className="mt-1.5 flex w-full shrink-0 items-center justify-end gap-2 px-2 pb-[max(0.25rem,env(safe-area-inset-bottom))]">
-        <button
-          type="button"
-          onClick={() => setSelectionInfoOpen(true)}
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--ds-radius-btn)] border transition-transform active:scale-[0.97]"
-          style={{
-            borderColor: "var(--c-peach2)",
-            background: "var(--c-cream)",
-            color: "var(--c-rosedark)",
-          }}
-          aria-label="Информация о выделенной клетке"
-          title="О выделенном предмете или генераторе (повторный клик по генератору — выдача)"
-        >
-          <CircleAlert className="h-5 w-5" strokeWidth={2.25} />
-        </button>
-
-        <button
-          type="button"
-          onClick={onOpenTutorial}
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--ds-radius-btn)] border transition-transform active:scale-[0.97]"
-          style={{
-            borderColor: "var(--c-peach2)",
-            background: "var(--c-cream)",
-            color: "var(--c-muted)",
-          }}
-          aria-label="Справка по игре"
-        >
-          <HelpCircle className="h-5 w-5" />
-        </button>
       </div>
 
       <GameSelectionInfoModal

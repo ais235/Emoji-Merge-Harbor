@@ -67,11 +67,11 @@ export default function GameSelectionInfoModal({
           Выбери клетку с предметом или генератором — появится рамка. <strong>Слияние и обмен</strong> — перетаскиванием
           одной клетки на другую.
         </p>
-        <p className="text-[10px] text-gray-500">
+        <p className="text-[11px] text-gray-500">
           <strong>Ящики</strong> открываются после слияний рядом: внутри предмет под паутиной — перетащи на него такой
           же предмет, чтобы снять паутину и сдать в заказ.
         </p>
-        <p className="text-[10px] text-gray-500">
+        <p className="text-[11px] text-gray-500">
           Генератор: первый клик выделяет, второй по той же клетке — создаёт предмет 1-го уровня (−1 ⚡ к общей
           энергии).
         </p>
@@ -101,7 +101,7 @@ export default function GameSelectionInfoModal({
           </span>
           <div>
             <p className="text-sm font-black text-gray-900">{def.name}</p>
-            <p className="text-[10px] text-gray-500">Уровень: {GENERATOR_INFO_LEVEL_STUB}</p>
+            <p className="text-[11px] text-gray-500">Уровень: {GENERATOR_INFO_LEVEL_STUB}</p>
           </div>
         </div>
         <p>
@@ -122,7 +122,7 @@ export default function GameSelectionInfoModal({
         ) : (
           <p className="text-amber-700">Цепочка не найдена в данных ({def.spawnsChainId}).</p>
         )}
-        <p className="text-[10px] leading-snug text-gray-600">
+        <p className="text-[11px] leading-snug text-gray-600">
           С вероятностью около {resPct}% вместо предмета выпадут монеты или энергия на клетку.
         </p>
       </div>
@@ -138,7 +138,7 @@ export default function GameSelectionInfoModal({
           <ItemIcon itemId={def.id} size={38} />
           <div>
             <p className="text-sm font-black text-gray-900">{def.name}</p>
-            <p className="text-[10px] text-gray-500">Уровень в цепочке: {def.level}</p>
+            <p className="text-[11px] text-gray-500">Уровень в цепочке: {def.level}</p>
           </div>
         </div>
         {chain ? (
@@ -159,7 +159,7 @@ export default function GameSelectionInfoModal({
                       } ${current ? "ring-2 ring-blue-500 ring-offset-1" : ""}`}
                     >
                       {open ? <ItemIcon itemId={it.id} size={30} /> : <span className="text-2xl leading-none">❔</span>}
-                      <span className="mt-0.5 text-center text-[8px] font-bold leading-tight text-gray-700">
+                      <span className="mt-0.5 text-center text-[11px] font-bold leading-tight text-gray-700">
                         {open ? it.name : "—"}
                       </span>
                     </div>
@@ -187,7 +187,7 @@ export default function GameSelectionInfoModal({
               ))}
             </ul>
           ) : (
-            <p className="text-[10px] text-gray-600">Для этой цепочки в справочнике нет отдельного генератора.</p>
+            <p className="text-[11px] text-gray-600">Для этой цепочки в справочнике нет отдельного генератора.</p>
           )}
         </div>
       </div>

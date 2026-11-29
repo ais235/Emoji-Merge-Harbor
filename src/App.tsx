@@ -2335,7 +2335,7 @@ export default function App() {
         />
       )}
 
-      <TutorialHand target={tutorialHandTarget} onSkip={() => setTutorialStep("done")} />
+      <TutorialHand target={tutorialHandTarget} />
 
       {currentScreen === "hub" && currentBeat ? (
         <DialogModal beat={currentBeat} onChoice={handleStoryChoice} />
@@ -2370,7 +2370,7 @@ export default function App() {
               <div className="mb-6 space-y-3 text-left text-[11px] font-medium" style={{ color: "var(--c-brown)" }}>
                 <div className="flex gap-2">
                   <div
-                    className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-medium text-white"
+                    className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-medium text-white"
                     style={{ background: "var(--c-bluedark)" }}
                   >
                     1
@@ -2382,7 +2382,7 @@ export default function App() {
                 </div>
                 <div className="flex gap-2">
                   <div
-                    className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-medium text-white"
+                    className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-medium text-white"
                     style={{ background: "var(--c-bluedark)" }}
                   >
                     2
@@ -2394,7 +2394,7 @@ export default function App() {
                 </div>
                 <div className="flex gap-2">
                   <div
-                    className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-medium text-white"
+                    className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-medium text-white"
                     style={{ background: "var(--c-bluedark)" }}
                   >
                     3
@@ -2407,6 +2407,18 @@ export default function App() {
             <button type="button" onClick={() => setShowTutorial(false)} className="ds-btn-primary w-full">
               Понятно
             </button>
+            {tutorialStep !== "done" ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setTutorialStep("done");
+                  setShowTutorial(false);
+                }}
+                className="ds-btn-secondary mt-2 w-full"
+              >
+                Пропустить обучение
+              </button>
+            ) : null}
           </div>
         </div>
       ) : null}

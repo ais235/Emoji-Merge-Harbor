@@ -134,7 +134,7 @@ export function OrderCard({
               <button
                 key={`${order.instanceId}-${ri}-${req.itemId}`}
                 type="button"
-                className="relative flex shrink-0 flex-col items-center justify-center border-0 bg-transparent p-0"
+                className="relative flex min-h-[44px] min-w-[44px] shrink-0 flex-col items-center justify-center border-0 bg-transparent p-0"
                 onClick={() => onItemInfo(req.itemId)}
                 title="Подсказка по предмету"
               >
@@ -143,7 +143,7 @@ export function OrderCard({
                 </span>
                 {needCount > 1 ? (
                   <span
-                    className="absolute -right-0.5 -top-0.5 min-w-[14px] rounded border px-0.5 text-[8px] font-bold leading-none"
+                    className="absolute -right-0.5 -top-0.5 min-w-[14px] rounded border px-0.5 text-[11px] font-bold leading-none"
                     style={{ background: "var(--c-cream)", borderColor: "var(--c-peach2)", color: "var(--c-brown)" }}
                     aria-hidden
                   >
@@ -152,7 +152,7 @@ export function OrderCard({
                 ) : null}
                 {lineMet ? (
                   <span
-                    className="absolute -bottom-0.5 -right-1 flex h-3.5 w-3.5 items-center justify-center rounded-full border-[1.5px] border-white text-[8px] font-black text-white"
+                    className="absolute -bottom-0.5 -right-1 flex h-3.5 w-3.5 items-center justify-center rounded-full border-[1.5px] border-white text-[11px] font-black text-white"
                     style={{ background: "#4CAF50" }}
                     aria-hidden
                   >
@@ -166,7 +166,7 @@ export function OrderCard({
 
         {showCoinFly ? (
           <span
-            className="pointer-events-none absolute bottom-full left-1/2 z-20 mb-0.5 -translate-x-1/2 whitespace-nowrap text-[10px] font-semibold text-[#6B4400]"
+            className="pointer-events-none absolute bottom-full left-1/2 z-20 mb-0.5 -translate-x-1/2 whitespace-nowrap text-[11px] font-semibold text-[#6B4400]"
             aria-hidden
           >
             <span className="inline-flex items-center gap-1">

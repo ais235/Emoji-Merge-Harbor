@@ -66,6 +66,12 @@ while (Date.now() - t0 < LIMIT_MS) {
 }
 
 const final = await step();
+if (final !== 'done') {
+  // Тест, который не дошёл, показывает, где встал: снимок и что было подсвечено.
+  await p.screenshot({ path: `qa-shots/onboarding-stall-${W}x${H}.png` }).catch(() => {});
+  console.log('  подсвечено:', await p.evaluate(() => ['data-tut-active', 'data-tut-from', 'data-tut-to', 'data-tut-fallback']
+    .map(a => `${a}=${document.querySelectorAll(`[${a}]`).length}`).join(' ')));
+}
 console.log(`  шаги: ${steps.join(' → ')}; действий бота: ${actions}; ${Math.round((Date.now() - t0) / 1000)} с`);
 check(final === 'done', `обучение пройдено ботом до конца (остановился на «${final}»)`);
 const purchased = await p.evaluate(() => JSON.parse(localStorage.getItem('emoji_merge_harbor_state_v2') ?? '{}')?.progState?.purchasedUpgrades ?? []);

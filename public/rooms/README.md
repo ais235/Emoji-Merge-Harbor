@@ -1,6 +1,6 @@
 # Ассеты комнат (`public/rooms/`)
 
-Файлы из этой папки отдаются Vite как статика по URL с корня сайта: файл `public/rooms/hall-bg.png` → путь **`/rooms/hall-bg.png`**. Расширение любое (`.png`, `.webp`, `.jpg`…) — в коде указываете тот же путь, что и имя файла.
+Файлы из этой папки отдаются Vite как статика по URL с корня сайта: файл `public/rooms/hall-bg.webp` → путь **`/rooms/hall-bg.webp`**. Расширение любое (`.png`, `.webp`, `.jpg`…) — в коде указываете тот же путь, что и имя файла.
 
 ## Фоны комнат
 
@@ -8,11 +8,11 @@
 
 | Файл | Поле в `RoomVisual` |
 |------|---------------------|
-| `hall-bg.png` | `bgImage: "/rooms/hall-bg.png"` |
-| `kitchen-bg.png` | `bgImage: "/rooms/kitchen-bg.png"` |
-| `bedroom-bg.png` | … и т.д. |
+| `hall-bg.webp` | `bgImage: "/rooms/hall-bg.webp"` |
+| `kitchen-bg.webp` | `bgImage: "/rooms/kitchen-bg.webp"` |
+| `bedroom-bg.webp` | … и т.д. |
 
-Рекомендуемые имена: **`<zoneId>-bg.<ext>`**, например `hall-bg.png`.
+Рекомендуемые имена: **`<zoneId>-bg.webp`**, например `hall-bg.webp`.
 
 Обычно для фонов удобен **PNG**; при желании можно **WebP** или **JPG** — главное, чтобы путь в `bgImage` совпадал с реальным именем файла.
 
@@ -60,7 +60,7 @@ public/rooms/hall/table_fix.png
 | Ваза | `public/rooms/hall/hall_vase.png` | `/rooms/hall/hall_vase.png` |
 | Часы | `public/rooms/hall/hall_clock.png` | `/rooms/hall/hall_clock.png` |
 
-Фон: `public/rooms/hall-bg.png`
+Фон: `public/rooms/hall-bg.webp`
 
 ### Кухня (`kitchen`)
 

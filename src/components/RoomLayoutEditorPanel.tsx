@@ -185,8 +185,8 @@ export default function RoomLayoutEditorPanel({
           type="text"
           value={draftBgImage}
           onChange={(e) => onDraftBgImageChange(e.target.value)}
-          placeholder="/rooms/hall-bg.png"
-          className="mt-0.5 w-full rounded-lg border border-amber-200 bg-white px-2 py-1.5 font-mono text-[10px] text-gray-900"
+          placeholder="/rooms/hall-bg.webp"
+          className="mt-0.5 w-full rounded-lg border border-amber-200 bg-white px-2 py-1.5 font-mono text-[11px] text-gray-900"
         />
       </label>
 
@@ -215,7 +215,7 @@ export default function RoomLayoutEditorPanel({
               patchSelected({ imageSrc: e.target.value.trim() ? e.target.value.trim() : undefined })
             }
             placeholder={`/rooms/${roomVisual.zoneId}/${selected.upgradeId}.png`}
-            className="mt-0.5 w-full rounded-lg border border-amber-200 bg-white px-2 py-1.5 font-mono text-[10px] text-gray-900"
+            className="mt-0.5 w-full rounded-lg border border-amber-200 bg-white px-2 py-1.5 font-mono text-[11px] text-gray-900"
           />
         </label>
       ) : null}

@@ -106,7 +106,7 @@ export default function RoomScreen({
       : null;
 
   return (
-    <div className="ds-screen ds-screen-hub ds-screen-fill-viewport flex min-h-0 flex-col overflow-hidden p-2">
+    <div className="room-col ds-screen ds-screen-hub ds-screen-fill-viewport flex min-h-0 flex-col overflow-hidden p-2">
       <header className="ds-topbar -mx-2 -mt-2 mb-2 rounded-none px-2">
         <button type="button" onClick={onBack} className="ds-pill-home shrink-0 gap-1.5">
           <Home className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden />
@@ -147,6 +147,7 @@ export default function RoomScreen({
       </section>
       ) : null}
 
+      <div className="room-scene shrink-0">
       {totalLayers > 0 ? (
         <>
           <p className="mb-2 text-center text-[11px] font-medium" style={{ color: "var(--c-brown)" }}>
@@ -212,8 +213,9 @@ export default function RoomScreen({
           Нет сцены для этой зоны
         </div>
       )}
+      </div>
 
-      <div className="scroll-touch-y flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto pb-2">
+      <div className="room-list scroll-touch-y flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto pb-2">
         {purchasedHere.length > 0 ? (
           <section>
             <h2 className="mb-2 text-[11px] font-medium" style={{ color: "var(--c-muted)" }}>
@@ -223,7 +225,7 @@ export default function RoomScreen({
               {purchasedHere.map((u) => (
                 <li
                   key={u.id}
-                  className="rounded-[var(--ds-radius-btn)] border px-2 py-1.5 text-[10px] font-medium"
+                  className="rounded-[var(--ds-radius-btn)] border px-2 py-1.5 text-[11px] font-medium"
                   style={{
                     background: "var(--c-peach)",
                     borderColor: "var(--c-peach2)",

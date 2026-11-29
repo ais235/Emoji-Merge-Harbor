@@ -4,7 +4,6 @@
  */
 
 import { useEffect, useState } from "react";
-import { useUiScaling } from "../hooks/useUiScaling";
 import { Coins, Home } from "lucide-react";
 import { DAILY_REWARDS } from "../components/DailyBonusModal";
 import {
@@ -59,13 +58,10 @@ export default function DailyScreen({
   const nextClaimAt = lastTs && !Number.isNaN(lastTs) ? lastTs + 20 * 60 * 60 * 1000 : 0;
   const countdownMs = Math.max(0, nextClaimAt - nowTick);
 
-  const { containerRef, scalingStyle } = useUiScaling();
 
   return (
     <div
-      ref={containerRef}
-      className="ds-screen flex flex-col overflow-hidden"
-      style={scalingStyle}
+      className="ds-screen ds-screen-hub flex min-h-0 flex-col overflow-hidden"
     >
       <header className="ds-topbar">
         <button type="button" onClick={onBack} className="ds-pill-home shrink-0 gap-1.5">
@@ -88,7 +84,7 @@ export default function DailyScreen({
               return (
                 <div
                   key={i}
-                  className="flex h-9 w-9 items-center justify-center rounded-full text-[10px] font-medium"
+                  className="flex h-9 w-9 items-center justify-center rounded-full text-[11px] font-medium"
                   style={
                     past
                       ? { background: "var(--c-green)", color: "#fff" }
@@ -151,7 +147,7 @@ export default function DailyScreen({
                         <div className="text-[13px] font-medium" style={{ color: "var(--c-browndark)" }}>
                           {task.text}
                         </div>
-                        <div className="inline-flex items-center gap-1 text-[10px] font-medium" style={{ color: "var(--c-brown)" }}>
+                        <div className="inline-flex items-center gap-1 text-[11px] font-medium" style={{ color: "var(--c-brown)" }}>
                           Награда:
                           <Coins className="h-3.5 w-3.5 shrink-0" style={{ color: "var(--c-golddark)" }} aria-hidden />
                           {task.reward}
@@ -168,7 +164,7 @@ export default function DailyScreen({
                   <div className="mt-2 flex justify-end">
                     {claimed ? (
                       <span
-                        className="rounded-[var(--ds-radius-btn)] border px-3 py-2 text-[10px] font-medium"
+                        className="rounded-[var(--ds-radius-btn)] border px-3 py-2 text-[11px] font-medium"
                         style={{
                           background: "var(--c-peach)",
                           borderColor: "var(--c-peach2)",
@@ -182,7 +178,7 @@ export default function DailyScreen({
                         type="button"
                         disabled={!done}
                         onClick={() => onClaimDailyQuest(task.id)}
-                        className={done ? "ds-btn-green" : "ds-btn-secondary ds-btn-disabled min-h-[36px] text-[10px]"}
+                        className={done ? "ds-btn-green" : "ds-btn-secondary ds-btn-disabled min-h-[36px] text-[11px]"}
                       >
                         Забрать
                       </button>
@@ -208,7 +204,7 @@ export default function DailyScreen({
                   <div className="text-[13px] font-medium" style={{ color: "var(--c-browndark)" }}>
                     {WEEKLY_QUEST.text}
                   </div>
-                  <div className="inline-flex items-center gap-1 text-[10px] font-medium" style={{ color: "var(--c-brown)" }}>
+                  <div className="inline-flex items-center gap-1 text-[11px] font-medium" style={{ color: "var(--c-brown)" }}>
                     Награда:
                     <Coins className="h-3.5 w-3.5 shrink-0" style={{ color: "var(--c-golddark)" }} aria-hidden />
                     {WEEKLY_QUEST.reward}
@@ -230,7 +226,7 @@ export default function DailyScreen({
             <div className="mt-2 flex justify-end">
               {quests.weeklyClaimed ? (
                 <span
-                  className="rounded-[var(--ds-radius-btn)] border px-3 py-2 text-[10px] font-medium"
+                  className="rounded-[var(--ds-radius-btn)] border px-3 py-2 text-[11px] font-medium"
                   style={{
                     background: "var(--c-peach)",
                     borderColor: "var(--c-peach2)",
@@ -247,7 +243,7 @@ export default function DailyScreen({
                   className={
                     quests.weeklyProgress >= WEEKLY_QUEST.goal
                       ? "ds-btn-green"
-                      : "ds-btn-secondary ds-btn-disabled min-h-[36px] text-[10px]"
+                      : "ds-btn-secondary ds-btn-disabled min-h-[36px] text-[11px]"
                   }
                 >
                   Забрать

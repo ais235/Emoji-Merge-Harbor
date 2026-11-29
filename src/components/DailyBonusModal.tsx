@@ -36,19 +36,19 @@ export default function DailyBonusModal({
 
   return (
     <div
-      className="fixed inset-0 z-[150] flex items-center justify-center bg-black/50 p-4"
+      className="fixed inset-0 z-[150] flex items-center justify-center bg-[rgba(92,61,34,0.45)] p-4"
       role="dialog"
       aria-modal="true"
       onClick={onClose}
     >
       <div
-        className="relative z-10 w-full max-w-sm rounded-[1.5rem] bg-white p-6 text-center shadow-2xl"
+        className="modal-pop-in relative z-10 max-h-full w-full max-w-sm overflow-y-auto rounded-[1.5rem] border-2 border-[var(--c-peach2)] bg-[var(--c-cream)] p-5 text-center shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <h2 className="text-xl font-black uppercase tracking-tight text-gray-900">
+        <h2 className="text-xl font-bold text-[var(--c-browndark)]" style={{ fontFamily: '"Playfair Display Variable", Georgia, serif' }}>
           Ежедневный бонус
         </h2>
-        <p className="mt-1 text-sm font-bold text-gray-500">
+        <p className="mt-1 text-sm font-semibold text-[var(--c-brown)]">
           День {safeDay} из 7
         </p>
 
@@ -59,12 +59,12 @@ export default function DailyBonusModal({
             return (
               <div
                 key={d}
-                className={`flex h-8 w-8 items-center justify-center rounded-full text-[10px] font-black ${
+                className={`flex h-8 w-8 items-center justify-center rounded-full text-[12px] font-bold ${
                   past
-                    ? "bg-blue-500 text-white"
+                    ? "bg-[var(--c-green)] text-white"
                     : current
-                      ? "bg-blue-100 ring-2 ring-blue-500 text-blue-700"
-                      : "bg-gray-100 text-gray-400"
+                      ? "bg-[var(--c-gold)] ring-2 ring-[var(--c-golddark)] text-[var(--c-browndark)]"
+                      : "bg-[var(--c-peach)] text-[var(--c-brown)]"
                 }`}
               >
                 {d}
@@ -73,11 +73,11 @@ export default function DailyBonusModal({
           })}
         </div>
 
-        <div className="mt-6 rounded-2xl bg-amber-50 py-4">
-          <p className="text-xs font-bold uppercase text-amber-800">Сегодня</p>
-          <div className="mt-2 flex items-center justify-center gap-4 text-lg font-black text-gray-900">
+        <div className="mt-5 rounded-2xl border border-[var(--c-peach2)] bg-[var(--c-peach)] py-4">
+          <p className="text-xs font-bold uppercase tracking-wide text-[var(--c-brown)]">Сегодня</p>
+          <div className="mt-2 flex items-center justify-center gap-4 text-lg font-bold text-[var(--c-browndark)]">
             <span className="inline-flex items-center gap-1.5">
-              <Coins className="h-5 w-5 shrink-0 text-amber-700" aria-hidden />
+              <Coins className="h-5 w-5 shrink-0 text-[var(--c-golddark)]" aria-hidden />
               {reward.coins}
             </span>
             <span>
@@ -85,7 +85,7 @@ export default function DailyBonusModal({
             </span>
           </div>
           {reward.subtitle ? (
-            <p className="mt-2 text-sm font-bold text-amber-900">{reward.subtitle}</p>
+            <p className="mt-2 text-sm font-semibold text-[var(--c-brown)]">{reward.subtitle}</p>
           ) : null}
         </div>
 
@@ -96,11 +96,7 @@ export default function DailyBonusModal({
           onClick={() => {
             if (canClaim) onClaim(reward.coins, reward.energy);
           }}
-          className={`mt-6 w-full rounded-xl py-3 text-sm font-bold ${
-            canClaim
-              ? "bg-blue-500 text-white shadow-md active:bg-blue-600"
-              : "cursor-not-allowed bg-gray-200 text-gray-500"
-          }`}
+          className={`mt-5 w-full text-[15px] font-bold ${canClaim ? "ds-btn-primary" : "ds-btn-secondary ds-btn-disabled"}`}
         >
           {canClaim ? "Забрать!" : "Уже получено"}
         </button>

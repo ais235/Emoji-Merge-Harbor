@@ -3,7 +3,6 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useUiScaling } from "../hooks/useUiScaling";
 import { Zap, Coins, Star } from "lucide-react";
 import { motion } from "motion/react";
 import { ALL_ITEMS, progressZoneId, type ActiveZone, type ReconstructionState } from "../types";
@@ -63,13 +62,10 @@ export default function CafeHubScreen({
   const reconStage = getCurrentReconstructionStage(reconstruction);
   const reconDone = isReconstructionFullyComplete(reconstruction);
   const reconOrders = reconStage ? reconstructionOrdersProgress(reconstruction, reconStage) : null;
-  const { containerRef, scalingStyle } = useUiScaling();
 
   return (
     <div
-      ref={containerRef}
       className="ds-screen ds-screen-hub flex min-h-0 flex-col overflow-hidden"
-      style={scalingStyle}
     >
       <header className="ds-topbar">
         <button type="button" onClick={onBackToMenu} className="ds-pill-home shrink-0">
@@ -167,7 +163,7 @@ export default function CafeHubScreen({
                 {reconStage.title}
               </span>
             </div>
-            <p className="mb-2 text-[10px] font-medium leading-snug" style={{ color: "var(--c-brown)" }}>
+            <p className="mb-2 text-[11px] font-medium leading-snug" style={{ color: "var(--c-brown)" }}>
               {reconStage.description}
             </p>
 
@@ -181,7 +177,7 @@ export default function CafeHubScreen({
                     }}
                   />
                 </div>
-                <div className="text-[10px] font-medium tabular-nums" style={{ color: "var(--c-brown)" }}>
+                <div className="text-[11px] font-medium tabular-nums" style={{ color: "var(--c-brown)" }}>
                   Заказов: {Math.min(reconOrders.current, reconOrders.target)}/{reconOrders.target}
                 </div>
               </>
@@ -202,7 +198,7 @@ export default function CafeHubScreen({
                           {ALL_ITEMS[need.itemId]?.emoji ?? "❓"}
                         </span>
                         <span
-                          className="text-[10px] font-medium tabular-nums"
+                          className="text-[11px] font-medium tabular-nums"
                           style={{ color: left === 0 ? "var(--c-greendark, #2E7D32)" : "var(--c-brown)" }}
                         >
                           {done}/{need.count}
@@ -222,13 +218,13 @@ export default function CafeHubScreen({
               </>
             ) : null}
 
-            <div className="mt-2 text-[10px] font-medium" style={{ color: "var(--c-muted)" }}>
+            <div className="mt-2 text-[11px] font-medium" style={{ color: "var(--c-muted)" }}>
               Награда: {reconStage.rewardCoins} монет · {reconStage.rewardXp} опыта
             </div>
           </div>
         ) : null}
 
-        <p className="mb-1.5 text-center text-[10px] font-medium" style={{ color: "var(--c-muted)" }}>
+        <p className="mb-1.5 text-center text-[11px] font-medium" style={{ color: "var(--c-muted)" }}>
           Комнаты
         </p>
         <div className="space-y-2 pb-[env(safe-area-inset-bottom,12px)]">
@@ -268,18 +264,18 @@ export default function CafeHubScreen({
                               }}
                             />
                           </div>
-                          <div className="text-[9px] font-medium tabular-nums" style={{ color: "var(--c-brown)" }}>
+                          <div className="text-[11px] font-medium tabular-nums" style={{ color: "var(--c-brown)" }}>
                             {furnBought}/{furnTotal}
                           </div>
                         </>
                       ) : (
-                        <span className="text-[9px] font-medium" style={{ color: "var(--c-greendark)" }}>
+                        <span className="text-[11px] font-medium" style={{ color: "var(--c-greendark)" }}>
                           Открыта
                         </span>
                       )}
                     </div>
                   ) : (
-                    <p className="mt-0.5 text-[9px] font-medium leading-snug" style={{ color: "var(--c-muted)" }}>
+                    <p className="mt-0.5 text-[11px] font-medium leading-snug" style={{ color: "var(--c-muted)" }}>
                       🔒 Ур. {zone.unlockLevel}
                       {levelsLeft > 0 ? ` · ещё ${levelsLeft} ур.` : ""}
                     </p>
@@ -293,7 +289,7 @@ export default function CafeHubScreen({
                   className={
                     isOpen
                       ? "ds-btn-primary shrink-0 px-3 py-2 text-[11px]"
-                      : "ds-btn-secondary ds-btn-disabled shrink-0 px-2 py-2 text-[10px]"
+                      : "ds-btn-secondary ds-btn-disabled shrink-0 px-2 py-2 text-[11px]"
                   }
                 >
                   Войти

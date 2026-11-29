@@ -13,7 +13,8 @@
     "check": "tsc --noEmit && tsx scripts/smoke.ts",
     "icons": "tsx scripts/slice-icons.ts",
     "qa:story": "node scripts/with-server.mjs scripts/qa-story.mjs",
-    "qa:onboarding": "node scripts/with-server.mjs scripts/qa-onboarding.mjs"
+    "qa:onboarding": "node scripts/with-server.mjs scripts/qa-onboarding-all.mjs",
+    "qa:layout": "node scripts/with-server.mjs scripts/qa-layout.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.14",

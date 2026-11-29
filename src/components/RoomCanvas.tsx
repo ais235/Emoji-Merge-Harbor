@@ -21,6 +21,13 @@ export type RoomCanvasEditorApi = {
   onLayerPatch: (upgradeId: string, patch: Partial<FurnitureLayer>) => void;
 };
 
+/**
+ * Ширина холста, под которую расставлена мебель (`layer.size` — px при этой ширине):
+ * колонка 520 px минус поля. Размеры масштабируются от неё, иначе на узком телефоне
+ * мебель выходила крупнее комнаты, а на широком — мельче.
+ */
+const LAYOUT_REF_WIDTH = 490;
+
 function clamp(n: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, n));
 }
@@ -56,6 +63,17 @@ export default function RoomCanvas({
   const prevPurchasedRef = useRef<string[] | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<DragState | null>(null);
+  const [scale, setScale] = useState(1);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const measure = () => setScale(el.clientWidth > 0 ? el.clientWidth / LAYOUT_REF_WIDTH : 1);
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   useEffect(() => {
     setBgLoadFailed(false);
@@ -146,13 +164,25 @@ export default function RoomCanvas({
       ref={containerRef}
       className="room-canvas relative w-full overflow-hidden rounded-2xl"
       style={{
+        // Пропорции держим всегда (раньше maxHeight ломал 4:3, и проценты позиций плыли):
+        // по высоте ограничиваем ширину, а не высоту.
         aspectRatio: "4 / 3",
-        width: "100%",
-        maxHeight: "min(56vh, 420px)",
+        width: "min(100%, calc(var(--room-max-h, min(56dvh, 420px)) * 4 / 3))",
+        marginInline: "auto",
         backgroundColor: roomVisual.bgColor,
         touchAction: editor ? "none" : undefined,
       }}
     >
+      {roomVisual.bgImage && !bgLoadFailed ? (
+        // Поля 4:3 вокруг фона 16:9 — размытой копией фона, а не плашкой цвета.
+        <img
+          src={publicAssetUrl(roomVisual.bgImage)}
+          alt=""
+          aria-hidden
+          className="pointer-events-none absolute inset-0 z-0 h-full w-full scale-110 object-cover object-center blur-md"
+          draggable={false}
+        />
+      ) : null}
       {roomVisual.bgImage && !bgLoadFailed ? (
         <img
           src={publicAssetUrl(roomVisual.bgImage)}
@@ -206,13 +236,13 @@ export default function RoomCanvas({
 
         const wrapClass = owned
           ? `room-layer-owned absolute flex flex-col items-center ${justBought ? "just-bought" : ""} ${editor && isSelected ? "rounded-lg ring-2 ring-blue-500 ring-offset-1" : ""}`
-          : "room-layer-ghost absolute flex cursor-pointer flex-col items-center";
+          : `room-layer-ghost absolute flex flex-col items-center${editor ? " cursor-pointer" : ""}`;
 
         const wrapStyle: React.CSSProperties = {
           left: `${layer.x}%`,
           top: `${layer.y}%`,
           transform: "translate(-50%, -50%)",
-          fontSize: layer.imageSrc ? undefined : layer.size,
+          fontSize: layer.imageSrc ? undefined : layer.size * scale,
           ...(owned ? { opacity: 1 } : { opacity: 0.2, filter: "grayscale(100%)" }),
           ...(editor ? { zIndex: isSelected ? 45 : 6, cursor: "grab" } : {}),
         };
@@ -241,7 +271,7 @@ export default function RoomCanvas({
                 alt=""
                 draggable={false}
                 className="max-w-none select-none"
-                style={{ width: layer.size, height: "auto", display: "block" }}
+                style={{ width: layer.size * scale, height: "auto", display: "block" }}
               />
             ) : (
               <span className="select-none leading-none" aria-hidden>
@@ -250,10 +280,10 @@ export default function RoomCanvas({
             )}
             {editor ? (
               <span
-                className={`mt-0.5 max-w-[72px] text-center text-[10px] leading-tight ${
+                className={`mt-0.5 max-w-[72px] text-center text-[11px] leading-tight ${
                   roomVisual.zoneId === "lounge" ? "text-amber-200/85" : "text-[#888]"
                 }`}
-                style={{ fontSize: 10 }}
+                style={{ fontSize: 11 }}
               >
                 {layer.label}
               </span>

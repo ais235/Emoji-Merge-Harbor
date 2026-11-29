@@ -3,7 +3,6 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useUiScaling } from "../hooks/useUiScaling";
 import { ItemIcon } from "../components/ItemIcon";
 import { Coins, Home } from "lucide-react";
 import {
@@ -21,13 +20,10 @@ export interface CollectionScreenProps {
 
 export default function CollectionScreen({ progState, onBack }: CollectionScreenProps) {
   const chains = collectionChainsInHubOrder();
-  const { containerRef, scalingStyle } = useUiScaling();
 
   return (
     <div
-      ref={containerRef}
-      className="ds-screen ds-screen-fill-viewport flex min-h-0 flex-col overflow-hidden p-2"
-      style={scalingStyle}
+      className="ds-screen ds-screen-hub ds-screen-fill-viewport flex min-h-0 flex-col overflow-hidden p-2"
     >
       <header className="ds-topbar -mx-2 -mt-2 mb-2 rounded-none px-2">
         <button type="button" onClick={onBack} className="ds-pill-home shrink-0 gap-1.5">

@@ -20,7 +20,7 @@ export type RoomVisual = {
   zoneId: ActiveZone;
   bgColor: string;
   bgEmoji: string;
-  /** Путь от корня сайта, например `/rooms/hall-bg.png` (файл в `public/rooms/`) */
+  /** Путь от корня сайта, например `/rooms/hall-bg.webp` (файл в `public/rooms/`) */
   bgImage?: string;
   layers: FurnitureLayer[];
 };
@@ -45,7 +45,7 @@ export const ROOM_VISUALS: RoomVisual[] = [
     zoneId: "hall",
     bgColor: "#FFF8F0",
     bgEmoji: "🏠",
-    bgImage: "/rooms/hall-bg.png",
+    bgImage: "/rooms/hall-bg.webp",
     layers: [
       roomLayer("hall", { upgradeId: "hall_rug", emoji: "🟫", label: "Ковёр", x: 52.83, y: 66.55, size: 119 }),
       roomLayer("hall", { upgradeId: "chair_fix", emoji: "🪑", label: "Стул", x: 43.4, y: 52.09, size: 30 }),
@@ -61,7 +61,7 @@ export const ROOM_VISUALS: RoomVisual[] = [
     zoneId: "kitchen",
     bgColor: "#F0FFF4",
     bgEmoji: "🍳",
-    bgImage: "/rooms/kitchen-bg.png",
+    bgImage: "/rooms/kitchen-bg.webp",
     layers: [
       /* Порядок: раньше в массиве = ниже по z. Слои перечислены в обратном порядке относительно предыдущей раскладки. */
       roomLayer("kitchen", { upgradeId: "kitchen_corner", emoji: "🛋️", label: "Кухонный уголок", x: 49.24, y: 41.55, size: 88 }),
@@ -78,7 +78,7 @@ export const ROOM_VISUALS: RoomVisual[] = [
     zoneId: "bedroom",
     bgColor: "#FAF5FF",
     bgEmoji: "🛏️",
-    bgImage: "/rooms/bedroom-bg.png",
+    bgImage: "/rooms/bedroom-bg.webp",
     layers: [
       /* z: первый в массиве — самый дальний слой: шкаф → ковёр → зеркало → … → шторы */
       roomLayer("bedroom", {
@@ -159,7 +159,7 @@ export const ROOM_VISUALS: RoomVisual[] = [
     zoneId: "bathroom",
     bgColor: "#EFF6FF",
     bgEmoji: "🛁",
-    bgImage: "/rooms/bathroom-bg.png",
+    bgImage: "/rooms/bathroom-bg.webp",
     layers: [
       /* z: свет → … → коврик (первый в массиве — самый дальний; список относительно прошлой версии развёрнут) */
       roomLayer("bathroom", {
@@ -267,7 +267,7 @@ export const ROOM_VISUALS: RoomVisual[] = [
     zoneId: "terrace",
     bgColor: "#F0FFF8",
     bgEmoji: "🌿",
-    bgImage: "/rooms/terrace-bg.png",
+    bgImage: "/rooms/terrace-bg.webp",
     layers: [
       /* z: раньше в массиве = ниже. Кушетка → кормушка → столик → шезлонг → гриль → зонт → растения → стулья → стол */
       roomLayer("terrace", {
@@ -357,7 +357,7 @@ export const ROOM_VISUALS: RoomVisual[] = [
     zoneId: "office",
     bgColor: "#F8FAFC",
     bgEmoji: "📚",
-    bgImage: "/rooms/office-bg.png",
+    bgImage: "/rooms/office-bg.webp",
     layers: [
       roomLayer("office", { upgradeId: "office_rug", emoji: "🟫", label: "Ковёр", x: 49.42, y: 67.64, size: 156 }),
       roomLayer("office", { upgradeId: "office_cabinet", emoji: "🗄️", label: "Шкаф", x: 80.31, y: 52.18, size: 46 }),
@@ -376,7 +376,7 @@ export const ROOM_VISUALS: RoomVisual[] = [
     zoneId: "lounge",
     bgColor: "#1E1528",
     bgEmoji: "🍷",
-    bgImage: "/rooms/lounge-bg.png",
+    bgImage: "/rooms/lounge-bg.webp",
     layers: [
       roomLayer("lounge", { upgradeId: "lounge_bar", emoji: "🥃", label: "Бар", x: 48, y: 44, size: 36 }),
       roomLayer("lounge", { upgradeId: "lounge_bottles", emoji: "🍾", label: "Бутылки", x: 68, y: 38, size: 30 }),
@@ -392,7 +392,7 @@ export const ROOM_VISUALS: RoomVisual[] = [
     zoneId: "secret",
     bgColor: "#F5F0FF",
     bgEmoji: "🔮",
-    bgImage: "/rooms/secret-bg.png",
+    bgImage: "/rooms/secret-bg.webp",
     layers: [
       roomLayer("secret", { upgradeId: "secret_safe", emoji: "🗝️", label: "Сейф", x: 22, y: 54, size: 36 }),
       roomLayer("secret", { upgradeId: "secret_documents", emoji: "📜", label: "Документы", x: 58, y: 48, size: 30 }),
@@ -408,7 +408,7 @@ export const ROOM_VISUALS: RoomVisual[] = [
     zoneId: "garden",
     bgColor: "#E8F5E9",
     bgEmoji: "🏡",
-    bgImage: "/rooms/garden-bg.png",
+    bgImage: "/rooms/garden-bg.webp",
     layers: [
       roomLayer("garden", { upgradeId: "garden_trees", emoji: "🌳", label: "Деревья", x: 18, y: 38, size: 36 }),
       roomLayer("garden", { upgradeId: "garden_paths", emoji: "🛤️", label: "Дорожки", x: 48, y: 78, size: 34 }),

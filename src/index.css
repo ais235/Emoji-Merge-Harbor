@@ -2,7 +2,7 @@
 
 /* ─── Кафе Лены: палитра и токены ─── */
 :root {
-  /** Ширина viewport, с которой считаем «ПК» для общего фона (public/rooms/fon.png) */
+  /** Ширина viewport, с которой считаем «ПК» для общего фона (public/rooms/fon.webp) */
   --app-desktop-min-width: 900px;
   /** Макс. ширина колонки UI на телефоне/планшете (портрет); сетка и экраны подстраиваются под 100% до этого предела */
   --app-content-max: 520px;
@@ -107,7 +107,7 @@ body {
   border-radius: 999px;
   background: var(--c-cream);
   color: var(--c-browndark);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 500;
   line-height: 1.1;
   white-space: nowrap;
@@ -128,7 +128,8 @@ body {
   display: block;
   width: 100%;
   max-width: 100%;
-  height: clamp(76px, calc((min(100vw, var(--app-content-max)) - 2.5rem) / 2.35), 124px);
+  /* По ширине колонки, но не больше 13% высоты окна: на низком окне высоту отдаём полю. */
+  height: clamp(52px, min(calc((min(100vw, var(--app-content-max)) - 2.5rem) / 2.35), 13dvh), 124px);
   object-fit: cover;
   object-position: top center;
 }
@@ -176,7 +177,7 @@ body {
 }
 
 /**
- * ПК (широкий экран): общий фон игры — `public/rooms/fon.png`.
+ * ПК (широкий экран): общий фон игры — `public/rooms/fon.webp`.
  * Фон на `html`: так он виден по бокам колонки UI и под fixed-слоями стартового экрана.
  * Литерал 900px: `min-width: var(...)` в @media не во всех браузерах поддерживается.
  */
@@ -184,7 +185,7 @@ body {
   html {
     min-height: 100dvh;
     background-color: var(--c-cream);
-    background-image: url("/rooms/fon.png");
+    background-image: url("/rooms/fon.webp");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -201,13 +202,17 @@ body {
     min-height: 100dvh;
   }
 
-  .ds-screen {
+  /* Экраны с фиксированной высотой (ds-screen-hub) и на ПК прокручиваются внутри своей рамки:
+     раньше их высоту отпускали ради transform-scale, и «Задания» прокручивали всю страницу. */
+  .ds-screen:not(.ds-screen-hub) {
     height: auto !important;
     min-height: 0 !important;
     max-height: none !important;
+    overflow: visible;
+  }
+  .ds-screen {
     border-radius: 0;
     box-shadow: none;
-    overflow: visible;
   }
 
   /**
@@ -317,7 +322,7 @@ body {
 }
 
 .ds-regen-hint {
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 500;
   color: var(--c-bluedark);
   line-height: 1.2;
@@ -383,7 +388,7 @@ body {
   padding: 6px 10px;
   min-height: 32px;
   font-family: inherit;
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 500;
   color: #fff;
   background: var(--c-green);
@@ -455,7 +460,7 @@ body {
   justify-content: center;
   padding: 1px 6px;
   border-radius: 20px;
-  font-size: 8px;
+  font-size: 11px;
   font-weight: 500;
   background: var(--c-green);
   color: #fff;
@@ -485,7 +490,7 @@ body {
   background: var(--c-peach);
   color: var(--c-browndark);
   font-family: inherit;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 500;
   line-height: 1.15;
   text-align: center;
@@ -1075,7 +1080,7 @@ body {
 }
 
 .ss-btn-save-age {
-  font-size: 10px;
+  font-size: 11px;
   color: rgba(255, 250, 244, 0.52);
   font-style: italic;
   text-align: center;
@@ -1125,7 +1130,7 @@ body {
 
 .ss-footer {
   margin-top: 18px;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #a88060;
@@ -1205,16 +1210,106 @@ body {
   text-align: center;
   box-shadow: 0 4px 14px rgba(61, 43, 31, 0.3);
 }
-.tut-skip {
-  pointer-events: auto;
-  min-height: 32px;
-  padding: 2px 10px;
-  border: 0;
-  background: none;
-  color: rgba(255, 250, 242, 0.7);
-  font: inherit;
-  font-size: 12px;
-  font-weight: 600;
-  text-decoration: underline;
-  cursor: pointer;
+
+
+/*
+ * ПК: служебные подписи не мельче 12 px. Раскладка выросла из телефона (размеры в px
+ * под 360 px ширины), и на 1600×900 подписи оставались 9–11 px. Тот же каскад теми же
+ * селекторами, на шаг крупнее; zoom/scale не годятся — ломают координаты для скриптов.
+ */
+@media (min-width: 900px) {
+  .text-\[11px\] { font-size: 12px; }
+  .text-\[12px\] { font-size: 13px; }
+  .text-xs { font-size: 13px; }
+  .order-card-reward,
+  .ds-stat-pill,
+  .ds-btn-green,
+  .ds-badge,
+  .ds-hub-util-btn,
+  .ss-btn-sub,
+  .ss-btn-save-age,
+  .ds-regen-hint,
+  .ss-sup,
+  .ss-footer { font-size: 12px; }
+}
+
+/* Всё нажимаемое — не меньше пальца: 44 px по меньшей стороне. */
+.ds-pill-home,
+.ds-btn-primary,
+.ds-btn-secondary,
+.ds-btn-green,
+.ds-hub-util-btn {
+  min-height: 44px;
+}
+.ds-pill-home { min-width: 44px; }
+
+/*
+ * Стартовый экран на низком окне. Портрет от ширины (52vw) съедал всю высоту, и на
+ * 360×487 «Настройки», а на 844×320 и «Начать игру» уезжали за край без прокрутки.
+ * Портрет теперь ограничен и высотой; в низком ландшафте интро и кнопки встают рядом.
+ * Ландшафтному правилу — и ширину, иначе под него попадёт узкий низкий портрет.
+ */
+.ss-root { overflow-y: auto; }
+.ss-portrait {
+  width: min(224px, 52vw, 30dvh);
+  height: min(224px, 52vw, 30dvh);
+}
+@media (max-height: 560px) {
+  .ss-title { font-size: clamp(30px, 8dvh, 44px); }
+  .ss-screen { padding-bottom: max(16px, env(safe-area-inset-bottom, 16px)); }
+}
+@media (max-height: 520px) and (min-width: 480px) {
+  .ss-screen {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding-top: 12px;
+  }
+  .ss-intro-stack { flex: 0 1 auto; width: auto; }
+  .ss-portrait { width: min(160px, 38dvh); height: min(160px, 38dvh); }
+  .ss-actions-stack { width: auto; }
+  .ss-buttons { width: min(300px, 42vw); }
+}
+
+/*
+ * Поле в низком ландшафте (телефон поперёк, 568×260 … 844×360): над полем шапка
+ * и заказы съедали всю высоту, полю оставалось 10 px. Здесь они уходят в левую
+ * колонку, поле — справа на всю высоту. Держать синхронно с GAME_LANDSCAPE_MQ.
+ */
+@media (max-height: 520px) and (min-width: 480px) {
+  .game-col {
+    display: grid;
+    grid-template-columns: minmax(200px, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr);
+    column-gap: 8px;
+    max-width: min(100%, 980px);
+  }
+  .game-col > .game-head { grid-column: 1; grid-row: 1; }
+  .game-col > .game-orders { grid-column: 1; grid-row: 2; align-self: start; }
+  .game-col > .game-field { grid-column: 2; grid-row: 1 / span 2; width: auto; height: 100%; }
+}
+
+/*
+ * Комната в низком ландшафте: картинка слева на всю высоту, покупки справа.
+ * В одну колонку картинка съедала окно, и «Купить» оказывалась за краем.
+ */
+@media (max-height: 520px) and (min-width: 480px) {
+  .room-col {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(220px, 1fr);
+    /* шапка · тост покупки · реклама (обе строки бывают пустыми) · список */
+    grid-template-rows: auto auto auto minmax(0, 1fr);
+    column-gap: 10px;
+    max-width: min(100%, 980px);
+  }
+  .room-col > * { grid-column: 2; }
+  .room-col > header { grid-column: 1 / -1; grid-row: 1; }
+  .room-col > .room-scene {
+    grid-column: 1;
+    grid-row: 2 / 5;
+    align-self: start;
+    --room-max-h: calc(100dvh - 90px);
+  }
+  .room-col > .room-list { grid-row: 4; }
 }

@@ -59,7 +59,7 @@ export default function OrderItemInfoModal({ open, onClose, itemId }: OrderItemI
             Цепочка: {(chain?.name ?? chainId) || "—"}
           </p>
           <div className="w-full rounded-xl border border-violet-100 bg-violet-50/50 p-2 text-left">
-            <p className="mb-1 text-[10px] font-bold uppercase tracking-wide text-violet-800">Генератор</p>
+            <p className="mb-1 text-[11px] font-bold uppercase tracking-wide text-violet-800">Генератор</p>
             {generators.length > 0 ? (
               <div className="space-y-1">
                 {generators.map((g) => (
@@ -76,7 +76,7 @@ export default function OrderItemInfoModal({ open, onClose, itemId }: OrderItemI
             )}
           </div>
           <div className="w-full rounded-xl border border-gray-200 bg-gray-50/80 p-2">
-            <p className="mb-1 text-[10px] font-bold uppercase tracking-wide text-gray-700">Цепочка генератора</p>
+            <p className="mb-1 text-[11px] font-bold uppercase tracking-wide text-gray-700">Цепочка генератора</p>
             <div className="flex flex-wrap items-center justify-center gap-1.5">
               {chainItems.map((it) => (
                 <div
@@ -86,7 +86,7 @@ export default function OrderItemInfoModal({ open, onClose, itemId }: OrderItemI
                   }`}
                 >
                   <ItemIcon itemId={it.id} size={22} />
-                  <span className="mt-0.5 text-[8px] font-bold text-gray-600">Ур. {it.level}</span>
+                  <span className="mt-0.5 text-[11px] font-bold text-gray-600">Ур. {it.level}</span>
                 </div>
               ))}
             </div>

@@ -2,7 +2,6 @@
  * Стартовый экран: типографика Playfair Display + Lora, портрет Лены (public/avatars/lena_neutral.png).
  */
 
-import { useUiScaling } from "../hooks/useUiScaling";
 
 export interface StartScreenSaveInfo {
   level: number;
@@ -39,7 +38,6 @@ export default function StartScreen({
         : `Сохранено ${Math.round(saveAgeMinutes)} мин назад`
       : null;
 
-  const { containerRef, scalingStyle } = useUiScaling();
 
   return (
     <div className="ss-root">
@@ -49,9 +47,7 @@ export default function StartScreen({
       <div className="ss-topline" aria-hidden />
 
       <div
-        ref={containerRef}
         className="ss-screen"
-        style={scalingStyle}
       >
         <div className="ss-intro-stack">
           <div className="ss-portrait">

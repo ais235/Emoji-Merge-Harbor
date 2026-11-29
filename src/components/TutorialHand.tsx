@@ -11,6 +11,9 @@
  * Если основной цели нет, рука ищет запасную (`fallback`), а если и та закрыта —
  * кнопку открытого окна с `data-tut-fallback` (выбор в диалоге, «Забрать» бонуса):
  * так рука не пропадает, пока игрок не закроет окно, о котором обучение не знает.
+ *
+ * Слой целиком сквозной: «Пропустить обучение» живёт в справке «?», а не в подписи —
+ * ссылка в подписи на низком окне ложилась на кнопки заказа.
  */
 
 import { useEffect, useRef, useState } from "react";
@@ -18,7 +21,6 @@ import type { TutorialTarget, TutorialTargetBase } from "../tutorial";
 
 interface Props {
   target: TutorialTarget | null;
-  onSkip: () => void;
 }
 
 type Pt = { x: number; y: number };
@@ -45,14 +47,35 @@ function visibleAt(el: Element): Pt | null {
   return p;
 }
 
+/** Цель внутри прокручиваемого поля и уехала за его край — подкрутить к ней. */
+function bringIntoView(el: Element | null) {
+  if (!el) return;
+  let a = el.parentElement;
+  while (a && a !== document.body) {
+    const cs = getComputedStyle(a);
+    if (/(auto|scroll)/.test(cs.overflowY + cs.overflowX) && (a.scrollHeight > a.clientHeight || a.scrollWidth > a.clientWidth)) {
+      const r = el.getBoundingClientRect();
+      const ar = a.getBoundingClientRect();
+      if (r.top < ar.top || r.bottom > ar.bottom || r.left < ar.left || r.right > ar.right) {
+        el.scrollIntoView({ block: "nearest", inline: "nearest" });
+      }
+      return;
+    }
+    a = a.parentElement;
+  }
+}
+
 function resolveOne(t: TutorialTargetBase): Resolved | null {
   if (t.mode === "tap") {
     const el = document.querySelector(t.selector);
+    bringIntoView(el);
     const at = el && visibleAt(el);
     return el && at ? { mode: "tap", at, el, caption: t.caption } : null;
   }
   const a = document.querySelector(t.from);
   const b = document.querySelector(t.to);
+  bringIntoView(a);
+  bringIntoView(b);
   const pa = a && visibleAt(a);
   const pb = b && visibleAt(b);
   return a && b && pa && pb ? { mode: "drag", from: pa, to: pb, elFrom: a, elTo: b, caption: t.caption } : null;
@@ -73,7 +96,7 @@ function clearMarks() {
   for (const m of MARKS) document.querySelectorAll(`[${m}]`).forEach((n) => n.removeAttribute(m));
 }
 
-export default function TutorialHand({ target, onSkip }: Props) {
+export default function TutorialHand({ target }: Props) {
   const [state, setState] = useState<Resolved | null>(null);
   const [now, setNow] = useState(0);
   const lastKey = useRef("");
@@ -155,9 +178,6 @@ export default function TutorialHand({ target, onSkip }: Props) {
           }}
         >
           <span>{state.caption}</span>
-          <button type="button" className="tut-skip" onClick={onSkip}>
-            Пропустить
-          </button>
         </div>
       ) : null}
     </div>
