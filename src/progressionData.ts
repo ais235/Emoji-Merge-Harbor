@@ -195,7 +195,7 @@ const META_UPGRADES: Upgrade[] = [
     effectType: "energy_max",
     effectValue: 10,
     description:
-      "Поднимает потолок энергии на +10 (при базе 60: было 60/60 → станет 70/70). Спавн с генератора по-прежнему тратит 1 энергию за нажатие.",
+      "Потолок энергии выше на 10: можно дольше играть без перерыва.",
   },
   {
     id: "meta_gen_plus_charge_ii",
@@ -205,7 +205,7 @@ const META_UPGRADES: Upgrade[] = [
     requiredLevel: 12,
     effectType: "energy_max",
     effectValue: 15,
-    description: "Ещё +10 к максимуму энергии (складывается с другими уровнями этого улучшения).",
+    description: "Ещё +15 к максимуму энергии (складывается с первым уровнем).",
   },
   {
     id: "meta_gen_plus_charge_iii",

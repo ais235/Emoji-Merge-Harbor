@@ -3,10 +3,26 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Zap, Coins, Star } from "lucide-react";
+import { BookOpen, ClipboardList, Coins, Lock, Star, Wrench, Zap } from "lucide-react";
 import { motion } from "motion/react";
-import { ALL_ITEMS, progressZoneId, type ActiveZone, type ReconstructionState } from "../types";
+import { progressZoneId, type ActiveZone, type ReconstructionState } from "../types";
 import { HUB_ZONES, roomFurnitureProgress } from "../progressionData";
+import { getRoomVisual } from "../story/roomData";
+import { ItemIcon } from "../components/ItemIcon";
+
+const asset = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
+
+/** Доля купленной мебели по всем комнатам: по ней фасад перетекает из запущенного в отреставрированный. */
+function cafeRestoration(purchased: string[]): number {
+  let bought = 0;
+  let total = 0;
+  for (const z of HUB_ZONES) {
+    const p = roomFurnitureProgress(z.id, purchased);
+    bought += p.bought;
+    total += p.total;
+  }
+  return total > 0 ? bought / total : 0;
+}
 import {
   getCurrentReconstructionStage,
   isReconstructionFullyComplete,
@@ -62,6 +78,7 @@ export default function CafeHubScreen({
   const reconStage = getCurrentReconstructionStage(reconstruction);
   const reconDone = isReconstructionFullyComplete(reconstruction);
   const reconOrders = reconStage ? reconstructionOrdersProgress(reconstruction, reconStage) : null;
+  const restoration = cafeRestoration(purchasedUpgrades);
 
   return (
     <div
@@ -90,6 +107,20 @@ export default function CafeHubScreen({
       </header>
 
       <div className="no-scrollbar scroll-touch-y min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+        {/*
+          Фасад: две картинки одного кадра (запущенный и отреставрированный, совпадают по пикселям),
+          вторая проступает по мере покупки мебели. Прогресс ремонта виден, а не только числом.
+        */}
+        <div className="hub-hero mb-3">
+          <img src={asset("hub/facade-old.webp")} alt="" draggable={false} />
+          <img
+            src={asset("hub/facade-new.webp")}
+            alt=""
+            draggable={false}
+            style={{ opacity: Math.min(1, 0.08 + restoration * 0.92) * (restoration > 0 ? 1 : 0) }}
+          />
+          <div className="hub-hero__chip">Кафе восстановлено на {Math.round(restoration * 100)}%</div>
+        </div>
         <div className="ds-card-peach mb-3">
           <div className="flex items-center justify-between gap-2">
             <div className="ds-stat-pill shrink-0">
@@ -124,9 +155,7 @@ export default function CafeHubScreen({
             {dailyUnclaimedCount > 0 ? (
               <span className="ds-badge absolute -right-0.5 -top-0.5 z-[1] min-w-[16px] px-1">{dailyUnclaimedCount}</span>
             ) : null}
-            <span className="text-lg leading-none" aria-hidden>
-              📋
-            </span>
+            <ClipboardList className="h-5 w-5" style={{ color: "var(--c-rosedark)" }} aria-hidden />
             <span>Задания</span>
           </button>
           <button
@@ -135,9 +164,7 @@ export default function CafeHubScreen({
             onClick={() => onOpenCoinShop?.()}
             className={`ds-hub-util-btn ${!onOpenCoinShop ? "cursor-not-allowed opacity-50" : ""}`}
           >
-            <span className="text-lg leading-none" aria-hidden>
-              🛠️
-            </span>
+            <Wrench className="h-5 w-5" style={{ color: "var(--c-rosedark)" }} aria-hidden />
             <span>Улучшения</span>
           </button>
           <button
@@ -146,9 +173,7 @@ export default function CafeHubScreen({
             onClick={() => onOpenCollection?.()}
             className={`ds-hub-util-btn ${!onOpenCollection ? "cursor-not-allowed opacity-50" : ""}`}
           >
-            <span className="text-lg leading-none" aria-hidden>
-              📚
-            </span>
+            <BookOpen className="h-5 w-5" style={{ color: "var(--c-rosedark)" }} aria-hidden />
             <span>Коллекция</span>
           </button>
         </div>
@@ -156,9 +181,7 @@ export default function CafeHubScreen({
         {reconStage && !reconDone ? (
           <div className="ds-card-peach mb-3">
             <div className="mb-1 flex items-center gap-1.5">
-              <span className="text-base leading-none" aria-hidden>
-                🔨
-              </span>
+              <Wrench className="h-4 w-4 shrink-0" style={{ color: "var(--c-rosedark)" }} aria-hidden />
               <span className="text-[12px] font-medium" style={{ color: "var(--c-browndark)" }}>
                 {reconStage.title}
               </span>
@@ -194,9 +217,7 @@ export default function CafeHubScreen({
                         key={need.itemId}
                         className="flex items-center gap-1 rounded-lg border border-[var(--c-peach2)] bg-[var(--c-cream)] px-1.5 py-1"
                       >
-                        <span className="text-base leading-none" aria-hidden>
-                          {ALL_ITEMS[need.itemId]?.emoji ?? "❓"}
-                        </span>
+                        <ItemIcon itemId={need.itemId} size={22} />
                         <span
                           className="text-[11px] font-medium tabular-nums"
                           style={{ color: left === 0 ? "var(--c-greendark, #2E7D32)" : "var(--c-brown)" }}
@@ -227,74 +248,52 @@ export default function CafeHubScreen({
         <p className="mb-1.5 text-center text-[11px] font-medium" style={{ color: "var(--c-muted)" }}>
           Комнаты
         </p>
-        <div className="space-y-2 pb-[env(safe-area-inset-bottom,12px)]">
+        <div className="hub-rooms pb-[env(safe-area-inset-bottom,12px)]">
           {HUB_ZONES.map((zone) => {
             const key = progressZoneId(zone.id);
             const isOpen = unlockedZones.includes(key);
             const { bought: furnBought, total: furnTotal } = roomFurnitureProgress(zone.id, purchasedUpgrades);
             const levelsLeft = Math.max(0, zone.unlockLevel - level);
+            const bg = getRoomVisual(zone.id)?.bgImage;
+            const done = furnTotal > 0 && furnBought >= furnTotal;
             return (
-              <motion.div
+              <button
                 key={zone.id}
-                animate={false}
-                transition={undefined}
-                className={`flex items-center gap-2 rounded-[var(--ds-radius-card)] border border-[var(--c-peach2)] bg-[var(--c-cream)] p-2.5 ${
-                  !isOpen ? "opacity-50" : ""
-                }`}
+                type="button"
+                disabled={!isOpen}
+                data-tut={`room-${zone.id}`}
+                onClick={() => onNavigateRoom(zone.id)}
+                className={`hub-room${isOpen ? "" : " hub-room--locked"}`}
+                aria-label={isOpen ? `${zone.displayName}, обставлено ${furnBought} из ${furnTotal}` : `${zone.displayName}, откроется на уровне ${zone.unlockLevel}`}
               >
-                <span
-                  className="flex h-10 w-10 shrink-0 items-center justify-center text-2xl leading-none"
-                  aria-hidden
-                >
-                  {zone.emoji}
+                <span className="hub-room__pic">
+                  {bg ? <img src={asset(bg)} alt="" draggable={false} loading="lazy" /> : null}
+                  {!isOpen ? (
+                    <span className="hub-room__lock">
+                      <Lock className="h-4 w-4" aria-hidden />
+                      Ур. {zone.unlockLevel}
+                    </span>
+                  ) : done ? (
+                    <span className="hub-room__done">✓</span>
+                  ) : null}
                 </span>
-                <div className="min-w-0 flex-1">
-                  <div className="text-[12px] font-medium" style={{ color: "var(--c-browndark)" }}>
-                    {zone.displayName}
-                  </div>
-                  {isOpen ? (
-                    <div className="mt-1">
-                      {furnTotal > 0 ? (
-                        <>
-                          <div className="ds-progress mb-0.5 w-full max-w-[160px]">
-                            <div
-                              className="ds-progress__fill ds-progress__fill--green"
-                              style={{
-                                width: `${furnTotal > 0 ? Math.min(100, (furnBought / furnTotal) * 100) : 0}%`,
-                              }}
-                            />
-                          </div>
-                          <div className="text-[11px] font-medium tabular-nums" style={{ color: "var(--c-brown)" }}>
-                            {furnBought}/{furnTotal}
-                          </div>
-                        </>
-                      ) : (
-                        <span className="text-[11px] font-medium" style={{ color: "var(--c-greendark)" }}>
-                          Открыта
-                        </span>
-                      )}
-                    </div>
-                  ) : (
-                    <p className="mt-0.5 text-[11px] font-medium leading-snug" style={{ color: "var(--c-muted)" }}>
-                      🔒 Ур. {zone.unlockLevel}
-                      {levelsLeft > 0 ? ` · ещё ${levelsLeft} ур.` : ""}
-                    </p>
-                  )}
-                </div>
-                <button
-                  type="button"
-                  disabled={!isOpen}
-                  data-tut={`room-${zone.id}`}
-                  onClick={() => onNavigateRoom(zone.id)}
-                  className={
-                    isOpen
-                      ? "ds-btn-primary shrink-0 px-3 py-2 text-[11px]"
-                      : "ds-btn-secondary ds-btn-disabled shrink-0 px-2 py-2 text-[11px]"
-                  }
-                >
-                  Войти
-                </button>
-              </motion.div>
+                <span className="hub-room__name">{zone.displayName}</span>
+                {isOpen ? (
+                  <span className="hub-room__progress">
+                    <span className="ds-progress w-full">
+                      <span
+                        className="ds-progress__fill ds-progress__fill--green block"
+                        style={{ width: `${furnTotal > 0 ? Math.min(100, (furnBought / furnTotal) * 100) : 0}%` }}
+                      />
+                    </span>
+                    <span className="tabular-nums">
+                      {furnBought}/{furnTotal}
+                    </span>
+                  </span>
+                ) : (
+                  <span className="hub-room__hint">{levelsLeft > 0 ? `ещё ${levelsLeft} ур.` : "скоро"}</span>
+                )}
+              </button>
             );
           })}
         </div>

@@ -233,6 +233,20 @@ function GameScreenContent({
     const z = state.playZone;
     if (enteredRoomZoneRef.current === z) return;
     enteredRoomZoneRef.current = z;
+    // Реплика при входе — один раз на зону за всю игру, а не каждый раз.
+    let seen: string[] = [];
+    try {
+      seen = JSON.parse(localStorage.getItem("roomEnterLinesSeen") ?? "[]");
+    } catch {
+      /* ignore */
+    }
+    if (seen.includes(z)) return;
+    if (quietRef.current) return;
+    try {
+      localStorage.setItem("roomEnterLinesSeen", JSON.stringify([...seen, z]));
+    } catch {
+      /* ignore */
+    }
     const line = getFieldLine("room_enter", z);
     if (line) {
       showPanel({
@@ -640,25 +654,7 @@ function GameScreenContent({
                           title="Сундук с новым генератором"
                           aria-hidden
                         >
-                          ✨⚡
-                        </span>
-                      ) : null}
-                      {isHintBox ? (
-                        <span
-                          className="pointer-events-none absolute inset-0 z-[2] flex items-center justify-center text-[11px] font-medium"
-                          style={{ color: "var(--c-muted)" }}
-                          aria-hidden
-                        >
-                          ?
-                        </span>
-                      ) : null}
-                      {cell.boxIsGenerator ? (
-                        <span
-                          className="pointer-events-none absolute right-0.5 top-0.5 z-[2] text-[11px] leading-none drop-shadow-sm"
-                          title="Здесь новый генератор"
-                          aria-hidden
-                        >
-                          ⚡
+                          ✨
                         </span>
                       ) : null}
                     </>
@@ -673,9 +669,11 @@ function GameScreenContent({
                     </span>
                   ) : null}
                   {isCobweb ? (
-                    <div
-                      className="pointer-events-none absolute inset-0 z-[2] rounded-[5px]"
-                      style={{ background: "var(--c-fog)", opacity: 0.28 }}
+                    <img
+                      src={`${import.meta.env.BASE_URL}field/cobweb.webp`}
+                      alt=""
+                      draggable={false}
+                      className="pointer-events-none absolute inset-0 z-[6] h-full w-full object-contain p-0.5 opacity-90"
                       aria-hidden
                     />
                   ) : null}

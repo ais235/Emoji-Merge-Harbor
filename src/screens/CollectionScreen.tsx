@@ -87,13 +87,18 @@ export default function CollectionScreen({ progState, onBack }: CollectionScreen
                       title={open ? it.name : "Не открыто"}
                     >
                       <span className="flex h-[42px] w-[42px] select-none items-center justify-center text-[30px] leading-none" aria-hidden>
-                        {open ? <ItemIcon itemId={it.id} size={42} /> : "?"}
+                        {/* Неоткрытое — силуэтом: видно, что впереди, но не что именно. */}
+                        <ItemIcon
+                          itemId={it.id}
+                          size={42}
+                          style={open ? undefined : { filter: "brightness(0)", opacity: 0.22 }}
+                        />
                       </span>
                       <span
                         className="mt-1 line-clamp-2 min-h-[2.1em] text-center text-[11px] font-medium leading-tight"
                         style={{ color: open ? "var(--c-browndark)" : "var(--c-muted)" }}
                       >
-                        {open ? it.name : "—"}
+                        {open ? it.name : "level" in it ? `Ур. ${it.level}` : "—"}
                       </span>
                     </div>
                   );

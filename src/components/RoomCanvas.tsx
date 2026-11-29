@@ -28,6 +28,16 @@ export type RoomCanvasEditorApi = {
  */
 const LAYOUT_REF_WIDTH = 490;
 
+/**
+ * Позиции мебели (`layer.y`, %) расставлены в рамке 4:3, где фон 1408×768 вписан
+ * по ширине и занимает полосу 13,6 %…86,4 % по высоте. Холст теперь повторяет
+ * пропорции фона — без пустых полей, — а `y` пересчитывается из старой рамки.
+ */
+const BG_ASPECT = 1408 / 768;
+const BG_SPAN_PCT = (100 * (4 / 3)) / BG_ASPECT;
+const BG_TOP_PCT = (100 - BG_SPAN_PCT) / 2;
+const toCanvasY = (y: number) => ((y - BG_TOP_PCT) / BG_SPAN_PCT) * 100;
+
 function clamp(n: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, n));
 }
@@ -137,7 +147,7 @@ export default function RoomCanvas({
     const rect = el.getBoundingClientRect();
     if (rect.width <= 0 || rect.height <= 0) return;
     const dxPct = ((e.clientX - dragRef.current.startClientX) / rect.width) * 100;
-    const dyPct = ((e.clientY - dragRef.current.startClientY) / rect.height) * 100;
+    const dyPct = ((e.clientY - dragRef.current.startClientY) / rect.height) * BG_SPAN_PCT;
     editor.onLayerPatch(layer.upgradeId, {
       x: clamp(dragRef.current.startX + dxPct, 0, 100),
       y: clamp(dragRef.current.startY + dyPct, 0, 100),
@@ -164,30 +174,20 @@ export default function RoomCanvas({
       ref={containerRef}
       className="room-canvas relative w-full overflow-hidden rounded-2xl"
       style={{
-        // Пропорции держим всегда (раньше maxHeight ломал 4:3, и проценты позиций плыли):
+        // Пропорции держим всегда (раньше maxHeight ломал рамку, и проценты позиций плыли):
         // по высоте ограничиваем ширину, а не высоту.
-        aspectRatio: "4 / 3",
-        width: "min(100%, calc(var(--room-max-h, min(56dvh, 420px)) * 4 / 3))",
+        aspectRatio: `${BG_ASPECT}`,
+        width: `min(100%, calc(var(--room-max-h, min(56dvh, 420px)) * ${BG_ASPECT}))`,
         marginInline: "auto",
         backgroundColor: roomVisual.bgColor,
         touchAction: editor ? "none" : undefined,
       }}
     >
       {roomVisual.bgImage && !bgLoadFailed ? (
-        // Поля 4:3 вокруг фона 16:9 — размытой копией фона, а не плашкой цвета.
         <img
           src={publicAssetUrl(roomVisual.bgImage)}
           alt=""
-          aria-hidden
-          className="pointer-events-none absolute inset-0 z-0 h-full w-full scale-110 object-cover object-center blur-md"
-          draggable={false}
-        />
-      ) : null}
-      {roomVisual.bgImage && !bgLoadFailed ? (
-        <img
-          src={publicAssetUrl(roomVisual.bgImage)}
-          alt=""
-          className="pointer-events-none absolute inset-0 z-0 h-full w-full object-contain object-center"
+          className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover object-center"
           draggable={false}
           onError={() => setBgLoadFailed(true)}
         />
@@ -240,7 +240,7 @@ export default function RoomCanvas({
 
         const wrapStyle: React.CSSProperties = {
           left: `${layer.x}%`,
-          top: `${layer.y}%`,
+          top: `${toCanvasY(layer.y)}%`,
           transform: "translate(-50%, -50%)",
           fontSize: layer.imageSrc ? undefined : layer.size * scale,
           ...(owned ? { opacity: 1 } : { opacity: 0.2, filter: "grayscale(100%)" }),

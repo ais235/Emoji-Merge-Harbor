@@ -1,0 +1,21 @@
+[
+ {
+  "name": "facade-old",
+  "size": "1536x864",
+  "alpha": "none",
+  "fit": "cover",
+  "ref": [
+   "D:/project/Emoji-Merge-Harbor/public/rooms/hall-bg.png=style reference only"
+  ],
+  "prompt": "Wide illustration for the home screen of a cozy cafe merge game: the front of a small old two-storey corner cafe on a quiet green European street, seen straight from the front at slight 3/4 angle, building centered with sky and trees around it. It belonged to a grandmother and has been closed for years: faded torn striped awning, one window boarded with planks, peeling cream paint, dusty empty flower boxes, a bare signboard with no letters, a wooden door. Still charming and warm, soft afternoon light. No text, no letters, no people, no glow."
+ },
+ {
+  "name": "field-sheet",
+  "size": "1536x1024",
+  "alpha": "auto",
+  "ref": [
+   "D:/project/Emoji-Merge-Harbor/public/rooms/hall/table_fix.png=style reference"
+  ],
+  "prompt": "Sprite sheet of 3 separate square game tiles for a cozy merge game board, seen straight from the front, each fully isolated with wide empty gaps, arranged in one row: 1 a closed small wooden crate covered with a dusty cream linen cloth tied with string, filling the square; 2 the same crate but with a small brown paper tag hanging on the string (tag blank, no letters); 3 a delicate white cobweb filling the square, thin lines, mostly transparent. Simple readable shapes that stay clear at 40 pixels."
+ }
+]

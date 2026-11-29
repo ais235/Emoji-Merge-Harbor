@@ -1,0 +1,62 @@
+[
+ {
+  "name": "lounge-bg",
+  "prompt": "Empty isometric room for a cozy cafe merge game. Match the reference image exactly in camera angle, wall height, floor diamond size and position, framing and the soft blurred green garden backdrop around the room (reference = composition and style). Two back walls and the floor, open front, completely empty: no furniture, no props, no people. This room is a small evening bar lounge: walls with warm dark-wood wainscoting below and deep burgundy patterned wallpaper above, honey herringbone parquet floor, one small arched window on the left wall.",
+  "ref": [
+   "D:/project/Emoji-Merge-Harbor/public/rooms/kitchen-bg.png=composition reference"
+  ],
+  "size": "1408x768",
+  "alpha": "none",
+  "fit": "cover"
+ },
+ {
+  "name": "secret-bg",
+  "prompt": "Empty isometric room for a cozy cafe merge game. Match the reference image exactly in camera angle, wall height, floor diamond size and position, framing and the soft blurred green garden backdrop around the room (reference = composition and style). Two back walls and the floor, open front, completely empty: no furniture, no props, no people. This room is a hidden attic study of a grandmother: walls of warm old brick with dark wooden beams, worn wide wooden floorboards, one small round window on the left wall. Cozy and a little mysterious, warm light, not dark, not scary.",
+  "ref": [
+   "D:/project/Emoji-Merge-Harbor/public/rooms/kitchen-bg.png=composition reference"
+  ],
+  "size": "1408x768",
+  "alpha": "none",
+  "fit": "cover"
+ },
+ {
+  "name": "garden-bg",
+  "prompt": "Empty isometric room for a cozy cafe merge game. Match the reference image exactly in camera angle, wall height, floor diamond size and position, framing and the soft blurred green garden backdrop around the room (reference = composition and style). Two back walls and the floor, open front, completely empty: no furniture, no props, no people. Instead of a room this is a small backyard garden plot of the same diamond shape: soft green lawn floor with a low stone border, a white wooden picket fence along the two back sides instead of walls, a few tufts of grass. Empty, no trees, no furniture.",
+  "ref": [
+   "D:/project/Emoji-Merge-Harbor/public/rooms/kitchen-bg.png=composition reference"
+  ],
+  "size": "1408x768",
+  "alpha": "none",
+  "fit": "cover"
+ },
+ {
+  "name": "lounge-sheet",
+  "prompt": "Sprite sheet for a cozy cafe merge game: 8 separate furniture pieces, each fully isolated, arranged in 2 rows of 4 with wide empty gaps between them, all drawn at the same isometric angle as the reference furniture (reference = style and angle only, not the objects). Every piece complete and uncropped. Items, left to right, top row then bottom row: 1 a wooden bar counter with brass foot rail; 2 a shelf with colorful bottles; 3 an old gramophone on a small stand; 4 a velvet burgundy two-seat sofa; 5 a hanging cluster of three warm pendant lamps (lamps unlit); 6 two tall wooden bar stools side by side; 7 a hand-painted wooden wall sign without any letters; 8 a small round coffee table with a cup.",
+  "ref": [
+   "D:/project/Emoji-Merge-Harbor/public/rooms/hall/table_fix.png=style reference",
+   "D:/project/Emoji-Merge-Harbor/public/rooms/bedroom/bedroom_wardrobe.png=style reference"
+  ],
+  "size": "1536x1024",
+  "alpha": "auto"
+ },
+ {
+  "name": "secret-sheet",
+  "prompt": "Sprite sheet for a cozy cafe merge game: 8 separate furniture pieces, each fully isolated, arranged in 2 rows of 4 with wide empty gaps between them, all drawn at the same isometric angle as the reference furniture (reference = style and angle only, not the objects). Every piece complete and uncropped. Items, left to right, top row then bottom row: 1 an old green iron safe with a brass dial; 2 a neat stack of old letters and documents tied with ribbon; 3 an old rolled-open map pinned on a board; 4 a tall grandfather clock; 5 a small cabinet of curiosities with glass jars; 6 a brass desk lamp (unlit); 7 a wooden treasure chest with iron bands; 8 a woven wall tapestry with a floral pattern.",
+  "ref": [
+   "D:/project/Emoji-Merge-Harbor/public/rooms/hall/table_fix.png=style reference",
+   "D:/project/Emoji-Merge-Harbor/public/rooms/bedroom/bedroom_wardrobe.png=style reference"
+  ],
+  "size": "1536x1024",
+  "alpha": "auto"
+ },
+ {
+  "name": "garden-sheet",
+  "prompt": "Sprite sheet for a cozy cafe merge game: 8 separate furniture pieces, each fully isolated, arranged in 2 rows of 4 with wide empty gaps between them, all drawn at the same isometric angle as the reference furniture (reference = style and angle only, not the objects). Every piece complete and uncropped. Items, left to right, top row then bottom row: 1 two small round fruit trees side by side; 2 a curved stone garden path piece; 3 a small stone fountain with water; 4 a wooden garden bench; 5 a flower bed with pink and yellow flowers; 6 a small white wooden garden gate; 7 a small stone statue of a cat; 8 a little pond with lily pads.",
+  "ref": [
+   "D:/project/Emoji-Merge-Harbor/public/rooms/hall/table_fix.png=style reference",
+   "D:/project/Emoji-Merge-Harbor/public/rooms/bedroom/bedroom_wardrobe.png=style reference"
+  ],
+  "size": "1536x1024",
+  "alpha": "auto"
+ }
+]

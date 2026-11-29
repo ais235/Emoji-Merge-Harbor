@@ -104,6 +104,14 @@ const STYLES = `
     min-height: 148px;
     position: relative;
   }
+  /*
+   * Реплика без выбора — короткая полоса, а не панель в 148 px: она всплывает
+   * после каждого заказа и входа в комнату и закрывала нижние ряды поля.
+   */
+  .vn-panel.vn-compact { min-height: 0; gap: 8px; }
+  .vn-panel.vn-compact .vn-avatar { width: 64px; height: 72px; align-self: flex-end; }
+  .vn-panel.vn-compact .vn-body { padding-top: 8px; padding-bottom: 8px; }
+  .vn-panel.vn-compact .vn-text { font-size: 14px; line-height: 1.35; }
   .vn-panel.vn-in  { animation: vn-slide-up   0.3s cubic-bezier(.22,.68,0,1.1) forwards; }
   .vn-panel.vn-out { animation: vn-slide-down  0.22s ease-in forwards; }
 
@@ -261,7 +269,7 @@ function VNPanel({ line, visible, onClose, onAnimationEnd }: PanelProps) {
         role="presentation"
       >
         <div
-          className={`vn-panel ${visible ? "vn-in" : "vn-out"}`}
+          className={`vn-panel ${hasChoices ? "" : "vn-compact "}${visible ? "vn-in" : "vn-out"}`}
           onClick={(e) => e.stopPropagation()}
           onAnimationEnd={onAnimationEnd}
           style={{ "--vn-color": cfg.color } as React.CSSProperties}

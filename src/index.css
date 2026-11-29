@@ -2,7 +2,7 @@
 
 /* ─── Кафе Лены: палитра и токены ─── */
 :root {
-  /** Ширина viewport, с которой считаем «ПК» для общего фона (public/rooms/fon.webp) */
+  /** Ширина viewport, с которой считаем «ПК» для общего фона (размытый фасад) */
   --app-desktop-min-width: 900px;
   /** Макс. ширина колонки UI на телефоне/планшете (портрет); сетка и экраны подстраиваются под 100% до этого предела */
   --app-content-max: 520px;
@@ -177,7 +177,7 @@ body {
 }
 
 /**
- * ПК (широкий экран): общий фон игры — `public/rooms/fon.webp`.
+ * ПК (широкий экран): по бокам колонки — размытый фасад `public/hub/facade-new.webp`.
  * Фон на `html`: так он виден по бокам колонки UI и под fixed-слоями стартового экрана.
  * Литерал 900px: `min-width: var(...)` в @media не во всех браузерах поддерживается.
  */
@@ -185,11 +185,16 @@ body {
   html {
     min-height: 100dvh;
     background-color: var(--c-cream);
-    background-image: url("/rooms/fon.webp");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
+  }
+  /* По бокам колонки — размытый фасад кафе: тот же стиль, что у хаба, и не спорит с игрой. */
+  html::before {
+    content: "";
+    position: fixed;
+    inset: -40px;
+    z-index: -1;
+    background: url("/hub/facade-new.webp") center / cover no-repeat;
+    filter: blur(18px) saturate(0.85) brightness(1.05);
+    opacity: 0.6;
   }
 
   body {
@@ -507,13 +512,17 @@ body {
   box-sizing: border-box;
 }
 
+/* Запечатанные клетки — ящики под пыльной тканью (public/field, арт: art/rooms-src). */
 .cell-box {
-  background: var(--c-fog);
+  background: url("/field/crate.webp") center / 80% no-repeat, var(--c-foglight);
   border: 1px solid var(--c-peach2);
+  /* Сто одинаковых ящиков рябят: обычные приглушены, с биркой — в полную силу. */
+  opacity: 0.62;
 }
 
+/* С биркой — ящик с подсказкой: в нём генератор или ценная находка. */
 .cell-hint-box {
-  background: var(--c-foglight);
+  background: url("/field/crate_hint.webp") center / 92% no-repeat, var(--c-peach);
   border: 1px solid var(--c-peach2);
 }
 
@@ -1312,4 +1321,98 @@ body {
     --room-max-h: calc(100dvh - 90px);
   }
   .room-col > .room-list { grid-row: 4; }
+}
+
+/* ── Хаб: фасад кафе и плитки комнат ── */
+.hub-hero {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  max-height: 32dvh;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--ds-radius-card);
+  border: 2px solid var(--c-peach2);
+  background: var(--c-peach);
+}
+.hub-hero img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+  transition: opacity 1.2s ease;
+  user-select: none;
+}
+.hub-hero__chip {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(61, 43, 31, 0.78);
+  color: #fffaf2;
+  font-size: 12px;
+  font-weight: 700;
+}
+.hub-rooms {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (min-width: 480px) and (max-height: 520px) {
+  .hub-rooms { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.hub-room {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 44px;
+  padding: 6px;
+  border-radius: var(--ds-radius-card);
+  border: 1px solid var(--c-peach2);
+  background: var(--c-cream);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+.hub-room:active:not(:disabled) { transform: scale(0.97); }
+.hub-room--locked { cursor: default; }
+.hub-room__pic {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--c-peach);
+}
+.hub-room__pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Кадр на саму комнату: у фонов широкие поля размытого сада. */
+  transform: scale(1.5);
+  transform-origin: 50% 52%;
+}
+.hub-room--locked .hub-room__pic img { filter: grayscale(0.85) brightness(0.9); opacity: 0.7; }
+.hub-room__lock,
+.hub-room__done {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.hub-room__lock { left: 50%; top: 50%; transform: translate(-50%, -50%); background: rgba(61, 43, 31, 0.8); color: #fffaf2; }
+.hub-room__done { right: 6px; top: 6px; background: var(--c-green); color: #fff; }
+.hub-room__name { font-size: 13px; font-weight: 700; color: var(--c-browndark); line-height: 1.2; }
+.hub-room__progress { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; color: var(--c-brown); }
+.hub-room__hint { font-size: 11px; font-weight: 600; color: var(--c-brown); }
+@media (min-width: 900px) {
+  .hub-room__progress, .hub-room__hint { font-size: 12px; }
+  .hub-room__name { font-size: 14px; }
 }
