@@ -18,8 +18,6 @@ export interface StartScreenProps {
   onContinue: () => void;
   onNewGame: () => void;
   onSettings: () => void;
-  devMode?: boolean;
-  onFullReset?: () => void;
 }
 
 export default function StartScreen({
@@ -28,8 +26,6 @@ export default function StartScreen({
   onContinue,
   onNewGame,
   onSettings,
-  devMode,
-  onFullReset,
 }: StartScreenProps) {
   const saveAgeText =
     saveInfo.hasSave && saveAgeMinutes != null
@@ -98,12 +94,6 @@ export default function StartScreen({
               </button>
             </div>
           </div>
-
-          {devMode && onFullReset ? (
-            <button type="button" className="ss-btn ss-btn-danger" onClick={onFullReset}>
-              Сбросить всё (DEV)
-            </button>
-          ) : null}
 
           <div className="ss-footer">Версия {__APP_VERSION__}</div>
         </div>

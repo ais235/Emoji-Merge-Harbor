@@ -8,18 +8,10 @@ import { X } from "lucide-react";
 export interface SettingsModalProps {
   open: boolean;
   onClose: () => void;
-  devMode: boolean;
-  onToggleDevMode: () => void;
   soundOn: boolean;
   onSoundOnChange: (on: boolean) => void;
   musicOn: boolean;
   onMusicOnChange: (on: boolean) => void;
-}
-
-/** Режим разработчика игроку не показывается: только с ?dev=1 в адресе. */
-function devToggleAllowed(): boolean {
-  if (typeof window === "undefined") return false;
-  return new URLSearchParams(window.location.search).get("dev") === "1";
 }
 
 /** Строка-переключатель: нажимается вся строка (≥ 44 px), а не только бегунок. */
@@ -51,8 +43,6 @@ function ToggleRow({ label, hint, on, onChange }: { label: string; hint?: string
 export default function SettingsModal({
   open,
   onClose,
-  devMode,
-  onToggleDevMode,
   soundOn,
   onSoundOnChange,
   musicOn,
@@ -89,9 +79,6 @@ export default function SettingsModal({
         <div className="min-h-0 space-y-2 overflow-y-auto p-3">
           <ToggleRow label="Звук" on={soundOn} onChange={onSoundOnChange} />
           <ToggleRow label="Музыка" on={musicOn} onChange={onMusicOnChange} />
-          {devToggleAllowed() ? (
-            <ToggleRow label="DEV MODE" hint="Режим разработчика" on={devMode} onChange={() => onToggleDevMode()} />
-          ) : null}
           <p className="pt-1 text-center text-[12px] text-[var(--c-brown)]">Версия {__APP_VERSION__}</p>
         </div>
       </div>

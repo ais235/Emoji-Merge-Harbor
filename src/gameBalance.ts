@@ -19,3 +19,19 @@ export const BOX_BONUS_LOOT_COINS = 25;
 
 /** Кулдаун награды «реклама → энергия» (как у монетной рекламы). */
 export const ENERGY_AD_COOLDOWN_MS = 3 * 60 * 1000;
+
+export type OrderComplexity = "simple" | "medium" | "hard";
+
+/** Смесь сложности заказов по уровню: к 15-му почти все заказы средние и сложные. */
+export function pickOrderComplexity(playerLevel: number): OrderComplexity {
+  const roll = Math.random();
+  if (playerLevel < 5) return roll < 0.75 ? "simple" : "medium";
+  if (playerLevel < 10) return roll < 0.55 ? "simple" : roll < 0.95 ? "medium" : "hard";
+  if (playerLevel < 15) return roll < 0.35 ? "simple" : roll < 0.85 ? "medium" : "hard";
+  return roll < 0.2 ? "simple" : roll < 0.7 ? "medium" : "hard";
+}
+
+/** Множители награды заказа по уровню игрока (монеты и опыт). */
+export function orderRewardMultiplier(level: number): { coins: number; xp: number } {
+  return { coins: 1 + Math.max(0, level - 15) * 0.014, xp: 1 + Math.max(0, level - 15) * 0.02 };
+}

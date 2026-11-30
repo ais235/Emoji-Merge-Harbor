@@ -24,7 +24,6 @@ import {
   ProgressionState,
   type AppScreen,
   type ActiveZone,
-  ALL_ACTIVE_ZONES,
   progressZoneId,
   activeZoneFromGeneratorItemId,
   generatorItemIdForZone,
@@ -121,6 +120,9 @@ import {
   ENERGY_MAX_DEFAULT,
   ENERGY_ORDER_COMPLETE_BONUS,
   ENERGY_REGEN_INTERVAL_MS,
+  pickOrderComplexity,
+  orderRewardMultiplier,
+  type OrderComplexity,
 } from "./gameBalance";
 import { AbstractAdService } from "./services/AbstractAdService";
 import {
@@ -177,19 +179,6 @@ const GRID_HEIGHT = 12;
 const MAX_GRID_CELLS = GRID_WIDTH * GRID_HEIGHT;
 /** Стартовый и базовый максимум энергии (до бонусов из прогрессии). */
 const INITIAL_ENERGY = ENERGY_MAX_DEFAULT;
-
-/** В dev mode на хабе считаем открытыми все комнаты (id как в `unlockedZones`). */
-function hubUnlockedZonesForUi(devMode: boolean, prog: ProgressionState): string[] {
-  if (!devMode) return prog.unlockedZones;
-  const set = new Set(prog.unlockedZones);
-  for (const z of ALL_ACTIVE_ZONES) {
-    set.add(progressZoneId(z));
-  }
-  return [...set];
-}
-
-/** Стартовая энергия при новой игре, если в UI включён dev mode (сохранения не трогаем). */
-const DEV_RESET_ENERGY = 999;
 
 const STORAGE_KEY = "emoji_merge_harbor_state_v2"; // Changed key to avoid old state issues
 const LAST_SAVE_AT_KEY = "emoji_merge_harbor_last_save_ts";
@@ -355,15 +344,6 @@ function mergeableItemsInChain(chain: ItemChain): MergeableItemDefinition[] {
   );
 }
 
-type OrderComplexity = "simple" | "medium" | "hard";
-
-function pickOrderComplexity(playerLevel: number): OrderComplexity {
-  const roll = Math.random();
-  if (playerLevel < 5) return roll < 0.75 ? "simple" : "medium";
-  if (playerLevel < 10) return roll < 0.55 ? "simple" : roll < 0.95 ? "medium" : "hard";
-  if (playerLevel < 15) return roll < 0.35 ? "simple" : roll < 0.85 ? "medium" : "hard";
-  return roll < 0.2 ? "simple" : roll < 0.7 ? "medium" : "hard";
-}
 
 function nextAvailableVisualUpgrade(prog: Pick<ProgressionState, "level" | "purchasedUpgrades" | "unlockedZones">): {
   id: string;
@@ -511,8 +491,9 @@ function buildRandomSessionOrder(
   const totalUnits = requirements.reduce((s, q) => s + q.count, 0);
   const complexityMult = difficulty === "simple" ? 1 : difficulty === "medium" ? 1.6 : 2.4;
   const mult = complexityMult + 0.2 * (totalUnits - 1) + 0.1 * (requirements.length - 1);
-  const rewardCoins = Math.round(base.coins * mult);
-  const rewardXp = Math.round(base.xp * mult);
+  const lv = orderRewardMultiplier(level);
+  const rewardCoins = Math.round(base.coins * mult * lv.coins);
+  const rewardXp = Math.round(base.xp * mult * lv.xp);
   const customerAvatar = pickCustomerAvatar(existingOrders);
 
   return {
@@ -572,7 +553,7 @@ function eligibleMergeableItemIdsForSessionOrder(
   return sessionOrderCandidatePool(level, maxSeenItemLevel, grid, zone).ids;
 }
 
-function patchOrderRewardsFromRequirements(order: Order): Order {
+function patchOrderRewardsFromRequirements(order: Order, level: number): Order {
   const complexity: OrderComplexity =
     order.requirements.length >= 3 ? "hard" : order.requirements.length === 2 ? "medium" : "simple";
   const base = EconomyManager.calculateOrderReward(complexity);
@@ -581,8 +562,8 @@ function patchOrderRewardsFromRequirements(order: Order): Order {
   const mult = complexityMult + 0.2 * (totalUnits - 1) + 0.1 * (order.requirements.length - 1);
   return {
     ...order,
-    rewardCoins: Math.round(base.coins * mult),
-    rewardXp: Math.round(base.xp * mult),
+    rewardCoins: Math.round(base.coins * mult * orderRewardMultiplier(level).coins),
+    rewardXp: Math.round(base.xp * mult * orderRewardMultiplier(level).xp),
   };
 }
 
@@ -619,7 +600,7 @@ function forceUniqueOrderAgainstExisting(
   }
 
   let next: Order = { ...order, requirements: nextReq };
-  next = patchOrderRewardsFromRequirements(next);
+  next = patchOrderRewardsFromRequirements(next, level);
   return next;
 }
 
@@ -696,7 +677,7 @@ function createTutorialOrders(grid: GridCell[]): Order[] {
   return base.map((o, i) => {
     const id = wanted[i];
     if (!id) return o;
-    const patched = patchOrderRewardsFromRequirements({ ...o, requirements: [{ itemId: id, count: 1 }], delivered: {} });
+    const patched = patchOrderRewardsFromRequirements({ ...o, requirements: [{ itemId: id, count: 1 }], delivered: {} }, 1);
     return { ...patched, rewardCoins: coins[i] ?? patched.rewardCoins };
   });
 }
@@ -892,7 +873,6 @@ export default function App() {
   const [showLevelUpFlash, setShowLevelUpFlash] = useState(false);
   const [showOrderCoinBonus, setShowOrderCoinBonus] = useState(false);
   /** Разработка: без ограничений энергии там, где она ещё используется. */
-  const [devMode, setDevMode] = useState(false);
   const [currentScreen, setCurrentScreen] = useState<AppScreen>("menu");
   const [tutorialStep, setTutorialStep] = useState<TutorialStep>(() => {
     let hasSave = false;
@@ -991,17 +971,6 @@ export default function App() {
       window.setTimeout(() => setShowLevelUp(false), 2000);
     }, 500);
   }, []);
-
-  const handleToggleDevMode = useCallback(() => {
-    setDevMode((wasOn) => {
-      if (wasOn && state && progState) {
-        const bonuses = new ProgressionManager(progState).getActiveBonuses();
-        const normalMax = INITIAL_ENERGY + bonuses.energy_max;
-        setState((s) => (s ? { ...s, maxEnergy: normalMax, energy: normalMax } : s));
-      }
-      return !wasOn;
-    });
-  }, [state, progState]);
 
   const handleNoMovesExitHome = useCallback(() => {
     setShowTutorial(false);
@@ -1249,7 +1218,7 @@ export default function App() {
   }, []);
 
   const resetGame = () => {
-    const startEnergy = devMode ? DEV_RESET_ENERGY : INITIAL_ENERGY;
+    const startEnergy = INITIAL_ENERGY;
     const initialProgState: ProgressionState = {
       level: 1,
       xp: 0,
@@ -1292,16 +1261,6 @@ export default function App() {
     }
     if (initialGameState.isFirstLaunch) setShowTutorial(false);
   };
-
-  const handleFullReset = useCallback(() => {
-    if (!window.confirm("Ты уверен? Весь прогресс и сохранения будут удалены.")) return;
-    try {
-      localStorage.clear();
-    } catch {
-      /* ignore */
-    }
-    window.location.reload();
-  }, []);
 
   // Initialize or load state
   useEffect(() => {
@@ -2128,7 +2087,7 @@ export default function App() {
     setSaveLoadedFromDisk(false);
     resetGame();
     setCurrentScreen("hub");
-  }, [devMode, saveLoadedFromDisk, ordersCompleted, progState?.level, progState?.coins]);
+  }, [saveLoadedFromDisk, ordersCompleted, progState?.level, progState?.coins]);
 
   /** С экрана «Дом» в миниигру; на первом запуске показываем короткий центральный туториал. */
   const handlePlayFromHub = useCallback(() => {
@@ -2193,7 +2152,7 @@ export default function App() {
   const manager = new ProgressionManager(progState);
   const xpToNextLevel = manager.getXpToNextLevel(progState.level);
   const progress = (progState.xp / xpToNextLevel) * 100;
-  const hubUnlockedZones = hubUnlockedZonesForUi(devMode, progState);
+  const hubUnlockedZones = progState.unlockedZones;
 
   currentScreenRef.current = currentScreen;
 
@@ -2216,8 +2175,6 @@ export default function App() {
             onContinue={handleContinueFromMenu}
             onNewGame={handleNewGame}
             onOpenSettings={() => setSettingsOpen(true)}
-            devMode={devMode}
-            onFullReset={handleFullReset}
             saveAgeMinutes={readSaveAgeMinutes()}
             playerLevel={progState.level}
             currentRoomName={
@@ -2229,8 +2186,6 @@ export default function App() {
           <SettingsModal
             open={settingsOpen}
             onClose={() => setSettingsOpen(false)}
-            devMode={devMode}
-            onToggleDevMode={handleToggleDevMode}
             soundOn={soundOn}
             onSoundOnChange={(on) => {
               setSoundOn(on);
@@ -2332,7 +2287,6 @@ export default function App() {
           state={state}
           progState={progState}
           showOrderCoinBonus={showOrderCoinBonus}
-          devMode={devMode}
           msUntilNextEnergy={msUntilNextEnergy}
           xpToNextLevel={xpToNextLevel}
           selectedCell={selectedCell}

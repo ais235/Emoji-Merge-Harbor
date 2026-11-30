@@ -91,7 +91,6 @@ export interface GameScreenProps {
   state: GameState;
   progState: ProgressionState;
   showOrderCoinBonus: boolean;
-  devMode: boolean;
   /** До следующей +1 энергии (считает родитель, тик раз в секунду в игре) */
   msUntilNextEnergy: number;
   /** XP до следующего уровня (знаменатель полосы опыта) */
@@ -137,7 +136,6 @@ function GameScreenContent({
   state,
   progState,
   showOrderCoinBonus,
-  devMode,
   msUntilNextEnergy,
   xpToNextLevel,
   onGoHome,
@@ -731,7 +729,7 @@ function GameScreenContent({
               );
             })}
           </div>
-          {!devMode && state.energy === 0 ? (
+          {state.energy === 0 ? (
             <div
               className="absolute inset-0 z-[25] flex flex-col items-center justify-center rounded-[12px] px-3 text-center"
               style={{ background: "rgba(92, 61, 34, 0.55)" }}

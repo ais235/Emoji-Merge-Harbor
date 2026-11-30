@@ -18,11 +18,14 @@ function zoneTitle(z: ActiveZone): string {
   return HUB_ZONES.find((h) => h.id === z)?.displayName ?? "Комната";
 }
 
-function isRoomLayoutEditorEnabled(): boolean {
-  // Только по ?roomEditor=1: инструмент разработчика, игроку его видеть незачем.
-  if (typeof window === "undefined") return false;
-  return new URLSearchParams(window.location.search).get("roomEditor") === "1";
-}
+/**
+ * Редактор раскладки — инструмент разработчика: только на dev-сервере (`npm run dev`) и с
+ * ?roomEditor=1. В сборке `import.meta.env.DEV` = false, и редактор вырезается целиком.
+ */
+const ROOM_EDITOR =
+  import.meta.env.DEV &&
+  typeof window !== "undefined" &&
+  new URLSearchParams(window.location.search).get("roomEditor") === "1";
 
 export interface RoomScreenProps {
   activeZone: ActiveZone;
@@ -59,7 +62,6 @@ export default function RoomScreen({
   const placedCount = layers.filter((l) => progState.purchasedUpgrades.includes(l.upgradeId)).length;
   const totalLayers = layers.length;
 
-  const roomEditorAllowed = isRoomLayoutEditorEnabled();
   const [roomEditorOpen, setRoomEditorOpen] = useState(false);
   const [draftLayers, setDraftLayers] = useState<FurnitureLayer[] | null>(null);
   const [draftBgImage, setDraftBgImage] = useState("");
@@ -154,7 +156,7 @@ export default function RoomScreen({
             Обустроено: {placedCount} из {totalLayers} предметов
           </p>
 
-          {roomEditorAllowed ? (
+          {ROOM_EDITOR ? (
             <div className="mb-2 flex justify-center">
               <button type="button" onClick={toggleRoomEditor} className="ds-btn-secondary min-h-0 py-2 text-[11px]">
                 {roomEditorOpen ? "Скрыть редактор раскладки" : "Редактор раскладки"}
@@ -162,7 +164,7 @@ export default function RoomScreen({
             </div>
           ) : null}
 
-          {roomEditorOpen && roomVisual && draftLayers ? (
+          {ROOM_EDITOR && roomEditorOpen && roomVisual && draftLayers ? (
             <RoomLayoutEditorPanel
               roomVisual={roomVisual}
               draftLayers={draftLayers}
@@ -185,7 +187,7 @@ export default function RoomScreen({
                 purchasedUpgrades={progState.purchasedUpgrades}
                 sparkleNonce={purchaseSparkleNonce}
                 editor={
-                  roomEditorOpen && draftLayers
+                  ROOM_EDITOR && roomEditorOpen && draftLayers
                     ? {
                         selectedUpgradeId: selectedLayerId,
                         onSelectUpgradeId: setSelectedLayerId,

@@ -12,7 +12,7 @@ export type FurnitureLayer = {
   x: number;
   y: number;
   size: number;
-  /** По умолчанию `/rooms/<zone>/<upgradeId>.webp` — см. `roomLayer`, `public/rooms/README.md` */
+  /** По умолчанию `/rooms/<zone>/<upgradeId>.webp` — см. `roomLayer`, `docs/assets/rooms.md` */
   imageSrc?: string;
 };
 

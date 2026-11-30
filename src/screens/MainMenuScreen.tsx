@@ -10,8 +10,6 @@ export interface MainMenuScreenProps {
   onContinue: () => void;
   onNewGame: () => void;
   onOpenSettings: () => void;
-  devMode: boolean;
-  onFullReset?: () => void;
   /** Минут с последнего сохранения; null — бейдж не показывать */
   saveAgeMinutes: number | null;
   playerLevel: number;
@@ -25,8 +23,6 @@ export default function MainMenuScreen({
   onContinue,
   onNewGame,
   onOpenSettings,
-  devMode,
-  onFullReset,
   saveAgeMinutes,
   playerLevel,
   currentRoomName,
@@ -46,8 +42,6 @@ export default function MainMenuScreen({
       onContinue={onContinue}
       onNewGame={onNewGame}
       onSettings={onOpenSettings}
-      devMode={devMode}
-      onFullReset={onFullReset}
     />
   );
 }

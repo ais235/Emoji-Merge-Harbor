@@ -166,7 +166,7 @@ async function audit(p, w, h) {
       const short = Math.min(r.width, r.height);
       if (isCell) {
         // Поле 9 колонок: на 320 px ширины физически выходит 30 px. Порог там снижен
-        // и записан в docs как известное ограничение (вопрос «7 колонок» — к автору).
+        // — решение автора 30.11.2026: 9 колонок, как у жанра (docs/tehnicheskaya-realizaciya.md).
         const minCell = vw < 340 ? Math.min(MIN_CELL, 30) : MIN_CELL;
         if (short < minCell - 0.5 && !seen.has('cell')) { seen.add('cell'); out.push(['cell', `клетка поля ${Math.round(short)} px < ${MIN_CELL}`]); }
       } else if (short < MIN_TAP - 0.5) out.push(['tap', `«${label}» ${Math.round(r.width)}×${Math.round(r.height)} < ${MIN_TAP}`]);

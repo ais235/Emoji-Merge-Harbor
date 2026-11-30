@@ -185,6 +185,18 @@ const ROOM_UPGRADES: Upgrade[] = [
   v("garden_pond", "Пруд", "garden", 2390, 69, "Отражение неба"),
 ];
 
+function meta(
+  id: string,
+  name: string,
+  cost: number,
+  requiredLevel: number,
+  effectType: Exclude<Upgrade["effectType"], "visual">,
+  effectValue: number,
+  description: string
+): Upgrade {
+  return { id, name, zone: "meta", cost, requiredLevel, effectType, effectValue, description };
+}
+
 const META_UPGRADES: Upgrade[] = [
   {
     id: "meta_gen_plus_charge_i",
@@ -327,6 +339,24 @@ const META_UPGRADES: Upgrade[] = [
     effectValue: 0.12,
     description: "Ещё +12% к шансу удвоить монеты за заказ.",
   },
+  // Поздние ступени: каждая линия улучшений тянется до 60-го уровня, чтобы монетам было
+  // куда уходить во второй половине игры (бот карьеры: без них к саду копилось ~34 000).
+  meta("meta_gen_plus_charge_iv", "Макс. энергия +5 (IV)", 1500, 32, "energy_max", 5, "Ещё +5 к максимуму энергии."),
+  meta("meta_gen_plus_charge_v", "Макс. энергия +10 (V)", 2600, 44, "energy_max", 10, "Ещё +10 к максимуму энергии."),
+  meta("meta_gen_plus_charge_vi", "Макс. энергия +10 (VI)", 3800, 56, "energy_max", 10, "Ещё +10 к максимуму энергии."),
+  meta("meta_dirty_drop_bonus_iv", "Ящики: находки (IV)", 1300, 28, "box_loot_chance", 0.05, "Ещё +5% к шансу находки в ящике."),
+  meta("meta_dirty_drop_bonus_v", "Ящики: находки (V)", 2400, 40, "box_loot_chance", 0.05, "Ещё +5% к шансу находки в ящике."),
+  meta("meta_dirty_drop_bonus_vi", "Ящики: находки (VI)", 3500, 52, "box_loot_chance", 0.05, "Ещё +5% к шансу находки в ящике."),
+  meta("meta_free_spawn_iv", "Бесплатный спавн (IV)", 1400, 30, "free_spawn_chance", 0.04, "Ещё +4% к шансу, что предмет появится без траты энергии."),
+  meta("meta_free_spawn_v", "Бесплатный спавн (V)", 2500, 42, "free_spawn_chance", 0.04, "Ещё +4% к шансу бесплатного спавна."),
+  meta("meta_free_spawn_vi", "Бесплатный спавн (VI)", 3600, 54, "free_spawn_chance", 0.04, "Ещё +4% к шансу бесплатного спавна."),
+  meta("meta_income_iv", "Доход с заказов +15% (IV)", 2000, 36, "income_bonus", 0.15, "Ещё +15% к монетам за заказ."),
+  meta("meta_income_v", "Доход с заказов +20% (V)", 3200, 48, "income_bonus", 0.2, "Ещё +20% к монетам за заказ."),
+  meta("meta_income_vi", "Доход с заказов +25% (VI)", 4600, 60, "income_bonus", 0.25, "Ещё +25% к монетам за заказ."),
+  meta("meta_lucky_tip_iii", "Щедрые гости (III)", 1100, 22, "bonus_chance", 0.04, "Ещё +4% к шансу удвоить монеты за заказ."),
+  meta("meta_lucky_tip_iv", "Щедрые гости (IV)", 1900, 34, "bonus_chance", 0.04, "Ещё +4% к шансу удвоить монеты за заказ."),
+  meta("meta_lucky_tip_v", "Щедрые гости (V)", 2900, 46, "bonus_chance", 0.04, "Ещё +4% к шансу удвоить монеты за заказ."),
+  meta("meta_lucky_tip_vi", "Щедрые гости (VI)", 4200, 58, "bonus_chance", 0.04, "Ещё +4% к шансу удвоить монеты за заказ."),
 ];
 
 export const UPGRADES: Upgrade[] = [...ROOM_UPGRADES, ...META_UPGRADES];
