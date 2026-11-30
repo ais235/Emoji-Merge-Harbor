@@ -1,5 +1,5 @@
 /**
- * Стартовый экран: типографика Playfair Display + Lora, портрет Лены (public/avatars/lena_neutral.png).
+ * Стартовый экран: типографика Playfair Display + Lora, портрет Лены (public/avatars/lena_neutral.webp).
  */
 
 
@@ -52,7 +52,7 @@ export default function StartScreen({
         <div className="ss-intro-stack">
           <div className="ss-portrait">
             <img
-              src={`${import.meta.env.BASE_URL}avatars/lena_neutral.png`}
+              src={`${import.meta.env.BASE_URL}avatars/lena_neutral.webp`}
               alt="Лена"
               onError={(e) => {
                 (e.target as HTMLImageElement).style.display = "none";

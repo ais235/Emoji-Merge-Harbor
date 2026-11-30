@@ -12,7 +12,7 @@ export type FurnitureLayer = {
   x: number;
   y: number;
   size: number;
-  /** По умолчанию `/rooms/<zone>/<upgradeId>.png` — см. `roomLayer`, `public/rooms/README.md` */
+  /** По умолчанию `/rooms/<zone>/<upgradeId>.webp` — см. `roomLayer`, `public/rooms/README.md` */
   imageSrc?: string;
 };
 
@@ -25,7 +25,7 @@ export type RoomVisual = {
   layers: FurnitureLayer[];
 };
 
-/** Спрайт: положите файл `public/rooms/<zone>/<upgradeId>.png` — он подхватится без правок этого поля. */
+/** Спрайт: положите файл `public/rooms/<zone>/<upgradeId>.webp` — он подхватится без правок этого поля. */
 function roomLayer(
   zoneId: ActiveZone,
   layer: Pick<FurnitureLayer, "upgradeId" | "emoji" | "label" | "x" | "y" | "size"> &
@@ -33,7 +33,7 @@ function roomLayer(
 ): FurnitureLayer {
   return {
     ...layer,
-    imageSrc: layer.imageSrc ?? `/rooms/${zoneId}/${layer.upgradeId}.png`,
+    imageSrc: layer.imageSrc ?? `/rooms/${zoneId}/${layer.upgradeId}.webp`,
   };
 }
 
@@ -88,7 +88,7 @@ export const ROOM_VISUALS: RoomVisual[] = [
         x: 53.83,
         y: 34.91,
         size: 49,
-        imageSrc: "/rooms/bedroom/bedroom_wardrobe.png",
+        imageSrc: "/rooms/bedroom/bedroom_wardrobe.webp",
       }),
       roomLayer("bedroom", {
         upgradeId: "bedroom_rug",
@@ -97,7 +97,7 @@ export const ROOM_VISUALS: RoomVisual[] = [
         x: 47.17,
         y: 78.45,
         size: 133,
-        imageSrc: "/rooms/bedroom/bedroom_rug.png",
+        imageSrc: "/rooms/bedroom/bedroom_rug.webp",
       }),
       roomLayer("bedroom", {
         upgradeId: "bedroom_mirror",
@@ -106,7 +106,7 @@ export const ROOM_VISUALS: RoomVisual[] = [
         x: 63.07,
         y: 45.18,
         size: 32,
-        imageSrc: "/rooms/bedroom/bedroom_mirror.png",
+        imageSrc: "/rooms/bedroom/bedroom_mirror.webp",
       }),
       roomLayer("bedroom", {
         upgradeId: "bedroom_painting",
@@ -115,7 +115,7 @@ export const ROOM_VISUALS: RoomVisual[] = [
         x: 77.19,
         y: 37,
         size: 28,
-        imageSrc: "/rooms/bedroom/bedroom_painting.png",
+        imageSrc: "/rooms/bedroom/bedroom_painting.webp",
       }),
       roomLayer("bedroom", {
         upgradeId: "bedroom_bed",
@@ -124,7 +124,7 @@ export const ROOM_VISUALS: RoomVisual[] = [
         x: 69.22,
         y: 58.91,
         size: 94,
-        imageSrc: "/rooms/bedroom/bedroom_bed.png",
+        imageSrc: "/rooms/bedroom/bedroom_bed.webp",
       }),
       roomLayer("bedroom", {
         upgradeId: "bedroom_nightstand",
@@ -133,7 +133,7 @@ export const ROOM_VISUALS: RoomVisual[] = [
         x: 83.99,
         y: 65.27,
         size: 26,
-        imageSrc: "/rooms/bedroom/bedroom_nightstand.png",
+        imageSrc: "/rooms/bedroom/bedroom_nightstand.webp",
       }),
       roomLayer("bedroom", {
         upgradeId: "bedroom_lamp",
@@ -142,7 +142,7 @@ export const ROOM_VISUALS: RoomVisual[] = [
         x: 83.92,
         y: 56.45,
         size: 15,
-        imageSrc: "/rooms/bedroom/bedroom_lamp.png",
+        imageSrc: "/rooms/bedroom/bedroom_lamp.webp",
       }),
       roomLayer("bedroom", {
         upgradeId: "bedroom_curtains",
@@ -151,7 +151,7 @@ export const ROOM_VISUALS: RoomVisual[] = [
         x: 30.94,
         y: 39.91,
         size: 63,
-        imageSrc: "/rooms/bedroom/bedroom_curtains.png",
+        imageSrc: "/rooms/bedroom/bedroom_curtains.webp",
       }),
     ],
   },
@@ -169,7 +169,7 @@ export const ROOM_VISUALS: RoomVisual[] = [
         x: 69.3,
         y: 28.36,
         size: 24,
-        imageSrc: "/rooms/bathroom/bathroom_light.png",
+        imageSrc: "/rooms/bathroom/bathroom_light.webp",
       }),
       roomLayer("bathroom", {
         upgradeId: "bathroom_mirror",
@@ -178,7 +178,7 @@ export const ROOM_VISUALS: RoomVisual[] = [
         x: 69.86,
         y: 36.36,
         size: 20,
-        imageSrc: "/rooms/bathroom/bathroom_mirror.png",
+        imageSrc: "/rooms/bathroom/bathroom_mirror.webp",
       }),
       roomLayer("bathroom", {
         upgradeId: "bathroom_sink",
@@ -187,7 +187,7 @@ export const ROOM_VISUALS: RoomVisual[] = [
         x: 68.56,
         y: 51.27,
         size: 32,
-        imageSrc: "/rooms/bathroom/bathroom_sink.png",
+        imageSrc: "/rooms/bathroom/bathroom_sink.webp",
       }),
       roomLayer("bathroom", {
         upgradeId: "bathroom_toilet",
@@ -196,7 +196,7 @@ export const ROOM_VISUALS: RoomVisual[] = [
         x: 76.37,
         y: 56.73,
         size: 33,
-        imageSrc: "/rooms/bathroom/bathroom_toilet.png",
+        imageSrc: "/rooms/bathroom/bathroom_toilet.webp",
       }),
       roomLayer("bathroom", {
         upgradeId: "bathroom_rack",
@@ -205,7 +205,7 @@ export const ROOM_VISUALS: RoomVisual[] = [
         x: 83.3,
         y: 63.27,
         size: 30,
-        imageSrc: "/rooms/bathroom/bathroom_rack.png",
+        imageSrc: "/rooms/bathroom/bathroom_rack.webp",
       }),
       roomLayer("bathroom", {
         upgradeId: "bathroom_bath",
@@ -214,7 +214,7 @@ export const ROOM_VISUALS: RoomVisual[] = [
         x: 53.63,
         y: 41.09,
         size: 67,
-        imageSrc: "/rooms/bathroom/bathroom_bath.png",
+        imageSrc: "/rooms/bathroom/bathroom_bath.webp",
       }),
       roomLayer("bathroom", {
         upgradeId: "bathroom_plants",
@@ -223,7 +223,7 @@ export const ROOM_VISUALS: RoomVisual[] = [
         x: 40.98,
         y: 49.09,
         size: 28,
-        imageSrc: "/rooms/bathroom/bathroom_plants.png",
+        imageSrc: "/rooms/bathroom/bathroom_plants.webp",
       }),
       roomLayer("bathroom", {
         upgradeId: "bathroom_curtain",
@@ -232,7 +232,7 @@ export const ROOM_VISUALS: RoomVisual[] = [
         x: 29.77,
         y: 40.18,
         size: 46,
-        imageSrc: "/rooms/bathroom/bathroom_curtain.png",
+        imageSrc: "/rooms/bathroom/bathroom_curtain.webp",
       }),
       roomLayer("bathroom", {
         upgradeId: "bathroom_laundry_basket",
@@ -241,7 +241,7 @@ export const ROOM_VISUALS: RoomVisual[] = [
         x: 24.37,
         y: 63.09,
         size: 24,
-        imageSrc: "/rooms/bathroom/bathroom_laundry_basket.png",
+        imageSrc: "/rooms/bathroom/bathroom_laundry_basket.webp",
       }),
       roomLayer("bathroom", {
         upgradeId: "bathroom_washer",
@@ -250,7 +250,7 @@ export const ROOM_VISUALS: RoomVisual[] = [
         x: 17.03,
         y: 66,
         size: 37,
-        imageSrc: "/rooms/bathroom/bathroom_washer.png",
+        imageSrc: "/rooms/bathroom/bathroom_washer.webp",
       }),
       roomLayer("bathroom", {
         upgradeId: "bathroom_mat",
@@ -259,7 +259,7 @@ export const ROOM_VISUALS: RoomVisual[] = [
         x: 50.41,
         y: 74.18,
         size: 81,
-        imageSrc: "/rooms/bathroom/bathroom_mat.png",
+        imageSrc: "/rooms/bathroom/bathroom_mat.webp",
       }),
     ],
   },
@@ -277,7 +277,7 @@ export const ROOM_VISUALS: RoomVisual[] = [
         x: 48.74,
         y: 43.64,
         size: 81,
-        imageSrc: "/rooms/terrace/terrace_chaise.png",
+        imageSrc: "/rooms/terrace/terrace_chaise.webp",
       }),
       roomLayer("terrace", {
         upgradeId: "terrace_feeder",
@@ -286,7 +286,7 @@ export const ROOM_VISUALS: RoomVisual[] = [
         x: 83.4,
         y: 50.18,
         size: 25,
-        imageSrc: "/rooms/terrace/terrace_feeder.png",
+        imageSrc: "/rooms/terrace/terrace_feeder.webp",
       }),
       roomLayer("terrace", {
         upgradeId: "terrace_side_table",
@@ -295,7 +295,7 @@ export const ROOM_VISUALS: RoomVisual[] = [
         x: 36.32,
         y: 52.18,
         size: 22,
-        imageSrc: "/rooms/terrace/terrace_side_table.png",
+        imageSrc: "/rooms/terrace/terrace_side_table.webp",
       }),
       roomLayer("terrace", {
         upgradeId: "terrace_sunlounger",
@@ -304,7 +304,7 @@ export const ROOM_VISUALS: RoomVisual[] = [
         x: 73.4,
         y: 60.91,
         size: 56,
-        imageSrc: "/rooms/terrace/terrace_sunlounger.png",
+        imageSrc: "/rooms/terrace/terrace_sunlounger.webp",
       }),
       roomLayer("terrace", {
         upgradeId: "terrace_bbq",
@@ -313,7 +313,7 @@ export const ROOM_VISUALS: RoomVisual[] = [
         x: 28,
         y: 56,
         size: 26,
-        imageSrc: "/rooms/terrace/terrace_bbq.png",
+        imageSrc: "/rooms/terrace/terrace_bbq.webp",
       }),
       roomLayer("terrace", {
         upgradeId: "terrace_umbrella",
@@ -322,7 +322,7 @@ export const ROOM_VISUALS: RoomVisual[] = [
         x: 61.82,
         y: 53.63,
         size: 66,
-        imageSrc: "/rooms/terrace/terrace_umbrella.png",
+        imageSrc: "/rooms/terrace/terrace_umbrella.webp",
       }),
       roomLayer("terrace", {
         upgradeId: "terrace_plants",
@@ -331,7 +331,7 @@ export const ROOM_VISUALS: RoomVisual[] = [
         x: 20.42,
         y: 65.82,
         size: 41,
-        imageSrc: "/rooms/terrace/terrace_plants.png",
+        imageSrc: "/rooms/terrace/terrace_plants.webp",
       }),
       roomLayer("terrace", {
         upgradeId: "terrace_chairs",
@@ -340,7 +340,7 @@ export const ROOM_VISUALS: RoomVisual[] = [
         x: 53.63,
         y: 65.27,
         size: 50,
-        imageSrc: "/rooms/terrace/terrace_chairs.png",
+        imageSrc: "/rooms/terrace/terrace_chairs.webp",
       }),
       roomLayer("terrace", {
         upgradeId: "terrace_table",
@@ -349,7 +349,7 @@ export const ROOM_VISUALS: RoomVisual[] = [
         x: 50.65,
         y: 75.09,
         size: 72,
-        imageSrc: "/rooms/terrace/terrace_table.png",
+        imageSrc: "/rooms/terrace/terrace_table.webp",
       }),
     ],
   },

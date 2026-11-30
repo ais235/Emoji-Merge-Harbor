@@ -21,14 +21,14 @@
 Удобная схема — папка на зону + имя файла = **`upgradeId`** из `progressionData.ts`:
 
 ```text
-public/rooms/hall/chair_fix.png
-public/rooms/hall/table_fix.png
+public/rooms/hall/chair_fix.webp
+public/rooms/hall/table_fix.webp
 ```
 
 В `src/story/roomData.ts` путь к спрайту **прописывается автоматически**: функция `roomLayer` задаёт  
-`imageSrc = /rooms/<zoneId>/<upgradeId>.png`. Достаточно положить файл с таким именем в `public/rooms/<zoneId>/` и обновить страницу (отдельно дописывать `imageSrc` не нужно). Другой URL можно указать полем **`imageSrc`** внутри объекта, переданного в `roomLayer` (оно перекрывает значение по умолчанию).
+`imageSrc = /rooms/<zoneId>/<upgradeId>.webp`. Достаточно положить файл с таким именем в `public/rooms/<zoneId>/` и обновить страницу (отдельно дописывать `imageSrc` не нужно). Другой URL можно указать полем **`imageSrc`** внутри объекта, переданного в `roomLayer` (оно перекрывает значение по умолчанию).
 
-Альтернатива без подпапок: **`/rooms/hall-chair_fix.png`** — тогда в коде нужно явно передать `imageSrc`.
+Альтернатива без подпапок: **`/rooms/hall-chair_fix.webp`** — тогда в коде нужно явно передать `imageSrc`.
 
 Имя файла предмета = **`upgradeId` + расширение** (ниже полный список). Папка = **`public/rooms/<zoneId>/`**.
 
@@ -43,7 +43,7 @@ public/rooms/hall/table_fix.png
 - **`chair_fix`**, **`table_fix`** — ранние апгрейды с суффиксом `_fix` (связаны с сюжетом починки зала), без префикса `hall_`.
 - **`hall_window`**, **`hall_light`** и др. — апгрейды с префиксом зоны **`hall_`**.
 
-В игре важно одно: **имя файла спрайта = этот id + `.png`** (или другое расширение), а в слое в `roomData` прописан **`imageSrc`**. Пока нет `imageSrc`, на сцене остаётся эмодзи, даже если PNG уже лежит в `public/rooms/`.
+В игре важно одно: **имя файла спрайта = этот id + `.webp`** (или другое расширение), а в слое в `roomData` прописан **`imageSrc`**. Пока нет `imageSrc`, на сцене остаётся эмодзи, даже если PNG уже лежит в `public/rooms/`.
 
 ## Каталог предметов по зонам
 
@@ -51,14 +51,14 @@ public/rooms/hall/table_fix.png
 
 | Предмет | Файл | `imageSrc` |
 |---------|------|------------|
-| Стул | `public/rooms/hall/chair_fix.png` | `/rooms/hall/chair_fix.png` |
-| Стол | `public/rooms/hall/table_fix.png` | `/rooms/hall/table_fix.png` |
-| Шторы | `public/rooms/hall/hall_window.png` | `/rooms/hall/hall_window.png` |
-| Свет | `public/rooms/hall/hall_light.png` | `/rooms/hall/hall_light.png` |
-| Картина | `public/rooms/hall/hall_picture.png` | `/rooms/hall/hall_picture.png` |
-| Ковёр | `public/rooms/hall/hall_rug.png` | `/rooms/hall/hall_rug.png` |
-| Ваза | `public/rooms/hall/hall_vase.png` | `/rooms/hall/hall_vase.png` |
-| Часы | `public/rooms/hall/hall_clock.png` | `/rooms/hall/hall_clock.png` |
+| Стул | `public/rooms/hall/chair_fix.webp` | `/rooms/hall/chair_fix.webp` |
+| Стол | `public/rooms/hall/table_fix.webp` | `/rooms/hall/table_fix.webp` |
+| Шторы | `public/rooms/hall/hall_window.webp` | `/rooms/hall/hall_window.webp` |
+| Свет | `public/rooms/hall/hall_light.webp` | `/rooms/hall/hall_light.webp` |
+| Картина | `public/rooms/hall/hall_picture.webp` | `/rooms/hall/hall_picture.webp` |
+| Ковёр | `public/rooms/hall/hall_rug.webp` | `/rooms/hall/hall_rug.webp` |
+| Ваза | `public/rooms/hall/hall_vase.webp` | `/rooms/hall/hall_vase.webp` |
+| Часы | `public/rooms/hall/hall_clock.webp` | `/rooms/hall/hall_clock.webp` |
 
 Фон: `public/rooms/hall-bg.webp`
 
@@ -66,128 +66,128 @@ public/rooms/hall/table_fix.png
 
 | Предмет | Файл | `imageSrc` |
 |---------|------|------------|
-| Плита | `public/rooms/kitchen/kitchen_stove.png` | `/rooms/kitchen/kitchen_stove.png` |
-| Полки | `public/rooms/kitchen/kitchen_shelves.png` | `/rooms/kitchen/kitchen_shelves.png` |
-| Холодильник | `public/rooms/kitchen/kitchen_fridge.png` | `/rooms/kitchen/kitchen_fridge.png` |
-| Кухонный стол | `public/rooms/kitchen/kitchen_table.png` | `/rooms/kitchen/kitchen_table.png` |
-| Шторы | `public/rooms/kitchen/kitchen_curtains.png` | `/rooms/kitchen/kitchen_curtains.png` |
-| Раковина | `public/rooms/kitchen/kitchen_sink.png` | `/rooms/kitchen/kitchen_sink.png` |
-| Кухонный уголок | `public/rooms/kitchen/kitchen_corner.png` | `/rooms/kitchen/kitchen_corner.png` |
-| Кухонный шкаф | `public/rooms/kitchen/kitchen_cabinet.png` | `/rooms/kitchen/kitchen_cabinet.png` |
+| Плита | `public/rooms/kitchen/kitchen_stove.webp` | `/rooms/kitchen/kitchen_stove.webp` |
+| Полки | `public/rooms/kitchen/kitchen_shelves.webp` | `/rooms/kitchen/kitchen_shelves.webp` |
+| Холодильник | `public/rooms/kitchen/kitchen_fridge.webp` | `/rooms/kitchen/kitchen_fridge.webp` |
+| Кухонный стол | `public/rooms/kitchen/kitchen_table.webp` | `/rooms/kitchen/kitchen_table.webp` |
+| Шторы | `public/rooms/kitchen/kitchen_curtains.webp` | `/rooms/kitchen/kitchen_curtains.webp` |
+| Раковина | `public/rooms/kitchen/kitchen_sink.webp` | `/rooms/kitchen/kitchen_sink.webp` |
+| Кухонный уголок | `public/rooms/kitchen/kitchen_corner.webp` | `/rooms/kitchen/kitchen_corner.webp` |
+| Кухонный шкаф | `public/rooms/kitchen/kitchen_cabinet.webp` | `/rooms/kitchen/kitchen_cabinet.webp` |
 
-Фон: `public/rooms/kitchen-bg.png`
+Фон: `public/rooms/kitchen-bg.webp`
 
 ### Спальня (`bedroom`)
 
 | Предмет | Файл | `imageSrc` |
 |---------|------|------------|
-| Кровать | `public/rooms/bedroom/bedroom_bed.png` | `/rooms/bedroom/bedroom_bed.png` |
-| Шкаф | `public/rooms/bedroom/bedroom_wardrobe.png` | `/rooms/bedroom/bedroom_wardrobe.png` |
-| Лампа | `public/rooms/bedroom/bedroom_lamp.png` | `/rooms/bedroom/bedroom_lamp.png` |
-| Зеркало | `public/rooms/bedroom/bedroom_mirror.png` | `/rooms/bedroom/bedroom_mirror.png` |
-| Ковёр | `public/rooms/bedroom/bedroom_rug.png` | `/rooms/bedroom/bedroom_rug.png` |
-| Тумба | `public/rooms/bedroom/bedroom_nightstand.png` | `/rooms/bedroom/bedroom_nightstand.png` |
-| Шторы | `public/rooms/bedroom/bedroom_curtains.png` | `/rooms/bedroom/bedroom_curtains.png` |
-| Картина | `public/rooms/bedroom/bedroom_painting.png` | `/rooms/bedroom/bedroom_painting.png` |
+| Кровать | `public/rooms/bedroom/bedroom_bed.webp` | `/rooms/bedroom/bedroom_bed.webp` |
+| Шкаф | `public/rooms/bedroom/bedroom_wardrobe.webp` | `/rooms/bedroom/bedroom_wardrobe.webp` |
+| Лампа | `public/rooms/bedroom/bedroom_lamp.webp` | `/rooms/bedroom/bedroom_lamp.webp` |
+| Зеркало | `public/rooms/bedroom/bedroom_mirror.webp` | `/rooms/bedroom/bedroom_mirror.webp` |
+| Ковёр | `public/rooms/bedroom/bedroom_rug.webp` | `/rooms/bedroom/bedroom_rug.webp` |
+| Тумба | `public/rooms/bedroom/bedroom_nightstand.webp` | `/rooms/bedroom/bedroom_nightstand.webp` |
+| Шторы | `public/rooms/bedroom/bedroom_curtains.webp` | `/rooms/bedroom/bedroom_curtains.webp` |
+| Картина | `public/rooms/bedroom/bedroom_painting.webp` | `/rooms/bedroom/bedroom_painting.webp` |
 
-Фон: `public/rooms/bedroom-bg.png`
+Фон: `public/rooms/bedroom-bg.webp`
 
 ### Ванная (`bathroom`)
 
 | Предмет | Файл | `imageSrc` |
 |---------|------|------------|
-| Ванна | `public/rooms/bathroom/bathroom_bath.png` | `/rooms/bathroom/bathroom_bath.png` |
-| Раковина | `public/rooms/bathroom/bathroom_sink.png` | `/rooms/bathroom/bathroom_sink.png` |
-| Туалет | `public/rooms/bathroom/bathroom_toilet.png` | `/rooms/bathroom/bathroom_toilet.png` |
-| Зеркало | `public/rooms/bathroom/bathroom_mirror.png` | `/rooms/bathroom/bathroom_mirror.png` |
-| Полка | `public/rooms/bathroom/bathroom_rack.png` | `/rooms/bathroom/bathroom_rack.png` |
-| Коврик | `public/rooms/bathroom/bathroom_mat.png` | `/rooms/bathroom/bathroom_mat.png` |
-| Стиральная машина | `public/rooms/bathroom/bathroom_washer.png` | `/rooms/bathroom/bathroom_washer.png` |
-| Занавески | `public/rooms/bathroom/bathroom_curtain.png` | `/rooms/bathroom/bathroom_curtain.png` |
-| Растения | `public/rooms/bathroom/bathroom_plants.png` | `/rooms/bathroom/bathroom_plants.png` |
-| Корзина для белья | `public/rooms/bathroom/bathroom_laundry_basket.png` | `/rooms/bathroom/bathroom_laundry_basket.png` |
-| Свет | `public/rooms/bathroom/bathroom_light.png` | `/rooms/bathroom/bathroom_light.png` |
+| Ванна | `public/rooms/bathroom/bathroom_bath.webp` | `/rooms/bathroom/bathroom_bath.webp` |
+| Раковина | `public/rooms/bathroom/bathroom_sink.webp` | `/rooms/bathroom/bathroom_sink.webp` |
+| Туалет | `public/rooms/bathroom/bathroom_toilet.webp` | `/rooms/bathroom/bathroom_toilet.webp` |
+| Зеркало | `public/rooms/bathroom/bathroom_mirror.webp` | `/rooms/bathroom/bathroom_mirror.webp` |
+| Полка | `public/rooms/bathroom/bathroom_rack.webp` | `/rooms/bathroom/bathroom_rack.webp` |
+| Коврик | `public/rooms/bathroom/bathroom_mat.webp` | `/rooms/bathroom/bathroom_mat.webp` |
+| Стиральная машина | `public/rooms/bathroom/bathroom_washer.webp` | `/rooms/bathroom/bathroom_washer.webp` |
+| Занавески | `public/rooms/bathroom/bathroom_curtain.webp` | `/rooms/bathroom/bathroom_curtain.webp` |
+| Растения | `public/rooms/bathroom/bathroom_plants.webp` | `/rooms/bathroom/bathroom_plants.webp` |
+| Корзина для белья | `public/rooms/bathroom/bathroom_laundry_basket.webp` | `/rooms/bathroom/bathroom_laundry_basket.webp` |
+| Свет | `public/rooms/bathroom/bathroom_light.webp` | `/rooms/bathroom/bathroom_light.webp` |
 
-Фон: `public/rooms/bathroom-bg.png`
+Фон: `public/rooms/bathroom-bg.webp`
 
 ### Терраса (`terrace`)
 
 | Предмет | Файл | `imageSrc` |
 |---------|------|------------|
-| Зонт | `public/rooms/terrace/terrace_umbrella.png` | `/rooms/terrace/terrace_umbrella.png` |
-| Растения | `public/rooms/terrace/terrace_plants.png` | `/rooms/terrace/terrace_plants.png` |
-| Стулья | `public/rooms/terrace/terrace_chairs.png` | `/rooms/terrace/terrace_chairs.png` |
-| Стол | `public/rooms/terrace/terrace_table.png` | `/rooms/terrace/terrace_table.png` |
-| Столик | `public/rooms/terrace/terrace_side_table.png` | `/rooms/terrace/terrace_side_table.png` |
-| Барбекю гриль | `public/rooms/terrace/terrace_bbq.png` | `/rooms/terrace/terrace_bbq.png` |
-| Кушетка | `public/rooms/terrace/terrace_chaise.png` | `/rooms/terrace/terrace_chaise.png` |
-| Шезлонг | `public/rooms/terrace/terrace_sunlounger.png` | `/rooms/terrace/terrace_sunlounger.png` |
-| Кормушка | `public/rooms/terrace/terrace_feeder.png` | `/rooms/terrace/terrace_feeder.png` |
+| Зонт | `public/rooms/terrace/terrace_umbrella.webp` | `/rooms/terrace/terrace_umbrella.webp` |
+| Растения | `public/rooms/terrace/terrace_plants.webp` | `/rooms/terrace/terrace_plants.webp` |
+| Стулья | `public/rooms/terrace/terrace_chairs.webp` | `/rooms/terrace/terrace_chairs.webp` |
+| Стол | `public/rooms/terrace/terrace_table.webp` | `/rooms/terrace/terrace_table.webp` |
+| Столик | `public/rooms/terrace/terrace_side_table.webp` | `/rooms/terrace/terrace_side_table.webp` |
+| Барбекю гриль | `public/rooms/terrace/terrace_bbq.webp` | `/rooms/terrace/terrace_bbq.webp` |
+| Кушетка | `public/rooms/terrace/terrace_chaise.webp` | `/rooms/terrace/terrace_chaise.webp` |
+| Шезлонг | `public/rooms/terrace/terrace_sunlounger.webp` | `/rooms/terrace/terrace_sunlounger.webp` |
+| Кормушка | `public/rooms/terrace/terrace_feeder.webp` | `/rooms/terrace/terrace_feeder.webp` |
 
-Фон: `public/rooms/terrace-bg.png`
+Фон: `public/rooms/terrace-bg.webp`
 
 ### Офис (`office`)
 
 | Предмет | Файл | `imageSrc` |
 |---------|------|------------|
-| Ковёр | `public/rooms/office/office_rug.png` | `/rooms/office/office_rug.png` |
-| Шкаф | `public/rooms/office/office_cabinet.png` | `/rooms/office/office_cabinet.png` |
-| Картина | `public/rooms/office/office_painting.png` | `/rooms/office/office_painting.png` |
-| Часы | `public/rooms/office/office_clock.png` | `/rooms/office/office_clock.png` |
-| Стол | `public/rooms/office/office_desk.png` | `/rooms/office/office_desk.png` |
-| Компьютер | `public/rooms/office/office_computer.png` | `/rooms/office/office_computer.png` |
-| Глобус | `public/rooms/office/office_globe.png` | `/rooms/office/office_globe.png` |
-| Кресло офисное | `public/rooms/office/office_task_chair.png` | `/rooms/office/office_task_chair.png` |
-| Диван | `public/rooms/office/office_sofa.png` | `/rooms/office/office_sofa.png` |
-| Кофейный столик | `public/rooms/office/office_coffee_table.png` | `/rooms/office/office_coffee_table.png` |
-| Кресло обычное | `public/rooms/office/office_chair.png` | `/rooms/office/office_chair.png` |
+| Ковёр | `public/rooms/office/office_rug.webp` | `/rooms/office/office_rug.webp` |
+| Шкаф | `public/rooms/office/office_cabinet.webp` | `/rooms/office/office_cabinet.webp` |
+| Картина | `public/rooms/office/office_painting.webp` | `/rooms/office/office_painting.webp` |
+| Часы | `public/rooms/office/office_clock.webp` | `/rooms/office/office_clock.webp` |
+| Стол | `public/rooms/office/office_desk.webp` | `/rooms/office/office_desk.webp` |
+| Компьютер | `public/rooms/office/office_computer.webp` | `/rooms/office/office_computer.webp` |
+| Глобус | `public/rooms/office/office_globe.webp` | `/rooms/office/office_globe.webp` |
+| Кресло офисное | `public/rooms/office/office_task_chair.webp` | `/rooms/office/office_task_chair.webp` |
+| Диван | `public/rooms/office/office_sofa.webp` | `/rooms/office/office_sofa.webp` |
+| Кофейный столик | `public/rooms/office/office_coffee_table.webp` | `/rooms/office/office_coffee_table.webp` |
+| Кресло обычное | `public/rooms/office/office_chair.webp` | `/rooms/office/office_chair.webp` |
 
-Фон: `public/rooms/office-bg.png`
+Фон: `public/rooms/office-bg.webp`
 
 ### Лаунж (`lounge`)
 
 | Предмет | Файл | `imageSrc` |
 |---------|------|------------|
-| Бар | `public/rooms/lounge/lounge_bar.png` | `/rooms/lounge/lounge_bar.png` |
-| Бутылки | `public/rooms/lounge/lounge_bottles.png` | `/rooms/lounge/lounge_bottles.png` |
-| Музыка | `public/rooms/lounge/lounge_music.png` | `/rooms/lounge/lounge_music.png` |
-| Диван | `public/rooms/lounge/lounge_sofa.png` | `/rooms/lounge/lounge_sofa.png` |
-| Свет | `public/rooms/lounge/lounge_lights.png` | `/rooms/lounge/lounge_lights.png` |
-| Табуреты | `public/rooms/lounge/lounge_stools.png` | `/rooms/lounge/lounge_stools.png` |
-| Вывеска | `public/rooms/lounge/lounge_sign.png` | `/rooms/lounge/lounge_sign.png` |
-| Столик | `public/rooms/lounge/lounge_table.png` | `/rooms/lounge/lounge_table.png` |
+| Бар | `public/rooms/lounge/lounge_bar.webp` | `/rooms/lounge/lounge_bar.webp` |
+| Бутылки | `public/rooms/lounge/lounge_bottles.webp` | `/rooms/lounge/lounge_bottles.webp` |
+| Музыка | `public/rooms/lounge/lounge_music.webp` | `/rooms/lounge/lounge_music.webp` |
+| Диван | `public/rooms/lounge/lounge_sofa.webp` | `/rooms/lounge/lounge_sofa.webp` |
+| Свет | `public/rooms/lounge/lounge_lights.webp` | `/rooms/lounge/lounge_lights.webp` |
+| Табуреты | `public/rooms/lounge/lounge_stools.webp` | `/rooms/lounge/lounge_stools.webp` |
+| Вывеска | `public/rooms/lounge/lounge_sign.webp` | `/rooms/lounge/lounge_sign.webp` |
+| Столик | `public/rooms/lounge/lounge_table.webp` | `/rooms/lounge/lounge_table.webp` |
 
-Фон: `public/rooms/lounge-bg.png`
+Фон: `public/rooms/lounge-bg.webp`
 
 ### Тайная комната (`secret`)
 
 | Предмет | Файл | `imageSrc` |
 |---------|------|------------|
-| Сейф | `public/rooms/secret/secret_safe.png` | `/rooms/secret/secret_safe.png` |
-| Документы | `public/rooms/secret/secret_documents.png` | `/rooms/secret/secret_documents.png` |
-| Карта | `public/rooms/secret/secret_map.png` | `/rooms/secret/secret_map.png` |
-| Часы | `public/rooms/secret/secret_clock.png` | `/rooms/secret/secret_clock.png` |
-| Странное | `public/rooms/secret/secret_curios.png` | `/rooms/secret/secret_curios.png` |
-| Лампа | `public/rooms/secret/secret_desk_lamp.png` | `/rooms/secret/secret_desk_lamp.png` |
-| Сундук | `public/rooms/secret/secret_chest.png` | `/rooms/secret/secret_chest.png` |
-| Гобелен | `public/rooms/secret/secret_tapestry.png` | `/rooms/secret/secret_tapestry.png` |
+| Сейф | `public/rooms/secret/secret_safe.webp` | `/rooms/secret/secret_safe.webp` |
+| Документы | `public/rooms/secret/secret_documents.webp` | `/rooms/secret/secret_documents.webp` |
+| Карта | `public/rooms/secret/secret_map.webp` | `/rooms/secret/secret_map.webp` |
+| Часы | `public/rooms/secret/secret_clock.webp` | `/rooms/secret/secret_clock.webp` |
+| Странное | `public/rooms/secret/secret_curios.webp` | `/rooms/secret/secret_curios.webp` |
+| Лампа | `public/rooms/secret/secret_desk_lamp.webp` | `/rooms/secret/secret_desk_lamp.webp` |
+| Сундук | `public/rooms/secret/secret_chest.webp` | `/rooms/secret/secret_chest.webp` |
+| Гобелен | `public/rooms/secret/secret_tapestry.webp` | `/rooms/secret/secret_tapestry.webp` |
 
-Фон: `public/rooms/secret-bg.png`
+Фон: `public/rooms/secret-bg.webp`
 
 ### Сад (`garden`)
 
 | Предмет | Файл | `imageSrc` |
 |---------|------|------------|
-| Деревья | `public/rooms/garden/garden_trees.png` | `/rooms/garden/garden_trees.png` |
-| Дорожки | `public/rooms/garden/garden_paths.png` | `/rooms/garden/garden_paths.png` |
-| Фонтан | `public/rooms/garden/garden_fountain.png` | `/rooms/garden/garden_fountain.png` |
-| Скамейка | `public/rooms/garden/garden_bench.png` | `/rooms/garden/garden_bench.png` |
-| Цветы | `public/rooms/garden/garden_flowers.png` | `/rooms/garden/garden_flowers.png` |
-| Калитка | `public/rooms/garden/garden_gate.png` | `/rooms/garden/garden_gate.png` |
-| Статуя | `public/rooms/garden/garden_statue.png` | `/rooms/garden/garden_statue.png` |
-| Пруд | `public/rooms/garden/garden_pond.png` | `/rooms/garden/garden_pond.png` |
+| Деревья | `public/rooms/garden/garden_trees.webp` | `/rooms/garden/garden_trees.webp` |
+| Дорожки | `public/rooms/garden/garden_paths.webp` | `/rooms/garden/garden_paths.webp` |
+| Фонтан | `public/rooms/garden/garden_fountain.webp` | `/rooms/garden/garden_fountain.webp` |
+| Скамейка | `public/rooms/garden/garden_bench.webp` | `/rooms/garden/garden_bench.webp` |
+| Цветы | `public/rooms/garden/garden_flowers.webp` | `/rooms/garden/garden_flowers.webp` |
+| Калитка | `public/rooms/garden/garden_gate.webp` | `/rooms/garden/garden_gate.webp` |
+| Статуя | `public/rooms/garden/garden_statue.webp` | `/rooms/garden/garden_statue.webp` |
+| Пруд | `public/rooms/garden/garden_pond.webp` | `/rooms/garden/garden_pond.webp` |
 
-Фон: `public/rooms/garden-bg.png`
+Фон: `public/rooms/garden-bg.webp`
 
 Путь **`imageSrc`** для слоя уже задаётся в коде через `roomLayer`; в таблице он показан для справки. Достаточно добавить файл по пути из колонки «Файл». Раскладку (`x`, `y`, `size`) по-прежнему можно править в «Редактор раскладки» и вставлять блок в `roomData.ts`.
 

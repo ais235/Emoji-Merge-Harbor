@@ -787,7 +787,8 @@ function normalizeOneOrder(o: unknown): Order | null {
 
   const customerAvatarRaw =
     typeof r.customerAvatar === "string" && r.customerAvatar.trim().startsWith("/avatars/")
-      ? r.customerAvatar.trim()
+      ? // Портреты переехали из png в webp (0.10.1): старые сохранения хранят путь с .png.
+        r.customerAvatar.trim().replace(/\.png$/, ".webp")
       : null;
   const customerEmojiRaw =
     typeof r.customerEmoji === "string" && r.customerEmoji.length > 0 ? r.customerEmoji : null;
@@ -1586,25 +1587,28 @@ export default function App() {
 
   /** Автоочередь сюжета — только на экране «Дом» (не поверх меню и мини-игры). */
   useEffect(() => {
-    if (!progState || currentScreen !== "hub") return;
+    if (!progState || currentScreen !== "hub" || showFinale) return;
     setCurrentBeat((cur) => {
       if (cur) return cur;
       const next = new StoryEngine(shownBeats).getNextBeat(progState, ordersCompleted);
       return next ?? null;
     });
-  }, [progState, shownBeats, ordersCompleted, currentScreen]);
+  }, [progState, shownBeats, ordersCompleted, currentScreen, showFinale]);
 
   // Финал: вся мебель куплена. Один раз, на «Доме», после сюжетной реплики, если она есть.
   useEffect(() => {
     if (currentScreen !== "hub" || !progState || currentBeat || showFinale) return;
     if (cafeRestoration(progState.purchasedUpgrades) < 1) return;
+    // Сначала все созревшие сцены, потом финал: currentBeat ставится соседним эффектом
+    // в том же кадре, и проверки одного currentBeat мало — оба окна открывались разом.
+    if (new StoryEngine(shownBeats).getNextBeat(progState, ordersCompleted)) return;
     try {
       if (localStorage.getItem(FINALE_SHOWN_KEY)) return;
     } catch {
       /* ignore */
     }
     setShowFinale(true);
-  }, [currentScreen, progState, currentBeat, showFinale]);
+  }, [currentScreen, progState, currentBeat, showFinale, shownBeats, ordersCompleted]);
 
   const closeFinale = useCallback(() => {
     try {

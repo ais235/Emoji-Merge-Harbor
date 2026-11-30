@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  *
  * VN-панель снизу экрана на поле миниигры.
- * Аватары: public/avatars/{npc}_{emotion}.png — при отсутствии файла показывается эмодзи.
+ * Аватары: public/avatars/{npc}_{emotion}.webp — при отсутствии файла показывается эмодзи.
  */
 import type React from "react";
 
@@ -53,7 +53,7 @@ const NPC_CONFIG: Record<FieldNPC, { color: string; name: string; emoji: string 
 };
 
 function avatarSrc(npc: FieldNPC, emotion: NPCEmotion = "neutral"): string {
-  return `/avatars/${npc}_${emotion}.png`;
+  return `/avatars/${npc}_${emotion}.webp`;
 }
 
 const FONT_UI = `"Nunito Variable", system-ui, -apple-system, "Segoe UI", sans-serif`;

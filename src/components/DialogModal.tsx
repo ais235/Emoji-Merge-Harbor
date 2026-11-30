@@ -27,28 +27,28 @@ const NPC_STYLE: Record<StoryBeat["npc"], NPCStyle> = {
     name: "Лена",
     file: "lena",
     color: "#C96E4A",
-    avatar: "/avatars/lena_neutral.png",
+    avatar: "/avatars/lena_neutral.webp",
     avatarFallback: "👩‍🍳",
   },
   tom: {
     name: "Том",
     file: "tom",
     color: "#4A7D9E",
-    avatar: "/avatars/tom_neutral.png",
+    avatar: "/avatars/tom_neutral.webp",
     avatarFallback: "👨‍🔧",
   },
   guest: {
     name: "Незнакомка",
     file: "guest",
     color: "#8A6AAE",
-    avatar: "/avatars/guest_neutral.png",
+    avatar: "/avatars/guest_neutral.webp",
     avatarFallback: "🎭",
   },
   vera: {
     name: "Вера",
     file: "guest",
     color: "#8A6AAE",
-    avatar: "/avatars/guest_warm.png",
+    avatar: "/avatars/guest_warm.webp",
     avatarFallback: "🎭",
   },
 };
@@ -74,7 +74,7 @@ const BEAT_EMOTION: Partial<Record<string, string>> = {
 
 function avatarSrc(npc: StoryBeat["npc"], beatId: string): string {
   const emotion = BEAT_EMOTION[beatId] ?? "neutral";
-  return `/avatars/${NPC_STYLE[npc].file}_${emotion}.png`;
+  return `/avatars/${NPC_STYLE[npc].file}_${emotion}.webp`;
 }
 
 const FONT_UI = `"Nunito Variable", system-ui, -apple-system, "Segoe UI", sans-serif`;

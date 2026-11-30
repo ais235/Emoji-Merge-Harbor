@@ -1,7 +1,7 @@
 {
   "name": "emoji-merge-harbor",
   "private": true,
-  "version": "0.10.0",
+  "version": "0.10.1",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -15,7 +15,8 @@
     "qa:story": "node scripts/with-server.mjs scripts/qa-story.mjs",
     "qa:onboarding": "node scripts/with-server.mjs scripts/qa-onboarding-all.mjs",
     "qa:layout": "node scripts/with-server.mjs scripts/qa-layout.mjs",
-    "qa:finale": "node scripts/with-server.mjs scripts/qa-finale.mjs"
+    "qa:finale": "node scripts/with-server.mjs scripts/qa-finale.mjs",
+    "qa:assets": "node scripts/with-server.mjs scripts/qa-assets.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.14",

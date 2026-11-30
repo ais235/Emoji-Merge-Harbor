@@ -1,6 +1,6 @@
 # Аватары полевых диалогов (`FieldDialogPanel`)
 
-URL в игре: `/avatars/{npc}_{emotion}.png`, где `npc` из кода — **`lena`** или **`tom`**.
+URL в игре: `/avatars/{npc}_{emotion}.webp`, где `npc` из кода — **`lena`** или **`tom`**.
 
 ## Текущие файлы в репозитории
 
@@ -8,18 +8,18 @@ URL в игре: `/avatars/{npc}_{emotion}.png`, где `npc` из кода — 
 
 | Файл | Эмоция в коде (`emotion`) |
 |------|---------------------------|
-| `lena_neutral.png` | `neutral` (по умолчанию) |
-| `lena_happy.png` | `happy` |
-| `lena_worried.png` | `worried` |
-| `lena_surprised.png` | `surprised` |
+| `lena_neutral.webp` | `neutral` (по умолчанию) |
+| `lena_happy.webp` | `happy` |
+| `lena_worried.webp` | `worried` |
+| `lena_surprised.webp` | `surprised` |
 
 **Том (`tom`):**
 
 | Файл | Эмоция в коде (`emotion`) |
 |------|---------------------------|
-| `tom_neutral.png` | `neutral` |
-| `tom_proud.png` | `proud` |
-| `tom_sheepish.png` | `sheepish` |
+| `tom_neutral.webp` | `neutral` |
+| `tom_proud.webp` | `proud` |
+| `tom_sheepish.webp` | `sheepish` |
 
 Допустимые эмоции в типе `NPCEmotion`: `neutral` | `happy` | `worried` | `surprised` | `proud` | `sheepish`. Если для пары npc+эмоции файла ещё нет, показывается эмодзи (fallback в компоненте).
 

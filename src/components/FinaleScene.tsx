@@ -31,7 +31,7 @@ export default function FinaleScene({ onClose }: { onClose: () => void }) {
         <ul className="finale__lines">
           {LINES.map((l, i) => (
             <li key={l.who} style={{ animationDelay: `${0.6 + i * 0.7}s` }}>
-              <img src={asset(`avatars/${l.file}.png`)} alt="" />
+              <img src={asset(`avatars/${l.file}.webp`)} alt="" />
               <span>
                 <b>{l.who}</b>
                 {l.text}

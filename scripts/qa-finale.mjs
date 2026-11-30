@@ -61,6 +61,7 @@ await p.waitForTimeout(800);
 await drainDialogs();
 await p.waitForSelector('.finale', { timeout: 8000 }).catch(() => {});
 check(await p.locator('.finale').count() === 1, 'после последней покупки на «Доме» показан финал');
+check(await p.locator('.dm-overlay').count() === 0, 'финал не открыт одновременно с сюжетным окном');
 await p.waitForTimeout(2600);
 await p.screenshot({ path: `qa-shots/finale-${W}x${H}.png` });
 const btn = p.getByRole('button', { name: /Продолжить играть/ });

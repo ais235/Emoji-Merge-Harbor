@@ -219,38 +219,38 @@ export interface OrderRequirement {
   itemLevel?: number;
 }
 
-/** Пул портретов заказчиков (`public/avatars/customer_*.png`). */
+/** Пул портретов заказчиков (`public/avatars/customer_*.webp`). */
 export const ORDER_CUSTOMER_AVATAR_PATHS = [
-  "/avatars/customer_cook_f.png",
-  "/avatars/customer_police.png",
-  "/avatars/customer_business.png",
-  "/avatars/customer_scientist_f.png",
-  "/avatars/customer_artist.png",
-  "/avatars/customer_medic.png",
-  "/avatars/customer_teacher.png",
-  "/avatars/customer_student.png",
-  "/avatars/customer_farmer.png",
-  "/avatars/customer_mechanic.png",
-  "/avatars/customer_pilot.png",
-  "/avatars/customer_firefighter.png",
+  "/avatars/customer_cook_f.webp",
+  "/avatars/customer_police.webp",
+  "/avatars/customer_business.webp",
+  "/avatars/customer_scientist_f.webp",
+  "/avatars/customer_artist.webp",
+  "/avatars/customer_medic.webp",
+  "/avatars/customer_teacher.webp",
+  "/avatars/customer_student.webp",
+  "/avatars/customer_farmer.webp",
+  "/avatars/customer_mechanic.webp",
+  "/avatars/customer_pilot.webp",
+  "/avatars/customer_firefighter.webp",
 ] as const;
 
 /** Миграция старых сохранений: эмодзи заказчика → тот же персонаж в PNG. */
 const LEGACY_CUSTOMER_EMOJI_TO_AVATAR: Record<string, string> = {
-  "👨": "/avatars/customer_student.png",
-  "👩‍🍳": "/avatars/customer_cook_f.png",
-  "👮": "/avatars/customer_police.png",
-  "🧑‍💼": "/avatars/customer_business.png",
-  "👩‍🔬": "/avatars/customer_scientist_f.png",
-  "🧑‍🎨": "/avatars/customer_artist.png",
-  "👨‍⚕️": "/avatars/customer_medic.png",
-  "🧑‍🏫": "/avatars/customer_teacher.png",
-  "🧑‍⚕️": "/avatars/customer_medic.png",
-  "🧑‍🎓": "/avatars/customer_student.png",
-  "🧑‍🌾": "/avatars/customer_farmer.png",
-  "🧑‍🔧": "/avatars/customer_mechanic.png",
-  "🧑‍✈️": "/avatars/customer_pilot.png",
-  "🧑‍🚒": "/avatars/customer_firefighter.png",
+  "👨": "/avatars/customer_student.webp",
+  "👩‍🍳": "/avatars/customer_cook_f.webp",
+  "👮": "/avatars/customer_police.webp",
+  "🧑‍💼": "/avatars/customer_business.webp",
+  "👩‍🔬": "/avatars/customer_scientist_f.webp",
+  "🧑‍🎨": "/avatars/customer_artist.webp",
+  "👨‍⚕️": "/avatars/customer_medic.webp",
+  "🧑‍🏫": "/avatars/customer_teacher.webp",
+  "🧑‍⚕️": "/avatars/customer_medic.webp",
+  "🧑‍🎓": "/avatars/customer_student.webp",
+  "🧑‍🌾": "/avatars/customer_farmer.webp",
+  "🧑‍🔧": "/avatars/customer_mechanic.webp",
+  "🧑‍✈️": "/avatars/customer_pilot.webp",
+  "🧑‍🚒": "/avatars/customer_firefighter.webp",
 };
 
 /** Детерминированный портрет по id заказа (если в сохранении нет `customerAvatar`). */
