@@ -6,23 +6,13 @@
 import { BookOpen, ClipboardList, Coins, Lock, Star, Wrench, Zap } from "lucide-react";
 import { motion } from "motion/react";
 import { progressZoneId, type ActiveZone, type ReconstructionState } from "../types";
-import { HUB_ZONES, roomFurnitureProgress } from "../progressionData";
+import { HUB_ZONES, cafeRestoration, roomFurnitureProgress } from "../progressionData";
 import { getRoomVisual } from "../story/roomData";
 import { ItemIcon } from "../components/ItemIcon";
 
 const asset = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
 
-/** Доля купленной мебели по всем комнатам: по ней фасад перетекает из запущенного в отреставрированный. */
-function cafeRestoration(purchased: string[]): number {
-  let bought = 0;
-  let total = 0;
-  for (const z of HUB_ZONES) {
-    const p = roomFurnitureProgress(z.id, purchased);
-    bought += p.bought;
-    total += p.total;
-  }
-  return total > 0 ? bought / total : 0;
-}
+
 import {
   getCurrentReconstructionStage,
   isReconstructionFullyComplete,
@@ -119,7 +109,9 @@ export default function CafeHubScreen({
             draggable={false}
             style={{ opacity: Math.min(1, 0.08 + restoration * 0.92) * (restoration > 0 ? 1 : 0) }}
           />
-          <div className="hub-hero__chip">Кафе восстановлено на {Math.round(restoration * 100)}%</div>
+          <div className="hub-hero__chip">
+            {restoration >= 1 ? "Кафе снова открыто!" : `Кафе восстановлено на ${Math.round(restoration * 100)}%`}
+          </div>
         </div>
         <div className="ds-card-peach mb-3">
           <div className="flex items-center justify-between gap-2">

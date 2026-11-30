@@ -52,7 +52,7 @@ import GameScreen from "./screens/GameScreen";
 import CollectionScreen from "./screens/CollectionScreen";
 import { ProgressionManager, EconomyManager } from "./progressionManager";
 import { onUpgradePurchased } from "./upgradeDialogs";
-import { HUB_ZONES, mergeUnlockedZonesForLevel, migrateLegacyUpgradeIds, UPGRADES } from "./progressionData";
+import { cafeRestoration, HUB_ZONES, mergeUnlockedZonesForLevel, migrateLegacyUpgradeIds, UPGRADES } from "./progressionData";
 import {
   hydrateCollectionFromGrid,
   normalizeCollectionFields,
@@ -63,6 +63,7 @@ import SettingsModal from "./components/SettingsModal";
 import DialogModal from "./components/DialogModal";
 import DailyBonusModal from "./components/DailyBonusModal";
 import TutorialHand from "./components/TutorialHand";
+import FinaleScene from "./components/FinaleScene";
 import {
   advanceTutorial,
   loadTutorialStep,
@@ -153,6 +154,7 @@ function dailyStreakDayForNextClaim(lastClaimAt: number | null, now: number): nu
 }
 
 const SHOWN_BEATS_KEY = "shownBeats";
+const FINALE_SHOWN_KEY = "finaleShown";
 
 function readShownBeats(): string[] {
   try {
@@ -901,6 +903,7 @@ export default function App() {
     return loadTutorialStep(hasSave);
   });
   useEffect(() => saveTutorialStep(tutorialStep), [tutorialStep]);
+  const [showFinale, setShowFinale] = useState(false);
   const [activeZone, setActiveZone] = useState<ActiveZone>("hall");
   const [currentBeat, setCurrentBeat] = useState<StoryBeat | null>(null);
   // Читаем сразу в инициализаторе: эффект записи ниже срабатывает и на монтировании,
@@ -1281,6 +1284,8 @@ export default function App() {
     setTutorialStep("spawn");
     try {
       localStorage.setItem(SHOWN_BEATS_KEY, "[]");
+      localStorage.removeItem(FINALE_SHOWN_KEY);
+      localStorage.removeItem("roomEnterLinesSeen");
     } catch {
       /* ignore */
     }
@@ -1589,10 +1594,31 @@ export default function App() {
     });
   }, [progState, shownBeats, ordersCompleted, currentScreen]);
 
+  // Финал: вся мебель куплена. Один раз, на «Доме», после сюжетной реплики, если она есть.
+  useEffect(() => {
+    if (currentScreen !== "hub" || !progState || currentBeat || showFinale) return;
+    if (cafeRestoration(progState.purchasedUpgrades) < 1) return;
+    try {
+      if (localStorage.getItem(FINALE_SHOWN_KEY)) return;
+    } catch {
+      /* ignore */
+    }
+    setShowFinale(true);
+  }, [currentScreen, progState, currentBeat, showFinale]);
+
+  const closeFinale = useCallback(() => {
+    try {
+      localStorage.setItem(FINALE_SHOWN_KEY, "1");
+    } catch {
+      /* ignore */
+    }
+    setShowFinale(false);
+  }, []);
+
   useEffect(() => {
     if (currentScreen !== "hub" || !progState) return;
     // Диалог Лены и модалка бонуса не должны наезжать друг на друга.
-    if (currentBeat) return;
+    if (currentBeat || showFinale) return;
     // Пока обучение ведёт по полю, бонус не перебивает его окном.
     if (tutorialOnField(tutorialStep)) return;
     const last = localStorage.getItem(LAST_DAILY_BONUS_KEY);
@@ -1600,7 +1626,7 @@ export default function App() {
     if (last && now - Number(last) <= DAILY_BONUS_COOLDOWN_MS) return;
     setDailyBonusDay(dailyStreakDayForNextClaim(last ? Number(last) : null, now));
     setShowDailyBonus(true);
-  }, [currentScreen, progState, currentBeat, tutorialStep]);
+  }, [currentScreen, progState, currentBeat, tutorialStep, showFinale]);
 
   const handleBackToMainMenu = useCallback(() => {
     setCoinShopOpen(false);
@@ -2336,6 +2362,8 @@ export default function App() {
       )}
 
       <TutorialHand target={tutorialHandTarget} />
+
+      {currentScreen === "hub" && showFinale ? <FinaleScene onClose={closeFinale} /> : null}
 
       {currentScreen === "hub" && currentBeat ? (
         <DialogModal beat={currentBeat} onChoice={handleStoryChoice} />

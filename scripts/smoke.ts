@@ -9,7 +9,9 @@ import { FIELD_ZONES } from "../src/utils/fieldZones";
 import { buildInitialGrid } from "../src/utils/buildInitialGrid";
 import { handleMergeFieldProgress, handleOrderFieldProgress } from "../src/utils/mergeFieldProgress";
 import { ProgressionManager } from "../src/progressionManager";
-import { HUB_ZONES, LEVELS, UPGRADES } from "../src/progressionData";
+import { HUB_ZONES, LEVELS, UPGRADES, cafeRestoration } from "../src/progressionData";
+import { STORY_BEATS } from "../src/story/storyData";
+import { ROOM_VISUALS } from "../src/story/roomData";
 import { RECONSTRUCTION_STAGES } from "../src/reconstruction";
 import {
   ALL_ITEMS,
@@ -206,6 +208,61 @@ ok("каждая цепочка коллекции достижима: у неё
   for (const ch of Object.values(ITEM_CHAINS)) {
     if (ch.items.filter(itemIsMergeable).length === 0) continue;
     assert.ok(spawnable.has(ch.id), `цепочка ${ch.id} есть в коллекции, но её никто не спавнит`);
+  }
+});
+
+ok("финал достижим: вся мебель покупается не позже последнего уровня", () => {
+  const visual = UPGRADES.filter((u) => u.effectType === "visual");
+  for (const u of visual) {
+    assert.ok(u.requiredLevel <= LEVELS.length, `${u.id} требует ур. ${u.requiredLevel}, а уровней ${LEVELS.length}`);
+  }
+  // Каждый слой комнаты продаётся — иначе прогресс ремонта упрётся ниже 100%.
+  const sold = new Set(visual.map((u) => u.id));
+  for (const r of ROOM_VISUALS) {
+    for (const l of r.layers) assert.ok(sold.has(l.upgradeId), `в ${r.zoneId} слой ${l.upgradeId} нигде не продаётся`);
+  }
+  assert.equal(cafeRestoration(visual.map((u) => u.id)), 1, "купив всё, ремонт не доходит до 100%");
+});
+
+ok("сюжет: условия достижимы, ссылки целы, продолжения не висят", () => {
+  const ids = new Set(STORY_BEATS.map((b) => b.id));
+  const zones = new Set<string>(HUB_ZONES.map((z) => z.id));
+  const upgradeIds = new Set(UPGRADES.map((u) => u.id).concat("chair"));
+  const referenced = new Set<string>();
+  for (const b of STORY_BEATS) {
+    const c = b.condition;
+    if (c.type === "level") assert.ok(c.value <= LEVELS.length, `${b.id}: уровень ${c.value} недостижим`);
+    if (c.type === "zone_unlocked" || c.type === "room_complete") assert.ok(zones.has(c.zone), `${b.id}: нет зоны ${c.zone}`);
+    if (c.type === "upgrade_bought") assert.ok(upgradeIds.has(c.upgradeId), `${b.id}: нет апгрейда ${c.upgradeId}`);
+    for (const ch of b.choices) {
+      if (ch.nextBeatId) {
+        assert.ok(ids.has(ch.nextBeatId), `${b.id}: ссылка на несуществующий ${ch.nextBeatId}`);
+        referenced.add(ch.nextBeatId);
+      }
+    }
+  }
+  for (const b of STORY_BEATS) {
+    if (b.chainOnly) assert.ok(referenced.has(b.id), `${b.id} только продолжение, но на него никто не ссылается`);
+  }
+});
+
+ok("сюжет тянется на всю игру: в последней трети уровней есть сцены", () => {
+  const unlockAt = new Map<string, number>(HUB_ZONES.map((z) => [z.id, z.unlockLevel]));
+  const beatLevel = (b: (typeof STORY_BEATS)[number]): number => {
+    const c = b.condition;
+    if (c.type === "level") return c.value;
+    if (c.type === "zone_unlocked" || c.type === "room_complete") return unlockAt.get(c.zone) ?? 0;
+    return 0;
+  };
+  const last = Math.max(...STORY_BEATS.map(beatLevel));
+  assert.ok(last >= LEVELS.length * 0.66, `последняя сцена на ур. ${last} из ${LEVELS.length}`);
+  // Каждой комнате, кроме стартовой, — своя сцена открытия.
+  for (const z of HUB_ZONES) {
+    if (z.unlockLevel <= 1) continue;
+    assert.ok(
+      STORY_BEATS.some((b) => b.condition.type === "zone_unlocked" && b.condition.zone === z.id),
+      `у комнаты ${z.id} нет сцены открытия`
+    );
   }
 });
 

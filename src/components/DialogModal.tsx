@@ -14,50 +14,67 @@ import type { StoryBeat } from "../story/storyData";
 
 interface NPCStyle {
   name: string;
+  /** Префикс файлов портрета в public/avatars (vera использует портреты guest). */
+  file: string;
   color: string;
   avatar: string;
   avatarFallback: string;
 }
 
-/** Ключи должны совпадать с `StoryBeat["npc"]`: lena | tom | guest */
+/** Ключи должны совпадать с `StoryBeat["npc"]`: lena | tom | guest | vera */
 const NPC_STYLE: Record<StoryBeat["npc"], NPCStyle> = {
   lena: {
     name: "Лена",
+    file: "lena",
     color: "#C96E4A",
     avatar: "/avatars/lena_neutral.png",
     avatarFallback: "👩‍🍳",
   },
   tom: {
     name: "Том",
+    file: "tom",
     color: "#4A7D9E",
     avatar: "/avatars/tom_neutral.png",
     avatarFallback: "👨‍🔧",
   },
   guest: {
     name: "Незнакомка",
+    file: "guest",
     color: "#8A6AAE",
     avatar: "/avatars/guest_neutral.png",
+    avatarFallback: "🎭",
+  },
+  vera: {
+    name: "Вера",
+    file: "guest",
+    color: "#8A6AAE",
+    avatar: "/avatars/guest_warm.png",
     avatarFallback: "🎭",
   },
 };
 
 /** Эмоция аватара по id бита (нет записи → neutral). */
 const BEAT_EMOTION: Partial<Record<string, string>> = {
-  start: "neutral",
-  start_b: "neutral",
   first_order: "happy",
-  first_upgrade: "neutral",
   tom_garage: "sheepish",
+  hall_done: "happy",
   kitchen_unlock: "happy",
-  guest_first: "neutral",
-  guest_mystery: "neutral",
+  bedroom_unlock: "surprised",
+  bathroom_unlock: "sheepish",
+  guest_name: "nostalgic",
+  guest_name_b: "nostalgic",
   terrace_unlock: "proud",
-  guest_hint: "neutral",
+  office_unlock: "worried",
+  office_letter: "nostalgic",
+  lounge_unlock: "proud",
+  secret_unlock: "surprised",
+  secret_safe: "warm",
+  garden_unlock: "warm",
 };
 
 function avatarSrc(npc: StoryBeat["npc"], beatId: string): string {
   const emotion = BEAT_EMOTION[beatId] ?? "neutral";
-  return `/avatars/${npc}_${emotion}.png`;
+  return `/avatars/${NPC_STYLE[npc].file}_${emotion}.png`;
 }
 
 const FONT_UI = `"Nunito Variable", system-ui, -apple-system, "Segoe UI", sans-serif`;
@@ -132,7 +149,7 @@ const STYLES = `
   }
 
   .dm-name {
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.09em;
     text-transform: uppercase;
@@ -159,6 +176,7 @@ const STYLES = `
     border: 1.5px solid var(--dm-color);
     border-radius: 9px;
     padding: 10px 14px;
+    min-height: 44px;
     font-size: 14px;
     font-weight: 600;
     color: rgba(255, 245, 235, 0.92);

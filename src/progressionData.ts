@@ -387,3 +387,18 @@ export function roomFurnitureProgress(
   const bought = list.filter((u) => purchasedUpgradeIds.includes(u.id)).length;
   return { bought, total: list.length };
 }
+
+/**
+ * Доля купленной мебели по всем комнатам (0…1). По ней хаб смешивает фасад
+ * из запущенного в отреставрированный, а при 1 показывается финал.
+ */
+export function cafeRestoration(purchasedUpgradeIds: string[]): number {
+  let bought = 0;
+  let total = 0;
+  for (const z of HUB_ZONES) {
+    const p = roomFurnitureProgress(z.id, purchasedUpgradeIds);
+    bought += p.bought;
+    total += p.total;
+  }
+  return total > 0 ? bought / total : 0;
+}

@@ -179,6 +179,7 @@ const STYLES = `
     border: 1.5px solid var(--vn-color);
     border-radius: 8px;
     padding: 9px 14px;
+    min-height: 44px;
     font-size: 13px;
     font-weight: 600;
     color: rgba(255,245,235,0.9);

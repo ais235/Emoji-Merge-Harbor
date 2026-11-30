@@ -35,7 +35,7 @@ const WINDOWS = [
 ];
 const only = process.env.QA_ONLY?.split(',');
 const windows = only ? WINDOWS.filter(([w, h]) => only.includes(`${w}x${h}`)) : WINDOWS;
-const SCREENS = (process.env.QA_SCREENS ?? 'newgame,menu,settings,game,hub,room,daily,collection,shop').split(',');
+const SCREENS = (process.env.QA_SCREENS ?? 'newgame,dialog,menu,settings,game,hub,room,daily,collection,shop').split(',');
 
 mkdirSync(SHOTS, { recursive: true });
 const b = await chromium.launch();
@@ -55,7 +55,24 @@ async function newPlayerPage(w, h, fresh = false) {
   p.on('pageerror', e => pageErrors.push(`${w}x${h}: ${e.message}`));
   await p.goto(URL, { timeout: 90_000 });
   await p.waitForSelector('[data-grid-cell-index]', { timeout: 30_000 });
-  if (!fresh) {
+  if (fresh === 'dialog') {
+    // Сюжетное окно с самой длинной репликой: окна диалогов тоже надо мерить, а не закрывать.
+    await p.evaluate(async () => {
+      const { STORY_BEATS } = await import('/src/story/storyData.ts');
+      const longest = STORY_BEATS.filter(b => !b.chainOnly).sort((a, b) => b.text.length - a.text.length)[0];
+      localStorage.setItem('tutorialStep', 'done');
+      localStorage.setItem('lastDailyBonus', String(Date.now()));
+      localStorage.setItem('shownBeats', JSON.stringify(STORY_BEATS.map(b => b.id).filter(id => id !== longest.id)));
+      const key = 'emoji_merge_harbor_state_v2';
+      const save = JSON.parse(localStorage.getItem(key));
+      save.progState.level = 70;
+      save.progState.unlockedZones = ['hall', 'kitchen', 'bedroom', 'bathroom', 'terrace', 'office', 'lounge', 'secret_room', 'garden'];
+      localStorage.setItem(key, JSON.stringify(save));
+    });
+    await p.reload();
+    await p.getByRole('button', { name: /Продолжить/ }).click({ timeout: 15_000 });
+    await p.waitForSelector('.dm-choice', { timeout: 10_000 });
+  } else if (!fresh) {
     // Сохранение из localStorage игра читает при запуске — после записи перезагружаем.
     await p.evaluate(seed);
     await p.reload();
@@ -78,6 +95,7 @@ const closeOverlays = async p => {
 const NAV = {
   // Новый игрок: сразу поле, рука обучения поверх.
   newgame: async () => {},
+  dialog: async () => {},
   game: async p => { if (!(await p.locator('[data-grid-cell-index]').count())) { await click(p, '[data-tut="play"]'); } },
   hub: async p => { await NAV.game(p); await click(p, '[data-tut="home"]'); await closeOverlays(p); },
   room: async p => { await NAV.hub(p); await click(p, '[data-tut="room-hall"]'); },
@@ -201,7 +219,7 @@ for (const [w, h] of windows) {
   for (const screen of SCREENS) {
     let ctx = null;
     try {
-      const opened = await newPlayerPage(w, h, screen === 'newgame');
+      const opened = await newPlayerPage(w, h, screen === 'newgame' ? true : screen === 'dialog' ? 'dialog' : false);
       ctx = opened.ctx;
       const p = opened.p;
       await NAV[screen](p);

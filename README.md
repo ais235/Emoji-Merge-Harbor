@@ -21,7 +21,9 @@ npm run build      # самостоятельная веб-сборка в dist/
 ```bash
 npm run check      # типы + 16 проверок игровой логики (scripts/smoke.ts)
 npm run qa:story       # браузерный тест: сюжет переживает перезагрузку
-npm run qa:onboarding  # бот проходит обучение, нажимая только подсвеченное
+npm run qa:onboarding  # бот проходит обучение, нажимая только подсвеченное (6 окон)
+npm run qa:finale      # финал достижим из игры и показывается один раз
+npm run qa:layout      # матрица 18 окон × 9 экранов, снимки в qa-shots/
 ```
 
 Браузерные тесты (`scripts/qa-*.mjs`) запускаются через `scripts/with-server.mjs`:

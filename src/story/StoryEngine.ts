@@ -7,6 +7,7 @@ import type { ProgressionState } from "../types";
 import { progressZoneId } from "../types";
 import type { StoryBeat, StoryCondition } from "./storyData";
 import { STORY_BEATS } from "./storyData";
+import { roomFurnitureProgress } from "../progressionData";
 
 export class StoryEngine {
   constructor(private readonly shownBeats: string[]) {}
@@ -46,6 +47,10 @@ export class StoryEngine {
         );
       case "orders_completed":
         return ordersCompleted >= c.count;
+      case "room_complete": {
+        const { bought, total } = roomFurnitureProgress(c.zone, prog.purchasedUpgrades);
+        return total > 0 && bought >= total;
+      }
       default:
         return false;
     }
