@@ -67,11 +67,21 @@ export function migrateLegacyGridCell(entry: unknown): GridCell {
     }
     if (legacyType === "generator" && item) {
       const d = ALL_ITEMS[item];
-      if (d && itemIsGenerator(d)) return normalizeCellFields(generatorGridCell(item));
+      if (d && itemIsGenerator(d)) {
+        // Миграция пересобирает клетку с нуля, поэтому заряды надо перенести руками:
+        // иначе перезагрузка страницы бесплатно возвращала бы полный генератор.
+        const cell = normalizeCellFields(generatorGridCell(item));
+        if (typeof o.charges === "number" && typeof o.chargesAt === "number") {
+          return { ...cell, charges: o.charges, chargesAt: o.chargesAt };
+        }
+        return cell;
+      }
       return normalizeCellFields(emptyGridCell());
     }
     if (legacyType === "item" && item) {
-      return normalizeCellFields(itemGridCell(item));
+      // Пузырь тоже переносим: иначе перезагрузка снимала бы его сама собой.
+      const cell = normalizeCellFields(itemGridCell(item));
+      return o.bubbled === true ? { ...cell, bubbled: true } : cell;
     }
     return normalizeCellFields(emptyGridCell());
   }

@@ -56,6 +56,18 @@ export interface GridCell {
   boxIsGenerator: boolean;
   /** Id предмета-генератора из `ALL_ITEMS` (как у стартовой клетки). */
   boxGeneratorId: string | null;
+  /**
+   * Генератор: остаток зарядов и момент, на который он посчитан. Необязательные,
+   * потому что старые сохранения их не знают — `generatorCharges` считает такую
+   * клетку полной. Значение ленивое: таймера нет, заряды набегают от `chargesAt`.
+   */
+  charges?: number;
+  chargesAt?: number;
+  /**
+   * Предмет прилетел в пузыре. Пока пузырь не лопнут тапом, предмет нельзя ни
+   * выделить, ни перетащить, ни слить — он только обещает награду.
+   */
+  bubbled?: boolean;
 }
 
 export function isSealedFieldCell(cell: GridCell): boolean {
@@ -69,6 +81,8 @@ export function isCobwebUnknownPlaceholder(cell: GridCell): boolean {
 /** Предмет «есть на поле» для заказа: свободная клетка или тот же предмет под паутиной (виден игроку). */
 export function gridCellSuppliesItemForOrder(cell: GridCell, itemId: ItemId): boolean {
   if (cell.item !== itemId) return false;
+  // Пока пузырь не лопнут, предмета у игрока как бы нет.
+  if (cell.bubbled) return false;
   if (cell.cellType === "item") return true;
   if (cell.cellType === "cobweb" && !isCobwebUnknownPlaceholder(cell)) return true;
   return false;

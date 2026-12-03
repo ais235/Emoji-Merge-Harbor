@@ -97,6 +97,7 @@ import {
 import { playSfx } from "./utils/playSfx";
 import CoinFlyBurst, { type CoinFlyBurstSpec } from "./components/CoinFlyBurst";
 import { pickEmptyCellForGeneratorSpawn } from "./utils/grid";
+import { formatChargeWait, generatorCharges, spendGeneratorCharge } from "./utils/generatorCharges";
 import { randomId } from "./utils/uid";
 import { hasEffectiveMoves } from "./utils/availableMoves";
 import { migrateLegacyGridCell } from "./utils/gridUnlockHelpers";
@@ -121,6 +122,8 @@ import {
   ENERGY_MAX_DEFAULT,
   ENERGY_ORDER_COMPLETE_BONUS,
   ENERGY_REGEN_INTERVAL_MS,
+  GENERATOR_TIER2_CHANCE,
+  GENERATOR_TIER3_CHANCE,
   pickOrderComplexity,
   orderRewardMultiplier,
   type OrderComplexity,
@@ -225,6 +228,8 @@ function canMergeGridPair(grid: GridCell[], from: number, to: number): boolean {
   const a = grid[from];
   const b = grid[to];
   if (!a || !b || !a.item || a.item !== b.item) return false;
+  // Предмет в пузыре ещё не принадлежит игроку: сначала лопни, потом сливай.
+  if (a.bubbled || b.bubbled) return false;
   if (a.cellType !== "item") return false;
   if (b.cellType !== "item" && b.cellType !== "cobweb") return false;
   const def = ALL_ITEMS[a.item];
@@ -913,8 +918,16 @@ export default function App() {
   /** Нет эффективных ходов (слияние / заказ / спавн при энергии); UI мягкий, ввод не блокируем. */
   const [isNoMoves, setIsNoMoves] = useState(false);
   const [purchaseSparkleNonce, setPurchaseSparkleNonce] = useState(0);
+  /** Клетка, где прямо сейчас играет лопание пузыря. */
+  const [bubblePopIndex, setBubblePopIndex] = useState<number | null>(null);
   const [roomPurchaseToast, setRoomPurchaseToast] = useState<string | null>(null);
   const purchaseToastClearRef = useRef<number | null>(null);
+  /** Короткое сообщение поверх экрана. Одно на всю игру: двух одновременно не бывает. */
+  const showToast = useCallback((text: string) => {
+    setRoomPurchaseToast(text);
+    if (purchaseToastClearRef.current) window.clearTimeout(purchaseToastClearRef.current);
+    purchaseToastClearRef.current = window.setTimeout(() => setRoomPurchaseToast(null), 2800);
+  }, []);
   const [hubOrdersBackToast, setHubOrdersBackToast] = useState<string | null>(null);
   const [hubPulsePlayButton, setHubPulsePlayButton] = useState(false);
   const hubOrdersToastClearRef = useRef<number | null>(null);
@@ -989,11 +1002,6 @@ export default function App() {
    * и без кулдауна — то есть давала бесконечную энергию в один клик.
    */
   const handleWatchAdEnergy = useCallback(async () => {
-    const showToast = (text: string) => {
-      setRoomPurchaseToast(text);
-      if (purchaseToastClearRef.current) window.clearTimeout(purchaseToastClearRef.current);
-      purchaseToastClearRef.current = window.setTimeout(() => setRoomPurchaseToast(null), 2800);
-    };
 
     const remaining = lastEnergyAdAt <= 0 ? 0 : ENERGY_AD_COOLDOWN_MS - (Date.now() - lastEnergyAdAt);
     if (remaining > 0) {
@@ -1616,6 +1624,17 @@ export default function App() {
       return true;
     }
 
+    // Заряды кончились — генератор молчит до восстановления, но игра не встаёт:
+    // рядом другие генераторы, а слияния зарядов не стоят.
+    const tapNow = Date.now();
+    const { charges: chargesLeft, nextInMs } = generatorCharges(cell, tapNow);
+    if (chargesLeft <= 0) {
+      setCellShakePair([index, index]);
+      window.setTimeout(() => setCellShakePair(null), 300);
+      showToast(`Генератор отдыхает. Следующий заряд через ${formatChargeWait(nextInMs)}`);
+      return true;
+    }
+
     const spawnIdx = pickEmptyCellForGeneratorSpawn(state.grid, index, GRID_WIDTH, GRID_HEIGHT);
     if (spawnIdx === null) {
       setCellShakePair([index, index]);
@@ -1627,14 +1646,29 @@ export default function App() {
     const lvl1 = chain?.items[0];
     if (!lvl1) return true;
 
-    let spawnItemId = lvl1.id;
+    // Смешанная выдача: обычно первый уровень, изредка — сразу второй или третий.
+    // Выше уже виденного не поднимаемся, иначе генератор обгонит цепочку слияний
+    // и покажет предмет, до которого игрок ещё не дошёл сам.
+    const seenCap = Math.max(1, progState.maxSeenItemLevel);
+    const tierRoll = Math.random();
+    let tier = 1;
+    if (tierRoll < GENERATOR_TIER3_CHANCE) tier = 3;
+    else if (tierRoll < GENERATOR_TIER3_CHANCE + GENERATOR_TIER2_CHANCE) tier = 2;
+    tier = Math.min(tier, seenCap, chain.items.length);
+
+    let spawnItemId = (chain.items[tier - 1] ?? lvl1).id;
+    let lucky = tier > 1;
     if (Math.random() < GENERATOR_RESOURCE_DROP_CHANCE) {
       spawnItemId = Math.random() < 0.5 ? COIN_PICKUP_ITEM_ID : ENERGY_PICKUP_ITEM_ID;
+      lucky = true;
     }
 
     const newGrid = [...state.grid];
-    newGrid[spawnIdx] = withSyncedItemMeta(itemGridCell(spawnItemId));
-    newGrid[index] = { ...cell };
+    // Пузырь только на удачной выдаче. Если бы в пузыре приходило всё подряд,
+    // это был бы лишний тап на каждый предмет; а так пузырь сам по себе —
+    // обещание, что внутри не рядовая единица.
+    newGrid[spawnIdx] = { ...withSyncedItemMeta(itemGridCell(spawnItemId)), bubbled: lucky };
+    newGrid[index] = spendGeneratorCharge(cell, tapNow);
     const bulk = registerCollectiblesBulk(progState, [spawnItemId]);
     playSfx("generator_tap", 0.42);
 
@@ -1671,6 +1705,20 @@ export default function App() {
     const cell = state.grid[index];
 
     if (isBlockedCellType(cell.cellType) || cell.cellType === "cobweb") return;
+
+    // Пузырь лопается первым тапом и ничего больше не делает: предмет остаётся
+    // на месте, но теперь его можно брать. Проверка выше выделения и слияния —
+    // иначе первый тап по пузырю выделил бы клетку, а игрок ждёт, что он лопнет.
+    if (cell.bubbled) {
+      const popped = [...state.grid];
+      popped[index] = { ...cell, bubbled: false };
+      setState({ ...state, grid: popped });
+      setBubblePopIndex(index);
+      window.setTimeout(() => setBubblePopIndex((cur) => (cur === index ? null : cur)), 420);
+      playSfx("merge", 0.3);
+      setSelectedCell(null);
+      return;
+    }
 
     if (selectedCell === null) {
       const clickedId = state.grid[index].item;
@@ -2313,6 +2361,7 @@ export default function App() {
           mergePopIndex={cellMergePopIndex}
           cellUnlockedFlashIndices={cellUnlockedFlashIndices}
           generatorAppearIndices={generatorAppearIndices}
+          bubblePopIndex={bubblePopIndex}
           generatorUnlockFx={generatorUnlockFx}
           onDismissGeneratorUnlockFx={() => setGeneratorUnlockFx(null)}
           cellUnlockHeavyFlash={cellUnlockHeavyFlash}

@@ -27,7 +27,17 @@ import {
   playerTierMaxOrderItemLevel,
   playerTierMinOrderItemLevel,
 } from "../src/utils/sessionGridProgress";
-import { BOX_BONUS_LOOT_COINS } from "../src/gameBalance";
+import {
+  BOX_BONUS_LOOT_COINS,
+  GENERATOR_CHARGE_REGEN_MS,
+  GENERATOR_MAX_CHARGES,
+} from "../src/gameBalance";
+import {
+  formatChargeWait,
+  generatorCharges,
+  spendGeneratorCharge,
+} from "../src/utils/generatorCharges";
+import { generatorGridCell } from "../src/utils/gridCells";
 
 const W = 9;
 const H = 12;
@@ -288,6 +298,72 @@ ok("каждый звук в sounds.ts начинается с проверки 
     );
   });
   assert.ok(names.length >= 5, `нашлось всего ${names.length} звуков — проверка отстала от файла`);
+});
+
+// --- Заряды генератора -------------------------------------------------------
+// Заряды считаются лениво от метки времени, без таймера, поэтому арифметика
+// здесь — единственное, что отделяет «генератор отдыхает» от «генератор сломан».
+
+ok("старое сохранение без зарядов читается как полный генератор", () => {
+  const cell = generatorGridCell(ZONE_TO_GENERATOR_ID.hall);
+  delete (cell as { charges?: number }).charges;
+  delete (cell as { chargesAt?: number }).chargesAt;
+  const st = generatorCharges(cell, 1_000_000);
+  assert.equal(st.charges, GENERATOR_MAX_CHARGES, "обновление встретило бы игрока пустыми генераторами");
+  assert.equal(st.nextInMs, 0);
+});
+
+ok("трата снимает по одному заряду и доходит до нуля", () => {
+  const t0 = 1_000_000;
+  let cell = generatorGridCell(ZONE_TO_GENERATOR_ID.hall);
+  for (let i = 0; i < GENERATOR_MAX_CHARGES; i += 1) {
+    assert.equal(generatorCharges(cell, t0).charges, GENERATOR_MAX_CHARGES - i, `тап ${i + 1}`);
+    cell = spendGeneratorCharge(cell, t0);
+  }
+  assert.equal(generatorCharges(cell, t0).charges, 0, "после всех тапов должен быть ноль");
+  const same = spendGeneratorCharge(cell, t0);
+  assert.equal(generatorCharges(same, t0).charges, 0, "пустой генератор не уходит в минус");
+});
+
+ok("заряды набегают со временем и упираются в потолок", () => {
+  const t0 = 1_000_000;
+  let cell = generatorGridCell(ZONE_TO_GENERATOR_ID.kitchen);
+  for (let i = 0; i < GENERATOR_MAX_CHARGES; i += 1) cell = spendGeneratorCharge(cell, t0);
+  assert.equal(generatorCharges(cell, t0 + GENERATOR_CHARGE_REGEN_MS - 1).charges, 0);
+  assert.equal(generatorCharges(cell, t0 + GENERATOR_CHARGE_REGEN_MS).charges, 1);
+  assert.equal(generatorCharges(cell, t0 + 3 * GENERATOR_CHARGE_REGEN_MS).charges, 3);
+  const far = generatorCharges(cell, t0 + 10_000 * GENERATOR_CHARGE_REGEN_MS);
+  assert.equal(far.charges, GENERATOR_MAX_CHARGES, "выше потолка заряды не копятся");
+  assert.equal(far.nextInMs, 0, "у полного генератора нет ожидания");
+});
+
+// Если бы трата сдвигала точку отсчёта на `now`, недотикавший остаток сгорал бы
+// при каждом тапе, и генератор восстанавливался бы тем медленнее, чем чаще по
+// нему жмут. Проверяем именно это: частые тапы не крадут время.
+ok("частые тапы не сбрасывают недотикавший заряд", () => {
+  const t0 = 1_000_000;
+  let cell = generatorGridCell(ZONE_TO_GENERATOR_ID.bedroom);
+  for (let i = 0; i < GENERATOR_MAX_CHARGES; i += 1) cell = spendGeneratorCharge(cell, t0);
+
+  // Полтора интервала спустя: набежал один заряд, половина второго — в запасе.
+  const t1 = t0 + Math.round(1.5 * GENERATOR_CHARGE_REGEN_MS);
+  assert.equal(generatorCharges(cell, t1).charges, 1);
+  cell = spendGeneratorCharge(cell, t1);
+  assert.equal(generatorCharges(cell, t1).charges, 0);
+
+  // Ещё половина интервала — и второй заряд обязан прийти, а не начаться заново.
+  const t2 = t0 + 2 * GENERATOR_CHARGE_REGEN_MS;
+  assert.equal(
+    generatorCharges(cell, t2).charges,
+    1,
+    "трата сожгла недотикавший остаток — генератор восстанавливается медленнее при частых тапах"
+  );
+});
+
+ok("ожидание показывается человеку, а не в миллисекундах", () => {
+  assert.equal(formatChargeWait(0), "0 с");
+  assert.equal(formatChargeWait(12_000), "12 с");
+  assert.equal(formatChargeWait(95_000), "1:35");
 });
 
 console.log(`\n${checks} проверок пройдено`);

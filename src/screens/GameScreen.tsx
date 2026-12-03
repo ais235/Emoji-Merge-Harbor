@@ -33,7 +33,8 @@ import OrderItemInfoModal from "../components/OrderItemInfoModal";
 import MergeBurstParticles from "../components/MergeBurstParticles";
 import { OrderCard } from "../components/OrderCard";
 import { ItemIcon } from "../components/ItemIcon";
-import { ENERGY_AD_REWARD, ENERGY_REGEN_INTERVAL_MS } from "../gameBalance";
+import { ENERGY_AD_REWARD, ENERGY_REGEN_INTERVAL_MS, GENERATOR_MAX_CHARGES } from "../gameBalance";
+import { formatChargeWait, generatorCharges } from "../utils/generatorCharges";
 
 const GRID_DRAG_THRESHOLD_PX = 12;
 
@@ -80,6 +81,8 @@ function computeGridCellSize(
  */
 function cellAllowsGridDragSource(cell: GridCell): boolean {
   if (!cell.item) return false;
+  // Пузырь сначала лопают, потом таскают.
+  if (cell.bubbled) return false;
   if (!isOpenCellType(cell.cellType)) return false;
   const def = ALL_ITEMS[cell.item];
   if (!def) return false;
@@ -107,6 +110,8 @@ export interface GameScreenProps {
   cellUnlockedFlashIndices?: number[];
   /** Новые генераторы: pop-анимация клетки при появлении на поле. */
   generatorAppearIndices?: number[];
+  /** Клетка, где играет лопание пузыря. */
+  bubblePopIndex?: number | null;
   /** Поздравление и эмодзи-перелёт нового генератора в целевую клетку. */
   generatorUnlockFx?: { fxId: number; id: string; emoji: string; name: string; targetIndex: number } | null;
   onDismissGeneratorUnlockFx?: () => void;
@@ -147,6 +152,7 @@ function GameScreenContent({
   mergePopIndex,
   cellUnlockedFlashIndices = [],
   generatorAppearIndices = [],
+  bubblePopIndex = null,
   generatorUnlockFx = null,
   onDismissGeneratorUnlockFx,
   cellUnlockHeavyFlash = false,
@@ -588,7 +594,12 @@ function GameScreenContent({
               const isGeneratorChest = isBox && cell.boxIsGenerator;
               const canDragFrom = cellAllowsGridDragSource(cell);
               const isGen = Boolean(item && itemIsGenerator(item));
-              const genBlocked = isGen && state.energy <= 0;
+              // Заряды считаются лениво от метки времени в клетке; таймера нет,
+              // поэтому число обновляется при любой перерисовке поля.
+              const genCharge = isGen ? generatorCharges(cell) : null;
+              const genEmpty = genCharge != null && genCharge.charges <= 0;
+              const genBlocked = isGen && (state.energy <= 0 || genEmpty);
+              const isBubbled = Boolean(cell.bubbled);
               const resPickupDef = item && itemIsResourcePickup(item) ? item : null;
               const isResPickup = resPickupDef != null;
               const resIsCoins = resPickupDef != null && resPickupDef.grantsCoins > 0;
@@ -613,6 +624,8 @@ function GameScreenContent({
                 isUnlockFlash ? (unlockFlashStrong ? "cell-unlocked cell-unlocked-strong" : "cell-unlocked") : "",
                 isGeneratorChest ? "cell-generator-chest" : "",
                 isGeneratorAppear ? "cell-generator-appear" : "",
+                isBubbled ? "cell-bubbled" : "",
+                bubblePopIndex === index ? "cell-bubble-pop" : "",
                 isShaking ? "cell-shake" : "",
                 isDragSource ? "opacity-45" : "",
                 canDragFrom ? "touch-none select-none" : "",
@@ -672,6 +685,43 @@ function GameScreenContent({
                     >
                       бесплатно
                     </span>
+                  ) : null}
+                  {/*
+                    Заряды генератора — полоской по нижнему краю, а не числом
+                    поверх картинки. Число читаемым кеглем занимает коробку
+                    около 15 px, а клетка на узком экране — 30: замер показал,
+                    что бейдж закрывал от 42 до 70 процентов картинки. Проверка
+                    раскладки этого не видела, потому что он `pointer-events-none`,
+                    а `elementFromPoint` такие элементы пропускает. Полоска в
+                    4 px стоит там, куда картинка не заходит, а точное число и
+                    время до заряда живут в подсказке.
+                  */}
+                  {isGen && genCharge ? (
+                    <span
+                      className="pointer-events-none absolute inset-x-0.5 bottom-0.5 z-10 h-1 overflow-hidden rounded-full"
+                      style={{ background: "rgba(92, 61, 34, 0.22)" }}
+                      title={
+                        genCharge.charges > 0
+                          ? `Зарядов: ${genCharge.charges} из ${GENERATOR_MAX_CHARGES}`
+                          : `Генератор отдыхает. Следующий заряд через ${formatChargeWait(genCharge.nextInMs)}`
+                      }
+                    >
+                      <span
+                        className="block h-full rounded-full transition-[width] duration-300"
+                        style={{
+                          width: `${Math.round((genCharge.charges / GENERATOR_MAX_CHARGES) * 100)}%`,
+                          background: genCharge.charges > 0 ? "var(--c-golddark)" : "transparent",
+                        }}
+                      />
+                    </span>
+                  ) : null}
+                  {/* Пузырь поверх предмета: видно, что внутри, но взять нельзя. */}
+                  {isBubbled ? (
+                    <span
+                      className="cell-bubble pointer-events-none absolute inset-0 z-[7] rounded-[5px]"
+                      title="Лопни пузырь"
+                      aria-hidden
+                    />
                   ) : null}
                   {isCobweb ? (
                     <img

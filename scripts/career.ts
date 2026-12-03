@@ -18,7 +18,15 @@ import { EconomyManager, ProgressionManager } from "../src/progressionManager";
 import { orderRewardMultiplier, pickOrderComplexity } from "../src/gameBalance";
 import { defaultReconstructionState } from "../src/reconstruction";
 import { playerTierMaxOrderItemLevel, playerTierMinOrderItemLevel } from "../src/utils/sessionGridProgress";
-import { ENERGY_MAX_DEFAULT, ENERGY_ORDER_COMPLETE_BONUS, ENERGY_REGEN_INTERVAL_MS } from "../src/gameBalance";
+import {
+  ENERGY_MAX_DEFAULT,
+  ENERGY_ORDER_COMPLETE_BONUS,
+  ENERGY_REGEN_INTERVAL_MS,
+  GENERATOR_CHARGE_REGEN_MS,
+  GENERATOR_MAX_CHARGES,
+  GENERATOR_TIER2_CHANCE,
+  GENERATOR_TIER3_CHANCE,
+} from "../src/gameBalance";
 import { STORY_BEATS } from "../src/story/storyData";
 import { progressZoneId, type ProgressionState } from "../src/types";
 
@@ -32,6 +40,15 @@ const rows = new Map<string, ZoneRow>(HUB_ZONES.map((z) => [z.id, { zone: z.disp
 const metaDoneAt: number[] = [];
 const lastMetaLevel = Math.max(...UPGRADES.filter((u) => u.zone === "meta").map((u) => u.requiredLevel));
 const totalOrders: number[] = [];
+// Смешанная выдача генератора: тап приносит не всегда единицу. Предмет второго
+// уровня стоит двух единиц, третьего — четырёх, поэтому один тап в среднем даёт
+// больше, чем раньше, и нужных тапов меньше. Без этой поправки бот считал бы
+// время по старой механике и завышал его примерно на пятую часть.
+const TAP_YIELD =
+  (1 - GENERATOR_TIER2_CHANCE - GENERATOR_TIER3_CHANCE) +
+  2 * GENERATOR_TIER2_CHANCE +
+  4 * GENERATOR_TIER3_CHANCE;
+
 // Время. Предмет уровня L = 2^(L-1) нажатий на генератор (1 энергия каждое) и 2^(L-1)-1 слияний.
 // Секунды на действие — оценка по темпу живого игрока, переопределяется TAP_S / MERGE_S / DELIVER_S.
 const TAP_S = Number(process.env.TAP_S ?? 1.0), MERGE_S = Number(process.env.MERGE_S ?? 1.5), DELIVER_S = Number(process.env.DELIVER_S ?? 3);
@@ -72,7 +89,11 @@ for (let run = 0; run < RUNS; run++) {
     const nUnits = complexity === "simple" ? 1 : complexity === "medium" ? (Math.random() < 0.3 ? 2 : 1) + (Math.random() < 0.2 ? 1 : 0) : 2 + (Math.random() < 0.6 ? 1 : 0);
     for (let k = 0; k < nUnits; k++) {
       const L = lo + Math.floor(Math.random() * (hi - lo + 1));
-      taps += 2 ** (L - 1); merges += 2 ** (L - 1) - 1;
+      const units = 2 ** (L - 1);
+      taps += units / TAP_YIELD;
+      // Слияний столько же, сколько пар: часть единиц приходит сразу парой-четвёркой,
+      // но слить их всё равно надо — экономится только тап, а не слияние.
+      merges += units - 1;
     }
     const energy = taps * (1 - b.free_spawn_chance) / (1 - 0.06);
     const secs = taps * TAP_S + merges * MERGE_S + DELIVER_S;
@@ -136,6 +157,21 @@ console.log(`\nВремя (TAP_S=${TAP_S}, MERGE_S=${MERGE_S}, DELIVER_S=${DELIV
 console.log(`  чистое время на поле до финала: ${h(med(finishActiveS))}`);
 console.log(`  энергии потрачено: ${Math.round(med(finishEnergy))}; заходов «до пустой энергии»: ${med(finishSessions)}`);
 console.log(`  по календарю, если играть только на восстановленной энергии (${regenPerH}/ч): ~${Math.round(med(finishEnergy) / regenPerH / 24)} дн.`);
+
+// Заряды генератора не меняют долгий темп — они режут рывок. Печатаем обе
+// скорости рядом, чтобы было видно, что узким местом осталась энергия, а
+// заряды лишь не дают спустить накопленную шкалу в один присест.
+{
+  const chargesPerH = Math.round(3_600_000 / GENERATOR_CHARGE_REGEN_MS);
+  console.log(
+    `  заряды: ${GENERATOR_MAX_CHARGES} на генератор, +1 каждые ${Math.round(GENERATOR_CHARGE_REGEN_MS / 1000)} с ` +
+      `(${chargesPerH}/ч против ${regenPerH} энергии/ч) — ограничивают рывок, а не темп`
+  );
+  console.log(
+    `  один тап даёт в среднем ${TAP_YIELD.toFixed(2)} единицы первого уровня ` +
+      `(смешанная выдача: ${Math.round(GENERATOR_TIER2_CHANCE * 100)}% второй уровень, ${Math.round(GENERATOR_TIER3_CHANCE * 100)}% третий)`
+  );
+}
 
 if (process.argv.includes("--timeline")) {
   const beatAt = (lvl: number) => STORY_BEATS.filter((bt) => !bt.chainOnly && ((bt.condition.type === "level" && bt.condition.value === lvl) ||
