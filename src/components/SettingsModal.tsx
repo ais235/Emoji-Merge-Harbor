@@ -79,7 +79,15 @@ export default function SettingsModal({
         <div className="min-h-0 space-y-2 overflow-y-auto p-3">
           <ToggleRow label="Звук" on={soundOn} onChange={onSoundOnChange} />
           <ToggleRow label="Музыка" on={musicOn} onChange={onMusicOnChange} />
-          <p className="pt-1 text-center text-[12px] text-[var(--c-brown)]">Версия {__APP_VERSION__}</p>
+          {/*
+            Титры. Указывать авторов музыки лицензии не требуют — ни Pixabay, ни CC0, —
+            но автор CC0-трека просит об этом в описании, и площадке проще, когда
+            источник виден прямо в игре. Полный список прав — docs/music-licenses.md.
+          */}
+          <p className="pt-1 text-center text-[11px] leading-snug text-[var(--c-brown)]">
+            Музыка: Lofi_Music_Library, Playlistsons (Pixabay), Alex McCulloch (CC0)
+          </p>
+          <p className="text-center text-[12px] text-[var(--c-brown)]">Версия {__APP_VERSION__}</p>
         </div>
       </div>
     </div>

@@ -7,11 +7,17 @@ import { publicAssetUrl } from "./assetUrl";
 
 const MUSIC_STORAGE_KEY = "emoji_merge_harbor_music_on";
 
+/**
+ * Фоновые треки. Происхождение и лицензия каждого — в `docs/music-licenses.md`;
+ * файл в `public/music`, которого там нет, валит проверку `npm run check:music`.
+ * Добавляя трек, сначала запиши его там, иначе на вопрос «подтвердите права»
+ * предъявить будет нечего.
+ */
 const MUSIC_TRACKS = [
   "/music/lofi_music_library-chill-amp-relaxing-lofi-music-455381.mp3",
   "/music/lofi_music_library-coffee-lofi-chill-lofi-ambient-458901.mp3",
   "/music/playlistsons-coffee-with-jazz-327479.mp3",
-  "/music/waveloom-jazz-cafe-516774.mp3",
+  "/music/opengameart-alex-mcculloch-mocha-frapp.mp3",
 ];
 
 let musicEnabled = true;
