@@ -552,7 +552,7 @@ function GameScreenContent({
         568×260, 712×292 и 767×330 — то есть накрывал полосу уровня, счёт заказов,
         монеты и энергию.
       */}
-      <div className="relative flex min-h-0 w-full flex-1 flex-col">
+      <div className="game-field-area relative flex min-h-0 w-full flex-1 flex-col">
       <div ref={fieldRegionRef} className="game-field scroll-touch-y flex min-h-0 w-full flex-1 overflow-auto px-0.5 pb-1">
         <div className="m-auto flex shrink-0 items-center justify-center">
         <div
@@ -782,8 +782,6 @@ function GameScreenContent({
           </div>
         </div>
       ) : null}
-      </div>
-
       {/*
         Нет энергии — плашка в потоке под полем, а не слой поверх него. Слияния энергии
         не стоят, а подобранная молния её возвращает: прежний `absolute inset-0` без
@@ -819,6 +817,7 @@ function GameScreenContent({
           </span>
         </div>
       ) : null}
+      </div>
 
       <GameSelectionInfoModal
         open={selectionInfoOpen}

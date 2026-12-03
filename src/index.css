@@ -1281,7 +1281,10 @@ body {
   }
   .game-col > .game-head { grid-column: 1; grid-row: 1; }
   .game-col > .game-orders { grid-column: 1; grid-row: 2; align-self: start; }
-  .game-col > .game-field { grid-column: 2; grid-row: 1 / span 2; width: auto; height: 100%; }
+  /* Место в сетке — обёртке поля (в ней же плашка «нет энергии» и окно «нет ходов»).
+     Селектор по прямому потомку: лишний div между .game-col и полем выбивает его
+     из этой ячейки, заказы уезжают за экран и обучение встаёт. */
+  .game-col > .game-field-area { grid-column: 2; grid-row: 1 / span 2; width: auto; height: 100%; }
 }
 
 /*
