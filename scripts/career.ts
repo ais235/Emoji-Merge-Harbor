@@ -11,11 +11,15 @@
  *
  *   npx tsx scripts/career.ts            — таблица
  *   npx tsx scripts/career.ts --check    — код 1, если прогрессия рвётся (для npm run check)
+ *   npx tsx scripts/career.ts --timeline — по уровням: заказы, энергия, минуты на поле, события
  */
 import { HUB_ZONES, LEVELS, UPGRADES } from "../src/progressionData";
 import { EconomyManager, ProgressionManager } from "../src/progressionManager";
 import { orderRewardMultiplier, pickOrderComplexity } from "../src/gameBalance";
 import { defaultReconstructionState } from "../src/reconstruction";
+import { playerTierMaxOrderItemLevel, playerTierMinOrderItemLevel } from "../src/utils/sessionGridProgress";
+import { ENERGY_MAX_DEFAULT, ENERGY_ORDER_COMPLETE_BONUS, ENERGY_REGEN_INTERVAL_MS } from "../src/gameBalance";
+import { STORY_BEATS } from "../src/story/storyData";
 import { progressZoneId, type ProgressionState } from "../src/types";
 
 const RUNS = 40;
@@ -28,6 +32,14 @@ const rows = new Map<string, ZoneRow>(HUB_ZONES.map((z) => [z.id, { zone: z.disp
 const metaDoneAt: number[] = [];
 const lastMetaLevel = Math.max(...UPGRADES.filter((u) => u.zone === "meta").map((u) => u.requiredLevel));
 const totalOrders: number[] = [];
+// Время. Предмет уровня L = 2^(L-1) нажатий на генератор (1 энергия каждое) и 2^(L-1)-1 слияний.
+// Секунды на действие — оценка по темпу живого игрока, переопределяется TAP_S / MERGE_S / DELIVER_S.
+const TAP_S = Number(process.env.TAP_S ?? 1.0), MERGE_S = Number(process.env.MERGE_S ?? 1.5), DELIVER_S = Number(process.env.DELIVER_S ?? 3);
+type LevelAgg = { orders: number; energy: number; activeS: number; n: number };
+const perLevel: LevelAgg[] = Array.from({ length: 90 }, () => ({ orders: 0, energy: 0, activeS: 0, n: 0 }));
+const events = new Map<number, string[]>(); // уровень → что случилось (прогон 0)
+const addEv = (lv: number, t: string) => { if (!events.has(lv)) events.set(lv, []); events.get(lv)!.push(t); };
+const finishActiveS: number[] = [], finishEnergy: number[] = [], finishSessions: number[] = [];
 const finishLevel: number[] = [];
 
 for (let run = 0; run < RUNS; run++) {
@@ -40,6 +52,8 @@ for (let run = 0; run < RUNS; run++) {
   const zoneIdle = new Map<string, number>();
   let orders = 0;
   let metaDone = false;
+  let activeS = 0, energySpent = 0, sessions = 1, bar = ENERGY_MAX_DEFAULT;
+  const seenLevel = new Set<number>();
   const visual = UPGRADES.filter((u) => u.effectType === "visual");
   while (orders < 3000) {
     orders++;
@@ -52,6 +66,23 @@ for (let run = 0; run < RUNS; run++) {
     const lv = orderRewardMultiplier(st.level);
     const m = new ProgressionManager(st);
     const b = m.getActiveBonuses();
+    // Энергия и время на заказ.
+    const lo = playerTierMinOrderItemLevel(st.level), hi = playerTierMaxOrderItemLevel(st.level);
+    let taps = 0, merges = 0;
+    const nUnits = complexity === "simple" ? 1 : complexity === "medium" ? (Math.random() < 0.3 ? 2 : 1) + (Math.random() < 0.2 ? 1 : 0) : 2 + (Math.random() < 0.6 ? 1 : 0);
+    for (let k = 0; k < nUnits; k++) {
+      const L = lo + Math.floor(Math.random() * (hi - lo + 1));
+      taps += 2 ** (L - 1); merges += 2 ** (L - 1) - 1;
+    }
+    const energy = taps * (1 - b.free_spawn_chance) / (1 - 0.06);
+    const secs = taps * TAP_S + merges * MERGE_S + DELIVER_S;
+    activeS += secs; energySpent += energy;
+    const maxE = ENERGY_MAX_DEFAULT + b.energy_max;
+    bar -= energy;
+    while (bar < 0) { sessions++; bar += maxE; }
+    bar = Math.min(maxE, bar + ENERGY_ORDER_COMPLETE_BONUS);
+    const pl = perLevel[st.level]!; pl.orders++; pl.energy += energy; pl.activeS += secs;
+    if (!seenLevel.has(st.level)) { seenLevel.add(st.level); pl.n++; }
     let coins = Math.round(base.coins * mult * lv.coins * (1 + b.income_bonus));
     if (Math.random() < b.bonus_chance) coins *= 2;
     m.addXp(Math.round(base.xp * mult * lv.xp));
@@ -67,6 +98,7 @@ for (let run = 0; run < RUNS; run++) {
       const u = can[0];
       if (!u) break;
       st = { ...st, coins: st.coins - u.cost, purchasedUpgrades: [...st.purchasedUpgrades, u.id] };
+      if (run === 0) addEv(st.level, (u.zone === "meta" ? "улучш.: " : "мебель: ") + u.name);
     }
     for (const z of HUB_ZONES) {
       if (!zoneStart.has(z.id) || rows.get(z.id)!.ordersToFill.length > run) continue;
@@ -84,6 +116,7 @@ for (let run = 0; run < RUNS; run++) {
     if (visual.every((u) => st.purchasedUpgrades.includes(u.id))) break;
   }
   totalOrders.push(orders);
+  finishActiveS.push(activeS); finishEnergy.push(energySpent); finishSessions.push(sessions);
   finishLevel.push(st.level);
 }
 
@@ -96,6 +129,26 @@ for (const [id, r] of rows) {
 }
 console.log(`\nВсе улучшения магазина куплены на ур. ${med(metaDoneAt)} (последнее открывается на ур. ${lastMetaLevel}); уровней ${LEVELS.length}.`);
 console.log(`Финал (вся мебель): ${med(totalOrders)} заказов, уровень ${med(finishLevel)}.`);
+
+const h = (sec: number) => `${Math.floor(sec / 3600)} ч ${String(Math.round((sec % 3600) / 60)).padStart(2, "0")} мин`;
+const regenPerH = 3_600_000 / ENERGY_REGEN_INTERVAL_MS;
+console.log(`\nВремя (TAP_S=${TAP_S}, MERGE_S=${MERGE_S}, DELIVER_S=${DELIVER_S}):`);
+console.log(`  чистое время на поле до финала: ${h(med(finishActiveS))}`);
+console.log(`  энергии потрачено: ${Math.round(med(finishEnergy))}; заходов «до пустой энергии»: ${med(finishSessions)}`);
+console.log(`  по календарю, если играть только на восстановленной энергии (${regenPerH}/ч): ~${Math.round(med(finishEnergy) / regenPerH / 24)} дн.`);
+
+if (process.argv.includes("--timeline")) {
+  const beatAt = (lvl: number) => STORY_BEATS.filter((bt) => !bt.chainOnly && ((bt.condition.type === "level" && bt.condition.value === lvl) ||
+    (bt.condition.type === "zone_unlocked" && HUB_ZONES.find((z) => z.id === (bt.condition as { zone: string }).zone)?.unlockLevel === lvl))).map((bt) => bt.id);
+  console.log("\nур. | заказов | энергия | мин на поле | события (прогон 0)");
+  let cum = 0;
+  for (let l = 1; l <= 72; l++) {
+    const a = perLevel[l]!; if (!a.n) continue;
+    cum += a.activeS / RUNS;
+    const ev = [...(HUB_ZONES.filter((z) => z.unlockLevel === l).map((z) => "КОМНАТА " + z.displayName)), ...beatAt(l).map((x) => "сюжет " + x), ...(events.get(l) ?? [])];
+    console.log(`${String(l).padStart(3)} | ${(a.orders / RUNS).toFixed(1).padStart(5)} | ${String(Math.round(a.energy / RUNS)).padStart(5)} | ${(a.activeS / RUNS / 60).toFixed(1).padStart(5)} (${h(cum)}) | ${ev.join("; ")}`);
+  }
+}
 
 if (process.argv.includes("--check")) {
   const fails: string[] = [];
