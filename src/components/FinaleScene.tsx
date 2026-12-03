@@ -8,7 +8,7 @@
  * эпилог можно не читать.
  */
 
-const asset = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
+import { publicAssetUrl as asset } from "../utils/assetUrl";
 
 const LINES: { who: string; file: string; text: string }[] = [
   { who: "Лена", file: "lena_happy", text: "Все столики заняты. Бабушка, у нас получилось." },

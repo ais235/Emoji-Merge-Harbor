@@ -11,8 +11,6 @@ export const ENERGY_ORDER_COMPLETE_BONUS = 2;
 export const ENERGY_AD_REWARD = 15;
 export const COINS_AD_REWARD = 60;
 export const COINS_AD_COOLDOWN_MS = 2 * 60 * 1000;
-export const ENERGY_COIN_PACK_COST = 50;
-export const ENERGY_COIN_PACK_AMOUNT = 10;
 
 /** Бонусные монеты за удачный ролл `box_loot_chance` при открытии ящика. */
 export const BOX_BONUS_LOOT_COINS = 25;

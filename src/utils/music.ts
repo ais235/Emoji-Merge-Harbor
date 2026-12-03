@@ -3,6 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { publicAssetUrl } from "./assetUrl";
+
 const MUSIC_STORAGE_KEY = "emoji_merge_harbor_music_on";
 
 const MUSIC_TRACKS = [
@@ -22,7 +24,7 @@ function ensureAudio(): HTMLAudioElement | null {
   if (typeof window === "undefined") return null;
   if (audioEl) return audioEl;
   if (MUSIC_TRACKS.length === 0) return null;
-  audioEl = new Audio(MUSIC_TRACKS[activeTrackIndex]);
+  audioEl = new Audio(publicAssetUrl(MUSIC_TRACKS[activeTrackIndex]));
   // Треки весят единицы мегабайт: не тянем их, пока игрок не разрешил звук жестом.
   audioEl.preload = "none";
   audioEl.loop = false;
@@ -30,7 +32,7 @@ function ensureAudio(): HTMLAudioElement | null {
   audioEl.addEventListener("ended", () => {
     activeTrackIndex = (activeTrackIndex + 1) % MUSIC_TRACKS.length;
     if (audioEl) {
-      audioEl.src = MUSIC_TRACKS[activeTrackIndex];
+      audioEl.src = publicAssetUrl(MUSIC_TRACKS[activeTrackIndex]);
     }
     void playBackgroundMusicIfAllowed();
   });

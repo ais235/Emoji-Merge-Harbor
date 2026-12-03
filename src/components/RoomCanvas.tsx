@@ -6,14 +6,8 @@ import type React from "react";
 
 import { useEffect, useRef, useState } from "react";
 import type { FurnitureLayer, RoomVisual } from "../story/roomData";
+import { publicAssetUrl } from "../utils/assetUrl";
 
-/** Пути из `public/` (`/rooms/...`) с учётом `base` в vite.config */
-function publicAssetUrl(path: string): string {
-  const trimmed = path.trim();
-  if (/^https?:\/\//i.test(trimmed) || trimmed.startsWith("data:")) return trimmed;
-  const rel = trimmed.replace(/^\/+/, "");
-  return `${import.meta.env.BASE_URL}${rel}`.replace(/\/{2,}/g, "/");
-}
 
 export type RoomCanvasEditorApi = {
   selectedUpgradeId: string | null;

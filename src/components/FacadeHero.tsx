@@ -10,8 +10,7 @@
  * открывается на нём и через полсекунды проявляет новый со вспышкой и плашкой «Новый этап ремонта!».
  */
 import { useEffect, useState } from "react";
-
-const asset = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
+import { publicAssetUrl as asset } from "../utils/assetUrl";
 
 export const FACADE_STAGES = ["facade-old", "facade-s1", "facade-s2", "facade-s3", "facade-new"] as const;
 export const FACADE_STAGE_SEEN_KEY = "facadeStageSeen";

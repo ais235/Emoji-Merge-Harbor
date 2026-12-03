@@ -1675,6 +1675,13 @@ export default function App() {
     if (selectedCell === null) {
       const clickedId = state.grid[index].item;
       if (clickedId !== null) {
+        // Генератор выдаёт предмет с первого тапа. Раньше первый тап по нему только
+        // выделял клетку, предмет приходил со второго — а обучение первым делом просит
+        // «нажми на генератор», и игрок видел, что нажатие ничего не сделало.
+        if (attemptGeneratorTap(index)) {
+          setSelectedCell(null);
+          return;
+        }
         const itemDef = ALL_ITEMS[clickedId];
         if (itemDef && itemIsResourcePickup(itemDef) && isOpenCellType(cell.cellType)) {
           const newGrid = [...state.grid];
@@ -2160,6 +2167,10 @@ export default function App() {
 
   const questBanner = getHomeQuestSummary(dailyQuests);
 
+  // Очередь блокирующих окон «Дома»: кто первый в списке, тот и на экране.
+  const showHubBeat = currentScreen === "hub" && !showFinale && currentBeat != null;
+  const showHubDailyBonus = showDailyBonus && !showFinale && !showHubBeat;
+
   const hasSave =
     saveLoadedFromDisk ||
     ordersCompleted > 0 ||
@@ -2280,7 +2291,6 @@ export default function App() {
             adCoinsReward={COINS_AD_REWARD}
             adCoinsCooldownMs={coinsAdCooldownMs}
             purchaseSparkleNonce={purchaseSparkleNonce}
-            purchaseToast={roomPurchaseToast}
           />
         </div>
       )}
@@ -2323,13 +2333,37 @@ export default function App() {
 
       <TutorialHand target={tutorialHandTarget} />
 
-      {currentScreen === "hub" && showFinale ? <FinaleScene onClose={closeFinale} /> : null}
-
-      {currentScreen === "hub" && currentBeat ? (
-        <DialogModal beat={currentBeat} onChoice={handleStoryChoice} />
+      {/*
+        Тост рисуется один раз поверх всех экранов. Раньше его показывал только экран
+        комнаты, и четыре сообщения, которые отправляет игровой экран («Новый источник
+        предметов», «Зона полностью открыта», «В ящике нашлись N монет», «Реклама
+        недоступна»), не доходили до игрока вовсе.
+      */}
+      {roomPurchaseToast ? (
+        <div className="pointer-events-none fixed inset-x-0 top-0 z-[200] flex justify-center px-3 pt-2">
+          <p
+            className="ds-card max-w-[min(100%,var(--app-content-max))] text-[11px] font-medium leading-snug shadow-lg"
+            style={{ color: "var(--c-browndark)" }}
+            role="status"
+            data-toast
+          >
+            {roomPurchaseToast}
+          </p>
+        </div>
       ) : null}
 
-      {showDailyBonus ? (
+      {currentScreen === "hub" && showFinale ? <FinaleScene onClose={closeFinale} /> : null}
+
+      {/*
+        Очередь блокирующих окон на «Доме»: финал → реплика → бонус дня. Эффекты,
+        которые их открывают, срабатывают в одном кадре и не видят состояния друг друга,
+        поэтому порядок задаётся здесь, а не проверками внутри эффектов: на первом заходе
+        бонус дня и реплика Лены рисовались друг на друге, и кнопка «Забрать!» была накрыта.
+        Окно, до которого ещё не дошла очередь, остаётся «поднятым» и откроется следующим.
+      */}
+      {showHubBeat ? <DialogModal beat={currentBeat!} onChoice={handleStoryChoice} /> : null}
+
+      {showHubDailyBonus ? (
         <DailyBonusModal
           day={dailyBonusDay}
           canClaim
@@ -2344,8 +2378,8 @@ export default function App() {
         с opacity: 0 и pointer-events: auto и полностью блокировал нажатия по полю.
       */}
       {currentScreen === "game" && showTutorial ? (
-        <div className="modal-fade-in fixed inset-0 z-50 flex items-center justify-center bg-[rgba(92,61,34,0.45)] p-4">
-          <div className="modal-pop-in ds-card w-full max-w-xs p-6 text-center">
+        <div className="modal-fade-in scroll-touch-y fixed inset-0 z-50 flex items-start justify-center overflow-y-auto overscroll-contain bg-[rgba(92,61,34,0.45)] p-4">
+          <div className="modal-pop-in ds-card my-auto w-full max-w-xs p-5 text-center">
               <div
                 className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-[14px] border"
                 style={{ background: "var(--c-peach)", borderColor: "var(--c-peach2)" }}

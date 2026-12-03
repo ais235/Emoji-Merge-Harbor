@@ -16,6 +16,7 @@ import {
   useState,
 } from "react";
 import type { FieldNPC } from "../fieldDialogs";
+import { publicAssetUrl } from "../utils/assetUrl";
 
 export type NPCEmotion =
   | "neutral"
@@ -53,7 +54,7 @@ const NPC_CONFIG: Record<FieldNPC, { color: string; name: string; emoji: string 
 };
 
 function avatarSrc(npc: FieldNPC, emotion: NPCEmotion = "neutral"): string {
-  return `/avatars/${npc}_${emotion}.webp`;
+  return publicAssetUrl(`/avatars/${npc}_${emotion}.webp`);
 }
 
 const FONT_UI = `"Nunito Variable", system-ui, -apple-system, "Segoe UI", sans-serif`;

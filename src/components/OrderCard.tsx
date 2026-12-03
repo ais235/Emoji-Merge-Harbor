@@ -6,6 +6,7 @@
 import { useEffect, useState } from "react";
 import { Coins } from "lucide-react";
 import { ItemIcon } from "./ItemIcon";
+import { publicAssetUrl } from "../utils/assetUrl";
 import {
   orderAllRemainingSatisfiedFromGrid,
   orderReqLineSatisfiedOnGrid,
@@ -36,7 +37,7 @@ export function OrderCard({
   const orderIndex = orders.findIndex((o) => o.instanceId === order.instanceId);
   const allMet =
     orderIndex >= 0 ? orderAllRemainingSatisfiedFromGrid(grid, orders, orderIndex) : false;
-  const portraitSrc = resolveOrderCustomerAvatar(order);
+  const portraitSrc = publicAssetUrl(resolveOrderCustomerAvatar(order));
   const [portraitBroken, setPortraitBroken] = useState(false);
 
   useEffect(() => {

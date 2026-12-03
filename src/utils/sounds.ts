@@ -66,6 +66,7 @@ export const sounds = {
   },
 
   select(): void {
+    if (soundMuted) return;
     const c = ensureCtx();
     if (!c) return;
     const t0 = c.currentTime;

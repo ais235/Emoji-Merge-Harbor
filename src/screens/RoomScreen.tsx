@@ -36,7 +36,6 @@ export interface RoomScreenProps {
   adCoinsReward: number;
   adCoinsCooldownMs: number;
   purchaseSparkleNonce: number;
-  purchaseToast?: string | null;
 }
 
 export default function RoomScreen({
@@ -48,7 +47,6 @@ export default function RoomScreen({
   adCoinsReward,
   adCoinsCooldownMs,
   purchaseSparkleNonce,
-  purchaseToast,
 }: RoomScreenProps) {
   const pid = progressZoneId(activeZone);
   const inZone = UPGRADES.filter((u) => u.zone === pid);
@@ -120,16 +118,6 @@ export default function RoomScreen({
           <span className="truncate font-medium tabular-nums">{progState.coins}</span>
         </div>
       </header>
-
-      {purchaseToast ? (
-        <p
-          className="ds-card mb-2 text-[11px] font-medium leading-snug"
-          style={{ color: "var(--c-browndark)" }}
-          role="status"
-        >
-          {purchaseToast}
-        </p>
-      ) : null}
 
       {adsAvailable() ? (
       <section className="ds-card mb-2 p-3">

@@ -507,8 +507,8 @@ function GameScreenContent({
         onClose={() => setOrderItemInfoId(null)}
       />
       {generatorUnlockFx ? (
-        <div className="fixed inset-0 z-[9998] flex items-center justify-center bg-black/45 p-4">
-          <div className="w-full max-w-[420px] rounded-2xl border border-[var(--c-peach2)] bg-[var(--c-cream)] p-4 shadow-2xl">
+        <div className="scroll-touch-y fixed inset-0 z-[9998] flex items-start justify-center overflow-y-auto overscroll-contain bg-black/45 p-4">
+          <div className="my-auto w-full max-w-[420px] rounded-2xl border border-[var(--c-peach2)] bg-[var(--c-cream)] p-4 shadow-2xl">
             <div className="mb-2 text-center text-[36px] leading-none">{generatorUnlockFx.emoji}</div>
             <h3 className="mb-1 text-center text-[16px] font-bold" style={{ color: "var(--c-browndark)" }}>
               Поздравляю! Новый генератор
@@ -545,7 +545,14 @@ function GameScreenContent({
         </div>
       ) : null}
 
-      {/* Поле берёт остаток высоты; не влезает с клеткой под палец — прокрутка внутри рамки. */}
+      {/*
+        Поле берёт остаток высоты; не влезает с клеткой под палец — прокрутка внутри рамки.
+        Внешняя обёртка не прокручивается и служит границей для оверлея «нет ходов»:
+        привязанный к корню экрана, он заходил на шапку на 2500–4400 px² в окнах
+        568×260, 712×292 и 767×330 — то есть накрывал полосу уровня, счёт заказов,
+        монеты и энергию.
+      */}
+      <div className="relative flex min-h-0 w-full flex-1 flex-col">
       <div ref={fieldRegionRef} className="game-field scroll-touch-y flex min-h-0 w-full flex-1 overflow-auto px-0.5 pb-1">
         <div className="m-auto flex shrink-0 items-center justify-center">
         <div
@@ -729,33 +736,89 @@ function GameScreenContent({
               );
             })}
           </div>
-          {state.energy === 0 ? (
-            <div
-              className="absolute inset-0 z-[25] flex flex-col items-center justify-center rounded-[12px] px-3 text-center"
-              style={{ background: "rgba(92, 61, 34, 0.55)" }}
-            >
-              <span className="mb-2 text-sm font-medium text-white">Энергия закончилась</span>
-              {adsAvailable() ? (
-              <button
-                type="button"
-                onClick={onWatchAdEnergy}
-                disabled={energyAdCooldownMs > 0}
-                className={`mb-2 max-w-[260px] ${energyAdCooldownMs > 0 ? "ds-btn-secondary opacity-70" : "ds-btn-primary"}`}
-              >
-                {energyAdCooldownMs > 0
-                  ? `Реклама через ${formatCooldown(energyAdCooldownMs)}`
-                  : `Смотреть рекламу → +${ENERGY_AD_REWARD} ⚡`}
-              </button>
-              ) : null}
-              <span className="max-w-[220px] text-[11px] font-medium leading-snug text-white/90">
-                {adsAvailable() ? "Или подождите" : "Подождите"}: +1 энергии каждые{" "}
-                {Math.round(ENERGY_REGEN_INTERVAL_MS / 60000)} мин
-              </span>
-            </div>
-          ) : null}
         </div>
       </div>
       </div>
+
+      {isNoMoves ? (
+        <div
+          className="pointer-events-none absolute inset-0 z-40 flex items-end justify-center px-4 pb-3"
+          aria-live="polite"
+        >
+          {/*
+            Карточка внизу, а не по центру: в низком ландшафте центрированная карточка
+            ложилась на шапку и, будучи `pointer-events-auto`, забирала её нажатия.
+          */}
+          <div
+            role="dialog"
+            aria-modal="false"
+            aria-labelledby="no-moves-title"
+            className="ds-card scroll-touch-y pointer-events-auto max-h-full w-full max-w-[280px] overflow-y-auto p-4 text-center"
+          >
+            <h2 id="no-moves-title" className="mb-2 text-[15px] font-medium" style={{ color: "var(--c-browndark)" }}>
+              Нет доступных ходов
+            </h2>
+            <p className="mb-4 text-[11px] font-medium leading-snug" style={{ color: "var(--c-brown)" }}>
+              Сливайте одинаковые предметы, выполняйте заказы и используйте генератор (нужна энергия ⚡ и свободная
+              клетка).
+            </p>
+            <div className="flex flex-col gap-2">
+              {state.energy === 0 && adsAvailable() ? (
+                <button
+                  type="button"
+                  onClick={onWatchAdEnergy}
+                  disabled={energyAdCooldownMs > 0}
+                  className={`w-full ${energyAdCooldownMs > 0 ? "ds-btn-secondary opacity-70" : "ds-btn-primary"}`}
+                >
+                  {energyAdCooldownMs > 0
+                    ? `Реклама через ${formatCooldown(energyAdCooldownMs)}`
+                    : `Смотреть рекламу → +${ENERGY_AD_REWARD} энергии`}
+                </button>
+              ) : null}
+              <button type="button" onClick={onNoMovesExitHome} className="ds-btn-secondary w-full">
+                Выйти домой
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
+      </div>
+
+      {/*
+        Нет энергии — плашка в потоке под полем, а не слой поверх него. Слияния энергии
+        не стоят, а подобранная молния её возвращает: прежний `absolute inset-0` без
+        `pointer-events-none` отнимал оба хода, и в самостоятельной сборке без рекламы
+        игроку оставалось только ждать два часа. Абсолютная плашка с кнопкой тоже не
+        годится — кнопка накрывает нижний ряд клеток. Когда ходов нет вовсе, всё
+        говорит карточка «Нет доступных ходов», и плашка молчит.
+      */}
+      {state.energy === 0 && !isNoMoves ? (
+        <div
+          className="mt-1 flex w-full shrink-0 flex-col items-center gap-1 rounded-[10px] px-2 py-1.5 text-center"
+          style={{ background: "rgba(92, 61, 34, 0.9)" }}
+          role="status"
+        >
+          <span className="text-[11px] font-medium leading-snug text-white">
+            Энергия закончилась. Слияния и подбор энергии на поле работают
+          </span>
+          {adsAvailable() ? (
+            <button
+              type="button"
+              onClick={onWatchAdEnergy}
+              disabled={energyAdCooldownMs > 0}
+              className={`max-w-[260px] ${energyAdCooldownMs > 0 ? "ds-btn-secondary opacity-70" : "ds-btn-primary"}`}
+            >
+              {energyAdCooldownMs > 0
+                ? `Реклама через ${formatCooldown(energyAdCooldownMs)}`
+                : `Смотреть рекламу → +${ENERGY_AD_REWARD} энергии`}
+            </button>
+          ) : null}
+          <span className="text-[11px] font-medium leading-snug text-white/90">
+            {adsAvailable() ? "Или подождите" : "Подождите"}: +1 энергии каждые{" "}
+            {Math.round(ENERGY_REGEN_INTERVAL_MS / 60000)} мин
+          </span>
+        </div>
+      ) : null}
 
       <GameSelectionInfoModal
         open={selectionInfoOpen}
@@ -767,32 +830,6 @@ function GameScreenContent({
         maxEnergy={state.maxEnergy}
       />
 
-      {isNoMoves ? (
-        <div
-          className="pointer-events-none absolute inset-0 z-40 flex items-center justify-center px-4"
-          aria-live="polite"
-        >
-          <div
-            role="dialog"
-            aria-modal="false"
-            aria-labelledby="no-moves-title"
-            className="ds-card pointer-events-auto w-full max-w-[280px] p-5 text-center"
-          >
-            <h2 id="no-moves-title" className="mb-2 text-[15px] font-medium" style={{ color: "var(--c-browndark)" }}>
-              Нет доступных ходов
-            </h2>
-            <p className="mb-4 text-[11px] font-medium leading-snug" style={{ color: "var(--c-brown)" }}>
-              Сливайте одинаковые предметы, выполняйте заказы и используйте генератор (нужна энергия ⚡ и свободная
-              клетка).
-            </p>
-            <div className="flex flex-col gap-2">
-              <button type="button" onClick={onNoMovesExitHome} className="ds-btn-secondary w-full">
-                Выйти домой
-              </button>
-            </div>
-          </div>
-        </div>
-      ) : null}
       <MergeBurstParticles cellIndex={mergeBurstCellIndex} />
       </div>
       {dragGhost != null &&

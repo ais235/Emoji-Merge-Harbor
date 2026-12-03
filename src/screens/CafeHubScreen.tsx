@@ -10,8 +10,7 @@ import { HUB_ZONES, cafeRestoration, roomFurnitureProgress } from "../progressio
 import { getRoomVisual } from "../story/roomData";
 import { ItemIcon } from "../components/ItemIcon";
 import FacadeHero from "../components/FacadeHero";
-
-const asset = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
+import { publicAssetUrl as asset } from "../utils/assetUrl";
 
 import {
   getCurrentReconstructionStage,

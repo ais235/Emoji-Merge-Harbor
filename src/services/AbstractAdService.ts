@@ -11,9 +11,11 @@ function detectAdPlatform(): AdPlatform {
     ysdk?: unknown;
     webkit?: { messageHandlers?: Record<string, { postMessage?: (payload?: unknown) => void }> };
   };
-  const ua = navigator.userAgent.toLowerCase();
   const host = window.location.hostname.toLowerCase();
-  if (w.YaGames || w.ysdk || host.includes("yandex") || ua.includes("yabrowser")) {
+  // Площадку выдаёт только её SDK или её домен. Строка браузера не годится: в
+  // Яндекс.Браузере самостоятельная сборка показывала кнопку «Смотреть рекламу»,
+  // за которой не было ни SDK, ни ролика — нажатие не делало ничего.
+  if (w.YaGames || w.ysdk || host.includes("yandex")) {
     return "yandex";
   }
   if (w.webkit?.messageHandlers?.rewardedVideo) {
@@ -99,7 +101,11 @@ export class AbstractAdService {
     });
   }
 
-  private async showIosRewarded(onRewarded: RewardedAdCallback): Promise<boolean> {
+  /**
+   * iOS-мост только просит оболочку показать ролик; награду начисляет она сама,
+   * поэтому колбэк здесь не зовётся и наградой отсюда никто не распоряжается.
+   */
+  private async showIosRewarded(_onRewarded: RewardedAdCallback): Promise<boolean> {
     try {
       const w = window as Window & {
         webkit?: { messageHandlers?: Record<string, { postMessage?: (payload?: unknown) => void }> };
@@ -112,7 +118,7 @@ export class AbstractAdService {
     } catch {
       return false;
     }
-    onRewarded();
-    return true;
+    // Моста нет — значит ролика не было. Награду без ролика не выдаём.
+    return false;
   }
 }

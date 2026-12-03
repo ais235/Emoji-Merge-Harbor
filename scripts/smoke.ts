@@ -4,6 +4,7 @@
  * достижимость этапов реконструкции и генерацию заказов на старте.
  */
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 
 import { FIELD_ZONES } from "../src/utils/fieldZones";
 import { buildInitialGrid } from "../src/utils/buildInitialGrid";
@@ -264,6 +265,29 @@ ok("сюжет тянется на всю игру: в последней тре
       `у комнаты ${z.id} нет сцены открытия`
     );
   }
+});
+
+// Выключенный звук выключает все звуки. У `select()` проверки `soundMuted` не было, и
+// щелчок выбора играл при выключенном звуке: его зовут из App напрямую, минуя `playSfx`,
+// где такая проверка есть. Инвариант сторожим по исходнику, а не по одному звуку:
+// иначе следующий добавленный звук потеряет проверку так же молча.
+ok("каждый звук в sounds.ts начинается с проверки soundMuted", () => {
+  const src = readFileSync(new URL("../src/utils/sounds.ts", import.meta.url), "utf8");
+  const lines = src.split(String.fromCharCode(10)).map((l) => l.trimEnd());
+  const names: string[] = [];
+  const head = "(): void {";
+  // Ровно два пробела отступа — это метод объекта `sounds`; у функций модуля отступа нет.
+  lines.forEach((line, idx) => {
+    if (!line.startsWith("  ") || line.startsWith("   ") || !line.endsWith(head)) return;
+    const name = line.trim().slice(0, -head.length);
+    names.push(name);
+    assert.equal(
+      (lines[idx + 1] ?? "").trim(),
+      "if (soundMuted) return;",
+      `sounds.${name}() играет без проверки soundMuted`
+    );
+  });
+  assert.ok(names.length >= 5, `нашлось всего ${names.length} звуков — проверка отстала от файла`);
 });
 
 console.log(`\n${checks} проверок пройдено`);

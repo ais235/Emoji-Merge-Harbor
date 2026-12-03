@@ -11,6 +11,7 @@ import type React from "react";
 
 import { useEffect, useState } from "react";
 import type { StoryBeat } from "../story/storyData";
+import { publicAssetUrl } from "../utils/assetUrl";
 
 interface NPCStyle {
   name: string;
@@ -74,7 +75,7 @@ const BEAT_EMOTION: Partial<Record<string, string>> = {
 
 function avatarSrc(npc: StoryBeat["npc"], beatId: string): string {
   const emotion = BEAT_EMOTION[beatId] ?? "neutral";
-  return `/avatars/${NPC_STYLE[npc].file}_${emotion}.webp`;
+  return publicAssetUrl(`/avatars/${NPC_STYLE[npc].file}_${emotion}.webp`);
 }
 
 const FONT_UI = `"Nunito Variable", system-ui, -apple-system, "Segoe UI", sans-serif`;
