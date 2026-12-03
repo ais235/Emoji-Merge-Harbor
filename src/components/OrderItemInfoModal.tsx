@@ -14,6 +14,11 @@ export interface OrderItemInfoModalProps {
   itemId: ItemId | null;
 }
 
+/**
+ * Справка по предмету из заказа: из какого генератора он берётся и где стоит в цепочке.
+ * Тёплая палитра игры; заголовок с крестиком и «Понятно» закреплены, середина
+ * прокручивается — на окне 568×260 карточка выше экрана.
+ */
 export default function OrderItemInfoModal({ open, onClose, itemId }: OrderItemInfoModalProps) {
   if (!open || !itemId) return null;
   const def = ALL_ITEMS[itemId];
@@ -21,84 +26,100 @@ export default function OrderItemInfoModal({ open, onClose, itemId }: OrderItemI
   const chainId = "chain" in def ? def.chain : "";
   const chain = chainId ? ITEM_CHAINS[chainId] : undefined;
   const generators = Object.values(ROOM_GENERATOR_DEFS).filter((g) => g.spawnsChainId === chainId);
-  const chainItems = chain
-    ? chain.items.filter(itemIsMergeable)
-    : [];
+  const chainItems = chain ? chain.items.filter(itemIsMergeable) : [];
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/45 p-4"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-3"
+      style={{ background: "rgba(92, 61, 34, 0.45)" }}
       role="dialog"
       aria-modal="true"
       aria-labelledby="order-item-info-title"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-[280px] rounded-2xl bg-white p-5 shadow-xl"
+        className="flex max-h-[calc(100dvh-24px)] w-full max-w-[300px] flex-col overflow-hidden rounded-[var(--ds-radius-card)] border shadow-xl"
+        style={{ background: "var(--c-cream)", borderColor: "var(--c-peach2)" }}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="mb-3 flex items-start justify-between gap-2">
-          <h2 id="order-item-info-title" className="text-sm font-black uppercase tracking-wide text-gray-900">
+        <div
+          className="flex shrink-0 items-center justify-between gap-2 border-b py-1 pl-4 pr-1"
+          style={{ borderColor: "var(--c-peach2)", background: "var(--c-peach)" }}
+        >
+          <h2 id="order-item-info-title" className="text-[13px] font-bold" style={{ color: "var(--c-browndark)" }}>
             Предмет
           </h2>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-700"
+            className="flex h-11 w-11 items-center justify-center rounded-[var(--ds-radius-btn)]"
+            style={{ color: "var(--c-brown)" }}
             aria-label="Закрыть"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
-        <div className="flex flex-col items-center gap-3 text-center">
-          <span className="text-5xl leading-none" aria-hidden>
+        <div className="scroll-touch-y min-h-0 flex-1 overflow-y-auto px-4 py-3">
+          <div className="flex flex-col items-center gap-2.5 text-center">
             <ItemIcon itemId={itemId} size={56} />
-          </span>
-          <p className="text-base font-bold text-gray-900">{"name" in def ? def.name : itemId}</p>
-          <p className="text-xs font-semibold uppercase tracking-wide text-violet-700">
-            Цепочка: {(chain?.name ?? chainId) || "—"}
-          </p>
-          <div className="w-full rounded-xl border border-violet-100 bg-violet-50/50 p-2 text-left">
-            <p className="mb-1 text-[11px] font-bold uppercase tracking-wide text-violet-800">Генератор</p>
-            {generators.length > 0 ? (
-              <div className="space-y-1">
-                {generators.map((g) => (
-                  <div key={g.id} className="flex items-center gap-1.5 text-[12px] font-semibold text-violet-950">
-                    <span className="text-base leading-none" aria-hidden>
-                      {g.emoji}
-                    </span>
-                    {g.name}
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <p className="text-[11px] font-medium text-gray-500">Для этой цепочки генератор не найден.</p>
-            )}
-          </div>
-          <div className="w-full rounded-xl border border-gray-200 bg-gray-50/80 p-2">
-            <p className="mb-1 text-[11px] font-bold uppercase tracking-wide text-gray-700">Цепочка генератора</p>
-            <div className="flex flex-wrap items-center justify-center gap-1.5">
-              {chainItems.map((it) => (
-                <div
-                  key={it.id}
-                  className={`flex min-w-[46px] flex-col items-center rounded-md border px-1.5 py-1 ${
-                    it.id === itemId ? "border-blue-400 bg-blue-50" : "border-gray-200 bg-white"
-                  }`}
-                >
-                  <ItemIcon itemId={it.id} size={22} />
-                  <span className="mt-0.5 text-[11px] font-bold text-gray-600">Ур. {it.level}</span>
+            <p className="text-base font-bold" style={{ color: "var(--c-browndark)" }}>
+              {"name" in def ? def.name : itemId}
+            </p>
+            <p className="text-[12px] font-semibold" style={{ color: "var(--c-rosedark)" }}>
+              {(chain?.name ?? chainId) || "—"}
+            </p>
+            <div className="ds-card w-full text-left">
+              <p className="mb-1 text-[11px] font-bold uppercase tracking-wide" style={{ color: "var(--c-brown)" }}>
+                Генератор
+              </p>
+              {generators.length > 0 ? (
+                <div className="space-y-1">
+                  {generators.map((g) => (
+                    <div key={g.id} className="flex items-center gap-2 text-[13px] font-semibold" style={{ color: "var(--c-browndark)" }}>
+                      <ItemIcon itemId={g.id} size={28} />
+                      {g.name}
+                    </div>
+                  ))}
                 </div>
-              ))}
+              ) : (
+                <p className="text-[12px]" style={{ color: "var(--c-brown)" }}>
+                  Для этой цепочки генератор не найден.
+                </p>
+              )}
+            </div>
+            <div className="ds-card w-full">
+              <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wide" style={{ color: "var(--c-brown)" }}>
+                Цепочка
+              </p>
+              <div className="flex flex-wrap items-center justify-center gap-1.5">
+                {chainItems.map((it) => {
+                  const current = it.id === itemId;
+                  return (
+                    <div
+                      key={it.id}
+                      className="flex min-w-[46px] flex-col items-center rounded-[10px] border px-1.5 py-1"
+                      style={{
+                        borderColor: current ? "var(--c-rose)" : "var(--c-peach2)",
+                        background: current ? "var(--c-peach)" : "var(--c-cream)",
+                        boxShadow: current ? "0 0 0 2px var(--c-rose)" : undefined,
+                      }}
+                    >
+                      <ItemIcon itemId={it.id} size={24} />
+                      <span className="mt-0.5 text-[11px] font-bold" style={{ color: "var(--c-brown)" }}>
+                        Ур. {it.level}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>
-        <button
-          type="button"
-          onClick={onClose}
-          className="mt-5 w-full rounded-xl bg-gray-900 py-2.5 text-sm font-bold text-white shadow-sm"
-        >
-          Понятно
-        </button>
+        <div className="shrink-0 px-4 pb-3 pt-1">
+          <button type="button" onClick={onClose} className="ds-btn-primary w-full">
+            Понятно
+          </button>
+        </div>
       </div>
     </div>
   );

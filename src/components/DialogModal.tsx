@@ -256,7 +256,7 @@ export default function DialogModal({ beat, onChoice, onDismiss }: DialogModalPr
 
           <div className="dm-avatar">
             {avatarBroken ? (
-              <span className="flex h-full w-full items-center justify-center">{npc.avatarFallback}</span>
+              <span className="flex h-full w-full items-center justify-center">{npc.name.charAt(0)}</span>
             ) : (
               <img
                 src={avatarSrc(beat.npc, beat.id)}

@@ -313,7 +313,7 @@ function VNPanel({ line, visible, onClose, onAnimationEnd }: PanelProps) {
               />
             ) : (
               <div className="vn-avatar-emoji" aria-hidden>
-                {cfg.emoji}
+                {cfg.name.charAt(0)}
               </div>
             )}
           </div>

@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { UserRound } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Coins } from "lucide-react";
 import { ItemIcon } from "./ItemIcon";
@@ -77,7 +78,7 @@ export function OrderCard({
             }}
             aria-hidden
           >
-            🧑
+            <UserRound className="h-10 w-10" style={{ color: "var(--c-brown)" }} />
           </span>
         ) : (
           <img

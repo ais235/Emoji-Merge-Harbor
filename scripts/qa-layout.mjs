@@ -35,7 +35,7 @@ const WINDOWS = [
 ];
 const only = process.env.QA_ONLY?.split(',');
 const windows = only ? WINDOWS.filter(([w, h]) => only.includes(`${w}x${h}`)) : WINDOWS;
-const SCREENS = (process.env.QA_SCREENS ?? 'newgame,dialog,menu,settings,game,hub,room,daily,collection,shop').split(',');
+const SCREENS = (process.env.QA_SCREENS ?? 'newgame,dialog,menu,settings,game,iteminfo,geninfo,hub,room,daily,collection,shop').split(',');
 
 mkdirSync(SHOTS, { recursive: true });
 const b = await chromium.launch();
@@ -97,6 +97,14 @@ const NAV = {
   newgame: async () => {},
   dialog: async () => {},
   game: async p => { if (!(await p.locator('[data-grid-cell-index]').count())) { await click(p, '[data-tut="play"]'); } },
+  // Карточки-справки на поле: предмет из заказа и выделенный генератор (там жил эмодзи 🔍-генератора).
+  iteminfo: async p => { await NAV.game(p); await click(p, '[title="Подсказка по предмету"]'); },
+  geninfo: async p => {
+    await NAV.game(p);
+    await p.locator('[data-grid-cell-index]:has(img[src*="items/gen_"])').first().click({ timeout: 5000 });
+    await p.waitForTimeout(300);
+    await click(p, '[aria-label="Информация о выделенной клетке"]');
+  },
   hub: async p => { await NAV.game(p); await click(p, '[data-tut="home"]'); await closeOverlays(p); },
   room: async p => { await NAV.hub(p); await click(p, '[data-tut="room-hall"]'); },
   daily: async p => { await NAV.hub(p); await clickText(p, /Задания/); },
@@ -209,6 +217,24 @@ async function audit(p, w, h) {
       if (!truncated && cs.overflow !== 'visible' && el.scrollWidth > el.clientWidth + 4 && el.clientWidth > 0) {
         out.push(['overflow', `текст «${t.slice(0, 30)}» вылез из коробки: ${el.scrollWidth} > ${el.clientWidth}`]);
       }
+    }
+    // Эмодзи в интерфейсе: под нарисованным артом они читаются как заглушка, и на каждой
+    // системе выглядят по-своему. Иконки — картинки предметов или lucide. Типографские
+    // знаки (✓ ✦ → ·) не пиктограммы и сюда не попадают.
+    {
+      const emo = /\p{Extended_Pictographic}/u;
+      const hits = new Set();
+      const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      for (let n = tw.nextNode(); n; n = tw.nextNode()) {
+        const t = n.textContent ?? '';
+        if (!emo.test(t.replace(/[©®™]/g, ''))) continue;
+        const el = n.parentElement;
+        if (!el || !visible(el)) continue;
+        const r = el.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh || r.right < 0 || r.left > vw) continue;
+        hits.add(t.trim().slice(0, 30));
+      }
+      if (hits.size) out.push(['emoji', `эмодзи в интерфейсе: ${[...hits].slice(0, 5).map(x => `«${x}»`).join(', ')}`]);
     }
     for (const [k, list] of fontHits) out.push(['font', `кегль ${k} < ${minFont}: ${list.map(s => `«${s}»`).join(', ')}`]);
     return out;

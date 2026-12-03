@@ -8,7 +8,7 @@ import { adsAvailable } from "../services/AbstractAdService";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "motion/react";
-import { CircleAlert, Coins, HelpCircle } from "lucide-react";
+import { CircleAlert, Coins, HelpCircle, Sparkles } from "lucide-react";
 import {
   ALL_ITEMS,
   ITEM_CHAINS,
@@ -509,7 +509,7 @@ function GameScreenContent({
       {generatorUnlockFx ? (
         <div className="scroll-touch-y fixed inset-0 z-[9998] flex items-start justify-center overflow-y-auto overscroll-contain bg-black/45 p-4">
           <div className="my-auto w-full max-w-[420px] rounded-2xl border border-[var(--c-peach2)] bg-[var(--c-cream)] p-4 shadow-2xl">
-            <div className="mb-2 text-center text-[36px] leading-none">{generatorUnlockFx.emoji}</div>
+            <div className="mb-2 flex justify-center"><ItemIcon itemId={generatorUnlockFx.id} size={56} /></div>
             <h3 className="mb-1 text-center text-[16px] font-bold" style={{ color: "var(--c-browndark)" }}>
               Поздравляю! Новый генератор
             </h3>
@@ -659,7 +659,7 @@ function GameScreenContent({
                           title="Сундук с новым генератором"
                           aria-hidden
                         >
-                          ✨
+                          <Sparkles className="h-3 w-3" style={{ color: "var(--c-golddark)" }} />
                         </span>
                       ) : null}
                     </>
@@ -759,7 +759,7 @@ function GameScreenContent({
               Нет доступных ходов
             </h2>
             <p className="mb-4 text-[11px] font-medium leading-snug" style={{ color: "var(--c-brown)" }}>
-              Сливайте одинаковые предметы, выполняйте заказы и используйте генератор (нужна энергия ⚡ и свободная
+              Сливайте одинаковые предметы, выполняйте заказы и используйте генератор (нужна энергия и свободная
               клетка).
             </p>
             <div className="flex flex-col gap-2">
@@ -843,11 +843,7 @@ function GameScreenContent({
               transform: "translate(-50%, -50%)",
             }}
           >
-            {dragGhost.itemId ? (
-              <ItemIcon itemId={dragGhost.itemId} size={40} />
-            ) : (
-              dragGhost.emoji
-            )}
+            {dragGhost.itemId ? <ItemIcon itemId={dragGhost.itemId} size={40} /> : null}
           </div>,
           document.body
         )}

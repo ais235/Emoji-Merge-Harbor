@@ -2,6 +2,7 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
+import { Sparkles } from "lucide-react";
 import type React from "react";
 
 import { useEffect, useRef, useState } from "react";
@@ -187,19 +188,6 @@ export default function RoomCanvas({
         />
       ) : null}
 
-      {!roomVisual.bgImage || bgLoadFailed ? (
-        <span
-          className="pointer-events-none absolute left-1/2 top-1/2 z-[1] -translate-x-1/2 -translate-y-1/2 select-none leading-none"
-          style={{
-            fontSize: 80,
-            opacity: 0.04,
-          }}
-          aria-hidden
-        >
-          {roomVisual.bgEmoji}
-        </span>
-      ) : null}
-
       {sparkles.length > 0 ? (
         <div
           className="pointer-events-none absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2"
@@ -217,7 +205,7 @@ export default function RoomCanvas({
                 } as React.CSSProperties
               }
             >
-              ✨
+              <Sparkles className="h-4 w-4" style={{ color: "var(--c-golddark)" }} />
             </span>
           ))}
         </div>

@@ -4,7 +4,7 @@
  */
 
 import { useEffect, useState } from "react";
-import { Coins, Home } from "lucide-react";
+import { Coins, Home, Zap, Package, Sparkles, Sofa } from "lucide-react";
 import { DAILY_REWARDS } from "../components/DailyBonusModal";
 import {
   DAILY_QUESTS,
@@ -30,6 +30,15 @@ export interface DailyScreenProps {
   onClaimDailyBonus: (coins: number, energy: number) => void;
   onClaimDailyQuest: (questId: string) => void;
   onClaimWeekly: () => void;
+}
+
+/** Иконка задания: рисованная, без эмодзи. */
+function QuestIcon({ id }: { id: string }) {
+  const cls = "h-5 w-5 shrink-0";
+  if (id === "dq_orders") return <Package className={cls} style={{ color: "var(--c-brown)" }} aria-hidden />;
+  if (id === "dq_merges") return <Sparkles className={cls} style={{ color: "var(--c-golddark)" }} aria-hidden />;
+  if (id === "dq_coins") return <Coins className={cls} style={{ color: "var(--c-golddark)" }} aria-hidden />;
+  return <Sofa className={cls} style={{ color: "var(--c-rosedark)" }} aria-hidden />;
 }
 
 export default function DailyScreen({
@@ -108,7 +117,9 @@ export default function DailyScreen({
                 Награда:
                 <Coins className="h-3.5 w-3.5 shrink-0" style={{ color: "var(--c-golddark)" }} aria-hidden />
                 {rewardToday.coins}
-                <span>· ⚡ {rewardToday.energy}</span>
+                <span>·</span>
+                <Zap className="h-3.5 w-3.5 shrink-0" style={{ color: "var(--c-bluedark)" }} aria-label="энергия" />
+                {rewardToday.energy}
               </p>
               <button type="button" onClick={() => onClaimDailyBonus(rewardToday.coins, rewardToday.energy)} className="ds-btn-primary w-full">
                 Забрать бонус
@@ -137,11 +148,7 @@ export default function DailyScreen({
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex min-w-0 items-start gap-2">
                       <span className="text-xl" aria-hidden>
-                        {task.id === "dq_coins" ? (
-                          <Coins className="h-5 w-5 shrink-0" style={{ color: "var(--c-golddark)" }} aria-hidden />
-                        ) : (
-                          task.icon
-                        )}
+                        <QuestIcon id={task.id} />
                       </span>
                       <div>
                         <div className="text-[13px] font-medium" style={{ color: "var(--c-browndark)" }}>
@@ -198,7 +205,7 @@ export default function DailyScreen({
             <div className="flex items-start justify-between gap-2">
               <div className="flex items-start gap-2">
                 <span className="text-xl" aria-hidden>
-                  {WEEKLY_QUEST.icon}
+                  <QuestIcon id={WEEKLY_QUEST.id} />
                 </span>
                 <div>
                   <div className="text-[13px] font-medium" style={{ color: "var(--c-browndark)" }}>

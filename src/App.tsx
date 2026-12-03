@@ -1479,8 +1479,8 @@ export default function App() {
           const chName = chId ? ITEM_CHAINS[chId]?.name : null;
           setRoomPurchaseToast(
             chName
-              ? `🎉 Новый источник предметов! Открыт «${chName}». Предметы под паутиной обновились.`
-              : "🎉 Новый источник предметов! Предметы под паутиной обновились."
+              ? `Новый источник предметов! Открыт «${chName}». Предметы под паутиной обновились.`
+              : "Новый источник предметов! Предметы под паутиной обновились."
           );
           window.setTimeout(() => setRoomPurchaseToast(null), 3600);
           if (opened.zoneJustCompleted) {
@@ -1839,8 +1839,8 @@ export default function App() {
       const chName = chId ? ITEM_CHAINS[chId]?.name : null;
       setRoomPurchaseToast(
         chName
-          ? `🎉 Новый источник предметов! Открыт «${chName}». Предметы под паутиной обновились.`
-          : "🎉 Новый источник предметов! Предметы под паутиной обновились."
+          ? `Новый источник предметов! Открыт «${chName}». Предметы под паутиной обновились.`
+          : "Новый источник предметов! Предметы под паутиной обновились."
       );
       window.setTimeout(() => setRoomPurchaseToast(null), 3600);
       if (fieldOrder.zoneJustCompleted) {
@@ -2398,7 +2398,7 @@ export default function App() {
                     1
                   </div>
                   <p>
-                    Нажми на <b>генератор</b> (в зале это 🛎️) — рядом появится предмет 1 уровня. Каждая выдача
+                    Нажми на <b>генератор</b> (в зале это колокольчик) — рядом появится предмет 1 уровня. Каждая выдача
                     тратит <b>1 энергии</b>.
                   </p>
                 </div>

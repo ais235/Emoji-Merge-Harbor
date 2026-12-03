@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { X } from "lucide-react";
+import { HelpCircle, X, Zap } from "lucide-react";
 import {
   ALL_ITEMS,
   ITEM_CHAINS,
@@ -18,9 +18,9 @@ import {
 import { ItemIcon } from "./ItemIcon";
 
 function rarityClass(rarity: string): string {
-  if (rarity === "rare") return "border-blue-400 ring-1 ring-blue-200/80";
-  if (rarity === "epic") return "border-purple-500 ring-1 ring-purple-200/80";
-  return "border-gray-200";
+  if (rarity === "rare") return "border-[var(--c-bluedark)]";
+  if (rarity === "epic") return "border-[var(--c-rosedark)]";
+  return "border-[var(--c-peach2)]";
 }
 
 function generatorsSpawningChain(chainId: string): GeneratorItemDefinition[] {
@@ -62,17 +62,17 @@ export default function GameSelectionInfoModal({
 
   if (selectedCell == null || !def) {
     body = (
-      <div className="space-y-2 text-xs leading-relaxed text-gray-700">
+      <div className="space-y-2 text-xs leading-relaxed text-[var(--c-brown)]">
         <p>
           Выбери клетку с предметом или генератором — появится рамка. <strong>Слияние и обмен</strong> — перетаскиванием
           одной клетки на другую.
         </p>
-        <p className="text-[11px] text-gray-500">
+        <p className="text-[11px] text-[var(--c-brown)]">
           <strong>Ящики</strong> открываются после слияний рядом: внутри предмет под паутиной — перетащи на него такой
           же предмет, чтобы снять паутину и сдать в заказ.
         </p>
-        <p className="text-[11px] text-gray-500">
-          Генератор: первый клик выделяет, второй по той же клетке — создаёт предмет 1-го уровня (−1 ⚡ к общей
+        <p className="text-[11px] text-[var(--c-brown)]">
+          Генератор: первый клик выделяет, второй по той же клетке — создаёт предмет 1-го уровня (−1 <Zap className="inline h-[1em] w-[1em] align-[-0.15em]" style={{ color: "var(--c-bluedark)" }} aria-label="энергия" /> к общей
           энергии).
         </p>
       </div>
@@ -80,7 +80,7 @@ export default function GameSelectionInfoModal({
   } else if (itemIsResourcePickup(def)) {
     title = "Награда";
     body = (
-      <p className="text-xs leading-relaxed text-gray-700">
+      <p className="text-xs leading-relaxed text-[var(--c-brown)]">
         Это разовая награда: кликни, чтобы забрать {def.grantsCoins > 0 ? "монеты" : "энергию"} и убрать предмет с
         клетки.
       </p>
@@ -94,35 +94,35 @@ export default function GameSelectionInfoModal({
 
     title = "Генератор";
     body = (
-      <div className="space-y-3 text-xs text-gray-800">
+      <div className="space-y-3 text-xs text-[var(--c-browndark)]">
         <div className="flex items-center gap-2">
           <span className="text-3xl leading-none" aria-hidden>
             <ItemIcon itemId={def.id} size={48} />
           </span>
           <div>
-            <p className="text-sm font-black text-gray-900">{def.name}</p>
-            <p className="text-[11px] text-gray-500">Уровень: {GENERATOR_INFO_LEVEL_STUB}</p>
+            <p className="text-sm font-black text-[var(--c-browndark)]">{def.name}</p>
+            <p className="text-[11px] text-[var(--c-brown)]">Уровень: {GENERATOR_INFO_LEVEL_STUB}</p>
           </div>
         </div>
         <p>
-          <span className="font-bold text-gray-700">Энергия для выдач:</span> {energy} / {maxEnergy} (та же шкала, что
+          <span className="font-bold text-[var(--c-brown)]">Энергия для выдач:</span> {energy} / {maxEnergy} (та же шкала, что
           вверху экрана).
         </p>
         {chain ? (
           <>
             <p>
-              <span className="font-bold text-gray-700">Цепочка:</span> {chain.name}
+              <span className="font-bold text-[var(--c-brown)]">Цепочка:</span> {chain.name}
             </p>
             {lvl1 ? (
               <p>
-                <span className="font-bold text-gray-700">Создаёт:</span> предмет 1-го уровня — {lvl1.emoji} {lvl1.name}
+                <span className="font-bold text-[var(--c-brown)]">Создаёт:</span> предмет 1-го уровня — <ItemIcon itemId={lvl1.id} size={18} className="inline-block align-middle" /> {lvl1.name}
               </p>
             ) : null}
           </>
         ) : (
-          <p className="text-amber-700">Цепочка не найдена в данных ({def.spawnsChainId}).</p>
+          <p className="text-[var(--c-rosedark)]">Цепочка не найдена в данных ({def.spawnsChainId}).</p>
         )}
-        <p className="text-[11px] leading-snug text-gray-600">
+        <p className="text-[11px] leading-snug text-[var(--c-brown)]">
           С вероятностью около {resPct}% вместо предмета выпадут монеты или энергия на клетку.
         </p>
       </div>
@@ -133,17 +133,17 @@ export default function GameSelectionInfoModal({
     const gens = generatorsSpawningChain(chainId);
     title = "Предмет и цепочка";
     body = (
-      <div className="space-y-3 text-xs text-gray-800">
+      <div className="space-y-3 text-xs text-[var(--c-browndark)]">
         <div className="flex items-center gap-2">
           <ItemIcon itemId={def.id} size={38} />
           <div>
-            <p className="text-sm font-black text-gray-900">{def.name}</p>
-            <p className="text-[11px] text-gray-500">Уровень в цепочке: {def.level}</p>
+            <p className="text-sm font-black text-[var(--c-browndark)]">{def.name}</p>
+            <p className="text-[11px] text-[var(--c-brown)]">Уровень в цепочке: {def.level}</p>
           </div>
         </div>
         {chain ? (
           <>
-            <p className="font-bold text-gray-900">{chain.name}</p>
+            <p className="font-bold text-[var(--c-browndark)]">{chain.name}</p>
             <div className="flex flex-wrap gap-2">
               {chain.items
                 .filter((it): it is ItemDefinition => !itemIsGenerator(it) && !itemIsResourcePickup(it))
@@ -154,12 +154,12 @@ export default function GameSelectionInfoModal({
                   return (
                     <div
                       key={it.id}
-                      className={`flex w-[56px] flex-col items-center rounded-lg border bg-gray-50/80 p-1.5 ${rc} ${
+                      className={`flex w-[56px] flex-col items-center rounded-lg border bg-[var(--c-cream)] p-1.5 ${rc} ${
                         open ? "" : "opacity-40 grayscale"
-                      } ${current ? "ring-2 ring-blue-500 ring-offset-1" : ""}`}
+                      } ${current ? "ring-2 ring-[var(--c-rose)] ring-offset-1" : ""}`}
                     >
-                      {open ? <ItemIcon itemId={it.id} size={30} /> : <span className="text-2xl leading-none">❔</span>}
-                      <span className="mt-0.5 text-center text-[11px] font-bold leading-tight text-gray-700">
+                      {open ? <ItemIcon itemId={it.id} size={30} /> : <HelpCircle className="h-[30px] w-[30px] text-[var(--c-peach2)]" aria-label="ещё не открыт" />}
+                      <span className="mt-0.5 text-center text-[11px] font-bold leading-tight text-[var(--c-brown)]">
                         {open ? it.name : "—"}
                       </span>
                     </div>
@@ -168,37 +168,35 @@ export default function GameSelectionInfoModal({
             </div>
           </>
         ) : (
-          <p className="text-amber-700">Цепочка не найдена ({chainId}).</p>
+          <p className="text-[var(--c-rosedark)]">Цепочка не найдена ({chainId}).</p>
         )}
         <div>
-          <p className="mb-1 font-bold text-gray-900">Генерируется из:</p>
+          <p className="mb-1 font-bold text-[var(--c-browndark)]">Генерируется из:</p>
           {gens.length > 0 ? (
             <ul className="space-y-1">
               {gens.map((g) => (
                 <li
                   key={g.id}
-                  className="flex items-center gap-2 rounded-md border border-violet-100 bg-violet-50/60 px-2 py-1"
+                  className="flex items-center gap-2 rounded-md border border-[var(--c-peach2)] bg-[var(--c-peach)] px-2 py-1"
                 >
-                  <span className="text-xl" aria-hidden>
-                    {g.emoji}
-                  </span>
-                  <span className="font-semibold text-violet-950">{g.name}</span>
+                  <ItemIcon itemId={g.id} size={26} />
+                  <span className="font-semibold text-[var(--c-browndark)]">{g.name}</span>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="text-[11px] text-gray-600">Для этой цепочки в справочнике нет отдельного генератора.</p>
+            <p className="text-[11px] text-[var(--c-brown)]">Для этой цепочки в справочнике нет отдельного генератора.</p>
           )}
         </div>
       </div>
     );
   } else {
-    body = <p className="text-xs text-gray-600">Нет подсказки для этого типа предмета.</p>;
+    body = <p className="text-xs text-[var(--c-brown)]">Нет подсказки для этого типа предмета.</p>;
   }
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-end justify-center bg-black/40 p-2 sm:items-center"
+      className="fixed inset-0 z-[100] flex items-end justify-center bg-[rgba(92,61,34,0.45)] p-2 sm:items-center"
       role="dialog"
       aria-modal="true"
       aria-labelledby="game-selection-info-title"
@@ -207,17 +205,17 @@ export default function GameSelectionInfoModal({
       }}
     >
       <div
-        className="scroll-touch-y max-h-[85dvh] w-full max-w-[360px] overflow-y-auto rounded-t-2xl border border-gray-100 bg-[#F8F9FA] shadow-xl sm:rounded-2xl sm:p-0"
+        className="scroll-touch-y max-h-[85dvh] w-full max-w-[360px] overflow-y-auto rounded-t-[var(--ds-radius-card)] border border-[var(--c-peach2)] bg-[var(--c-cream)] shadow-xl sm:rounded-[var(--ds-radius-card)] sm:p-0"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-gray-100 bg-white px-3 py-2">
-          <h2 id="game-selection-info-title" className="text-sm font-black text-gray-900">
+        <div className="sticky top-0 z-[1] flex items-center justify-between border-b border-[var(--c-peach2)] bg-[var(--c-peach)] py-1 pl-3 pr-1">
+          <h2 id="game-selection-info-title" className="text-sm font-black text-[var(--c-browndark)]">
             {title}
           </h2>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-gray-500 hover:bg-gray-100"
+            className="flex h-11 w-11 items-center justify-center rounded-[var(--ds-radius-btn)] text-[var(--c-brown)]"
             aria-label="Закрыть"
           >
             <X className="h-5 w-5" />

@@ -4,7 +4,7 @@
  */
 
 import { ItemIcon } from "../components/ItemIcon";
-import { Coins, Home } from "lucide-react";
+import { Coins, Home, Zap } from "lucide-react";
 import {
   itemIsGenerator,
   itemIsResourcePickup,
@@ -55,7 +55,7 @@ export default function CollectionScreen({ progState, onBack }: CollectionScreen
                   {reward ? (
                     <>
                       {" "}
-                      · Полный сбор: +{reward.coins} монет +{reward.energy} ⚡
+                      · Полный сбор: +{reward.coins} монет +{reward.energy} энергии
                       {got === total && total > 0 ? (claimed ? " · награда получена" : " · награда ждёт") : null}
                     </>
                   ) : null}
@@ -68,7 +68,7 @@ export default function CollectionScreen({ progState, onBack }: CollectionScreen
                 >
                   <Coins className="h-3.5 w-3.5 shrink-0" style={{ color: "var(--c-golddark)" }} aria-hidden />
                   <span style={{ color: "var(--c-golddark)" }}>+{reward.coins}</span>
-                  <span style={{ color: "var(--c-rose)" }}>⚡</span>
+                  <Zap className="h-3.5 w-3.5 shrink-0" style={{ color: "var(--c-bluedark)" }} aria-label="энергия" />
                   <span>+{reward.energy}</span>
                 </div>
               ) : null}

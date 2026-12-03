@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Coins } from "lucide-react";
+import { Coins, Zap } from "lucide-react";
 
 export const DAILY_REWARDS: Record<
   number,
@@ -15,7 +15,7 @@ export const DAILY_REWARDS: Record<
   4: { coins: 125, energy: 15 },
   5: { coins: 150, energy: 20 },
   6: { coins: 200, energy: 20 },
-  7: { coins: 300, energy: 30, subtitle: "Отличная неделя! 🎉" },
+  7: { coins: 300, energy: 30, subtitle: "Отличная неделя!" },
 };
 
 export interface DailyBonusModalProps {
@@ -80,8 +80,9 @@ export default function DailyBonusModal({
               <Coins className="h-5 w-5 shrink-0 text-[var(--c-golddark)]" aria-hidden />
               {reward.coins}
             </span>
-            <span>
-              ⚡ {reward.energy}
+            <span className="inline-flex items-center gap-1.5">
+              <Zap className="h-5 w-5 shrink-0" style={{ color: "var(--c-bluedark)" }} aria-label="энергия" />
+              {reward.energy}
             </span>
           </div>
           {reward.subtitle ? (

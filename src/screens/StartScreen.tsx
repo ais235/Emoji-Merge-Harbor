@@ -74,7 +74,7 @@ export default function StartScreen({
               <button type="button" className="ss-btn ss-btn-primary" onClick={onContinue}>
                 Продолжить →
                 <span className="ss-btn-sub">
-                  Уровень {saveInfo.level} · {saveInfo.zoneName} · {saveInfo.energy}/{saveInfo.maxEnergy} ⚡
+                  Уровень {saveInfo.level} · {saveInfo.zoneName} · {saveInfo.energy}/{saveInfo.maxEnergy} энергии
                 </span>
                 {saveAgeText ? <span className="ss-btn-save-age">{saveAgeText}</span> : null}
               </button>
