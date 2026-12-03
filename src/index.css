@@ -1329,6 +1329,30 @@ body {
   transition: opacity 1.2s ease;
   user-select: none;
 }
+/* Новый этап ремонта: тёплая вспышка по рамке и блик поперёк кадра. */
+.hub-hero--celebrate {
+  animation: hub-hero-glow 1.6s ease-out;
+}
+.hub-hero--celebrate::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 246, 220, 0.75) 50%, transparent 70%);
+  transform: translateX(-100%);
+  animation: hub-hero-shine 1.4s ease-out 0.2s;
+}
+@keyframes hub-hero-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(232, 170, 80, 0); }
+  35% { box-shadow: 0 0 0 4px rgba(232, 170, 80, 0.55), 0 0 28px 6px rgba(255, 210, 120, 0.55); }
+}
+@keyframes hub-hero-shine {
+  to { transform: translateX(100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hub-hero--celebrate, .hub-hero--celebrate::after { animation: none; }
+}
 .hub-hero__chip {
   position: absolute;
   left: 8px;

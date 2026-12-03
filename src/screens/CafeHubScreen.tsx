@@ -9,9 +9,9 @@ import { progressZoneId, type ActiveZone, type ReconstructionState } from "../ty
 import { HUB_ZONES, cafeRestoration, roomFurnitureProgress } from "../progressionData";
 import { getRoomVisual } from "../story/roomData";
 import { ItemIcon } from "../components/ItemIcon";
+import FacadeHero from "../components/FacadeHero";
 
 const asset = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
-
 
 import {
   getCurrentReconstructionStage,
@@ -97,22 +97,7 @@ export default function CafeHubScreen({
       </header>
 
       <div className="no-scrollbar scroll-touch-y min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-        {/*
-          Фасад: две картинки одного кадра (запущенный и отреставрированный, совпадают по пикселям),
-          вторая проступает по мере покупки мебели. Прогресс ремонта виден, а не только числом.
-        */}
-        <div className="hub-hero mb-3">
-          <img src={asset("hub/facade-old.webp")} alt="" draggable={false} />
-          <img
-            src={asset("hub/facade-new.webp")}
-            alt=""
-            draggable={false}
-            style={{ opacity: Math.min(1, 0.08 + restoration * 0.92) * (restoration > 0 ? 1 : 0) }}
-          />
-          <div className="hub-hero__chip">
-            {restoration >= 1 ? "Кафе снова открыто!" : `Кафе восстановлено на ${Math.round(restoration * 100)}%`}
-          </div>
-        </div>
+        <FacadeHero restoration={restoration} />
         <div className="ds-card-peach mb-3">
           <div className="flex items-center justify-between gap-2">
             <div className="ds-stat-pill shrink-0">

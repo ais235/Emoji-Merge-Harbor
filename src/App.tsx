@@ -63,6 +63,7 @@ import DialogModal from "./components/DialogModal";
 import DailyBonusModal from "./components/DailyBonusModal";
 import TutorialHand from "./components/TutorialHand";
 import FinaleScene from "./components/FinaleScene";
+import { FACADE_STAGE_SEEN_KEY } from "./components/FacadeHero";
 import {
   advanceTutorial,
   loadTutorialStep,
@@ -1256,6 +1257,7 @@ export default function App() {
       localStorage.setItem(SHOWN_BEATS_KEY, "[]");
       localStorage.removeItem(FINALE_SHOWN_KEY);
       localStorage.removeItem("roomEnterLinesSeen");
+      localStorage.removeItem(FACADE_STAGE_SEEN_KEY);
     } catch {
       /* ignore */
     }
