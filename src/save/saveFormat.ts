@@ -152,9 +152,11 @@ export function readSave(storage: Pick<Storage, "getItem" | "setItem"> = localSt
     return { status: "invalid" };
   }
   const migrated = migrateSave(parsed);
-  if (!migrated.ok) {
-    return migrated.reason === "from_future"
-      ? { status: "from_future", version: migrated.version ?? SAVE_VERSION + 1 }
+  if (migrated.ok === false) {
+    // Сравнение с false, а не `!ok`: в проекте выключен strictNullChecks, и без него TS не сужает объединение по `!`.
+    const fail = migrated as Extract<MigrateResult, { ok: false }>;
+    return fail.reason === "from_future"
+      ? { status: "from_future", version: fail.version ?? SAVE_VERSION + 1 }
       : { status: "invalid" };
   }
   if (migrated.migratedFrom !== null) {
