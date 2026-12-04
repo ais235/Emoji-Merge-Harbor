@@ -25,7 +25,8 @@ import {
   progressZoneId,
   type ProgressionState,
 } from "../src/types";
-import { ZONE_TO_GENERATOR_ID } from "../src/roomMergeCatalog";
+import { ZONE_TO_GENERATOR_ID, starterChainItemId } from "../src/roomMergeCatalog";
+import { checkCollectionRewards, chainCompleteReward } from "../src/collection";
 import {
   orderItemLevelWindow,
   playerTierMaxOrderItemLevel,
@@ -438,6 +439,26 @@ ok("ожидание показывается человеку, а не в ми�
   assert.equal(formatChargeWait(0), "0 с");
   assert.equal(formatChargeWait(12_000), "12 с");
   assert.equal(formatChargeWait(95_000), "1:35");
+});
+
+ok("новая цепочка без строки в таблице наград даёт награду за полный сбор", () => {
+  const id = "smoke_new_chain";
+  ITEM_CHAINS[id] = { id, name: "Пробная", items: [{ ...ITEM_CHAINS.hall_tea!.items[0]!, id: "smoke_n1", chain: id }] } as never;
+  try {
+    const prog = { coins: 0, collectedItems: { smoke_n1: true }, collectionChainRewardsClaimed: {} } as unknown as ProgressionState;
+    const r = checkCollectionRewards(prog, id);
+    assert.ok(r.reward && r.reward.coins > 0, "награды нет");
+    assert.equal(r.nextProg.collectionChainRewardsClaimed[id], true);
+    // Цепочки первого акта — по таблице, без изменений.
+    assert.deepEqual(chainCompleteReward("hall_tea"), { coins: 180, energy: 10 });
+  } finally {
+    delete ITEM_CHAINS[id];
+  }
+});
+
+ok("стартовая цепочка без зашитых id: ступень за краем прижимается к концу", () => {
+  assert.equal(starterChainItemId(1), ITEM_CHAINS.hall_tea!.items[0]!.id);
+  assert.equal(starterChainItemId(99), ITEM_CHAINS.hall_tea!.items.at(-1)!.id);
 });
 
 console.log(`\n${checks} проверок пройдено`);

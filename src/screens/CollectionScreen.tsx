@@ -11,7 +11,7 @@ import {
   type ItemDefinition,
   type ProgressionState,
 } from "../types";
-import { CHAIN_COMPLETE_REWARDS, collectionChainsInHubOrder } from "../collection";
+import { chainCompleteReward, collectionChainsInHubOrder } from "../collection";
 
 export interface CollectionScreenProps {
   progState: ProgressionState;
@@ -36,7 +36,7 @@ export default function CollectionScreen({ progState, onBack }: CollectionScreen
 
       <div className="no-scrollbar scroll-touch-y min-h-0 flex-1 overflow-y-auto pb-[max(12px,env(safe-area-inset-bottom,12px))]">
         {chains.map((chain) => {
-          const reward = CHAIN_COMPLETE_REWARDS[chain.id];
+          const reward = chainCompleteReward(chain.id);
           const mergeables = chain.items.filter(
             (it): it is ItemDefinition => !itemIsGenerator(it) && !itemIsResourcePickup(it)
           );

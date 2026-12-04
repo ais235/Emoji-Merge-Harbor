@@ -1,5 +1,6 @@
 import type { GridCell, ItemId, ReconstructionState } from "./types";
 import { emptyGridCell } from "./utils/gridCells";
+import { starterChainItemId } from "./roomMergeCatalog";
 
 export type ReconstructionRequirement =
   | { type: "orders"; count: number }
@@ -37,8 +38,8 @@ export const RECONSTRUCTION_STAGES: ReconstructionStage[] = [
     requirement: {
       type: "items",
       needs: [
-        { itemId: "hl4", count: 2 },
-        { itemId: "hl3", count: 1 },
+        { itemId: starterChainItemId(4), count: 2 },
+        { itemId: starterChainItemId(3), count: 1 },
       ],
     },
     rewardCoins: 450,

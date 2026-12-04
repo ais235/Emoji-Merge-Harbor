@@ -6,6 +6,7 @@
 import type { GridCell } from "../types";
 import { COBWEB_UNKNOWN_ITEM_ID, isCobwebUnknownPlaceholder, ITEM_CHAINS, itemIsMergeable } from "../types";
 import { cobwebGridCell, generatorGridCell } from "./gridCells";
+import { STARTER_CHAIN_ID, starterChainItemId } from "../roomMergeCatalog";
 
 /** Содержимое ящика или hint_box после открытия с учётом уже активных генераторов. */
 export function resolveOpenedBoxCell(box: GridCell, activeChainIds: Set<string>): GridCell {
@@ -16,7 +17,7 @@ export function resolveOpenedBoxCell(box: GridCell, activeChainIds: Set<string>)
   const lvl = box.boxItemLevel;
   const chainId = box.boxChainId;
   if (!itemId || !chainId || lvl < 1 || !ITEM_CHAINS[chainId]) {
-    return cobwebGridCell("hl1", 1, "hall_tea");
+    return cobwebGridCell(starterChainItemId(1), 1, STARTER_CHAIN_ID);
   }
   if (activeChainIds.has(chainId)) {
     return cobwebGridCell(itemId, lvl, chainId);

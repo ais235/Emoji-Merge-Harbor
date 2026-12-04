@@ -1,6 +1,6 @@
 /** Оценка длительности прохождения по текущему балансу. Запуск: npx tsx scripts/estimate.ts */
 import { UPGRADES } from "../src/progressionData";
-import { CHAIN_COMPLETE_REWARDS } from "../src/collection";
+import { chainCompleteReward } from "../src/collection";
 import { ITEM_CHAINS, itemIsMergeable } from "../src/types";
 import { ENERGY_MAX_DEFAULT, ENERGY_REGEN_INTERVAL_MS, ENERGY_ORDER_COMPLETE_BONUS } from "../src/gameBalance";
 
@@ -21,7 +21,7 @@ console.log(`XP до 30 уровня:   ${xpTo30}`);
 const chains = Object.values(ITEM_CHAINS);
 const collectibles = sum(chains.map((c) => c.items.filter(itemIsMergeable).length));
 console.log(`коллекция:         ${collectibles} предметов в ${chains.length} цепочках`);
-console.log(`награды коллекции: ${sum(Object.values(CHAIN_COMPLETE_REWARDS).map((r) => r.coins))} монет`);
+console.log(`награды коллекции: ${sum(Object.keys(ITEM_CHAINS).map((id) => chainCompleteReward(id)?.coins ?? 0))} монет`);
 
 // --- средний заказ по текущим тирам и множителям ---
 // simple 18-26 (÷2 xp), medium 45-65 (÷1.5), hard 105-145 (÷1)

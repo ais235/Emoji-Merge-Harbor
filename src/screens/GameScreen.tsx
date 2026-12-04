@@ -295,8 +295,7 @@ function GameScreenContent({
     if (!chain) return [];
     return chain.items
       .filter((it) => "level" in it)
-      .sort((a, b) => ("level" in a && "level" in b ? a.level - b.level : 0))
-      .slice(0, 7);
+      .sort((a, b) => ("level" in a && "level" in b ? a.level - b.level : 0));
   })();
 
   useEffect(() => {

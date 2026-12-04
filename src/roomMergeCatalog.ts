@@ -3,7 +3,18 @@
  * Не импортирует ./types, чтобы избежать циклических зависимостей.
  */
 
-export const ROOM_CHAIN_LEN = 7;
+/**
+ * Потолок длины цепочки. Сейчас цепочки по 7 ступеней, таблица прогрессии растит их до 12
+ * (docs/tablica-progressii.md). Код не должен рассчитывать на 7: ступень — это индекс в
+ * `items`, длина — `items.length`.
+ */
+export const MAX_CHAIN_TIERS = 12;
+
+/**
+ * Стартовая цепочка: её генератор стоит на поле с первой секунды, из неё обучение и
+ * запасной вариант заказа. Единственное место, где она названа по имени.
+ */
+export const STARTER_CHAIN_ID = "hall_tea";
 
 function ra(level: number): "common" | "rare" | "epic" {
   if (level <= 2) return "common";
@@ -180,6 +191,17 @@ export const ROOM_MERGE_CHAINS: Record<
     ],
   },
 };
+
+/**
+ * id предмета стартовой цепочки на ступени `level` (с 1). Ступени за краем цепочки
+ * прижимаются к её концу: так запасной заказ или этап реконструкции не сошлётся на
+ * предмет, которого нет, если цепочку укоротят или переставят.
+ */
+export function starterChainItemId(level: number): string {
+  const items = ROOM_MERGE_CHAINS[STARTER_CHAIN_ID]!.items;
+  const i = Math.min(items.length, Math.max(1, Math.floor(level))) - 1;
+  return items[i]!.id;
+}
 
 export const ZONE_TO_MERGE_CHAIN_ID = {
   hall: "hall_tea",

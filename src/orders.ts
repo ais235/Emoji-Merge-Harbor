@@ -5,6 +5,7 @@
  * Награда считается в одном месте — `orderReward`: раньше формула была скопирована в App.tsx
  * дважды и в бот карьеры, и правка в одной копии молча расходилась с другими.
  */
+import { STARTER_CHAIN_ID, starterChainItemId } from "./roomMergeCatalog";
 import {
   ALL_ITEMS,
   ITEM_CHAINS,
@@ -73,7 +74,7 @@ export function sessionOrderCandidatePool(
 ): { ids: ItemId[]; chainsBase: ItemChain[]; allowedMinLevel: number; allowedMaxLevel: number } {
   const chainsFromGens = chainsFromGridGenerators(grid);
   const chainsBase =
-    chainsFromGens.length > 0 ? chainsFromGens : [ITEM_CHAINS[mergeChainIdForZone(zone)] ?? ITEM_CHAINS.hall_tea];
+    chainsFromGens.length > 0 ? chainsFromGens : [ITEM_CHAINS[mergeChainIdForZone(zone)] ?? ITEM_CHAINS[STARTER_CHAIN_ID]!];
 
   const { min: allowedMinLevel, max: allowedMaxLevel } = orderItemLevelWindow(level, maxSeenItemLevel);
 
@@ -169,7 +170,7 @@ export function buildRandomSessionOrder(
     }
   }
   if (requirements.length === 0) {
-    const mergeables = mergeableItemsInChain(ITEM_CHAINS.hall_tea);
+    const mergeables = mergeableItemsInChain(ITEM_CHAINS[STARTER_CHAIN_ID]!);
     const pick =
       mergeables.find((x) => x.level >= allowedMinLevel && x.level <= allowedMaxLevel) ??
       mergeables.filter((x) => x.level <= allowedMaxLevel).at(-1) ??
@@ -177,7 +178,7 @@ export function buildRandomSessionOrder(
     if (pick) requirements.push({ itemId: pick.id, count: 1 });
   }
   if (requirements.length === 0) {
-    requirements.push({ itemId: mergeableItemsInChain(ITEM_CHAINS.hall_tea)[0]?.id ?? "hl1", count: 1 });
+    requirements.push({ itemId: starterChainItemId(1), count: 1 });
   }
 
   const { coins: rewardCoins, xp: rewardXp } = orderReward(complexity, requirements, level);
@@ -350,7 +351,7 @@ export function createInitialOrders(
  */
 export function createTutorialOrders(grid: GridCell[]): Order[] {
   const base = createInitialOrders(grid, "hall", 1, 1);
-  const chain = mergeableItemsInChain(ITEM_CHAINS.hall_tea);
+  const chain = mergeableItemsInChain(ITEM_CHAINS[STARTER_CHAIN_ID]!);
   const wanted = [chain[1]?.id, chain[0]?.id];
   // Монеты двух первых заказов вместе покрывают первую мебель (стул, 50).
   const coins = [30, 25];

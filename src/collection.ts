@@ -24,7 +24,11 @@ export function collectionChainsInHubOrder(): ItemChain[] {
   return ordered;
 }
 
-/** Награда за полный сбор цепочки (из `ITEM_CHAINS`). Ориентир — порядок цен мебели в комнате. */
+/**
+ * Награды за полный сбор цепочек первого акта, подобранные руками. Ориентир — порядок цен
+ * мебели в комнате. Цепочкам, которых здесь нет (новые акты), награду считает
+ * `chainCompleteReward` — читать награду только через неё.
+ */
 export const CHAIN_COMPLETE_REWARDS: Record<string, { coins: number; energy: number }> = {
   hall_tea: { coins: 180, energy: 10 },
   kitchen_meal: { coins: 260, energy: 12 },
@@ -36,6 +40,23 @@ export const CHAIN_COMPLETE_REWARDS: Record<string, { coins: number; energy: num
   secret_mystic: { coins: 1200, energy: 22 },
   garden_harvest: { coins: 1500, energy: 24 },
 };
+
+/**
+ * Награда за полный сбор цепочки. Для цепочки без строки в таблице — по формуле от её
+ * места в каталоге: та же кривая, по которой растёт таблица (×1.28 на цепочку). Раньше
+ * цепочка без строки не давала ничего, и новая цепочка из пакета контента молча
+ * оставалась без награды.
+ */
+export function chainCompleteReward(chainId: string): { coins: number; energy: number } | null {
+  if (!ITEM_CHAINS[chainId]) return null;
+  const fixed = CHAIN_COMPLETE_REWARDS[chainId];
+  if (fixed) return fixed;
+  const i = Math.max(0, Object.keys(ITEM_CHAINS).indexOf(chainId));
+  return {
+    coins: Math.round((180 * Math.pow(1.28, i)) / 10) * 10,
+    energy: Math.min(30, 10 + 2 * i),
+  };
+}
 
 /** Предметы из цепочек коллекции (фрукты, сладости, ключи — не генераторы/ресурсы). */
 export const COLLECTIBLE_ITEM_IDS: ReadonlySet<string> = new Set(
@@ -94,7 +115,7 @@ export function checkCollectionRewards(
   const allDone = chain.items.every((def) => prog.collectedItems[def.id] === true);
   if (!allDone) return { nextProg: prog };
 
-  const pack = CHAIN_COMPLETE_REWARDS[chainId];
+  const pack = chainCompleteReward(chainId);
   if (!pack) return { nextProg: prog };
 
   return {

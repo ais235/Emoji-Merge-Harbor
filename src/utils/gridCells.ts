@@ -4,6 +4,7 @@
 
 import type { GridCell, ItemId } from "../types";
 import { ALL_ITEMS, COBWEB_UNKNOWN_ITEM_ID, itemIsGenerator, itemIsResourcePickup } from "../types";
+import { STARTER_CHAIN_ID } from "../roomMergeCatalog";
 
 const NO_BOX_LOOT = {
   boxItem: null as ItemId | null,
@@ -92,7 +93,7 @@ export function cobwebGridCell(itemId: ItemId, itemLevel: number, chainId: strin
 export function itemGridCell(itemId: ItemId): GridCell {
   const d = ALL_ITEMS[itemId];
   if (!d || itemIsGenerator(d) || itemIsResourcePickup(d)) {
-    return { cellType: "item", item: itemId, itemLevel: 1, chainId: "hall_tea", ...NO_BOX_LOOT };
+    return { cellType: "item", item: itemId, itemLevel: 1, chainId: STARTER_CHAIN_ID, ...NO_BOX_LOOT };
   }
   return {
     cellType: "item",
