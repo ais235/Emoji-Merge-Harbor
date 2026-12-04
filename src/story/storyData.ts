@@ -4,6 +4,7 @@
  */
 
 import type { ActiveZone } from "../types";
+import { ZONE_PACKS } from "../content/zones";
 
 export type StoryCondition =
   | { type: "level"; value: number }
@@ -66,7 +67,7 @@ const beat = (
  * Порядок в массиве — порядок показа: движок берёт первый непоказанный бит с выполненным условием.
  * Сюжетный id «chair» = апгрейд chair_fix в прогрессии.
  */
-export const STORY_BEATS: StoryBeat[] = [
+const CAFE_BEATS: StoryBeat[] = [
   beat("start", { type: "level", value: 1 }, "lena",
     "Наконец-то! Это кафе моей бабушки. Немного запущено, но я справлюсь. Начнём?",
     "Да, давай!", ["Расскажи о кафе", "start_b"]),
@@ -131,3 +132,6 @@ export const STORY_BEATS: StoryBeat[] = [
     "Сад! В первый год мы посадили тут яблоню. Можно, я помогу?",
     "Конечно, Вера", "Вместе быстрее"),
 ];
+
+/** Очередь сюжета: сцены кафе, за ними — сцены из пакетов зон по порядку строк таблицы. */
+export const STORY_BEATS: StoryBeat[] = [...CAFE_BEATS, ...ZONE_PACKS.flatMap((p) => p.story ?? [])];

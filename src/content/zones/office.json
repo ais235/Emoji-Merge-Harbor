@@ -1,0 +1,226 @@
+{
+  "id": "office",
+  "row": 6,
+  "name": "Кабинет",
+  "emoji": "📚",
+  "room": {
+    "bgColor": "#F8FAFC",
+    "bgEmoji": "📚",
+    "bgImage": "/rooms/office-bg.webp"
+  },
+  "furnitureLine": "Кабинет обретает смысл.",
+  "enterLines": [
+    {
+      "npc": "lena",
+      "text": "Бабушкин кабинет. Здесь она вела счета и писала письма."
+    }
+  ],
+  "furniture": [
+    {
+      "id": "office_rug",
+      "name": "Ковёр",
+      "label": "Ковёр",
+      "emoji": "🟫",
+      "cost": 270,
+      "requiredLevel": 22,
+      "description": "Мягко у рабочего угла",
+      "line": "Ковёр в кабинете — тише шаги и больше уюта.",
+      "z": 0,
+      "x": 49.42,
+      "y": 67.64,
+      "size": 156,
+      "flat": true
+    },
+    {
+      "id": "office_desk",
+      "name": "Стол",
+      "label": "Стол",
+      "emoji": "📋",
+      "cost": 380,
+      "requiredLevel": 24,
+      "description": "Рабочее место",
+      "line": "Стол готов — бумаги и планы найдут место.",
+      "z": 4,
+      "x": 42.84,
+      "y": 60.27,
+      "size": 64
+    },
+    {
+      "id": "office_task_chair",
+      "name": "Кресло офисное",
+      "label": "Кресло офисное",
+      "emoji": "💺",
+      "cost": 370,
+      "requiredLevel": 24,
+      "description": "Сиденье на весь день",
+      "line": "Офисное кресло — сидишь, а не «просиживаешь».",
+      "z": 7,
+      "x": 52.72,
+      "y": 65.18,
+      "size": 31
+    },
+    {
+      "id": "office_computer",
+      "name": "Компьютер",
+      "label": "Компьютер",
+      "emoji": "💻",
+      "cost": 480,
+      "requiredLevel": 25,
+      "description": "Связь с миром на столе",
+      "line": "Связь с миром снова есть.",
+      "z": 5,
+      "x": 43.74,
+      "y": 51.82,
+      "size": 32
+    },
+    {
+      "id": "office_sofa",
+      "name": "Диван",
+      "label": "Диван",
+      "emoji": "🛋️",
+      "cost": 420,
+      "requiredLevel": 24,
+      "description": "Можно выдохнуть между делами",
+      "line": "Диван — и короткий отдых не стыдно.",
+      "z": 8,
+      "x": 64.24,
+      "y": 49.91,
+      "size": 71
+    },
+    {
+      "id": "office_coffee_table",
+      "name": "Кофейный столик",
+      "label": "Кофейный столик",
+      "emoji": "☕",
+      "cost": 330,
+      "requiredLevel": 23,
+      "description": "Чай и договоры в зоне отдыха",
+      "line": "Кофейный столик — чашка рядом, дела подождут.",
+      "z": 9,
+      "x": 25.66,
+      "y": 63,
+      "size": 30
+    },
+    {
+      "id": "office_chair",
+      "name": "Кресло обычное",
+      "label": "Кресло обычное",
+      "emoji": "🪑",
+      "cost": 350,
+      "requiredLevel": 23,
+      "description": "Удобно присесть гостю",
+      "line": "Кресло для гостя — пусть удобно сядут рядом.",
+      "z": 10,
+      "x": 18.51,
+      "y": 68.18,
+      "size": 40
+    },
+    {
+      "id": "office_globe",
+      "name": "Глобус",
+      "label": "Глобус",
+      "emoji": "🌍",
+      "cost": 280,
+      "requiredLevel": 22,
+      "description": "Планета на ладони",
+      "line": "Глобус на столе — будто план чуть больше, чем экран.",
+      "z": 6,
+      "x": 50.77,
+      "y": 39.82,
+      "size": 30
+    },
+    {
+      "id": "office_cabinet",
+      "name": "Шкаф",
+      "label": "Шкаф",
+      "emoji": "🗄️",
+      "cost": 340,
+      "requiredLevel": 23,
+      "description": "Документы и книги под замком",
+      "line": "В шкафу порядок — папки и сувениры с местом.",
+      "z": 1,
+      "x": 80.31,
+      "y": 52.18,
+      "size": 46
+    },
+    {
+      "id": "office_painting",
+      "name": "Картина",
+      "label": "Картина",
+      "emoji": "🖼️",
+      "cost": 290,
+      "requiredLevel": 22,
+      "description": "Характер кабинета на стене",
+      "line": "Картина на стене — взгляд в сторону от экрана.",
+      "z": 2,
+      "x": 68.7,
+      "y": 32.64,
+      "size": 38
+    },
+    {
+      "id": "office_clock",
+      "name": "Настенные часы",
+      "label": "Часы",
+      "emoji": "🕒",
+      "cost": 260,
+      "requiredLevel": 21,
+      "description": "Время под контролем",
+      "line": "Время видно сразу — меньше суеты.",
+      "z": 3,
+      "x": 56.02,
+      "y": 22,
+      "size": 18
+    }
+  ],
+  "chain": {
+    "id": "office_work",
+    "name": "Кабинет: от заметки к проекту",
+    "generator": {
+      "id": "gen_office",
+      "name": "Печатная машинка",
+      "emoji": "⌨️"
+    },
+    "items": [
+      {
+        "id": "of1",
+        "name": "Карандаш",
+        "emoji": "✏️"
+      },
+      {
+        "id": "of2",
+        "name": "Заметка",
+        "emoji": "📝"
+      },
+      {
+        "id": "of3",
+        "name": "Лист бумаги",
+        "emoji": "📄"
+      },
+      {
+        "id": "of4",
+        "name": "Тетрадь",
+        "emoji": "📓"
+      },
+      {
+        "id": "of5",
+        "name": "Степлер",
+        "emoji": "📌"
+      },
+      {
+        "id": "of6",
+        "name": "Сшитый отчёт",
+        "emoji": "📊"
+      },
+      {
+        "id": "of7",
+        "name": "Папка с документами",
+        "emoji": "📂"
+      }
+    ]
+  },
+  "art": {
+    "origin": "own",
+    "note": "Сгенерировано до введения пакетов: промпты в docs/icon-prompts.md, art/style_bible.txt и art/rooms-src/prompts/JOBS*.json, описание в docs/art-licenses.md",
+    "date": "2026-12-04"
+  }
+}

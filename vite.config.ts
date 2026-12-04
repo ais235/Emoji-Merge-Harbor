@@ -29,5 +29,8 @@ export default defineConfig({
     // HMR is disabled in AI Studio via DISABLE_HMR env var.
     // Do not modify — file watching is disabled to prevent flickering during agent edits.
     hmr: process.env.DISABLE_HMR !== 'true',
+    // Не следить за тем, что игра не грузит: исходники арта (генератор пишет туда картинки
+    // во время прогона — наблюдатель падал с EBUSY), снимки QA и сборку.
+    watch: { ignored: ['**/art/**', '**/qa-shots/**', '**/dist/**', '**/.ya-test/**'] },
   },
 });

@@ -1,0 +1,197 @@
+{
+  "id": "terrace",
+  "row": 5,
+  "name": "Терраса",
+  "emoji": "🌿",
+  "room": {
+    "bgColor": "#F0FFF8",
+    "bgEmoji": "🌿",
+    "bgImage": "/rooms/terrace-bg.webp"
+  },
+  "furnitureLine": "Я уже чувствую атмосферу.",
+  "enterLines": [
+    {
+      "npc": "lena",
+      "text": "Терраса… Том уже посадил розы. Хорошее начало."
+    }
+  ],
+  "furniture": [
+    {
+      "id": "terrace_umbrella",
+      "name": "Зонт",
+      "label": "Зонт",
+      "emoji": "☂️",
+      "cost": 380,
+      "requiredLevel": 19,
+      "description": "Тень в жаркий день",
+      "line": "Какой вид… это место было забыто.",
+      "z": 5,
+      "x": 61.82,
+      "y": 53.63,
+      "size": 66
+    },
+    {
+      "id": "terrace_plants",
+      "name": "Растения",
+      "label": "Растения",
+      "emoji": "🌺",
+      "cost": 280,
+      "requiredLevel": 18,
+      "description": "Горшки и зелень",
+      "line": "Терраса зеленеет — природа ближе.",
+      "z": 6,
+      "x": 20.42,
+      "y": 65.82,
+      "size": 41
+    },
+    {
+      "id": "terrace_chairs",
+      "name": "Стулья",
+      "label": "Стулья",
+      "emoji": "🪑",
+      "cost": 340,
+      "requiredLevel": 19,
+      "description": "Места для компании",
+      "line": "Стулья расставлены — можно звать гостей.",
+      "z": 7,
+      "x": 53.63,
+      "y": 65.27,
+      "size": 50
+    },
+    {
+      "id": "terrace_table",
+      "name": "Стол",
+      "label": "Стол",
+      "emoji": "🍽️",
+      "cost": 410,
+      "requiredLevel": 20,
+      "description": "Завтраки и вечера на свежем воздухе",
+      "line": "Стол на террасе — повод остаться подольше.",
+      "z": 8,
+      "x": 50.65,
+      "y": 75.09,
+      "size": 72
+    },
+    {
+      "id": "terrace_side_table",
+      "name": "Столик",
+      "label": "Столик",
+      "emoji": "🫖",
+      "cost": 230,
+      "requiredLevel": 17,
+      "description": "Чай, книга, закат",
+      "line": "Маленький столик — для чашки и тишины.",
+      "z": 2,
+      "x": 36.32,
+      "y": 52.18,
+      "size": 22
+    },
+    {
+      "id": "terrace_feeder",
+      "name": "Кормушка",
+      "label": "Кормушка",
+      "emoji": "🐦",
+      "cost": 240,
+      "requiredLevel": 18,
+      "description": "Птицы заглянут",
+      "line": "Птицы заметят — жизнь возвращается.",
+      "z": 1,
+      "x": 83.4,
+      "y": 50.18,
+      "size": 25
+    },
+    {
+      "id": "terrace_bbq",
+      "name": "Барбекю гриль",
+      "label": "Барбекю гриль",
+      "emoji": "🔥",
+      "cost": 450,
+      "requiredLevel": 21,
+      "description": "Запах лета у дома",
+      "line": "Гриль на месте — запах праздника рядом.",
+      "z": 4,
+      "x": 28,
+      "y": 56,
+      "size": 26
+    },
+    {
+      "id": "terrace_chaise",
+      "name": "Кушетка",
+      "label": "Кушетка",
+      "emoji": "🛋️",
+      "cost": 390,
+      "requiredLevel": 20,
+      "description": "Удобно вытянуть ноги",
+      "line": "Кушетка зовёт прилечь и выдохнуть.",
+      "z": 0,
+      "x": 48.74,
+      "y": 43.64,
+      "size": 81
+    },
+    {
+      "id": "terrace_sunlounger",
+      "name": "Шезлонг",
+      "label": "Шезлонг",
+      "emoji": "🏖️",
+      "cost": 370,
+      "requiredLevel": 19,
+      "description": "Солнце по расписанию",
+      "line": "Шезлонг — солнце по желанию.",
+      "z": 3,
+      "x": 73.4,
+      "y": 60.91,
+      "size": 56
+    }
+  ],
+  "chain": {
+    "id": "terrace_plants",
+    "name": "Терраса: зелень",
+    "generator": {
+      "id": "gen_terrace",
+      "name": "Стул на террасе",
+      "emoji": "🪑"
+    },
+    "items": [
+      {
+        "id": "tr1",
+        "name": "Росток",
+        "emoji": "🌱"
+      },
+      {
+        "id": "tr2",
+        "name": "Растение в горшке",
+        "emoji": "🪴"
+      },
+      {
+        "id": "tr3",
+        "name": "Зелень",
+        "emoji": "🌿"
+      },
+      {
+        "id": "tr4",
+        "name": "Колосья",
+        "emoji": "🌾"
+      },
+      {
+        "id": "tr5",
+        "name": "Тюльпан",
+        "emoji": "🌷"
+      },
+      {
+        "id": "tr6",
+        "name": "Роза",
+        "emoji": "🌹"
+      },
+      {
+        "id": "tr7",
+        "name": "Подсолнух",
+        "emoji": "🌻"
+      }
+    ]
+  },
+  "art": {
+    "origin": "own",
+    "note": "Сгенерировано до введения пакетов: промпты в docs/icon-prompts.md, art/style_bible.txt и art/rooms-src/prompts/JOBS*.json, описание в docs/art-licenses.md",
+    "date": "2026-12-04"
+  }
+}

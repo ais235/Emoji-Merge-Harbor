@@ -1,0 +1,226 @@
+{
+  "id": "bathroom",
+  "row": 4,
+  "name": "Ванная",
+  "emoji": "🛁",
+  "room": {
+    "bgColor": "#EFF6FF",
+    "bgEmoji": "🛁",
+    "bgImage": "/rooms/bathroom-bg.webp"
+  },
+  "furnitureLine": "Ванная снова про заботу о себе.",
+  "enterLines": [
+    {
+      "npc": "tom",
+      "text": "Трубы гудят, но держат. Остальное — за тобой."
+    }
+  ],
+  "furniture": [
+    {
+      "id": "bathroom_bath",
+      "name": "Ванна",
+      "label": "Ванна",
+      "emoji": "🛁",
+      "cost": 350,
+      "requiredLevel": 17,
+      "description": "Долгие ванны возвращаются",
+      "line": "Ванна… можно закрыть дверь и не спешить.",
+      "z": 5,
+      "x": 53.63,
+      "y": 41.09,
+      "size": 67
+    },
+    {
+      "id": "bathroom_sink",
+      "name": "Раковина",
+      "label": "Раковина",
+      "emoji": "🚰",
+      "cost": 230,
+      "requiredLevel": 16,
+      "description": "Чистота и порядок",
+      "line": "Раковина блестит — чистота как терапия.",
+      "z": 2,
+      "x": 68.56,
+      "y": 51.27,
+      "size": 32
+    },
+    {
+      "id": "bathroom_toilet",
+      "name": "Туалет",
+      "label": "Туалет",
+      "emoji": "🚽",
+      "cost": 160,
+      "requiredLevel": 14,
+      "description": "Удобство без походов в коридор",
+      "line": "Маленькая деталь — большой комфорт.",
+      "z": 3,
+      "x": 76.37,
+      "y": 56.73,
+      "size": 33
+    },
+    {
+      "id": "bathroom_mirror",
+      "name": "Зеркало",
+      "label": "Зеркало",
+      "emoji": "🪞",
+      "cost": 190,
+      "requiredLevel": 15,
+      "description": "Утренний ритуал",
+      "line": "Утро начинается с отражения и улыбки.",
+      "z": 1,
+      "x": 69.86,
+      "y": 36.36,
+      "size": 20
+    },
+    {
+      "id": "bathroom_rack",
+      "name": "Полка для банных",
+      "label": "Полка",
+      "emoji": "🧴",
+      "cost": 210,
+      "requiredLevel": 15,
+      "description": "Всё под рукой",
+      "line": "Всё на полках — ничего не теряется.",
+      "z": 4,
+      "x": 83.3,
+      "y": 63.27,
+      "size": 30
+    },
+    {
+      "id": "bathroom_mat",
+      "name": "Коврик",
+      "label": "Коврик",
+      "emoji": "⬜",
+      "cost": 130,
+      "requiredLevel": 13,
+      "description": "Не скользит",
+      "line": "Не скользит — детали тоже важны.",
+      "z": 10,
+      "x": 50.41,
+      "y": 74.18,
+      "size": 81,
+      "flat": true
+    },
+    {
+      "id": "bathroom_washer",
+      "name": "Стиральная машина",
+      "label": "Стиральная машина",
+      "emoji": "🫧",
+      "cost": 290,
+      "requiredLevel": 16,
+      "description": "Стирать можно не выходя из комнаты",
+      "line": "Стирать можно здесь — меньше суеты по дому.",
+      "z": 9,
+      "x": 17.03,
+      "y": 66,
+      "size": 37
+    },
+    {
+      "id": "bathroom_curtain",
+      "name": "Занавески",
+      "label": "Занавески",
+      "emoji": "🚿",
+      "cost": 180,
+      "requiredLevel": 14,
+      "description": "Вода не брызгает наружу",
+      "line": "Занавески держат брызги — и приватность.",
+      "z": 7,
+      "x": 29.77,
+      "y": 40.18,
+      "size": 46
+    },
+    {
+      "id": "bathroom_plants",
+      "name": "Растения",
+      "label": "Растения",
+      "emoji": "🪴",
+      "cost": 240,
+      "requiredLevel": 16,
+      "description": "Зелень и влажность",
+      "line": "Зелень в ванной — будто маленький оазис.",
+      "z": 6,
+      "x": 40.98,
+      "y": 49.09,
+      "size": 28
+    },
+    {
+      "id": "bathroom_laundry_basket",
+      "name": "Корзина для белья",
+      "label": "Корзина для белья",
+      "emoji": "🧺",
+      "cost": 140,
+      "requiredLevel": 14,
+      "description": "Грязное — отдельно, чистое — отдельно",
+      "line": "Грязное бельё не валяется — уже победа.",
+      "z": 8,
+      "x": 24.37,
+      "y": 63.09,
+      "size": 24
+    },
+    {
+      "id": "bathroom_light",
+      "name": "Подсветка",
+      "label": "Свет",
+      "emoji": "💡",
+      "cost": 220,
+      "requiredLevel": 15,
+      "description": "Спокойный свет",
+      "line": "Свет мягкий — расслабляет перед сном.",
+      "z": 0,
+      "x": 69.3,
+      "y": 28.36,
+      "size": 24
+    }
+  ],
+  "chain": {
+    "id": "bathroom_fresh",
+    "name": "Ванная: свежесть и уход",
+    "generator": {
+      "id": "gen_bathroom",
+      "name": "Душ",
+      "emoji": "🚿"
+    },
+    "items": [
+      {
+        "id": "bt1",
+        "name": "Капля воды",
+        "emoji": "💧"
+      },
+      {
+        "id": "bt2",
+        "name": "Губка",
+        "emoji": "🧽"
+      },
+      {
+        "id": "bt3",
+        "name": "Мыло",
+        "emoji": "🧼"
+      },
+      {
+        "id": "bt4",
+        "name": "Пузырьки",
+        "emoji": "🫧"
+      },
+      {
+        "id": "bt5",
+        "name": "Лосьон или шампунь",
+        "emoji": "🧴"
+      },
+      {
+        "id": "bt6",
+        "name": "Зубная щётка",
+        "emoji": "🪥"
+      },
+      {
+        "id": "bt7",
+        "name": "Ванна",
+        "emoji": "🛁"
+      }
+    ]
+  },
+  "art": {
+    "origin": "own",
+    "note": "Сгенерировано до введения пакетов: промпты в docs/icon-prompts.md, art/style_bible.txt и art/rooms-src/prompts/JOBS*.json, описание в docs/art-licenses.md",
+    "date": "2026-12-04"
+  }
+}

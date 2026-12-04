@@ -1,0 +1,184 @@
+{
+  "id": "garden",
+  "row": 9,
+  "name": "Сад",
+  "emoji": "🏡",
+  "room": {
+    "bgColor": "#E8F5E9",
+    "bgEmoji": "🏡",
+    "bgImage": "/rooms/garden-bg.webp"
+  },
+  "furnitureLine": "Сад становится твоим.",
+  "enterLines": [
+    {
+      "npc": "lena",
+      "text": "Сад! Нужно спросить Тома про клумбы."
+    }
+  ],
+  "furniture": [
+    {
+      "id": "garden_trees",
+      "name": "Деревья",
+      "label": "Деревья",
+      "emoji": "🌳",
+      "cost": 640,
+      "requiredLevel": 35,
+      "description": "Тень и шелест",
+      "line": "Деревья — сад начинает дышать.",
+      "z": 1,
+      "x": 30,
+      "y": 47,
+      "size": 78
+    },
+    {
+      "id": "garden_paths",
+      "name": "Дорожки",
+      "label": "Дорожки",
+      "emoji": "🛤️",
+      "cost": 550,
+      "requiredLevel": 34,
+      "description": "Куда ни шаг — ровно",
+      "line": "Дорожки зовут пройтись дальше.",
+      "z": 6,
+      "x": 47,
+      "y": 77,
+      "size": 54,
+      "flat": true
+    },
+    {
+      "id": "garden_fountain",
+      "name": "Фонтан",
+      "label": "Фонтан",
+      "emoji": "⛲",
+      "cost": 970,
+      "requiredLevel": 35,
+      "description": "Вода и тишина",
+      "line": "Фонтан журчит — тишина стала музыкой.",
+      "z": 3,
+      "x": 52,
+      "y": 58,
+      "size": 68
+    },
+    {
+      "id": "garden_bench",
+      "name": "Скамейка",
+      "label": "Скамейка",
+      "emoji": "🪑",
+      "cost": 450,
+      "requiredLevel": 33,
+      "description": "Посидеть в тени",
+      "line": "Скамейка — причина остаться на минуту дольше.",
+      "z": 4,
+      "x": 72,
+      "y": 59,
+      "size": 64
+    },
+    {
+      "id": "garden_flowers",
+      "name": "Клумбы",
+      "label": "Цветы",
+      "emoji": "🌸",
+      "cost": 510,
+      "requiredLevel": 34,
+      "description": "Цветёт по сезону",
+      "line": "Клумбы цветут — глаз радуется.",
+      "z": 5,
+      "x": 25,
+      "y": 65,
+      "size": 62
+    },
+    {
+      "id": "garden_gate",
+      "name": "Калитка",
+      "label": "Калитка",
+      "emoji": "🚧",
+      "cost": 830,
+      "requiredLevel": 35,
+      "description": "Вход в сад",
+      "line": "Калитка — граница между домом и садом.",
+      "z": 0,
+      "x": 74,
+      "y": 44,
+      "size": 38
+    },
+    {
+      "id": "garden_statue",
+      "name": "Статуя",
+      "label": "Статуя",
+      "emoji": "🗿",
+      "cost": 1040,
+      "requiredLevel": 36,
+      "description": "Хранитель аллеи",
+      "line": "Статуя смотрит на аллею — хранитель тишины.",
+      "z": 2,
+      "x": 43,
+      "y": 50,
+      "size": 28
+    },
+    {
+      "id": "garden_pond",
+      "name": "Пруд",
+      "label": "Пруд",
+      "emoji": "💧",
+      "cost": 870,
+      "requiredLevel": 35,
+      "description": "Отражение неба",
+      "line": "Пруд отражает небо — место для размышлений.",
+      "z": 7,
+      "x": 68,
+      "y": 74,
+      "size": 64
+    }
+  ],
+  "chain": {
+    "id": "garden_harvest",
+    "name": "Сад: грядка и урожай",
+    "generator": {
+      "id": "gen_garden",
+      "name": "Садовые перчатки",
+      "emoji": "🧤"
+    },
+    "items": [
+      {
+        "id": "gn1",
+        "name": "Листовая зелень",
+        "emoji": "🥬"
+      },
+      {
+        "id": "gn2",
+        "name": "Огурец",
+        "emoji": "🥒"
+      },
+      {
+        "id": "gn3",
+        "name": "Кукуруза",
+        "emoji": "🌽"
+      },
+      {
+        "id": "gn4",
+        "name": "Помидор",
+        "emoji": "🍅"
+      },
+      {
+        "id": "gn5",
+        "name": "Горох в стручке",
+        "emoji": "🫛"
+      },
+      {
+        "id": "gn6",
+        "name": "Гриб",
+        "emoji": "🍄"
+      },
+      {
+        "id": "gn7",
+        "name": "Батат",
+        "emoji": "🍠"
+      }
+    ]
+  },
+  "art": {
+    "origin": "own",
+    "note": "Сгенерировано до введения пакетов: промпты в docs/icon-prompts.md, art/style_bible.txt и art/rooms-src/prompts/JOBS*.json, описание в docs/art-licenses.md",
+    "date": "2026-12-04"
+  }
+}

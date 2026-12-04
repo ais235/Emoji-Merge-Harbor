@@ -2,29 +2,31 @@ import type { ActiveZone, LevelConfig, Upgrade, UpgradeZoneId } from "./types";
 import { progressZoneId } from "./types";
 import { BOX_BONUS_LOOT_COINS } from "./gameBalance";
 import { getRoomVisual } from "./story/roomData";
-import { LEVELS_PER_ZONE, ZONES, tableXpForLevel, zoneUnlockLevel } from "./progressionTable";
+import { ZONE_PACKS } from "./content/zones";
+import { LEVELS_PER_ZONE, ZONES, ZONE_LIST, tableXpForLevel, zoneUnlockLevel } from "./progressionTable";
 
 /**
  * Зоны на хабе «Дом»: id экрана, отображение, уровень открытия (совпадает с `unlockedZones` через
- * progressZoneId). Порядок — строки таблицы прогрессии 1–9, уровень открытия берётся оттуда же:
- * по 4 уровня на зону (было 8–10, и девять комнат растягивались на 70 уровней вместо 36).
+ * progressZoneId). Берутся из пакетов зон по порядку строк таблицы прогрессии, уровень открытия —
+ * из той же строки: по 4 уровня на зону.
  */
 export const HUB_ZONES: {
   id: ActiveZone;
   emoji: string;
   displayName: string;
   unlockLevel: number;
-}[] = [
-  { id: "hall", emoji: "🏠", displayName: "Основной зал", unlockLevel: zoneUnlockLevel(1) },
-  { id: "kitchen", emoji: "🍳", displayName: "Кухня", unlockLevel: zoneUnlockLevel(2) },
-  { id: "bedroom", emoji: "🛏️", displayName: "Спальня", unlockLevel: zoneUnlockLevel(3) },
-  { id: "bathroom", emoji: "🛁", displayName: "Ванная", unlockLevel: zoneUnlockLevel(4) },
-  { id: "terrace", emoji: "🌿", displayName: "Терраса", unlockLevel: zoneUnlockLevel(5) },
-  { id: "office", emoji: "📚", displayName: "Кабинет", unlockLevel: zoneUnlockLevel(6) },
-  { id: "lounge", emoji: "🍷", displayName: "Бар / лаунж", unlockLevel: zoneUnlockLevel(7) },
-  { id: "secret", emoji: "🔮", displayName: "Тайная комната", unlockLevel: zoneUnlockLevel(8) },
-  { id: "garden", emoji: "🏡", displayName: "Сад", unlockLevel: zoneUnlockLevel(9) },
-];
+  /** Акт истории из таблицы: 1 — кафе, 2 — улица, 3 — гавань. */
+  act: 1 | 2 | 3;
+}[] = ZONE_PACKS.map((p) => ({
+  id: p.id,
+  emoji: p.emoji,
+  displayName: p.name,
+  unlockLevel: zoneUnlockLevel(p.row),
+  act: ZONE_LIST[p.row - 1]?.act ?? 3,
+}));
+
+/** Подписи актов на хабе. */
+export const ACT_TITLES: Record<1 | 2 | 3, string> = { 1: "Кафе", 2: "Улица", 3: "Гавань" };
 
 function v(
   id: string,
@@ -85,105 +87,10 @@ export const LEVELS: LevelConfig[] = Array.from({ length: LEVELS_PER_ZONE * ZONE
   };
 });
 
-/** Апгрейды комнат — только визуал на сцене; геймплейные бонусы — в `meta` внизу списка. */
-const ROOM_UPGRADES: Upgrade[] = [
-  // Hall 1–5
-  v("chair_fix", "Стул", "hall", 50, 1, "Уютное место у стола"),
-  v("table_fix", "Стол", "hall", 90, 3, "Как в прежние времена"),
-  v("hall_window", "Шторы", "hall", 110, 3, "Уютный свет через ткань"),
-  v("hall_light", "Свет", "hall", 70, 2, "Тёплый свет в зале"),
-  v("hall_picture", "Картина", "hall", 80, 2, "Воспоминание на стене"),
-  v("hall_rug", "Ковёр", "hall", 140, 4, "Мягко под ногами"),
-  v("hall_vase", "Цветы в вазе", "hall", 120, 3, "Живое пятно цвета"),
-  v("hall_clock", "Часы", "hall", 160, 4, "Тикают, как раньше"),
-
-  // Kitchen 5–10
-  v("kitchen_stove", "Плита", "kitchen", 140, 6, "Можно греть и готовить"),
-  v("kitchen_shelves", "Полки", "kitchen", 90, 5, "Специи и суши"),
-  v("kitchen_fridge", "Холодильник", "kitchen", 180, 7, "Продукты не испортятся"),
-  v("kitchen_table", "Кухонный стол", "kitchen", 80, 5, "За столом — и завтрак, и разговоры"),
-  v("kitchen_curtains", "Шторы", "kitchen", 150, 7, "Меньше солнца в глаза"),
-  v("kitchen_sink", "Раковина", "kitchen", 210, 9, "Мытьё сразу у мойки — удобно"),
-  v("kitchen_corner", "Кухонный уголок", "kitchen", 170, 7, "Уютный угол для чая и хлеба"),
-  v("kitchen_cabinet", "Кухонный шкаф", "kitchen", 190, 8, "Всё с кухни спрячется за дверцами"),
-
-  // Bedroom (7+)
-  v("bedroom_bed", "Кровать", "bedroom", 270, 13, "Наконец-то выспаться"),
-  v("bedroom_wardrobe", "Шкаф", "bedroom", 240, 12, "Одежда прячется красиво"),
-  v("bedroom_lamp", "Лампа", "bedroom", 200, 10, "Тёплый свет у кровати"),
-  v("bedroom_mirror", "Зеркало", "bedroom", 230, 11, "Отражение комнаты"),
-  v("bedroom_rug", "Ковёр у кровати", "bedroom", 180, 10, "Мягко встать с утра"),
-  v("bedroom_nightstand", "Тумбочка", "bedroom", 170, 9, "Книга и стакан воды"),
-  v("bedroom_curtains", "Шторы", "bedroom", 220, 11, "Ночью темно и спокойно"),
-  v("bedroom_painting", "Картина", "bedroom", 260, 12, "Характер спальни"),
-
-  // Bathroom (8+)
-  v("bathroom_bath", "Ванна", "bathroom", 350, 17, "Долгие ванны возвращаются"),
-  v("bathroom_sink", "Раковина", "bathroom", 230, 16, "Чистота и порядок"),
-  v("bathroom_toilet", "Туалет", "bathroom", 160, 14, "Удобство без походов в коридор"),
-  v("bathroom_mirror", "Зеркало", "bathroom", 190, 15, "Утренний ритуал"),
-  v("bathroom_rack", "Полка для банных", "bathroom", 210, 15, "Всё под рукой"),
-  v("bathroom_mat", "Коврик", "bathroom", 130, 13, "Не скользит"),
-  v("bathroom_washer", "Стиральная машина", "bathroom", 290, 16, "Стирать можно не выходя из комнаты"),
-  v("bathroom_curtain", "Занавески", "bathroom", 180, 14, "Вода не брызгает наружу"),
-  v("bathroom_plants", "Растения", "bathroom", 240, 16, "Зелень и влажность"),
-  v("bathroom_laundry_basket", "Корзина для белья", "bathroom", 140, 14, "Грязное — отдельно, чистое — отдельно"),
-  v("bathroom_light", "Подсветка", "bathroom", 220, 15, "Спокойный свет"),
-
-  // Terrace 10–15
-  v("terrace_umbrella", "Зонт", "terrace", 380, 19, "Тень в жаркий день"),
-  v("terrace_plants", "Растения", "terrace", 280, 18, "Горшки и зелень"),
-  v("terrace_chairs", "Стулья", "terrace", 340, 19, "Места для компании"),
-  v("terrace_table", "Стол", "terrace", 410, 20, "Завтраки и вечера на свежем воздухе"),
-  v("terrace_side_table", "Столик", "terrace", 230, 17, "Чай, книга, закат"),
-  v("terrace_feeder", "Кормушка", "terrace", 240, 18, "Птицы заглянут"),
-  v("terrace_bbq", "Барбекю гриль", "terrace", 450, 21, "Запах лета у дома"),
-  v("terrace_chaise", "Кушетка", "terrace", 390, 20, "Удобно вытянуть ноги"),
-  v("terrace_sunlounger", "Шезлонг", "terrace", 370, 19, "Солнце по расписанию"),
-
-  // Office 12+
-  v("office_rug", "Ковёр", "office", 270, 22, "Мягко у рабочего угла"),
-  v("office_desk", "Стол", "office", 380, 24, "Рабочее место"),
-  v("office_task_chair", "Кресло офисное", "office", 370, 24, "Сиденье на весь день"),
-  v("office_computer", "Компьютер", "office", 480, 25, "Связь с миром на столе"),
-  v("office_sofa", "Диван", "office", 420, 24, "Можно выдохнуть между делами"),
-  v("office_coffee_table", "Кофейный столик", "office", 330, 23, "Чай и договоры в зоне отдыха"),
-  v("office_chair", "Кресло обычное", "office", 350, 23, "Удобно присесть гостю"),
-  v("office_globe", "Глобус", "office", 280, 22, "Планета на ладони"),
-  v("office_cabinet", "Шкаф", "office", 340, 23, "Документы и книги под замком"),
-  v("office_painting", "Картина", "office", 290, 22, "Характер кабинета на стене"),
-  v("office_clock", "Настенные часы", "office", 260, 21, "Время под контролем"),
-
-  // Lounge 14+
-  v("lounge_bar", "Барная стойка", "lounge", 710, 28, "Центр вечера"),
-  v("lounge_bottles", "Бутылки", "lounge", 510, 27, "Блестят на полке"),
-  v("lounge_music", "Музыка", "lounge", 570, 27, "Колонки и настроение"),
-  v("lounge_sofa", "Диван", "lounge", 800, 29, "Тонуть в подушках"),
-  v("lounge_lights", "Подсветка бара", "lounge", 480, 26, "Мягкий контур"),
-  v("lounge_stools", "Табуреты", "lounge", 420, 26, "У стойки хватает места"),
-  v("lounge_sign", "Вывеска", "lounge", 380, 25, "Имя места на стене"),
-  v("lounge_table", "Журнальный столик", "lounge", 610, 28, "Закуски и напитки"),
-
-  // Secret 15–20
-  v("secret_safe", "Сейф", "secret_room", 630, 31, "Того, что внутри, не видно"),
-  v("secret_documents", "Документы", "secret_room", 480, 29, "Пожелтевшие страницы"),
-  v("secret_map", "Карта", "secret_room", 560, 30, "Отметки и загадки"),
-  v("secret_clock", "Старые часы", "secret_room", 570, 31, "Пыль на циферблате"),
-  v("secret_curios", "Странные предметы", "secret_room", 700, 32, "Никто не объяснял"),
-  v("secret_desk_lamp", "Лампа", "secret_room", 520, 30, "Свет в углу"),
-  v("secret_chest", "Закрытый сундук", "secret_room", 950, 33, "Что там внутри?"),
-  v("secret_tapestry", "Гобелен", "secret_room", 760, 32, "Сюжет из прошлого"),
-
-  // Garden 18+
-  v("garden_trees", "Деревья", "garden", 640, 35, "Тень и шелест"),
-  v("garden_paths", "Дорожки", "garden", 550, 34, "Куда ни шаг — ровно"),
-  v("garden_fountain", "Фонтан", "garden", 970, 35, "Вода и тишина"),
-  v("garden_bench", "Скамейка", "garden", 450, 33, "Посидеть в тени"),
-  v("garden_flowers", "Клумбы", "garden", 510, 34, "Цветёт по сезону"),
-  v("garden_gate", "Калитка", "garden", 830, 35, "Вход в сад"),
-  v("garden_statue", "Статуя", "garden", 1040, 36, "Хранитель аллеи"),
-  v("garden_pond", "Пруд", "garden", 870, 35, "Отражение неба"),
-];
+/** Апгрейды комнат — только визуал на сцене; геймплейные бонусы — в `meta` внизу списка. Мебель — из пакетов зон. */
+const ROOM_UPGRADES: Upgrade[] = ZONE_PACKS.flatMap((p) =>
+  p.furniture.map((f) => v(f.id, f.name, progressZoneId(p.id), f.cost, f.requiredLevel, f.description)),
+);
 
 function meta(
   id: string,
@@ -421,13 +328,14 @@ export function roomFurnitureProgress(
 }
 
 /**
- * Доля купленной мебели по всем комнатам (0…1). По ней хаб смешивает фасад
- * из запущенного в отреставрированный, а при 1 показывается финал.
+ * Доля купленной мебели по комнатам кафе — первому акту (0…1). По ней хаб смешивает фасад
+ * из запущенного в отреставрированный, а при 1 показывается финал акта «Кафе снова открыто!».
+ * Зоны улицы и гавани в неё не входят: иначе с каждой новой зоной финал кафе отъезжал бы дальше.
  */
 export function cafeRestoration(purchasedUpgradeIds: string[]): number {
   let bought = 0;
   let total = 0;
-  for (const z of HUB_ZONES) {
+  for (const z of HUB_ZONES.filter((h) => h.act === 1)) {
     const p = roomFurnitureProgress(z.id, purchasedUpgradeIds);
     bought += p.bought;
     total += p.total;

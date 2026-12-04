@@ -1,0 +1,186 @@
+{
+  "id": "hall",
+  "row": 1,
+  "name": "Основной зал",
+  "emoji": "🏠",
+  "room": {
+    "bgColor": "#FFF8F0",
+    "bgEmoji": "🏠",
+    "bgImage": "/rooms/hall-bg.webp"
+  },
+  "furnitureLine": "Это место начинает оживать…",
+  "enterLines": [
+    {
+      "npc": "lena",
+      "text": "Зал. Здесь бабушка встречала каждого гостя лично."
+    }
+  ],
+  "furniture": [
+    {
+      "id": "chair_fix",
+      "name": "Стул",
+      "label": "Стул",
+      "emoji": "🪑",
+      "cost": 50,
+      "requiredLevel": 1,
+      "description": "Уютное место у стола",
+      "line": "Наконец-то можно нормально посидеть.",
+      "z": 1,
+      "x": 43.4,
+      "y": 52.09,
+      "size": 30
+    },
+    {
+      "id": "table_fix",
+      "name": "Стол",
+      "label": "Стол",
+      "emoji": "🍽️",
+      "cost": 90,
+      "requiredLevel": 3,
+      "description": "Как в прежние времена",
+      "line": "О, у тебя появился стол! Уже уютнее.",
+      "z": 2,
+      "x": 35.55,
+      "y": 49.35,
+      "size": 63
+    },
+    {
+      "id": "hall_window",
+      "name": "Шторы",
+      "label": "Шторы",
+      "emoji": "🎀",
+      "cost": 110,
+      "requiredLevel": 3,
+      "description": "Уютный свет через ткань",
+      "line": "Шторы смягчают свет и собирают зал воедино.",
+      "z": 3,
+      "x": 67.55,
+      "y": 40.35,
+      "size": 70
+    },
+    {
+      "id": "hall_light",
+      "name": "Свет",
+      "label": "Свет",
+      "emoji": "🕯️",
+      "cost": 70,
+      "requiredLevel": 2,
+      "description": "Тёплый свет в зале",
+      "line": "Как тепло… этому месту не хватало света.",
+      "z": 4,
+      "x": 77.34,
+      "y": 53.09,
+      "size": 26
+    },
+    {
+      "id": "hall_picture",
+      "name": "Картина",
+      "label": "Картина",
+      "emoji": "🖼️",
+      "cost": 80,
+      "requiredLevel": 2,
+      "description": "Воспоминание на стене",
+      "line": "Картина — как воспоминание, что здесь жизнь.",
+      "z": 5,
+      "x": 30.72,
+      "y": 38.35,
+      "size": 23
+    },
+    {
+      "id": "hall_rug",
+      "name": "Ковёр",
+      "label": "Ковёр",
+      "emoji": "🟫",
+      "cost": 140,
+      "requiredLevel": 4,
+      "description": "Мягко под ногами",
+      "line": "Под ногами стало мягче — мелочь, а приятно.",
+      "z": 0,
+      "x": 52.83,
+      "y": 66.55,
+      "size": 119,
+      "flat": true
+    },
+    {
+      "id": "hall_vase",
+      "name": "Цветы в вазе",
+      "label": "Ваза",
+      "emoji": "🏺",
+      "cost": 120,
+      "requiredLevel": 3,
+      "description": "Живое пятно цвета",
+      "line": "Цветы оживляют зал.",
+      "z": 6,
+      "x": 37.65,
+      "y": 41.8,
+      "size": 25
+    },
+    {
+      "id": "hall_clock",
+      "name": "Часы",
+      "label": "Часы",
+      "emoji": "🕰️",
+      "cost": 160,
+      "requiredLevel": 4,
+      "description": "Тикают, как раньше",
+      "line": "Тиканье часов… будто кафе снова живёт.",
+      "z": 7,
+      "x": 54.51,
+      "y": 27.07,
+      "size": 21
+    }
+  ],
+  "chain": {
+    "id": "hall_tea",
+    "name": "Основной зал: чай и сервировка",
+    "generator": {
+      "id": "gen_hall",
+      "name": "Настольный звонок",
+      "emoji": "🛎️"
+    },
+    "items": [
+      {
+        "id": "hl1",
+        "name": "Чайник",
+        "emoji": "🫖",
+        "description": "Начало тёплого приёма."
+      },
+      {
+        "id": "hl2",
+        "name": "Ложка",
+        "emoji": "🥄"
+      },
+      {
+        "id": "hl3",
+        "name": "Вилка и нож",
+        "emoji": "🍴"
+      },
+      {
+        "id": "hl4",
+        "name": "Тарелка с приборами",
+        "emoji": "🍽️"
+      },
+      {
+        "id": "hl5",
+        "name": "Чашка чая",
+        "emoji": "🍵"
+      },
+      {
+        "id": "hl6",
+        "name": "Наливание напитка",
+        "emoji": "🫗"
+      },
+      {
+        "id": "hl7",
+        "name": "Бабл-ти",
+        "emoji": "🧋",
+        "description": "Коронный напиток зала."
+      }
+    ]
+  },
+  "art": {
+    "origin": "own",
+    "note": "Сгенерировано до введения пакетов: промпты в docs/icon-prompts.md, art/style_bible.txt и art/rooms-src/prompts/JOBS*.json, описание в docs/art-licenses.md",
+    "date": "2026-12-04"
+  }
+}

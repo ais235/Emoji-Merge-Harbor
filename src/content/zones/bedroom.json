@@ -1,0 +1,184 @@
+{
+  "id": "bedroom",
+  "row": 3,
+  "name": "Спальня",
+  "emoji": "🛏️",
+  "room": {
+    "bgColor": "#FAF5FF",
+    "bgEmoji": "🛏️",
+    "bgImage": "/rooms/bedroom-bg.webp"
+  },
+  "furnitureLine": "Спальня перестаёт быть чужой.",
+  "enterLines": [
+    {
+      "npc": "lena",
+      "text": "Здесь она отдыхала между сменами. Пусть снова будет уютно."
+    }
+  ],
+  "furniture": [
+    {
+      "id": "bedroom_bed",
+      "name": "Кровать",
+      "label": "Кровать",
+      "emoji": "🛏️",
+      "cost": 270,
+      "requiredLevel": 13,
+      "description": "Наконец-то выспаться",
+      "line": "Кровать… наконец-то настоящий отдых.",
+      "z": 4,
+      "x": 69.22,
+      "y": 58.91,
+      "size": 94
+    },
+    {
+      "id": "bedroom_wardrobe",
+      "name": "Шкаф",
+      "label": "Шкаф",
+      "emoji": "🚪",
+      "cost": 240,
+      "requiredLevel": 12,
+      "description": "Одежда прячется красиво",
+      "line": "Вещи прячутся за дверцами — порядок в голове.",
+      "z": 0,
+      "x": 53.83,
+      "y": 34.91,
+      "size": 49
+    },
+    {
+      "id": "bedroom_lamp",
+      "name": "Лампа",
+      "label": "Лампа",
+      "emoji": "💡",
+      "cost": 200,
+      "requiredLevel": 10,
+      "description": "Тёплый свет у кровати",
+      "line": "Тёплый свет — читать или просто думать.",
+      "z": 6,
+      "x": 83.92,
+      "y": 56.45,
+      "size": 15
+    },
+    {
+      "id": "bedroom_mirror",
+      "name": "Зеркало",
+      "label": "Зеркало",
+      "emoji": "🪞",
+      "cost": 230,
+      "requiredLevel": 11,
+      "description": "Отражение комнаты",
+      "line": "Комната отражается целиком — место оживает.",
+      "z": 2,
+      "x": 63.07,
+      "y": 45.18,
+      "size": 32
+    },
+    {
+      "id": "bedroom_rug",
+      "name": "Ковёр у кровати",
+      "label": "Ковёр",
+      "emoji": "🟪",
+      "cost": 180,
+      "requiredLevel": 10,
+      "description": "Мягко встать с утра",
+      "line": "С утра ноги не холодные — мелочь счастья.",
+      "z": 1,
+      "x": 47.17,
+      "y": 78.45,
+      "size": 133,
+      "flat": true
+    },
+    {
+      "id": "bedroom_nightstand",
+      "name": "Тумбочка",
+      "label": "Тумбочка",
+      "emoji": "🗄️",
+      "cost": 170,
+      "requiredLevel": 9,
+      "description": "Книга и стакан воды",
+      "line": "У кровати появился свой маленький мир.",
+      "z": 5,
+      "x": 83.99,
+      "y": 65.27,
+      "size": 26
+    },
+    {
+      "id": "bedroom_curtains",
+      "name": "Шторы",
+      "label": "Шторы",
+      "emoji": "🎀",
+      "cost": 220,
+      "requiredLevel": 11,
+      "description": "Ночью темно и спокойно",
+      "line": "Ночью здесь тихо и безопасно.",
+      "z": 7,
+      "x": 30.94,
+      "y": 39.91,
+      "size": 63
+    },
+    {
+      "id": "bedroom_painting",
+      "name": "Картина",
+      "label": "Картина",
+      "emoji": "🖼️",
+      "cost": 260,
+      "requiredLevel": 12,
+      "description": "Характер спальни",
+      "line": "На стене загляденье — характер у комнаты появился.",
+      "z": 3,
+      "x": 77.19,
+      "y": 37,
+      "size": 28
+    }
+  ],
+  "chain": {
+    "id": "bedroom_cozy",
+    "name": "Спальня: вечер и сон",
+    "generator": {
+      "id": "gen_bedroom",
+      "name": "Луна",
+      "emoji": "🌙"
+    },
+    "items": [
+      {
+        "id": "bd1",
+        "name": "Плюшевый мишка",
+        "emoji": "🧸"
+      },
+      {
+        "id": "bd2",
+        "name": "Книги",
+        "emoji": "📚"
+      },
+      {
+        "id": "bd3",
+        "name": "Песочные часы",
+        "emoji": "⏳"
+      },
+      {
+        "id": "bd4",
+        "name": "Настенные часы",
+        "emoji": "🕰️"
+      },
+      {
+        "id": "bd5",
+        "name": "Настольная лампа",
+        "emoji": "💡"
+      },
+      {
+        "id": "bd6",
+        "name": "Кружка с какао",
+        "emoji": "☕"
+      },
+      {
+        "id": "bd7",
+        "name": "Свеча в подсвечнике",
+        "emoji": "🕯️"
+      }
+    ]
+  },
+  "art": {
+    "origin": "own",
+    "note": "Сгенерировано до введения пакетов: промпты в docs/icon-prompts.md, art/style_bible.txt и art/rooms-src/prompts/JOBS*.json, описание в docs/art-licenses.md",
+    "date": "2026-12-04"
+  }
+}

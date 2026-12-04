@@ -1,0 +1,183 @@
+{
+  "id": "lounge",
+  "row": 7,
+  "name": "Бар / лаунж",
+  "emoji": "🍷",
+  "room": {
+    "bgColor": "#1E1528",
+    "bgEmoji": "🍷",
+    "bgImage": "/rooms/lounge-bg.webp"
+  },
+  "furnitureLine": "Лаунж зовёт остаться подольше.",
+  "enterLines": [
+    {
+      "npc": "lena",
+      "text": "Лаунж. Раньше тут играла живая музыка по пятницам."
+    }
+  ],
+  "furniture": [
+    {
+      "id": "lounge_bar",
+      "name": "Барная стойка",
+      "label": "Бар",
+      "emoji": "🥃",
+      "cost": 710,
+      "requiredLevel": 28,
+      "description": "Центр вечера",
+      "line": "Барная стойка — центр вечеров.",
+      "z": 2,
+      "x": 65,
+      "y": 52,
+      "size": 82
+    },
+    {
+      "id": "lounge_bottles",
+      "name": "Бутылки",
+      "label": "Бутылки",
+      "emoji": "🍾",
+      "cost": 510,
+      "requiredLevel": 27,
+      "description": "Блестят на полке",
+      "line": "Бутылки в ряд — атмосфера «как в кино».",
+      "z": 1,
+      "x": 31,
+      "y": 44,
+      "size": 46
+    },
+    {
+      "id": "lounge_music",
+      "name": "Музыка",
+      "label": "Музыка",
+      "emoji": "🎵",
+      "cost": 570,
+      "requiredLevel": 27,
+      "description": "Колонки и настроение",
+      "line": "Музыка заполняет пустоту.",
+      "z": 3,
+      "x": 20,
+      "y": 57,
+      "size": 34
+    },
+    {
+      "id": "lounge_sofa",
+      "name": "Диван",
+      "label": "Диван",
+      "emoji": "🛋️",
+      "cost": 800,
+      "requiredLevel": 29,
+      "description": "Тонуть в подушках",
+      "line": "Диван зовёт присесть и выдохнуть.",
+      "z": 5,
+      "x": 37,
+      "y": 66,
+      "size": 88
+    },
+    {
+      "id": "lounge_lights",
+      "name": "Подсветка бара",
+      "label": "Свет",
+      "emoji": "💡",
+      "cost": 480,
+      "requiredLevel": 26,
+      "description": "Мягкий контур",
+      "line": "Подсветка — будто другое измерение.",
+      "z": 7,
+      "x": 50,
+      "y": 27,
+      "size": 52
+    },
+    {
+      "id": "lounge_stools",
+      "name": "Табуреты",
+      "label": "Табуреты",
+      "emoji": "🪑",
+      "cost": 420,
+      "requiredLevel": 26,
+      "description": "У стойки хватает места",
+      "line": "Места хватает всем у стойки.",
+      "z": 4,
+      "x": 62,
+      "y": 63,
+      "size": 50
+    },
+    {
+      "id": "lounge_sign",
+      "name": "Вывеска",
+      "label": "Вывеска",
+      "emoji": "📜",
+      "cost": 380,
+      "requiredLevel": 25,
+      "description": "Имя места на стене",
+      "line": "Вывеска — у места появилось имя.",
+      "z": 0,
+      "x": 74,
+      "y": 37,
+      "size": 44
+    },
+    {
+      "id": "lounge_table",
+      "name": "Журнальный столик",
+      "label": "Столик",
+      "emoji": "☕",
+      "cost": 610,
+      "requiredLevel": 28,
+      "description": "Закуски и напитки",
+      "line": "Столик для бокала и разговоров.",
+      "z": 6,
+      "x": 57,
+      "y": 74,
+      "size": 38
+    }
+  ],
+  "chain": {
+    "id": "lounge_drinks",
+    "name": "Бар / лаунж: напитки",
+    "generator": {
+      "id": "gen_lounge",
+      "name": "Коктейльный бокал",
+      "emoji": "🍸"
+    },
+    "items": [
+      {
+        "id": "ln1",
+        "name": "Лёд в кубиках",
+        "emoji": "🧊"
+      },
+      {
+        "id": "ln2",
+        "name": "Коктейль в стакане",
+        "emoji": "🥃"
+      },
+      {
+        "id": "ln3",
+        "name": "Тропический коктейль",
+        "emoji": "🍹"
+      },
+      {
+        "id": "ln4",
+        "name": "Кружка пива",
+        "emoji": "🍺"
+      },
+      {
+        "id": "ln5",
+        "name": "Чокающиеся кружки",
+        "emoji": "🍻"
+      },
+      {
+        "id": "ln6",
+        "name": "Шампанское",
+        "emoji": "🍾"
+      },
+      {
+        "id": "ln7",
+        "name": "Чокающиеся бокалы",
+        "emoji": "🥂"
+      }
+    ]
+  },
+  "art": {
+    "origin": "own",
+    "note": "Сгенерировано до введения пакетов: промпты в docs/icon-prompts.md, art/style_bible.txt и art/rooms-src/prompts/JOBS*.json, описание в docs/art-licenses.md",
+    "date": "2026-12-04"
+  }
+}

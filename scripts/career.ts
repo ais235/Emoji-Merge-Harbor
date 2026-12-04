@@ -36,6 +36,7 @@ import { playerTierOrderChainSliceCount } from "../src/utils/sessionGridProgress
 import { checkBuyStorageSlot, STORAGE_START_SLOTS } from "../src/storage";
 import { GENERATOR_RESOURCE_DROP_CHANCE, progressZoneId, type ProgressionState } from "../src/types";
 import { CAFE_ZONES, MAX_DAYS_PER_ZONE, TABLE_ROWS } from "../src/progressionTable";
+import { ZONE_TO_GENERATOR_ID } from "../src/roomMergeCatalog";
 
 const RUNS = Number(process.env.RUNS ?? 20);
 const SESSIONS_PER_DAY = Number(process.env.SESSIONS_PER_DAY ?? 3);
@@ -148,7 +149,8 @@ for (let run = 0; run < RUNS; run++) {
         }
         // Тратим.
         for (;;) {
-          const chainsNow = HUB_ZONES.filter((z) => st.level >= z.unlockLevel).length;
+          // Цепочек — сколько разных генераторов у открытых зон (зона без своей цепочки делит прошлую).
+          const chainsNow = new Set(HUB_ZONES.filter((z) => st.level >= z.unlockLevel).map((z) => ZONE_TO_GENERATOR_ID[z.id])).size;
           const nGen = playerTierOrderChainSliceCount(st.level, chainsNow);
           while (gens.length < nGen) gens.push(1);
           // Улучшаем самый слабый генератор: по одному, как игрок в игре.
@@ -230,7 +232,7 @@ console.log(`Пик монет без дела: ${med(idleCoinsPeak)}.`);
 const emptyMed = med(emptyDays.map((e) => e.length));
 console.log(`Пустых дней (ничего нового): ${emptyMed} в медиане; в прогоне 0: ${emptyDays[0]!.join(", ") || "нет"}.`);
 
-if (!(fin <= tableFin * 1.4 && fin >= tableFin / 1.4)) fails.push(`кафе за ${f1(fin)} дн., таблица — ${tableFin.toFixed(1)} (допуск ×1,4)`);
+if (!(fin <= tableFin * 1.4 && fin >= tableFin / 1.4)) fails.push(`${HUB_ZONES.length} зон за ${f1(fin)} дн., таблица — ${tableFin.toFixed(1)} (допуск ×1,4)`);
 if (!Number.isFinite(md)) fails.push("магазин не выкуплен к финалу");
 else if (md < fin * 0.66) fails.push(`магазин выкуплен на ${md}-й день из ${f1(fin)} — раньше последней трети`);
 if (emptyMed > 0) fails.push(`пустых дней: ${emptyMed}`);

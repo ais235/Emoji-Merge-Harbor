@@ -8,6 +8,8 @@
  * Использование: `getFieldLine("level_up")` или `getFieldLine("room_enter", "kitchen")`
  */
 
+import { ZONE_PACKS } from "./content/zones";
+
 export type FieldTrigger =
   | "level_up"
   | "no_moves"
@@ -62,33 +64,8 @@ const FIELD_LINES: Record<string, FieldLine[]> = {
       text: "Знаешь, у меня в гараже ещё кое-что есть… потом расскажу.",
     },
   ],
-  room_enter_hall: [
-    { npc: "lena", text: "Зал. Здесь бабушка встречала каждого гостя лично." },
-  ],
-  room_enter_kitchen: [
-    {
-      npc: "lena",
-      text: "Кухня! Чувствую запах её пирогов. Нужно разобраться тут.",
-    },
-  ],
-  room_enter_terrace: [
-    { npc: "lena", text: "Терраса… Том уже посадил розы. Хорошее начало." },
-  ],
-  room_enter_lounge: [
-    { npc: "lena", text: "Лаунж. Раньше тут играла живая музыка по пятницам." },
-  ],
-  room_enter_secret: [
-    { npc: "lena", text: "Это место… я не знала, что оно существует." },
-  ],
-  room_enter_bedroom: [
-    {
-      npc: "lena",
-      text: "Здесь она отдыхала между сменами. Пусть снова будет уютно.",
-    },
-  ],
-  room_enter_garden: [
-    { npc: "lena", text: "Сад! Нужно спросить Тома про клумбы." },
-  ],
+  // Реплики при входе в зону — из пакетов зон (`enterLines`).
+  ...Object.fromEntries(ZONE_PACKS.map((p) => [`room_enter_${p.id}`, p.enterLines])),
 };
 
 function pickRandom<T>(arr: T[]): T {

@@ -4,6 +4,7 @@ import {
   ZONE_TO_GENERATOR_ID,
   ZONE_TO_MERGE_CHAIN_ID,
 } from "./roomMergeCatalog";
+import { ZONE_PACKS } from "./content/zones";
 
 export type ItemId = string;
 
@@ -97,61 +98,39 @@ export const MAX_ACTIVE_ORDERS = 3;
 /** `menu` — только кнопки; `hub` — уровень, реконструкция, задания, комнаты. */
 export type AppScreen = "menu" | "hub" | "room" | "game" | "daily" | "collection";
 
-export type ActiveZone =
-  | "hall"
-  | "kitchen"
-  | "terrace"
-  | "secret"
-  | "bedroom"
-  | "bathroom"
-  | "office"
-  | "lounge"
-  | "garden";
+/** id зоны (комнаты) — из пакетов зон `src/content/zones`. */
+export type ActiveZone = string;
 
-export const ALL_ACTIVE_ZONES: ActiveZone[] = [
-  "hall",
-  "kitchen",
-  "bedroom",
-  "bathroom",
-  "terrace",
-  "office",
-  "lounge",
-  "secret",
-  "garden",
-];
+/** Все зоны по порядку таблицы прогрессии. */
+export const ALL_ACTIVE_ZONES: ActiveZone[] = ZONE_PACKS.map((p) => p.id);
 
 /** Отображаемые названия комнат на экране миниигры и в UI */
-export const ZONE_NAMES: Record<ActiveZone, string> = {
-  hall: "Основной зал",
-  kitchen: "Кухня",
-  bedroom: "Спальня",
-  bathroom: "Ванная",
-  terrace: "Терраса",
-  secret: "Тайная комната",
-  office: "Кабинет",
-  lounge: "Бар / лаунж",
-  garden: "Сад",
-};
+export const ZONE_NAMES: Record<ActiveZone, string> = Object.fromEntries(
+  ZONE_PACKS.map((p) => [p.id, p.name]),
+);
 
 export function isActiveZone(x: unknown): x is ActiveZone {
   return typeof x === "string" && (ALL_ACTIVE_ZONES as string[]).includes(x);
 }
 
 /** Id зоны в `Upgrade.zone` и в `ProgressionState.unlockedZones` (кроме `meta`). */
-export type ProgressZoneId =
-  | "hall"
-  | "kitchen"
-  | "terrace"
-  | "secret_room"
-  | "bedroom"
-  | "bathroom"
-  | "office"
-  | "lounge"
-  | "garden";
+export type ProgressZoneId = string;
+
+const PROGRESS_ID: Record<string, string> = Object.fromEntries(
+  ZONE_PACKS.map((p) => [p.id, p.progressId ?? p.id]),
+);
+const ZONE_BY_PROGRESS_ID: Record<string, string> = Object.fromEntries(
+  ZONE_PACKS.map((p) => [p.progressId ?? p.id, p.id]),
+);
 
 /** Соответствие экрана комнаты и поля Upgrade.zone / unlockedZones */
 export function progressZoneId(z: ActiveZone): ProgressZoneId {
-  return z === "secret" ? "secret_room" : z;
+  return PROGRESS_ID[z] ?? z;
+}
+
+/** Обратное к `progressZoneId`: зона по id из сохранения; неизвестный id — null. */
+export function activeZoneFromProgressId(id: string): ActiveZone | null {
+  return ZONE_BY_PROGRESS_ID[id] ?? null;
 }
 
 /** Обычный предмет цепочки слияний. */
@@ -560,7 +539,9 @@ const GENERATOR_ID_TO_PLAY_ZONE: Record<string, ActiveZone> = (() => {
   const m: Record<string, ActiveZone> = {
   };
   (Object.keys(ZONE_TO_GENERATOR_ID) as ActiveZone[]).forEach((z) => {
-    m[ZONE_TO_GENERATOR_ID[z]] = z;
+    // Зона без своей цепочки делит генератор с прошлой: генератор принадлежит той, что его принесла.
+    const g = ZONE_TO_GENERATOR_ID[z];
+    if (g && !(g in m)) m[g] = z;
   });
   return m;
 })();

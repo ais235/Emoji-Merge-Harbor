@@ -1,0 +1,184 @@
+{
+  "id": "kitchen",
+  "row": 2,
+  "name": "Кухня",
+  "emoji": "🍳",
+  "room": {
+    "bgColor": "#F0FFF4",
+    "bgEmoji": "🍳",
+    "bgImage": "/rooms/kitchen-bg.webp"
+  },
+  "furnitureLine": "Теперь можно готовить… почти как раньше.",
+  "enterLines": [
+    {
+      "npc": "lena",
+      "text": "Кухня! Чувствую запах её пирогов. Нужно разобраться тут."
+    }
+  ],
+  "furniture": [
+    {
+      "id": "kitchen_stove",
+      "name": "Плита",
+      "label": "Плита",
+      "emoji": "🔥",
+      "cost": 140,
+      "requiredLevel": 6,
+      "description": "Можно греть и готовить",
+      "line": "Ты добралась до кухни! Это уже серьёзно.",
+      "z": 2,
+      "x": 59.28,
+      "y": 43.45,
+      "size": 34
+    },
+    {
+      "id": "kitchen_shelves",
+      "name": "Полки",
+      "label": "Полки",
+      "emoji": "🧂",
+      "cost": 90,
+      "requiredLevel": 5,
+      "description": "Специи и суши",
+      "line": "Полки заполнены — уже как мастерская повара.",
+      "z": 6,
+      "x": 41.31,
+      "y": 23.36,
+      "size": 32
+    },
+    {
+      "id": "kitchen_fridge",
+      "name": "Холодильник",
+      "label": "Холодильник",
+      "emoji": "🧊",
+      "cost": 180,
+      "requiredLevel": 7,
+      "description": "Продукты не испортятся",
+      "line": "Теперь можно хранить всё, что нужно для пирогов.",
+      "z": 4,
+      "x": 75.31,
+      "y": 51.27,
+      "size": 45
+    },
+    {
+      "id": "kitchen_table",
+      "name": "Кухонный стол",
+      "label": "Кухонный стол",
+      "emoji": "🍽️",
+      "cost": 80,
+      "requiredLevel": 5,
+      "description": "За столом — и завтрак, и разговоры",
+      "line": "Кухонный стол — теперь есть место и для тарелок, и для разговоров.",
+      "z": 1,
+      "x": 44.5,
+      "y": 67.45,
+      "size": 76
+    },
+    {
+      "id": "kitchen_curtains",
+      "name": "Шторы",
+      "label": "Шторы",
+      "emoji": "🪟",
+      "cost": 150,
+      "requiredLevel": 7,
+      "description": "Меньше солнца в глаза",
+      "line": "Кухня стала уютнее, меньше постороннего света.",
+      "z": 5,
+      "x": 27.23,
+      "y": 38.36,
+      "size": 57
+    },
+    {
+      "id": "kitchen_sink",
+      "name": "Раковина",
+      "label": "Раковина",
+      "emoji": "🚰",
+      "cost": 210,
+      "requiredLevel": 9,
+      "description": "Мытьё сразу у мойки — удобно",
+      "line": "Раковина на месте — мыть посуду почти приятно.",
+      "z": 3,
+      "x": 66.26,
+      "y": 51,
+      "size": 66
+    },
+    {
+      "id": "kitchen_corner",
+      "name": "Кухонный уголок",
+      "label": "Кухонный уголок",
+      "emoji": "🛋️",
+      "cost": 170,
+      "requiredLevel": 7,
+      "description": "Уютный угол для чая и хлеба",
+      "line": "Уголок для чая: сидеть и смотреть, как пузырится чайник.",
+      "z": 0,
+      "x": 49.24,
+      "y": 41.55,
+      "size": 88
+    },
+    {
+      "id": "kitchen_cabinet",
+      "name": "Кухонный шкаф",
+      "label": "Кухонный шкаф",
+      "emoji": "🗄️",
+      "cost": 190,
+      "requiredLevel": 8,
+      "description": "Всё с кухни спрячется за дверцами",
+      "line": "Шкаф закрыл хаос — на столе сразу свободнее.",
+      "z": 7,
+      "x": 15.36,
+      "y": 55,
+      "size": 59
+    }
+  ],
+  "chain": {
+    "id": "kitchen_meal",
+    "name": "Кухня: от овощей к ужину",
+    "generator": {
+      "id": "gen_kitchen",
+      "name": "Плита",
+      "emoji": "🍳"
+    },
+    "items": [
+      {
+        "id": "kt1",
+        "name": "Лук",
+        "emoji": "🧅"
+      },
+      {
+        "id": "kt2",
+        "name": "Морковь",
+        "emoji": "🥕"
+      },
+      {
+        "id": "kt3",
+        "name": "Картофель",
+        "emoji": "🥔"
+      },
+      {
+        "id": "kt4",
+        "name": "Баклажан",
+        "emoji": "🍆"
+      },
+      {
+        "id": "kt5",
+        "name": "Чеснок",
+        "emoji": "🧄"
+      },
+      {
+        "id": "kt6",
+        "name": "Брокколи",
+        "emoji": "🥦"
+      },
+      {
+        "id": "kt7",
+        "name": "Горячее в кастрюле",
+        "emoji": "🍲",
+        "description": "Суп готов."
+      }
+    ]
+  },
+  "art": {
+    "origin": "own",
+    "note": "Сгенерировано до введения пакетов: промпты в docs/icon-prompts.md, art/style_bible.txt и art/rooms-src/prompts/JOBS*.json, описание в docs/art-licenses.md",
+    "date": "2026-12-04"
+  }
+}

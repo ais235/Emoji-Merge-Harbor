@@ -6,7 +6,7 @@
 import { BookOpen, ClipboardList, Coins, Lock, Star, Wrench, Zap } from "lucide-react";
 import { motion } from "motion/react";
 import { progressZoneId, type ActiveZone, type ReconstructionState } from "../types";
-import { HUB_ZONES, cafeRestoration, roomFurnitureProgress } from "../progressionData";
+import { ACT_TITLES, HUB_ZONES, cafeRestoration, roomFurnitureProgress } from "../progressionData";
 import { getRoomVisual } from "../story/roomData";
 import { ItemIcon } from "../components/ItemIcon";
 import FacadeHero from "../components/FacadeHero";
@@ -221,58 +221,65 @@ export default function CafeHubScreen({
           </div>
         ) : null}
 
-        <p className="mb-1.5 text-center text-[11px] font-medium" style={{ color: "var(--c-muted)" }}>
-          Комнаты
-        </p>
-        <div className="hub-rooms pb-[env(safe-area-inset-bottom,12px)]">
-          {HUB_ZONES.map((zone) => {
-            const key = progressZoneId(zone.id);
-            const isOpen = unlockedZones.includes(key);
-            const { bought: furnBought, total: furnTotal } = roomFurnitureProgress(zone.id, purchasedUpgrades);
-            const levelsLeft = Math.max(0, zone.unlockLevel - level);
-            const bg = getRoomVisual(zone.id)?.bgImage;
-            const done = furnTotal > 0 && furnBought >= furnTotal;
-            return (
-              <button
-                key={zone.id}
-                type="button"
-                disabled={!isOpen}
-                data-tut={`room-${zone.id}`}
-                onClick={() => onNavigateRoom(zone.id)}
-                className={`hub-room${isOpen ? "" : " hub-room--locked"}`}
-                aria-label={isOpen ? `${zone.displayName}, обставлено ${furnBought} из ${furnTotal}` : `${zone.displayName}, откроется на уровне ${zone.unlockLevel}`}
-              >
-                <span className="hub-room__pic">
-                  {bg ? <img src={asset(bg)} alt="" draggable={false} loading="lazy" /> : null}
-                  {!isOpen ? (
-                    <span className="hub-room__lock">
-                      <Lock className="h-4 w-4" aria-hidden />
-                      Ур. {zone.unlockLevel}
-                    </span>
-                  ) : done ? (
-                    <span className="hub-room__done">✓</span>
-                  ) : null}
-                </span>
-                <span className="hub-room__name">{zone.displayName}</span>
-                {isOpen ? (
-                  <span className="hub-room__progress">
-                    <span className="ds-progress w-full">
-                      <span
-                        className="ds-progress__fill ds-progress__fill--green block"
-                        style={{ width: `${furnTotal > 0 ? Math.min(100, (furnBought / furnTotal) * 100) : 0}%` }}
-                      />
-                    </span>
-                    <span className="tabular-nums">
-                      {furnBought}/{furnTotal}
-                    </span>
-                  </span>
-                ) : (
-                  <span className="hub-room__hint">{levelsLeft > 0 ? `ещё ${levelsLeft} ур.` : "скоро"}</span>
-                )}
-              </button>
-            );
-          })}
-        </div>
+        {/* Комнаты по актам истории; заголовок акта — только когда актов на хабе больше одного. */}
+        {([1, 2, 3] as const)
+          .filter((act) => HUB_ZONES.some((z) => z.act === act))
+          .map((act, i, acts) => (
+            <section key={act} className={i > 0 ? "mt-3" : undefined}>
+              <p className="mb-1.5 text-center text-[11px] font-medium" style={{ color: "var(--c-muted)" }}>
+                {acts.length > 1 ? ACT_TITLES[act] : "Комнаты"}
+              </p>
+              <div className="hub-rooms pb-[env(safe-area-inset-bottom,12px)]">
+                {HUB_ZONES.filter((z) => z.act === act).map((zone) => {
+                  const key = progressZoneId(zone.id);
+                  const isOpen = unlockedZones.includes(key);
+                  const { bought: furnBought, total: furnTotal } = roomFurnitureProgress(zone.id, purchasedUpgrades);
+                  const levelsLeft = Math.max(0, zone.unlockLevel - level);
+                  const bg = getRoomVisual(zone.id)?.bgImage;
+                  const done = furnTotal > 0 && furnBought >= furnTotal;
+                  return (
+                    <button
+                      key={zone.id}
+                      type="button"
+                      disabled={!isOpen}
+                      data-tut={`room-${zone.id}`}
+                      onClick={() => onNavigateRoom(zone.id)}
+                      className={`hub-room${isOpen ? "" : " hub-room--locked"}`}
+                      aria-label={isOpen ? `${zone.displayName}, обставлено ${furnBought} из ${furnTotal}` : `${zone.displayName}, откроется на уровне ${zone.unlockLevel}`}
+                    >
+                      <span className="hub-room__pic">
+                        {bg ? <img src={asset(bg)} alt="" draggable={false} loading="lazy" /> : null}
+                        {!isOpen ? (
+                          <span className="hub-room__lock">
+                            <Lock className="h-4 w-4" aria-hidden />
+                            Ур. {zone.unlockLevel}
+                          </span>
+                        ) : done ? (
+                          <span className="hub-room__done">✓</span>
+                        ) : null}
+                      </span>
+                      <span className="hub-room__name">{zone.displayName}</span>
+                      {isOpen ? (
+                        <span className="hub-room__progress">
+                          <span className="ds-progress w-full">
+                            <span
+                              className="ds-progress__fill ds-progress__fill--green block"
+                              style={{ width: `${furnTotal > 0 ? Math.min(100, (furnBought / furnTotal) * 100) : 0}%` }}
+                            />
+                          </span>
+                          <span className="tabular-nums">
+                            {furnBought}/{furnTotal}
+                          </span>
+                        </span>
+                      ) : (
+                        <span className="hub-room__hint">{levelsLeft > 0 ? `ещё ${levelsLeft} ур.` : "скоро"}</span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
+          ))}
       </div>
 
       {hubOrdersToast ? (
