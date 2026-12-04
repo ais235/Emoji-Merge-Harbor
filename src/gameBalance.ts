@@ -46,16 +46,18 @@ export const GENERATOR_TIER3_CHANCE = 0.03;
 
 export type OrderComplexity = "simple" | "medium" | "hard";
 
-/** Смесь сложности заказов по уровню: к 15-му почти все заказы средние и сложные. */
-export function pickOrderComplexity(playerLevel: number): OrderComplexity {
-  const roll = Math.random();
-  if (playerLevel < 5) return roll < 0.75 ? "simple" : "medium";
-  if (playerLevel < 10) return roll < 0.55 ? "simple" : roll < 0.95 ? "medium" : "hard";
-  if (playerLevel < 15) return roll < 0.35 ? "simple" : roll < 0.85 ? "medium" : "hard";
-  return roll < 0.2 ? "simple" : roll < 0.7 ? "medium" : "hard";
+/** Доли сложности заказов по уровню: к 15-му почти все заказы средние и сложные. */
+export function orderComplexityOdds(playerLevel: number): Record<OrderComplexity, number> {
+  if (playerLevel < 5) return { simple: 0.75, medium: 0.25, hard: 0 };
+  if (playerLevel < 10) return { simple: 0.55, medium: 0.4, hard: 0.05 };
+  if (playerLevel < 15) return { simple: 0.35, medium: 0.5, hard: 0.15 };
+  return { simple: 0.2, medium: 0.5, hard: 0.3 };
 }
 
-/** Множители награды заказа по уровню игрока (монеты и опыт). */
-export function orderRewardMultiplier(level: number): { coins: number; xp: number } {
-  return { coins: 1 + Math.max(0, level - 15) * 0.014, xp: 1 + Math.max(0, level - 15) * 0.02 };
+export function pickOrderComplexity(playerLevel: number): OrderComplexity {
+  const o = orderComplexityOdds(playerLevel);
+  const roll = Math.random();
+  return roll < o.simple ? "simple" : roll < o.simple + o.medium ? "medium" : "hard";
 }
+
+/* Множитель награды по уровню живёт в `src/orders.ts` (`orderRewardMultiplier`): он считается от таблицы прогрессии. */

@@ -18,6 +18,7 @@
  *   снизу     — 2 и не ниже того, что генератор цепочки выдаёт тапом (`minOrderTierForGeneratorLevel`).
  */
 import { HUB_ZONES, roomFurnitureProgress } from "./progressionData";
+import { ZONES, gap as tableGap } from "./progressionTable";
 import { generatorLevelOf, generatorLevelStats, minOrderTierForGeneratorLevel } from "./generators";
 import {
   ALL_ITEMS,
@@ -30,7 +31,7 @@ import {
 } from "./types";
 
 /** Зон в основной истории (таблица прогрессии). */
-export const STORY_ZONES = 25;
+export const STORY_ZONES = ZONES;
 
 /**
  * Самая низкая ступень, которую вообще можно просить: первую генератор даёт тапом. Пока минимум
@@ -40,14 +41,10 @@ export const STORY_ZONES = 25;
 export const ORDER_MIN_TIER = 2;
 
 /**
- * Разрыв «потолок заказа − выдача генератора» в точке истории `z` (1…25, дробное).
- * От 2 до 4 ступеней, в начале растёт быстрее. Предмет стоит 2^разрыв нажатий — от 4 до 16
- * энергии, а не сотни: длину игре дают число заказов и рост генераторов, а не экспонента цены.
+ * Разрыв «потолок заказа − выдача генератора» в точке истории `z` (1…25, дробное): от 2 до 4
+ * ступеней, в начале растёт быстрее. Формула живёт в таблице прогрессии (`src/progressionTable.ts`).
  */
-export function orderTierGap(z: number): number {
-  const t = Math.min(1, Math.max(0, (z - 1) / (STORY_ZONES - 1)));
-  return 2 + 2 * Math.sqrt(t);
-}
+export const orderTierGap = (z: number): number => tableGap(z);
 
 /**
  * Точка истории по купленной мебели: 1 + сумма долей обставки всех зон. Новый игрок — 1,0;

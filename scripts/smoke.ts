@@ -3,6 +3,7 @@
  * Покрывает то, что легко ломается молча: покрытие поля зонами, эффекты апгрейдов,
  * достижимость этапов реконструкции и генерацию заказов на старте.
  */
+import { LEVELS_PER_ZONE } from "../src/progressionTable";
 import assert from "node:assert/strict";
 import { normalizeOneOrder } from "../src/orders";
 import { findMergePair } from "../src/tutorial";
@@ -370,7 +371,11 @@ ok("сюжет тянется на всю игру: в последней тре
     return 0;
   };
   const last = Math.max(...STORY_BEATS.map(beatLevel));
-  assert.ok(last >= LEVELS.length * 0.66, `последняя сцена на ур. ${last} из ${LEVELS.length}`);
+  // Уровней в кривой — на все 25 зон таблицы (100), а комнат пока 9: сюжет мерим по уровням,
+  // до которых сейчас есть контент, — до конца последней комнаты.
+  const contentLevels = Math.max(...HUB_ZONES.map((z) => z.unlockLevel)) + LEVELS_PER_ZONE - 1;
+  assert.ok(contentLevels <= LEVELS.length, `контента до ур. ${contentLevels}, а кривая уровней — до ${LEVELS.length}`);
+  assert.ok(last >= contentLevels * 0.66, `последняя сцена на ур. ${last} из ${contentLevels} с контентом`);
   // Каждой комнате, кроме стартовой, — своя сцена открытия.
   for (const z of HUB_ZONES) {
     if (z.unlockLevel <= 1) continue;

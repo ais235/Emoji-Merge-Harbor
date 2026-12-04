@@ -17,6 +17,7 @@
  * Проверка: `scripts/save-test.ts` грузит сохранение каждой прошлой версии из `scripts/save-fixtures/`.
  */
 import { ALL_ITEMS } from "../types";
+import { tableXpForLevel } from "../progressionTable";
 
 /** Ключ один для игры и QA-скриптов. Не менять: под ним лежат сохранения игроков. */
 export const SAVE_KEY = "emoji_merge_harbor_state_v2";
@@ -25,7 +26,7 @@ export const LAST_SAVE_AT_KEY = "emoji_merge_harbor_last_save_ts";
 export const saveBackupKey = (fromVersion: number) => `${SAVE_KEY}_backup_v${fromVersion}`;
 
 /** Текущая версия формата. Подняли — добавь перенос в `MIGRATIONS` и образец в save-fixtures. */
-export const SAVE_VERSION = 3;
+export const SAVE_VERSION = 4;
 
 /** Сырое сохранение: поля ещё не проверены, только форма верхнего уровня. */
 export type RawSave = {
@@ -68,7 +69,45 @@ export const MIGRATIONS: Record<number, (save: RawSave) => RawSave> = {
     if (typeof gs.storageSlots !== "number") gs.storageSlots = 2;
     return { ...save, gameState: gs, saveVersion: 3 };
   },
+  /**
+   * v3 → v4: уровни игрока пересчитаны по таблице прогрессии — 4 уровня на зону вместо 7–10
+   * (этап 1, шаг 7). Уровень переводится в новую шкалу так, чтобы игрок остался в той же
+   * комнате и на той же доле пути по ней (`remapLevelV4`), опыт — та же доля до следующего
+   * уровня. Купленное, монеты и открытые комнаты не трогаем: пороги мебели переведены той же
+   * функцией, поэтому всё, что было доступно, доступно и сейчас.
+   */
+  3: (save) => {
+    const ps = { ...save.progState };
+    if (typeof ps.level === "number" && Number.isFinite(ps.level)) {
+      const oldLevel = Math.max(1, Math.floor(ps.level));
+      const newLevel = remapLevelV4(oldLevel);
+      const oldReq = 100 + oldLevel * 20; // прежняя формула опыта до уровня
+      const frac = typeof ps.xp === "number" && ps.xp > 0 ? Math.min(0.99, ps.xp / oldReq) : 0;
+      ps.level = newLevel;
+      ps.xp = Math.floor(frac * tableXpForLevel(newLevel));
+    }
+    return { ...save, progState: ps, saveVersion: 4 };
+  },
 };
+
+/** Начала комнат кафе в старой шкале уровней (v3) и в новой (v4, таблица прогрессии); последняя точка — за садом. */
+const OLD_ZONE_STARTS = [1, 8, 18, 26, 34, 42, 50, 58, 66, 71];
+const NEW_ZONE_STARTS = [1, 5, 9, 13, 17, 21, 25, 29, 33, 37];
+
+/**
+ * Старый уровень → новый: кусочно-линейно между началами комнат, с округлением — той же
+ * функцией переведены пороги мебели и сюжета, так что открытое у игрока остаётся открытым.
+ * Начало комнаты переходит в начало той же комнаты. После сада — по 1 за 2 старых.
+ */
+export function remapLevelV4(oldLevel: number): number {
+  const L = Math.max(1, Math.floor(oldLevel));
+  const last = OLD_ZONE_STARTS.length - 1;
+  if (L >= OLD_ZONE_STARTS[last]!) return Math.min(100, NEW_ZONE_STARTS[last]! + Math.floor((L - OLD_ZONE_STARTS[last]!) / 2));
+  let i = 0;
+  while (L >= OLD_ZONE_STARTS[i + 1]!) i++;
+  const o0 = OLD_ZONE_STARTS[i]!, o1 = OLD_ZONE_STARTS[i + 1]!, n0 = NEW_ZONE_STARTS[i]!, n1 = NEW_ZONE_STARTS[i + 1]!;
+  return n0 + Math.round(((L - o0) * (n1 - n0)) / (o1 - o0));
+}
 
 export type MigrateResult =
   | { ok: true; save: RawSave; migratedFrom: number | null }

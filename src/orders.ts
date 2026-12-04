@@ -27,7 +27,9 @@ import {
   type OrderRequirement,
 } from "./types";
 import { EconomyManager } from "./progressionManager";
-import { orderRewardMultiplier, pickOrderComplexity, type OrderComplexity } from "./gameBalance";
+import { orderComplexityOdds, pickOrderComplexity, type OrderComplexity } from "./gameBalance";
+import { ORDER_REWARD_TIERS } from "./progressionManager";
+import { tableRowForLevel, tableXpPerOrder } from "./progressionTable";
 import { playerTierOrderChainSliceCount } from "./utils/sessionGridProgress";
 import { randomId } from "./utils/uid";
 import {
@@ -37,6 +39,42 @@ import {
   storyZoneProgress,
   type OrderProgress,
 } from "./orderCeiling";
+
+/**
+ * Среднее число строк и предметов в заказе этой сложности — те же доли, что у
+ * `buildRandomSessionOrder`: средний — 1 строка (68%) или 2, каждая на 2 штуки с шансом 22%;
+ * сложный — 2 строки (60%) или 3, по 2 штуки с шансом 45%.
+ */
+export const ORDER_SHAPE: Record<OrderComplexity, { slots: number; units: number }> = {
+  simple: { slots: 1, units: 1 },
+  medium: { slots: 1.32, units: 1.32 * 1.22 },
+  hard: { slots: 2.4, units: 2.4 * 1.45 },
+};
+
+/** Средняя базовая награда заказа на этом уровне — до множителя по таблице. */
+export function expectedBaseOrderReward(level: number): { coins: number; xp: number } {
+  const odds = orderComplexityOdds(level);
+  let coins = 0, xp = 0;
+  for (const c of ["simple", "medium", "hard"] as const) {
+    const t = ORDER_REWARD_TIERS[c];
+    const mean = (t.min + t.max) / 2;
+    const m = orderRewardMult(c, ORDER_SHAPE[c].units, ORDER_SHAPE[c].slots);
+    coins += odds[c] * mean * m;
+    xp += odds[c] * (mean / t.xpDivisor) * m;
+  }
+  return { coins, xp };
+}
+
+/**
+ * Множители награды по уровню: средний заказ приносит столько монет и опыта, сколько
+ * записано в таблице прогрессии для зоны, где игрок сейчас (`src/progressionTable.ts`).
+ * Раньше это была своя формула «+1,4% монет за уровень после 15-го», не связанная ни с ценой
+ * мебели, ни с опытом до уровня: комнаты и уровни расходились, как придётся.
+ */
+export function orderRewardMultiplier(level: number): { coins: number; xp: number } {
+  const e = expectedBaseOrderReward(level);
+  return { coins: tableRowForLevel(level).coins / e.coins, xp: tableXpPerOrder(level) / e.xp };
+}
 
 /** Множитель награды за сложность заказа и число предметов в нём. */
 export function orderRewardMult(complexity: OrderComplexity, totalUnits: number, slots: number): number {

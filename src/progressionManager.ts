@@ -22,9 +22,14 @@ export class ProgressionManager {
     this.state = initialState;
   }
 
-  // Формула опыта: XP = 100 + (уровень * 20)
+  /**
+   * Опыт до следующего уровня — из `LEVELS` (таблица прогрессии). До 04.12.2026 здесь стояла
+   * своя формула `100 + уровень × 20`, а `LEVELS.xpRequired` никто не читал: два источника,
+   * и правка в одном молча не действовала.
+   */
   public getXpToNextLevel(level: number): number {
-    return 100 + level * 20;
+    const cfg = LEVELS[Math.min(LEVELS.length, Math.max(1, level)) - 1];
+    return cfg ? cfg.xpRequired : 100;
   }
 
   // Добавление опыта и проверка повышения уровня
@@ -125,7 +130,7 @@ export class ProgressionManager {
  * Раньше диапазоны были 10–30 / 30–80 / 80–200 — до 3× разницы между двумя заказами
  * одной и той же сложности, из-за чего ранняя экономика читалась как чистый рандом.
  */
-const ORDER_REWARD_TIERS: Record<"simple" | "medium" | "hard", { min: number; max: number; xpDivisor: number }> = {
+export const ORDER_REWARD_TIERS: Record<"simple" | "medium" | "hard", { min: number; max: number; xpDivisor: number }> = {
   simple: { min: 18, max: 26, xpDivisor: 2 },
   medium: { min: 45, max: 65, xpDivisor: 1.5 },
   hard: { min: 105, max: 145, xpDivisor: 1 },

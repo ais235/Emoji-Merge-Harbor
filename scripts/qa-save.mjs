@@ -51,7 +51,11 @@ for (const file of fixtures) {
   const { ctx, p, errors } = await openWith(raw);
   const s = await p.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? "null"), KEY);
   const keys = await p.evaluate(() => Object.keys(localStorage));
-  check(!!s && s.progState.level === src.progState.level, `${file}: уровень ${src.progState.level} сохранился (${s?.progState?.level})`);
+  // До v4 уровень был в старой шкале: игра переводит его в новую той же функцией, что и пороги мебели.
+  const want = version < 4
+    ? await p.evaluate(async (L) => (await import("/src/save/saveFormat.ts")).remapLevelV4(L), src.progState.level)
+    : src.progState.level;
+  check(!!s && s.progState.level === want, `${file}: уровень ${src.progState.level} → ${want} (${s?.progState?.level})`);
   check(!!s && s.progState.coins >= src.progState.coins, `${file}: монеты не пропали (${s?.progState?.coins})`);
   check(typeof s?.saveVersion === "number" && s.saveVersion > version, `${file}: переписано в версии ${s?.saveVersion}`);
   check(keys.includes(`${KEY}_backup_v${version}`), `${file}: исходник в резервном ключе`);
@@ -60,7 +64,7 @@ for (const file of fixtures) {
   check((s?.gameState?.orders ?? []).length > 0, `${file}: заказы на месте (${s?.gameState?.orders?.length})`);
   // Вернувшийся игрок попадает в меню с «Продолжить → Уровень N»; уровень в кнопке — из его партии.
   const cont = await p.getByRole("button", { name: /Продолжить/ }).innerText().catch(() => "");
-  check(cont.includes(`Уровень ${src.progState.level}`), `${file}: в меню «Продолжить» с его уровнем`);
+  check(cont.includes(`Уровень ${want}`), `${file}: в меню «Продолжить» с его уровнем (${want})`);
   check(errors.length === 0, `${file}: ошибок страницы нет${errors.length ? " — " + errors[0] : ""}`);
   await ctx.close();
 }

@@ -11,7 +11,7 @@ const GAME_URL = process.env.GAME_URL ?? "http://127.0.0.1:5174/";
 const KEY = "emoji_merge_harbor_state_v2";
 const W = Number(process.env.QA_W ?? 390), H = Number(process.env.QA_H ?? 760);
 const MIN_TAP = Number(process.env.MIN_TAP ?? 44);
-const LVL = 8; // кухня: склад открывается здесь (src/storage.ts, STORAGE_FROM_LEVEL)
+const LVL = 5; // кухня: склад открывается здесь (src/storage.ts, STORAGE_FROM_LEVEL = уровень кухни из таблицы прогрессии)
 
 const b = await chromium.launch();
 const fails = [];
