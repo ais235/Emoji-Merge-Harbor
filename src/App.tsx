@@ -141,6 +141,7 @@ import {
   tryDeliverReconstructionItem,
 } from "./reconstruction";
 import { syncUnlockedGeneratorsForLevel, type AddedGeneratorFx } from "./utils/generatorProgression";
+import { LAST_SAVE_AT_KEY, readSave, SAVE_KEY, serializeSave } from "./save/saveFormat";
 
 /** Бонус доступен раз в ~сутки; стрик рвётся, если игрок не заходил больше двух суток. */
 const DAILY_BONUS_COOLDOWN_MS = 20 * 60 * 60 * 1000;
@@ -183,8 +184,8 @@ const MAX_GRID_CELLS = GRID_WIDTH * GRID_HEIGHT;
 /** Стартовый и базовый максимум энергии (до бонусов из прогрессии). */
 const INITIAL_ENERGY = ENERGY_MAX_DEFAULT;
 
-const STORAGE_KEY = "emoji_merge_harbor_state_v2"; // Changed key to avoid old state issues
-const LAST_SAVE_AT_KEY = "emoji_merge_harbor_last_save_ts";
+/** Ключи и формат сохранения — в `src/save/saveFormat.ts` (версия, переносы, чистка). */
+const STORAGE_KEY = SAVE_KEY;
 
 function readSaveAgeMinutes(): number | null {
   if (typeof localStorage === "undefined") return null;
@@ -933,6 +934,8 @@ export default function App() {
   const [roomAdTick, setRoomAdTick] = useState(0);
   /** Была успешная загрузка из STORAGE_KEY при старте приложения. */
   const [saveLoadedFromDisk, setSaveLoadedFromDisk] = useState(false);
+  /** Сохранение записала более новая сборка — не перезаписываем его (см. загрузку). */
+  const saveWriteLockedRef = useRef(false);
   const [soundOn, setSoundOn] = useState(true);
   const [musicOn, setMusicOn] = useState(true);
   const [screenEntering, setScreenEntering] = useState(false);
@@ -1252,6 +1255,10 @@ export default function App() {
     setCurrentScreen("menu");
     setActiveZone("hall");
     setShownBeats([]);
+    // Подсказки «купи мебель» / «открылась комната» — тоже часть прохождения: новая игра
+    // показывает их заново (раньше оставались помеченными с прошлого раза).
+    setShownUpgradeHints([]);
+    setShownRoomHints([]);
     setOrdersCompleted(0);
     setCurrentBeat(null);
     setTutorialStep("spawn");
@@ -1271,9 +1278,22 @@ export default function App() {
     try {
       const sb = readShownBeats();
 
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
+      const read = readSave();
+      if (read.status === "from_future") {
+        // Сохранение записала более новая сборка (например, откатили выкладку). Перезаписать его
+        // значит стереть игроку всё, что появилось в новой версии, — играем, но не пишем.
+        console.warn(`Сохранение версии ${read.version} новее сборки — запись отключена`);
+        saveWriteLockedRef.current = true;
+      } else if (read.status === "invalid") {
+        // Нечитаемое сохранение не выбрасываем молча: новая игра его перезапишет, поэтому копия.
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw != null) localStorage.setItem(`${STORAGE_KEY}_unreadable`, raw);
+        } catch {
+          /* ignore */
+        }
+      } else if (read.status === "loaded") {
+        const parsed: unknown = read.save;
         if (isValidPersistedSave(parsed)) {
           const rawProg = (parsed as { progState: ProgressionState }).progState;
           const recon = normalizeReconstructionState(rawProg.reconstruction as unknown);
@@ -1340,9 +1360,9 @@ export default function App() {
 
   // Save state on change
   useEffect(() => {
-    if (state && progState) {
+    if (state && progState && !saveWriteLockedRef.current) {
       try {
-        const payload = JSON.stringify({ gameState: state, progState, ordersCompleted });
+        const payload = serializeSave(state, progState, ordersCompleted);
         localStorage.setItem(STORAGE_KEY, payload);
         localStorage.setItem(LAST_SAVE_AT_KEY, String(Date.now()));
       } catch (e) {

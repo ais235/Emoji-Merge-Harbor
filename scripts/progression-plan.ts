@@ -224,8 +224,9 @@ md.push("- Альбом: предметы цепочек плюс декор с�
 
 const text = md.join("\n") + "\n";
 if (process.argv.includes("--write")) writeFileSync(new URL("../docs/tablica-progressii.md", import.meta.url), text);
-else console.log(text);
+else if (!process.argv.includes("--check")) console.log(text);
 if (process.argv.includes("--check")) {
   for (const f of fails) console.log("FAIL " + f);
+  if (!fails.length) console.log(`Таблица прогрессии: правило темпа соблюдено (${totalDays.toFixed(0)} дн., ${ZONES} зон)`);
   process.exit(fails.length ? 1 : 0);
 }
