@@ -7,6 +7,8 @@ import type { GridCell } from "../types";
 import { HUB_ZONES } from "../progressionData";
 import { ROOM_GENERATOR_DEFS, ZONE_TO_GENERATOR_ID } from "../roomMergeCatalog";
 import { generatorGridCell } from "./gridCells";
+import { revealUnknownCobwebsForChain } from "./openAdjacentBox";
+import { isCobwebUnknownPlaceholder } from "../types";
 
 function collectPlacedGeneratorIds(grid: GridCell[]): Set<string> {
   const s = new Set<string>();
@@ -47,7 +49,7 @@ export function syncUnlockedGeneratorsForLevel(
   width: number,
   height: number,
   playerLevel: number
-): { grid: GridCell[]; added: AddedGeneratorFx[] } {
+): { grid: GridCell[]; added: AddedGeneratorFx[]; revealed: number } {
   void height;
   const placed = collectPlacedGeneratorIds(grid);
   const next = grid.map((c) => ({ ...c }));
@@ -72,5 +74,18 @@ export function syncUnlockedGeneratorsForLevel(
     });
   }
 
-  return { grid: next, added };
+  // Паутина-заглушка («неизвестный предмет») раскрывается, только когда на поле есть генератор
+  // её цепочки. Раньше раскрытие звали лишь при открытии ящика с генератором, а генераторы
+  // приходят по уровню — и такая паутина оставалась на поле навсегда: слить её нельзя.
+  // Раскрываем по всем генераторам на поле, так чинятся и уже застрявшие сохранения.
+  const before = next.filter(isCobwebUnknownPlaceholder).length;
+  let out = next;
+  if (before > 0) {
+    for (const genId of placed) {
+      const chainId = ROOM_GENERATOR_DEFS[genId]?.spawnsChainId;
+      if (chainId) out = revealUnknownCobwebsForChain(out, chainId);
+    }
+  }
+  const revealed = before - out.filter(isCobwebUnknownPlaceholder).length;
+  return { grid: out, added, revealed };
 }

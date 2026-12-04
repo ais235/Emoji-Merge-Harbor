@@ -670,7 +670,7 @@ export default function App() {
   useEffect(() => {
     if (!state || !progState) return;
     const result = syncUnlockedGeneratorsForLevel(state.grid, GRID_WIDTH, GRID_HEIGHT, progState.level);
-    if (result.added.length === 0) return;
+    if (result.added.length === 0 && result.revealed === 0) return;
     setState((s) => (s ? { ...s, grid: result.grid } : s));
     const first = result.added[0];
     if (first) {

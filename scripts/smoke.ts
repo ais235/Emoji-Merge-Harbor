@@ -6,6 +6,7 @@
 import assert from "node:assert/strict";
 import { normalizeOneOrder } from "../src/orders";
 import { findMergePair } from "../src/tutorial";
+import { syncUnlockedGeneratorsForLevel } from "../src/utils/generatorProgression";
 import { readFileSync } from "node:fs";
 
 import { FIELD_ZONES } from "../src/utils/fieldZones";
@@ -391,6 +392,26 @@ ok("частые тапы не сбрасывают недотикавший з�
     1,
     "трата сожгла недотикавший остаток — генератор восстанавливается медленнее при частых тапах"
   );
+});
+
+ok("паутина «неизвестный предмет» раскрывается, когда генератор её цепочки уже на поле", () => {
+  const { grid } = buildInitialGrid(9, 12, "hall");
+  const free = grid.map((c, i) => (c.cellType === "empty" ? i : -1)).filter((i) => i >= 0);
+  const kitchenGen = ZONE_TO_GENERATOR_ID.kitchen!;
+  const kitchenChain = ITEM_CHAINS[(ALL_ITEMS[kitchenGen] as { spawnsChainId: string }).spawnsChainId]!;
+  // Ящик кухни открылся, пока генератора кухни не было: паутина-заглушка с уровнем 2 цепочки кухни.
+  grid[free[0]!] = {
+    ...grid[free[0]!]!, cellType: "cobweb", item: "cobweb_unknown", itemLevel: 1, chainId: "meta_cobweb",
+    boxItem: null, boxItemLevel: 2, boxChainId: kitchenChain.id, boxIsGenerator: false, boxGeneratorId: null,
+  };
+  // Генератор кухни приходит по уровню (а не из ящика) — уровень 8.
+  const r = syncUnlockedGeneratorsForLevel(grid, 9, 12, 8);
+  assert.equal(r.added.some((a) => a.id === kitchenGen), true, "генератор кухни не поставлен");
+  assert.equal(r.revealed, 1, "паутина осталась неизвестной");
+  assert.equal(r.grid[free[0]!]!.item, kitchenChain.items.find((i) => "level" in i && i.level === 2)!.id);
+  // Уже застрявшая паутина в старом сохранении: генератор стоит, а заглушка висит — тоже раскрывается.
+  const stuck = r.grid.map((c, i) => (i === free[0] ? grid[free[0]!]! : c));
+  assert.equal(syncUnlockedGeneratorsForLevel(stuck, 9, 12, 8).revealed, 1);
 });
 
 ok("рука обучения не предлагает слить предметы в пузырях", () => {
