@@ -71,6 +71,15 @@ if (final !== 'done') {
   await p.screenshot({ path: `qa-shots/onboarding-stall-${W}x${H}.png` }).catch(() => {});
   console.log('  подсвечено:', await p.evaluate(() => ['data-tut-active', 'data-tut-from', 'data-tut-to', 'data-tut-fallback']
     .map(a => `${a}=${document.querySelectorAll(`[${a}]`).length}`).join(' ')));
+  // И что просят заказы против того, что лежит на поле: без этого «бот встал» не отличить
+  // от «рука ведёт не туда» (сливает то, что заказ просит в двух экземплярах).
+  console.log('  заказы и поле:', await p.evaluate(() => {
+    const s = JSON.parse(localStorage.getItem('emoji_merge_harbor_state_v2') ?? '{}');
+    const need = (s.gameState?.orders ?? []).map(o => o.requirements.map(r => `${r.itemId}×${r.count}`).join('+')).join(' | ');
+    const have = {};
+    for (const c of s.gameState?.grid ?? []) if (c.cellType === 'item' && c.item) have[c.item + (c.bubbled ? '(пузырь)' : '')] = (have[c.item + (c.bubbled ? '(пузырь)' : '')] ?? 0) + 1;
+    return `просят ${need}; на поле ${JSON.stringify(have)}; монет ${s.progState?.coins}`;
+  }));
 }
 console.log(`  шаги: ${steps.join(' → ')}; действий бота: ${actions}; ${Math.round((Date.now() - t0) / 1000)} с`);
 check(final === 'done', `обучение пройдено ботом до конца (остановился на «${final}»)`);

@@ -11,26 +11,17 @@ import {
   GameState,
   ALL_ITEMS,
   ITEM_CHAINS,
-  Order,
-  type OrderRequirement,
-  type MergeableItemDefinition,
-  type ItemChain,
-  chainsFromGridGenerators,
   orderIsFulfilled,
   orderAllRemainingSatisfiedFromGrid,
   collectIndicesForFullOrderDelivery,
-  ORDER_CUSTOMER_AVATAR_PATHS,
-  resolveOrderCustomerAvatar,
   ProgressionState,
   type AppScreen,
   type ActiveZone,
   progressZoneId,
   activeZoneFromGeneratorItemId,
   generatorItemIdForZone,
-  mergeChainIdForZone,
   isActiveZone,
   type GridCell,
-  type ItemId,
   type FieldProgressState,
   type CoinFlyState,
   isOpenCellType,
@@ -41,15 +32,13 @@ import {
   COIN_PICKUP_ITEM_ID,
   ENERGY_PICKUP_ITEM_ID,
   GENERATOR_RESOURCE_DROP_CHANCE,
-  MAX_ACTIVE_ORDERS,
-  isCobwebUnknownPlaceholder,
 } from "./types";
 import MainMenuScreen from "./screens/MainMenuScreen";
 import CafeHubScreen from "./screens/CafeHubScreen";
 import RoomScreen from "./screens/RoomScreen";
 import GameScreen from "./screens/GameScreen";
 import CollectionScreen from "./screens/CollectionScreen";
-import { ProgressionManager, EconomyManager } from "./progressionManager";
+import { ProgressionManager } from "./progressionManager";
 import { onUpgradePurchased } from "./upgradeDialogs";
 import { cafeRestoration, HUB_ZONES, mergeUnlockedZonesForLevel, migrateLegacyUpgradeIds, UPGRADES } from "./progressionData";
 import {
@@ -98,7 +87,6 @@ import { playSfx } from "./utils/playSfx";
 import CoinFlyBurst, { type CoinFlyBurstSpec } from "./components/CoinFlyBurst";
 import { pickEmptyCellForGeneratorSpawn } from "./utils/grid";
 import { formatChargeWait, generatorCharges, spendGeneratorCharge } from "./utils/generatorCharges";
-import { randomId } from "./utils/uid";
 import { hasEffectiveMoves } from "./utils/availableMoves";
 import { migrateLegacyGridCell } from "./utils/gridUnlockHelpers";
 import { buildInitialGrid, type BuildInitialGridResult } from "./utils/buildInitialGrid";
@@ -110,8 +98,6 @@ import {
 import { emptyGridCell, generatorGridCell, itemGridCell, withSyncedItemMeta } from "./utils/gridCells";
 import {
   bumpMaxSeenItemLevelFromGrid,
-  orderItemLevelWindow,
-  playerTierOrderChainSliceCount,
 } from "./utils/sessionGridProgress";
 import {
   COINS_AD_COOLDOWN_MS,
@@ -123,9 +109,6 @@ import {
   ENERGY_REGEN_INTERVAL_MS,
   GENERATOR_TIER2_CHANCE,
   GENERATOR_TIER3_CHANCE,
-  pickOrderComplexity,
-  orderRewardMultiplier,
-  type OrderComplexity,
 } from "./gameBalance";
 import { AbstractAdService } from "./services/AbstractAdService";
 import {
@@ -142,6 +125,14 @@ import {
 } from "./reconstruction";
 import { syncUnlockedGeneratorsForLevel, type AddedGeneratorFx } from "./utils/generatorProgression";
 import { LAST_SAVE_AT_KEY, readSave, SAVE_KEY, serializeSave } from "./save/saveFormat";
+import {
+  activeOrderSlots,
+  createInitialOrders,
+  createTutorialOrders,
+  generateNewOrder,
+  normalizeOrdersFromStorage,
+  repairActiveOrdersUniqueItemIds,
+} from "./orders";
 
 /** Бонус доступен раз в ~сутки; стрик рвётся, если игрок не заходил больше двух суток. */
 const DAILY_BONUS_COOLDOWN_MS = 20 * 60 * 60 * 1000;
@@ -343,14 +334,6 @@ function withEnergyRegenFromClock(gs: GameState, now = Date.now()): GameState {
   };
 }
 
-function mergeableItemsInChain(chain: ItemChain): MergeableItemDefinition[] {
-  return chain.items.filter(
-    (it): it is MergeableItemDefinition =>
-      !itemIsGenerator(it) && !itemIsResourcePickup(it) && "level" in it
-  );
-}
-
-
 function nextAvailableVisualUpgrade(prog: Pick<ProgressionState, "level" | "purchasedUpgrades" | "unlockedZones">): {
   id: string;
   cost: number;
@@ -365,431 +348,6 @@ function nextAvailableVisualUpgrade(prog: Pick<ProgressionState, "level" | "purc
   }).sort((a, b) => a.cost - b.cost || a.requiredLevel - b.requiredLevel);
   const first = candidates[0];
   return first ? { id: first.id, cost: first.cost, name: first.name } : null;
-}
-
-/**
- * Пул предметов, из которых можно собрать заказ текущей сессии.
- * Единственный источник правды для `buildRandomSessionOrder` и подсчёта слотов —
- * раньше этот расчёт был скопирован в две функции слово в слово.
- */
-function sessionOrderCandidatePool(
-  level: number,
-  maxSeenItemLevel: number,
-  grid: GridCell[],
-  zone: ActiveZone
-): { ids: ItemId[]; chainsBase: ItemChain[]; allowedMinLevel: number; allowedMaxLevel: number } {
-  const chainsFromGens = chainsFromGridGenerators(grid);
-  const chainsBase =
-    chainsFromGens.length > 0 ? chainsFromGens : [ITEM_CHAINS[mergeChainIdForZone(zone)] ?? ITEM_CHAINS.hall_tea];
-
-  const { min: allowedMinLevel, max: allowedMaxLevel } = orderItemLevelWindow(level, maxSeenItemLevel);
-
-  const spawnChainIds = new Set(chainsBase.map((c) => c.id));
-  const candidateIds = new Set<ItemId>();
-
-  const levelOnCell = (cell: GridCell, def: MergeableItemDefinition): number =>
-    cell.cellType === "cobweb" ? Math.max(1, cell.itemLevel) : def.level;
-
-  for (const c of grid) {
-    if (c.cellType !== "item" && c.cellType !== "cobweb") continue;
-    if (!c.item || isCobwebUnknownPlaceholder(c)) continue;
-    const d = ALL_ITEMS[c.item];
-    if (!d || !itemIsMergeable(d)) continue;
-    const lv = levelOnCell(c, d);
-    if (lv < allowedMinLevel || lv > allowedMaxLevel) continue;
-    candidateIds.add(c.item);
-  }
-
-  for (const ch of chainsBase) {
-    for (const it of mergeableItemsInChain(ch)) {
-      if (it.level >= allowedMinLevel && it.level <= allowedMaxLevel) candidateIds.add(it.id);
-    }
-  }
-
-  const chainSlice = playerTierOrderChainSliceCount(level, chainsBase.length);
-  const allowedChainIds = new Set(chainsBase.slice(0, Math.max(1, chainSlice)).map((c) => c.id));
-
-  for (const id of [...candidateIds]) {
-    const d = ALL_ITEMS[id];
-    if (!d || !itemIsMergeable(d)) continue;
-    const onGrid = grid.some((cell) => {
-      if (cell.item !== id || (cell.cellType !== "item" && cell.cellType !== "cobweb")) return false;
-      const lv = levelOnCell(cell, d);
-      return lv >= allowedMinLevel && lv <= allowedMaxLevel;
-    });
-    const spawnable =
-      d.level >= allowedMinLevel &&
-      d.level <= allowedMaxLevel &&
-      spawnChainIds.has(d.chain) &&
-      allowedChainIds.has(d.chain);
-    if (!onGrid && !spawnable) candidateIds.delete(id);
-  }
-
-  return { ids: [...candidateIds], chainsBase, allowedMinLevel, allowedMaxLevel };
-}
-
-/** Портрет, которого ещё нет среди активных заказов (иначе на экране два одинаковых гостя). */
-function pickCustomerAvatar(existing: Order[]): string {
-  const used = new Set(existing.map((o) => resolveOrderCustomerAvatar(o)));
-  const free = ORDER_CUSTOMER_AVATAR_PATHS.filter((p) => !used.has(p));
-  const pool = free.length > 0 ? free : ORDER_CUSTOMER_AVATAR_PATHS;
-  return pool[Math.floor(Math.random() * pool.length)]!;
-}
-
-function buildRandomSessionOrder(
-  level: number,
-  maxSeenItemLevel: number,
-  grid: GridCell[],
-  zone: ActiveZone,
-  orderId: string,
-  existingOrders: Order[] = []
-): Order {
-  const { ids: candidateIds, chainsBase, allowedMinLevel, allowedMaxLevel } = sessionOrderCandidatePool(
-    level,
-    maxSeenItemLevel,
-    grid,
-    zone
-  );
-
-  const poolShuffled = [...candidateIds].sort(() => Math.random() - 0.5);
-  const complexity = pickOrderComplexity(level);
-  const requirements: OrderRequirement[] = [];
-  const desiredSlots = complexity === "simple" ? 1 : complexity === "medium" ? (Math.random() < 0.68 ? 1 : 2) : Math.random() < 0.6 ? 2 : 3;
-
-  for (const id of poolShuffled) {
-    if (requirements.length >= desiredSlots) break;
-    if (requirements.some((r) => r.itemId === id)) continue;
-    const count = complexity === "hard" ? (Math.random() < 0.45 ? 2 : 1) : complexity === "medium" ? (Math.random() < 0.22 ? 2 : 1) : 1;
-    requirements.push({ itemId: id, count });
-  }
-
-  if (requirements.length === 0) {
-    for (const ch of chainsBase) {
-      const pool = mergeableItemsInChain(ch).filter(
-        (x) => x.level >= allowedMinLevel && x.level <= allowedMaxLevel
-      );
-      if (pool.length > 0) {
-        const pick = pool[Math.floor(Math.random() * pool.length)]!;
-        requirements.push({ itemId: pick.id, count: 1 });
-        break;
-      }
-    }
-  }
-  if (requirements.length === 0) {
-    const mergeables = mergeableItemsInChain(ITEM_CHAINS.hall_tea);
-    const pick =
-      mergeables.find((x) => x.level >= allowedMinLevel && x.level <= allowedMaxLevel) ??
-      mergeables.filter((x) => x.level <= allowedMaxLevel).at(-1) ??
-      mergeables[0];
-    if (pick) requirements.push({ itemId: pick.id, count: 1 });
-  }
-  if (requirements.length === 0) {
-    requirements.push({ itemId: mergeableItemsInChain(ITEM_CHAINS.hall_tea)[0]?.id ?? "hl1", count: 1 });
-  }
-
-  const difficulty = complexity;
-  const base = EconomyManager.calculateOrderReward(difficulty);
-  const totalUnits = requirements.reduce((s, q) => s + q.count, 0);
-  const complexityMult = difficulty === "simple" ? 1 : difficulty === "medium" ? 1.6 : 2.4;
-  const mult = complexityMult + 0.2 * (totalUnits - 1) + 0.1 * (requirements.length - 1);
-  const lv = orderRewardMultiplier(level);
-  const rewardCoins = Math.round(base.coins * mult * lv.coins);
-  const rewardXp = Math.round(base.xp * mult * lv.xp);
-  const customerAvatar = pickCustomerAvatar(existingOrders);
-
-  return {
-    id: orderId,
-    instanceId: randomId(),
-    requirements,
-    delivered: {},
-    rewardCoins,
-    rewardXp,
-    customerAvatar,
-  };
-}
-
-/**
- * Сколько заказов держать активными. Слотов не больше, чем различных предметов в пуле:
- * на 1 уровне пул — всего 2 предмета (ур. 1 и 2), и три карточки просили один и тот же чайник.
- */
-function activeOrderSlotsForPool(poolSize: number): number {
-  return Math.max(1, Math.min(MAX_ACTIVE_ORDERS, poolSize));
-}
-
-function activeOrderSlots(
-  level: number,
-  maxSeenItemLevel: number,
-  grid: GridCell[],
-  zone: ActiveZone
-): number {
-  return activeOrderSlotsForPool(
-    eligibleMergeableItemIdsForSessionOrder(level, maxSeenItemLevel, grid, zone).length
-  );
-}
-
-function collectOrderItemIds(order: Order): Set<string> {
-  const s = new Set<string>();
-  for (const r of order.requirements) s.add(r.itemId);
-  return s;
-}
-
-/** Один и тот же itemId не может быть в двух активных заказах одновременно. */
-function orderConflictsWithExisting(candidate: Order, existing: Order[]): boolean {
-  const cIds = collectOrderItemIds(candidate);
-  return existing.some((o) => {
-    const oIds = collectOrderItemIds(o);
-    for (const id of cIds) {
-      if (oIds.has(id)) return true;
-    }
-    return false;
-  });
-}
-
-function eligibleMergeableItemIdsForSessionOrder(
-  level: number,
-  maxSeenItemLevel: number,
-  grid: GridCell[],
-  zone: ActiveZone
-): ItemId[] {
-  return sessionOrderCandidatePool(level, maxSeenItemLevel, grid, zone).ids;
-}
-
-function patchOrderRewardsFromRequirements(order: Order, level: number): Order {
-  const complexity: OrderComplexity =
-    order.requirements.length >= 3 ? "hard" : order.requirements.length === 2 ? "medium" : "simple";
-  const base = EconomyManager.calculateOrderReward(complexity);
-  const totalUnits = order.requirements.reduce((s, q) => s + q.count, 0);
-  const complexityMult = complexity === "simple" ? 1 : complexity === "medium" ? 1.6 : 2.4;
-  const mult = complexityMult + 0.2 * (totalUnits - 1) + 0.1 * (order.requirements.length - 1);
-  return {
-    ...order,
-    rewardCoins: Math.round(base.coins * mult * orderRewardMultiplier(level).coins),
-    rewardXp: Math.round(base.xp * mult * orderRewardMultiplier(level).xp),
-  };
-}
-
-function forceUniqueOrderAgainstExisting(
-  order: Order,
-  existing: Order[],
-  level: number,
-  maxSeenItemLevel: number,
-  grid: GridCell[],
-  zone: ActiveZone
-): Order {
-  const used = new Set<string>();
-  for (const o of existing) {
-    for (const id of collectOrderItemIds(o)) used.add(id);
-  }
-
-  const pool = eligibleMergeableItemIdsForSessionOrder(level, maxSeenItemLevel, grid, zone).filter((id) => !used.has(id));
-  const poolShuffled = [...pool].sort(() => Math.random() - 0.5);
-
-  let pi = 0;
-  const nextReq = order.requirements.map((r) => ({ ...r }));
-  for (let i = 0; i < nextReq.length; i++) {
-    const id = nextReq[i].itemId;
-    if (!used.has(id)) {
-      used.add(id);
-      continue;
-    }
-    while (pi < poolShuffled.length && used.has(poolShuffled[pi]!)) pi += 1;
-    const repl = poolShuffled[pi];
-    if (!repl) break;
-    nextReq[i] = { ...nextReq[i], itemId: repl };
-    used.add(repl);
-    pi += 1;
-  }
-
-  let next: Order = { ...order, requirements: nextReq };
-  next = patchOrderRewardsFromRequirements(next, level);
-  return next;
-}
-
-/** Починить уже сохранённые заказы: убрать пересечения itemId между активными заказами. */
-function repairActiveOrdersUniqueItemIds(
-  orders: Order[],
-  level: number,
-  maxSeenItemLevel: number,
-  grid: GridCell[],
-  zone: ActiveZone
-): Order[] {
-  const out: Order[] = [];
-  for (let i = 0; i < orders.length; i++) {
-    let o = orders[i];
-    if (!o) continue;
-    const prev = out;
-    if (orderConflictsWithExisting(o, prev)) {
-      o = forceUniqueOrderAgainstExisting(o, prev, level, maxSeenItemLevel, grid, zone);
-    }
-    out.push(o);
-  }
-  return out;
-}
-
-function buildUniqueRandomOrder(
-  existing: Order[],
-  level: number,
-  maxSeenItemLevel: number,
-  grid: GridCell[],
-  zone: ActiveZone,
-  orderId: string
-): Order {
-  let attempts = 0;
-  let order = buildRandomSessionOrder(level, maxSeenItemLevel, grid, zone, orderId, existing);
-  while (attempts < 22 && orderConflictsWithExisting(order, existing)) {
-    attempts += 1;
-    order = buildRandomSessionOrder(level, maxSeenItemLevel, grid, zone, `${orderId}_u${attempts}`, existing);
-  }
-  if (orderConflictsWithExisting(order, existing)) {
-    order = forceUniqueOrderAgainstExisting(order, existing, level, maxSeenItemLevel, grid, zone);
-  }
-  return order;
-}
-
-function createInitialOrders(
-  grid: GridCell[],
-  zone: ActiveZone,
-  level: number,
-  maxSeenItemLevel: number
-): Order[] {
-  const slots = activeOrderSlots(level, maxSeenItemLevel, grid, zone);
-  const out: Order[] = [];
-  let i = 0;
-  while (out.length < slots) {
-    out.push(buildUniqueRandomOrder(out, level, maxSeenItemLevel, grid, zone, `o${i + 1}`));
-    i += 1;
-    if (i > 20) break;
-  }
-  return out;
-}
-
-/**
- * Первые заказы нового игрока подведены под обучение: один просит предмет 2-го уровня
- * (его получают первым слиянием), второй — 1-го. Так первый заказ гарантированно
- * выполним за минуту, и первое же слияние сразу на что-то годится.
- * Предполагается, что на 1-м уровне активных заказов два (`activeOrderSlots`).
- */
-function createTutorialOrders(grid: GridCell[]): Order[] {
-  const base = createInitialOrders(grid, "hall", 1, 1);
-  const chain = mergeableItemsInChain(ITEM_CHAINS.hall_tea);
-  const wanted = [chain[1]?.id, chain[0]?.id];
-  // Монеты двух первых заказов вместе покрывают первую мебель (стул, 50).
-  const coins = [30, 25];
-  return base.map((o, i) => {
-    const id = wanted[i];
-    if (!id) return o;
-    const patched = patchOrderRewardsFromRequirements({ ...o, requirements: [{ itemId: id, count: 1 }], delivered: {} }, 1);
-    return { ...patched, rewardCoins: coins[i] ?? patched.rewardCoins };
-  });
-}
-
-function generateNewOrder(
-  level: number,
-  maxSeenItemLevel: number,
-  grid: GridCell[],
-  zone: ActiveZone,
-  existingOrders: Order[]
-): Order {
-  return buildUniqueRandomOrder(
-    existingOrders,
-    level,
-    maxSeenItemLevel,
-    grid,
-    zone,
-    Math.random().toString(36).slice(2, 11)
-  );
-}
-
-function normalizeOrdersFromStorage(raw: unknown[]): Order[] {
-  const out: Order[] = [];
-  for (const o of raw) {
-    const norm = normalizeOneOrder(o);
-    if (norm) out.push(norm);
-  }
-  return out;
-}
-
-function normalizeOneOrder(o: unknown): Order | null {
-  if (!o || typeof o !== "object") return null;
-  const r = o as Record<string, unknown>;
-  const id = typeof r.id === "string" ? r.id : null;
-  if (!id) return null;
-  const rewardCoins = typeof r.rewardCoins === "number" ? r.rewardCoins : 15;
-  const rewardXp = typeof r.rewardXp === "number" ? r.rewardXp : 10;
-
-  let requirements: OrderRequirement[];
-  if (Array.isArray(r.requirements)) {
-    requirements = r.requirements
-      .map((x) => {
-        if (!x || typeof x !== "object") return null;
-        const q = x as Record<string, unknown>;
-        const itemId = typeof q.itemId === "string" ? q.itemId : null;
-        const count = typeof q.count === "number" && q.count >= 1 ? Math.floor(q.count) : null;
-        if (!itemId || !count) return null;
-        const itemLevel =
-          typeof q.itemLevel === "number" && q.itemLevel >= 1 ? Math.floor(q.itemLevel) : undefined;
-        const req: OrderRequirement =
-          itemLevel !== undefined ? { itemId, count, itemLevel } : { itemId, count };
-        return req;
-      })
-      .filter((x): x is OrderRequirement => x !== null);
-    if (requirements.length === 0) return null;
-  } else if (typeof r.requiredItemId === "string") {
-    requirements = [{ itemId: r.requiredItemId, count: 1 }];
-  } else {
-    return null;
-  }
-
-  {
-    const deduped: OrderRequirement[] = [];
-    const seen = new Set<string>();
-    for (const req of requirements) {
-      if (seen.has(req.itemId)) continue;
-      seen.add(req.itemId);
-      deduped.push({ itemId: req.itemId, count: 1 });
-    }
-    requirements = deduped.slice(0, 3);
-  }
-  if (requirements.length === 0) return null;
-
-  let delivered: Partial<Record<string, number>> = {};
-  if (r.delivered && typeof r.delivered === "object" && !Array.isArray(r.delivered)) {
-    for (const [k, v] of Object.entries(r.delivered as Record<string, unknown>)) {
-      if (typeof v === "number" && v >= 1) delivered[k] = Math.floor(v);
-    }
-  }
-
-  for (const req of requirements) {
-    const d = delivered[req.itemId] ?? 0;
-    if (d > req.count) delivered[req.itemId] = req.count;
-  }
-
-  const instanceId =
-    typeof r.instanceId === "string" && r.instanceId.length > 0 ? r.instanceId : randomId();
-
-  const customerAvatarRaw =
-    typeof r.customerAvatar === "string" && r.customerAvatar.trim().startsWith("/avatars/")
-      ? // Портреты переехали из png в webp (0.10.1): старые сохранения хранят путь с .png.
-        r.customerAvatar.trim().replace(/\.png$/, ".webp")
-      : null;
-  const customerEmojiRaw =
-    typeof r.customerEmoji === "string" && r.customerEmoji.length > 0 ? r.customerEmoji : null;
-
-  const customerAvatar = resolveOrderCustomerAvatar({
-    id,
-    customerAvatar: customerAvatarRaw ?? undefined,
-    customerEmoji: customerEmojiRaw ?? undefined,
-  });
-
-  return {
-    id,
-    instanceId,
-    requirements,
-    delivered,
-    rewardCoins,
-    rewardXp,
-    customerAvatar,
-  };
 }
 
 function hydrateGameStateFromStorage(

@@ -16,6 +16,7 @@
 import { HUB_ZONES, LEVELS, UPGRADES } from "../src/progressionData";
 import { EconomyManager, ProgressionManager } from "../src/progressionManager";
 import { orderRewardMultiplier, pickOrderComplexity } from "../src/gameBalance";
+import { orderRewardMult } from "../src/orders";
 import { defaultReconstructionState } from "../src/reconstruction";
 import { playerTierMaxOrderItemLevel, playerTierMinOrderItemLevel } from "../src/utils/sessionGridProgress";
 import {
@@ -77,9 +78,9 @@ for (let run = 0; run < RUNS; run++) {
     const complexity = pickOrderComplexity(st.level);
     const units = complexity === "simple" ? 1 : complexity === "medium" ? 1.4 : 2.6;
     const slots = complexity === "simple" ? 1 : complexity === "medium" ? 1.3 : 2.4;
+    // Та же формула, что у игры (src/orders.ts): среднее число предметов и строк заказа этой сложности.
     const base = EconomyManager.calculateOrderReward(complexity);
-    const cm = complexity === "simple" ? 1 : complexity === "medium" ? 1.6 : 2.4;
-    const mult = cm + 0.2 * (units - 1) + 0.1 * (slots - 1);
+    const mult = orderRewardMult(complexity, units, slots);
     const lv = orderRewardMultiplier(st.level);
     const m = new ProgressionManager(st);
     const b = m.getActiveBonuses();

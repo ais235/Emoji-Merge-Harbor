@@ -95,7 +95,9 @@ export function findMergePair(grid: GridCell[]): [number, number] | null {
   const byId = new Map<string, number[]>();
   for (let i = 0; i < grid.length; i++) {
     const c = grid[i]!;
-    if (c.cellType !== "item" || !c.item) continue;
+    // Предмет в пузыре нельзя слить, пока пузырь не лопнут: рука, показывающая такую пару,
+    // ведёт в никуда — бот обучения (и игрок) тянул пузырь на пузырь до конца двух минут.
+    if (c.cellType !== "item" || !c.item || c.bubbled) continue;
     const def = ALL_ITEMS[c.item];
     if (!def || !itemIsMergeable(def)) continue;
     const list = byId.get(c.item) ?? [];

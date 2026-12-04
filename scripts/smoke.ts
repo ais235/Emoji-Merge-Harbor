@@ -4,6 +4,8 @@
  * достижимость этапов реконструкции и генерацию заказов на старте.
  */
 import assert from "node:assert/strict";
+import { normalizeOneOrder } from "../src/orders";
+import { findMergePair } from "../src/tutorial";
 import { readFileSync } from "node:fs";
 
 import { FIELD_ZONES } from "../src/utils/fieldZones";
@@ -389,6 +391,26 @@ ok("частые тапы не сбрасывают недотикавший з�
     1,
     "трата сожгла недотикавший остаток — генератор восстанавливается медленнее при частых тапах"
   );
+});
+
+ok("рука обучения не предлагает слить предметы в пузырях", () => {
+  // Пойманный зависон qa:onboarding: на поле hl1 и два hl2 в пузырях, рука тянула пузырь на пузырь.
+  const { grid } = buildInitialGrid(9, 12, "hall");
+  const free = grid.map((c, i) => (c.cellType === "empty" ? i : -1)).filter((i) => i >= 0);
+  const put = (i: number, item: string, level: number, bubbled?: boolean) =>
+    (grid[i] = { ...grid[i]!, cellType: "item", item, itemLevel: level, chainId: "hall_tea", bubbled });
+  put(free[0]!, "hl2", 2, true);
+  put(free[1]!, "hl2", 2, true);
+  put(free[2]!, "hl1", 1);
+  assert.equal(findMergePair(grid), null, "показана пара из пузырей");
+  put(free[3]!, "hl1", 1);
+  assert.deepEqual(findMergePair(grid), [free[2], free[3]]);
+});
+
+ok("заказ на две штуки после загрузки просит две, а не одну", () => {
+  const o = normalizeOneOrder({ id: "o1", requirements: [{ itemId: "hl3", count: 2 }, { itemId: "hl2", count: 1 }], rewardCoins: 90, rewardXp: 20 });
+  assert.ok(o, "заказ не разобрался");
+  assert.deepEqual(o!.requirements.map((r) => r.count), [2, 1]);
 });
 
 ok("ожидание показывается человеку, а не в миллисекундах", () => {
