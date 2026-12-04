@@ -65,9 +65,16 @@ async function newPlayerPage(w, h, fresh = false) {
       localStorage.setItem('shownBeats', JSON.stringify(STORY_BEATS.map(b => b.id).filter(id => id !== longest.id)));
       const key = 'emoji_merge_harbor_state_v2';
       const save = JSON.parse(localStorage.getItem(key));
-      save.progState.level = 70;
-      save.progState.unlockedZones = ['hall', 'kitchen', 'bedroom', 'bathroom', 'terrace', 'office', 'lounge', 'secret_room', 'garden'];
+      // Условие самой длинной сцены должно выполниться, каким бы оно ни было: уровень 100, все
+      // зоны открыты, вся мебель куплена (сцены «зона обставлена» из пакетов). Финал кафе отмечен
+      // показанным, чтобы не встал вместо сцены.
+      const { HUB_ZONES, UPGRADES } = await import('/src/progressionData.ts');
+      const { progressZoneId } = await import('/src/types.ts');
+      save.progState.level = 100;
+      save.progState.unlockedZones = HUB_ZONES.map(z => progressZoneId(z.id));
+      save.progState.purchasedUpgrades = UPGRADES.filter(u => u.effectType === 'visual').map(u => u.id);
       localStorage.setItem(key, JSON.stringify(save));
+      localStorage.setItem('finaleShown', '1');
     });
     await p.reload();
     await p.getByRole('button', { name: /Продолжить/ }).click({ timeout: 15_000 });

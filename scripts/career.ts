@@ -224,8 +224,10 @@ HUB_ZONES.forEach((z, i) => {
   );
   if (!(days <= MAX_DAYS_PER_ZONE)) fails.push(`${z.displayName}: ${f1(days)} дн. на комнату (правило — не больше ${MAX_DAYS_PER_ZONE})`);
 });
-const fin = med(finishDay), tableFin = TABLE_ROWS[CAFE_ZONES - 1]!.dayTo;
-console.log(`\nКафе обставлено целиком: день ${f1(fin)} (таблица — ${tableFin.toFixed(1)}), уровень ${med(finishLevel)}, самый слабый генератор ур. ${med(finishGen)}.`);
+// Финиш — последняя зона, для которой есть пакет (при 9 пакетах — кафе).
+const fin = med(finishDay), tableFin = TABLE_ROWS[HUB_ZONES.length - 1]!.dayTo;
+const finWhat = HUB_ZONES.length === CAFE_ZONES ? "Кафе обставлено целиком" : `Все ${HUB_ZONES.length} зон обставлены`;
+console.log(`\n${finWhat}: день ${f1(fin)} (таблица — ${tableFin.toFixed(1)}), уровень ${med(finishLevel)}, самый слабый генератор ур. ${med(finishGen)}.`);
 const md = med(metaDoneDay);
 console.log(`Магазин выкуплен: день ${f1(md)}.${metaLeft0.length ? ` В прогоне 0 к финалу не куплено: ${metaLeft0.join(", ")}.` : ""}`);
 console.log(`Пик монет без дела: ${med(idleCoinsPeak)}.`);

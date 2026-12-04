@@ -10,7 +10,12 @@ art/debug/
 # Исходные спрайт-листы версионируем (art/sheets), отладочные склейки — нет
 qa-shots/
 
-# Сырой вывод генератора картинок (gen.py); готовое и журналы лежат в art/zones/<id>/
+# Вывод генератора картинок (gen.py) и разовые листы для глаза; в git — описание зоны,
+# задания и журналы с промптами (art/zones/<id>/), готовое — в public/
 art/raw/
 art/old/
 art/requests/
+art/zones/*/gen/
+art/zones/*/rejected/*.png
+art/zones/*/critic.png
+art/zones/*/preview.png

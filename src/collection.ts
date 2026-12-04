@@ -11,7 +11,8 @@ export function collectionChainsInHubOrder(): ItemChain[] {
   for (const zone of HUB_ZONES) {
     const chainId = ZONE_TO_MERGE_CHAIN_ID[zone.id];
     const ch = ITEM_CHAINS[chainId];
-    if (ch) {
+    // Зона без своей цепочки делит прошлую — раздел не повторяем.
+    if (ch && !seen.has(chainId)) {
       ordered.push(ch);
       seen.add(chainId);
     }

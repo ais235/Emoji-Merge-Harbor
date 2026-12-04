@@ -26,7 +26,10 @@
     "qa:save": "node scripts/with-server.mjs scripts/qa-save.mjs",
     "qa:generators": "node scripts/with-server.mjs scripts/qa-generator-upgrade.mjs",
     "qa:storage": "node scripts/with-server.mjs scripts/qa-storage.mjs",
-    "qa:subpath": "node scripts/qa-subpath.mjs"
+    "qa:subpath": "node scripts/qa-subpath.mjs",
+    "qa:zone": "node scripts/with-server.mjs scripts/qa-zone.mjs",
+    "zone": "tsx scripts/zone-pipeline.ts",
+    "critic": "tsx scripts/style-critic.ts"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.14",
