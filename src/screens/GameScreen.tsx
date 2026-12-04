@@ -33,8 +33,9 @@ import OrderItemInfoModal from "../components/OrderItemInfoModal";
 import MergeBurstParticles from "../components/MergeBurstParticles";
 import { OrderCard } from "../components/OrderCard";
 import { ItemIcon } from "../components/ItemIcon";
-import { ENERGY_AD_REWARD, ENERGY_REGEN_INTERVAL_MS, GENERATOR_MAX_CHARGES } from "../gameBalance";
+import { ENERGY_AD_REWARD, ENERGY_REGEN_INTERVAL_MS } from "../gameBalance";
 import { formatChargeWait, generatorCharges } from "../utils/generatorCharges";
+import { anyGeneratorUpgradeReady, generatorLevelOf } from "../generators";
 
 const GRID_DRAG_THRESHOLD_PX = 12;
 
@@ -104,6 +105,7 @@ export interface GameScreenProps {
   onCellPairDrop: (from: number, to: number, shiftKey: boolean) => void;
   onCompleteOrder: (orderId: string, orderInstanceId: string, deliverButtonRect?: DOMRect) => void;
   onOpenTutorial: () => void;
+  onUpgradeGenerator: (cellIndex: number) => void;
   selectedCell: number | null;
   mergePopIndex: number | null;
   /** Краткая подсветка соседних клеток после снятия препятствия */
@@ -148,6 +150,7 @@ function GameScreenContent({
   onCellPairDrop,
   onCompleteOrder,
   onOpenTutorial,
+  onUpgradeGenerator,
   selectedCell,
   mergePopIndex,
   cellUnlockedFlashIndices = [],
@@ -170,6 +173,7 @@ function GameScreenContent({
   quietHints = false,
 }: GameScreenProps) {
   const [selectionInfoOpen, setSelectionInfoOpen] = useState(false);
+  const genUpgradeReady = anyGeneratorUpgradeReady(state.grid, progState.level, progState.coins);
   const [orderItemInfoId, setOrderItemInfoId] = useState<string | null>(null);
   const [cellSize, setCellSize] = useState(36);
   // Без transform: scale — он ломал координаты для всего, что позиционируется скриптом
@@ -487,12 +491,21 @@ function GameScreenContent({
           <button
             type="button"
             onClick={() => setSelectionInfoOpen(true)}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--ds-radius-btn)] border transition-transform active:scale-[0.97]"
+            className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--ds-radius-btn)] border transition-transform active:scale-[0.97]"
             style={{ borderColor: "var(--c-peach2)", background: "var(--c-cream)", color: "var(--c-rosedark)" }}
-            aria-label="Информация о выделенной клетке"
-            title="О выделенном предмете или генераторе"
+            aria-label="Информация о выделенной клетке и генераторах"
+            title="О выделенном предмете и улучшение генераторов"
+            data-gen-upgrade-ready={genUpgradeReady ? "1" : undefined}
           >
             <CircleAlert className="h-5 w-5" strokeWidth={2.25} />
+            {/* Точка: какой-то генератор можно улучшить прямо сейчас. */}
+            {genUpgradeReady ? (
+              <span
+                className="pointer-events-none absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border border-[var(--c-cream)]"
+                style={{ background: "var(--c-rosedark)" }}
+                aria-hidden
+              />
+            ) : null}
           </button>
           <button
             type="button"
@@ -597,6 +610,7 @@ function GameScreenContent({
               // поэтому число обновляется при любой перерисовке поля.
               const genCharge = isGen ? generatorCharges(cell) : null;
               const genEmpty = genCharge != null && genCharge.charges <= 0;
+              const genLevel = isGen ? generatorLevelOf(cell) : 0;
               const genBlocked = isGen && (state.energy <= 0 || genEmpty);
               const isBubbled = Boolean(cell.bubbled);
               const resPickupDef = item && itemIsResourcePickup(item) ? item : null;
@@ -701,17 +715,32 @@ function GameScreenContent({
                       style={{ background: "rgba(92, 61, 34, 0.22)" }}
                       title={
                         genCharge.charges > 0
-                          ? `Зарядов: ${genCharge.charges} из ${GENERATOR_MAX_CHARGES}`
+                          ? `Зарядов: ${genCharge.charges} из ${genCharge.max}`
                           : `Генератор отдыхает. Следующий заряд через ${formatChargeWait(genCharge.nextInMs)}`
                       }
                     >
                       <span
                         className="block h-full rounded-full transition-[width] duration-300"
                         style={{
-                          width: `${Math.round((genCharge.charges / GENERATOR_MAX_CHARGES) * 100)}%`,
+                          width: `${Math.round((genCharge.charges / genCharge.max) * 100)}%`,
                           background: genCharge.charges > 0 ? "var(--c-golddark)" : "transparent",
                         }}
                       />
+                    </span>
+                  ) : null}
+                  {/*
+                    Уровень генератора — числом в верхнем левом углу, только со второго
+                    уровня: картинка та же, а угол квадратной клетки круглая картинка
+                    не занимает. Покрытие меряет qa:defects.
+                  */}
+                  {isGen && genLevel > 1 ? (
+                    <span
+                      data-gen-level={genLevel}
+                      className="gen-level-badge pointer-events-none absolute left-0 top-0 z-10 rounded-br-[4px] rounded-tl-[4px] px-[2px] text-[11px] font-black leading-[11px]"
+                      style={{ background: "var(--c-golddark)", color: "var(--c-cream)" }}
+                      aria-label={`Уровень генератора ${genLevel}`}
+                    >
+                      {genLevel}
                     </span>
                   ) : null}
                   {/* Пузырь поверх предмета: видно, что внутри, но взять нельзя. */}
@@ -876,6 +905,7 @@ function GameScreenContent({
         progState={progState}
         energy={state.energy}
         maxEnergy={state.maxEnergy}
+        onUpgradeGenerator={onUpgradeGenerator}
       />
 
       <MergeBurstParticles cellIndex={mergeBurstCellIndex} />

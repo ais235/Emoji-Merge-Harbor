@@ -28,6 +28,18 @@ import {
 import { ZONE_TO_GENERATOR_ID, starterChainItemId } from "../src/roomMergeCatalog";
 import { checkCollectionRewards, chainCompleteReward } from "../src/collection";
 import {
+  GENERATOR_MAX_LEVEL,
+  checkGeneratorUpgrade,
+  generatorLevelStats,
+  generatorUpgradeCost,
+  maxGeneratorLevelForChain,
+  minOrderTierForGeneratorLevel,
+  rollGeneratorTier,
+  upgradedGeneratorCell,
+} from "../src/generators";
+import { sessionOrderCandidatePool } from "../src/orders";
+import { movedGridCell } from "../src/utils/gridCells";
+import {
   orderItemLevelWindow,
   playerTierMaxOrderItemLevel,
   playerTierMinOrderItemLevel,
@@ -454,6 +466,75 @@ ok("новая цепочка без строки в таблице наград
   } finally {
     delete ITEM_CHAINS[id];
   }
+});
+
+ok("уровень генератора: первый выдаёт как раньше, каждый следующий — выше и не ниже базы", () => {
+  // Детерминированный «случай»: равномерная сетка вместо Math.random.
+  const N = 2000;
+  const dist = (level: number) => {
+    const counts = new Map<number, number>();
+    let sum = 0;
+    for (let i = 0; i < N; i++) {
+      const { tier } = rollGeneratorTier(level, 12, 12, () => (i + 0.5) / N);
+      counts.set(tier, (counts.get(tier) ?? 0) + 1);
+      sum += tier;
+      assert.ok(tier >= generatorLevelStats(level).baseTier, `ур. ${level}: ступень ${tier} ниже базовой`);
+    }
+    return { counts, avg: sum / N };
+  };
+  const l1 = dist(1);
+  assert.equal(l1.counts.get(1), N * 0.85, "первый уровень: 85% первой ступени, как до уровней");
+  assert.equal(l1.counts.get(2), N * 0.12);
+  assert.equal(l1.counts.get(3), N * 0.03);
+  let prev = 0;
+  for (let L = 1; L <= GENERATOR_MAX_LEVEL; L++) {
+    const { avg } = dist(L);
+    assert.ok(avg > prev, `ур. ${L}: средняя ступень ${avg} не выросла`);
+    prev = avg;
+  }
+  // Удача не поднимает выше виденного, но база уровня держится.
+  assert.equal(rollGeneratorTier(5, 12, 1, () => 0).tier, 3);
+});
+
+ok("заказ не просит то, что улучшенный генератор выдаёт прямым тапом", () => {
+  for (let L = 1; L <= maxGeneratorLevelForChain(7); L++) {
+    const { grid } = buildInitialGrid(9, 12, "hall");
+    const gi = grid.findIndex((c) => c.cellType === "generator");
+    grid[gi] = { ...grid[gi]!, genLevel: L };
+    const chainId = (ALL_ITEMS[grid[gi]!.item!] as { spawnsChainId: string }).spawnsChainId;
+    const min = minOrderTierForGeneratorLevel(L);
+    assert.ok(min > Math.ceil(generatorLevelStats(L).avgTier), `ур. ${L}: нижняя ступень заказа ${min} выдаётся тапом`);
+    const pool = sessionOrderCandidatePool(65, 7, grid, "hall").ids;
+    const low = pool.filter((id) => (ALL_ITEMS[id] as { chain?: string; level?: number }).chain === chainId && (ALL_ITEMS[id] as { level: number }).level < min);
+    assert.deepEqual(low, [], `ур. ${L}: в заказах ступени ниже ${min}`);
+  }
+});
+
+ok("улучшение генератора: с 9-го уровня игрока, за монеты, до потолка цепочки", () => {
+  assert.equal(checkGeneratorUpgrade(1, 7, 8, 99999).ok, false, "до 9-го уровня игрока улучшать нельзя");
+  const c = checkGeneratorUpgrade(1, 7, 9, generatorUpgradeCost(1));
+  assert.ok(c.ok === true && c.nextLevel === 2);
+  assert.equal(checkGeneratorUpgrade(1, 7, 9, generatorUpgradeCost(1) - 1).ok, false, "без монет нельзя");
+  assert.equal(checkGeneratorUpgrade(2, 7, 16, 99999).ok, false, "третий уровень — с 17-го уровня игрока");
+  assert.equal(checkGeneratorUpgrade(2, 7, 17, 99999).ok, true);
+  const top = maxGeneratorLevelForChain(7);
+  assert.equal(checkGeneratorUpgrade(top, 7, 200, 1e9).ok, false, "выше потолка цепочки нельзя");
+  // Улучшение доливает заряды нового уровня.
+  const { grid } = buildInitialGrid(9, 12, "hall");
+  const gen = { ...grid.find((x) => x.cellType === "generator")!, charges: 0, chargesAt: 0 };
+  const up = upgradedGeneratorCell(gen, 1000);
+  const ch = generatorCharges(up, 1000);
+  assert.equal(up.genLevel, 2);
+  assert.equal(ch.charges, ch.max);
+  assert.ok(ch.max > generatorCharges(gen, 0).max, "у второго уровня зарядов больше");
+});
+
+ok("перетащенный генератор сохраняет уровень и потраченные заряды", () => {
+  const { grid } = buildInitialGrid(9, 12, "hall");
+  const gen = { ...grid.find((x) => x.cellType === "generator")!, genLevel: 4, charges: 1, chargesAt: 5 };
+  const moved = movedGridCell(gen);
+  assert.equal(moved.genLevel, 4);
+  assert.equal(moved.charges, 1, "обмен перезарядил генератор");
 });
 
 ok("стартовая цепочка без зашитых id: ступень за краем прижимается к концу", () => {

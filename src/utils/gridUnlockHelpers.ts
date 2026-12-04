@@ -70,7 +70,9 @@ export function migrateLegacyGridCell(entry: unknown): GridCell {
       if (d && itemIsGenerator(d)) {
         // Миграция пересобирает клетку с нуля, поэтому заряды надо перенести руками:
         // иначе перезагрузка страницы бесплатно возвращала бы полный генератор.
-        const cell = normalizeCellFields(generatorGridCell(item));
+        let cell = normalizeCellFields(generatorGridCell(item));
+        // Уровень генератора — так же: потерять купленный уровень при загрузке нельзя.
+        if (typeof o.genLevel === "number") cell = { ...cell, genLevel: o.genLevel };
         if (typeof o.charges === "number" && typeof o.chargesAt === "number") {
           return { ...cell, charges: o.charges, chargesAt: o.chargesAt };
         }

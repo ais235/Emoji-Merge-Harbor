@@ -25,7 +25,7 @@ export const LAST_SAVE_AT_KEY = "emoji_merge_harbor_last_save_ts";
 export const saveBackupKey = (fromVersion: number) => `${SAVE_KEY}_backup_v${fromVersion}`;
 
 /** Текущая версия формата. Подняли — добавь перенос в `MIGRATIONS` и образец в save-fixtures. */
-export const SAVE_VERSION = 1;
+export const SAVE_VERSION = 2;
 
 /** Сырое сохранение: поля ещё не проверены, только форма верхнего уровня. */
 export type RawSave = {
@@ -44,6 +44,20 @@ export type RawSave = {
 export const MIGRATIONS: Record<number, (save: RawSave) => RawSave> = {
   /** v0 → v1: только появление номера версии. Остальные старые форматы чинили нормализаторы загрузки. */
   0: (save) => ({ ...save, saveVersion: 1 }),
+  /**
+   * v1 → v2: у генератора появился уровень (`genLevel`, src/generators.ts). Все генераторы
+   * старого сохранения — первого уровня: записываем это явно, чтобы формат v2 не зависел
+   * от умолчания в коде.
+   */
+  1: (save) => {
+    const gs = { ...save.gameState };
+    if (Array.isArray(gs.grid)) {
+      gs.grid = gs.grid.map((cell) =>
+        isObject(cell) && cell.cellType === "generator" && typeof cell.genLevel !== "number" ? { ...cell, genLevel: 1 } : cell
+      );
+    }
+    return { ...save, gameState: gs, saveVersion: 2 };
+  },
 };
 
 export type MigrateResult =
@@ -108,7 +122,7 @@ export function sanitizeSave(save: RawSave): { save: RawSave; report: SanitizeRe
       const genBad = cell.boxGeneratorId != null && !knownItem(cell.boxGeneratorId);
       if (!itemBad && !boxBad && !genBad) return cell;
       report.removedCells++;
-      if (itemBad) return { ...cell, ...EMPTY_CELL_FIELDS, charges: undefined, chargesAt: undefined, bubbled: undefined };
+      if (itemBad) return { ...cell, ...EMPTY_CELL_FIELDS, charges: undefined, chargesAt: undefined, genLevel: undefined, bubbled: undefined };
       return { ...cell, boxItem: null, boxItemLevel: 0, boxChainId: null, boxIsGenerator: false, boxGeneratorId: null };
     });
   }

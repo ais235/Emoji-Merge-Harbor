@@ -23,6 +23,7 @@
     "qa:defects": "node scripts/with-server.mjs scripts/qa-defects.mjs",
     "qa:merge": "node scripts/with-server.mjs scripts/qa-merge-required.mjs",
     "qa:save": "node scripts/with-server.mjs scripts/qa-save.mjs",
+    "qa:generators": "node scripts/with-server.mjs scripts/qa-generator-upgrade.mjs",
     "qa:subpath": "node scripts/qa-subpath.mjs"
   },
   "dependencies": {

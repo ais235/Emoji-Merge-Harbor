@@ -30,6 +30,25 @@ import { EconomyManager } from "./progressionManager";
 import { orderRewardMultiplier, pickOrderComplexity, type OrderComplexity } from "./gameBalance";
 import { orderItemLevelWindow, playerTierOrderChainSliceCount } from "./utils/sessionGridProgress";
 import { randomId } from "./utils/uid";
+import { generatorLevelOf, minOrderTierForGeneratorLevel } from "./generators";
+
+/**
+ * Нижняя ступень заказа по каждой цепочке, у которой на поле есть генератор: на одну выше
+ * того, что генератор выдаёт сам. Улучшенный генератор выдаёт ступени повыше, и заказ,
+ * просящий их, сдавался бы без единого слияния. Несколько генераторов одной цепочки —
+ * по самому сильному.
+ */
+export function chainMinOrderTiers(grid: GridCell[]): Map<string, number> {
+  const m = new Map<string, number>();
+  for (const c of grid) {
+    if (c.cellType !== "generator" || !c.item) continue;
+    const d = ALL_ITEMS[c.item];
+    if (!d || !itemIsGenerator(d)) continue;
+    const min = minOrderTierForGeneratorLevel(generatorLevelOf(c));
+    m.set(d.spawnsChainId, Math.max(m.get(d.spawnsChainId) ?? 0, min));
+  }
+  return m;
+}
 
 /** Множитель награды за сложность заказа и число предметов в нём. */
 export function orderRewardMult(complexity: OrderComplexity, totalUnits: number, slots: number): number {
@@ -80,6 +99,8 @@ export function sessionOrderCandidatePool(
 
   const spawnChainIds = new Set(chainsBase.map((c) => c.id));
   const candidateIds = new Set<ItemId>();
+  const chainMin = chainMinOrderTiers(grid);
+  const belowChainMin = (d: MergeableItemDefinition) => d.level < (chainMin.get(d.chain) ?? 0);
 
   const levelOnCell = (cell: GridCell, def: MergeableItemDefinition): number =>
     cell.cellType === "cobweb" ? Math.max(1, cell.itemLevel) : def.level;
@@ -90,13 +111,13 @@ export function sessionOrderCandidatePool(
     const d = ALL_ITEMS[c.item];
     if (!d || !itemIsMergeable(d)) continue;
     const lv = levelOnCell(c, d);
-    if (lv < allowedMinLevel || lv > allowedMaxLevel) continue;
+    if (lv < allowedMinLevel || lv > allowedMaxLevel || belowChainMin(d)) continue;
     candidateIds.add(c.item);
   }
 
   for (const ch of chainsBase) {
     for (const it of mergeableItemsInChain(ch)) {
-      if (it.level >= allowedMinLevel && it.level <= allowedMaxLevel) candidateIds.add(it.id);
+      if (it.level >= allowedMinLevel && it.level <= allowedMaxLevel && !belowChainMin(it)) candidateIds.add(it.id);
     }
   }
 
@@ -159,8 +180,9 @@ export function buildRandomSessionOrder(
 
   if (requirements.length === 0) {
     for (const ch of chainsBase) {
+      const chainMin = chainMinOrderTiers(grid).get(ch.id) ?? 0;
       const pool = mergeableItemsInChain(ch).filter(
-        (x) => x.level >= allowedMinLevel && x.level <= allowedMaxLevel
+        (x) => x.level >= Math.max(allowedMinLevel, chainMin) && x.level <= allowedMaxLevel
       );
       if (pool.length > 0) {
         const pick = pool[Math.floor(Math.random() * pool.length)]!;

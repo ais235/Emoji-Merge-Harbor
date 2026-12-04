@@ -146,3 +146,14 @@ export function withSyncedItemMeta(cell: GridCell): GridCell {
   }
   return stripBoxIfNeeded(cell);
 }
+
+/** Клетка, переехавшая при обмене: генератор — со своим уровнем и зарядами. */
+export function movedGridCell(cell: GridCell): GridCell {
+  if (!cell.item) return emptyGridCell();
+  const d = ALL_ITEMS[cell.item];
+  if (d && itemIsGenerator(d)) {
+    return { ...generatorGridCell(cell.item), genLevel: cell.genLevel, charges: cell.charges, chargesAt: cell.chargesAt };
+  }
+  const moved = withSyncedItemMeta(itemGridCell(cell.item));
+  return cell.bubbled ? { ...moved, bubbled: true } : moved;
+}

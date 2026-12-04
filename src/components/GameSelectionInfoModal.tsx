@@ -16,6 +16,7 @@ import {
   type ProgressionState,
 } from "../types";
 import { ItemIcon } from "./ItemIcon";
+import { checkGeneratorUpgrade, generatorChainLength, generatorLevelOf, generatorLevelStats } from "../generators";
 
 function rarityClass(rarity: string): string {
   if (rarity === "rare") return "border-[var(--c-bluedark)]";
@@ -29,8 +30,75 @@ function generatorsSpawningChain(chainId: string): GeneratorItemDefinition[] {
   );
 }
 
-/** Заглушка до системы уровней генератора в прогрессии. */
-const GENERATOR_INFO_LEVEL_STUB = 1;
+function tierRangeText(level: number): string {
+  const s = generatorLevelStats(level);
+  const top = s.baseTier + 1;
+  return s.upChance >= 0.5
+    ? `ступени ${s.baseTier}–${top} поровну`
+    : `ступень ${s.baseTier}, изредка ${top}`;
+}
+
+/**
+ * Строка генератора: уровень, что выдаёт, заряды и кнопка улучшения. Кнопка не прячется,
+ * когда улучшать нельзя: подпись говорит, чего не хватает — монет или уровня игрока.
+ */
+function GeneratorUpgradeRow({
+  cell,
+  index,
+  progState,
+  onUpgrade,
+}: {
+  cell: GridCell;
+  index: number;
+  progState: ProgressionState;
+  onUpgrade: (index: number) => void;
+}) {
+  const def = cell.item ? ALL_ITEMS[cell.item] : null;
+  if (!def || !itemIsGenerator(def)) return null;
+  const level = generatorLevelOf(cell);
+  const stats = generatorLevelStats(level);
+  const check = checkGeneratorUpgrade(level, generatorChainLength(cell), progState.level, progState.coins);
+  const label =
+    check.ok === true
+      ? `Улучшить · ${check.cost} монет`
+      : check.reason === "max"
+        ? "Наивысший уровень"
+        : check.reason === "player_level"
+          ? `Улучшение с уровня ${check.needPlayerLevel}`
+          : `Улучшить · ${check.cost} монет (не хватает)`;
+  return (
+    <li
+      data-gen-row={index}
+      className="rounded-lg border border-[var(--c-peach2)] bg-[var(--c-peach)] p-2 text-xs text-[var(--c-browndark)]"
+    >
+      <div className="flex items-center gap-2">
+        <ItemIcon itemId={def.id} size={36} />
+        <div className="min-w-0 flex-1">
+          <p className="font-black">
+            {def.name} · ур. {level}
+          </p>
+          <p className="text-[12px] text-[var(--c-brown)]">
+            Выдаёт: {tierRangeText(level)} · зарядов {stats.maxCharges}
+          </p>
+        </div>
+      </div>
+      <button
+        type="button"
+        data-gen-upgrade={index}
+        disabled={check.ok !== true}
+        onClick={() => onUpgrade(index)}
+        className="mt-2 flex min-h-11 w-full items-center justify-center rounded-[var(--ds-radius-btn)] border px-2 text-[14px] font-bold transition-transform active:scale-[0.98] disabled:opacity-60"
+        style={
+          check.ok === true
+            ? { background: "var(--c-golddark)", borderColor: "var(--c-golddark)", color: "var(--c-cream)" }
+            : { background: "var(--c-cream)", borderColor: "var(--c-peach2)", color: "var(--c-brown)" }
+        }
+      >
+        {label}
+      </button>
+    </li>
+  );
+}
 
 export interface GameSelectionInfoModalProps {
   open: boolean;
@@ -40,6 +108,7 @@ export interface GameSelectionInfoModalProps {
   progState: ProgressionState;
   energy: number;
   maxEnergy: number;
+  onUpgradeGenerator: (cellIndex: number) => void;
 }
 
 export default function GameSelectionInfoModal({
@@ -50,6 +119,7 @@ export default function GameSelectionInfoModal({
   progState,
   energy,
   maxEnergy,
+  onUpgradeGenerator,
 }: GameSelectionInfoModalProps) {
   if (!open) return null;
 
@@ -57,12 +127,26 @@ export default function GameSelectionInfoModal({
   const itemId = cell?.item ?? null;
   const def = itemId ? ALL_ITEMS[itemId] : null;
 
+  const generatorCells = grid.map((c, i) => ({ c, i })).filter(({ c }) => c.cellType === "generator");
   let title = "Подсказка по выделению";
   let body: React.ReactNode = null;
 
   if (selectedCell == null || !def) {
+    // Генераторы — первыми: сюда ведёт точка «можно улучшить» на кнопке.
+    if (generatorCells.length > 0) title = "Генераторы и подсказки";
     body = (
       <div className="space-y-2 text-xs leading-relaxed text-[var(--c-brown)]">
+        {generatorCells.length > 0 ? (
+          <>
+            <p className="text-sm font-black text-[var(--c-browndark)]">Генераторы на поле</p>
+            <ul className="space-y-2">
+              {generatorCells.map(({ c, i }) => (
+                <GeneratorUpgradeRow key={i} cell={c} index={i} progState={progState} onUpgrade={onUpgradeGenerator} />
+              ))}
+            </ul>
+          </>
+        ) : null}
+        {generatorCells.length > 0 ? <p className="pt-1 text-sm font-black text-[var(--c-browndark)]">Как играть</p> : null}
         <p>
           Выбери клетку с предметом или генератором — появится рамка. <strong>Слияние и обмен</strong> — перетаскиванием
           одной клетки на другую.
@@ -72,8 +156,8 @@ export default function GameSelectionInfoModal({
           же предмет, чтобы снять паутину и сдать в заказ.
         </p>
         <p className="text-[11px] text-[var(--c-brown)]">
-          Генератор: первый клик выделяет, второй по той же клетке — создаёт предмет 1-го уровня (−1 <Zap className="inline h-[1em] w-[1em] align-[-0.15em]" style={{ color: "var(--c-bluedark)" }} aria-label="энергия" /> к общей
-          энергии).
+          Генератор: нажми — появится предмет (−1 <Zap className="inline h-[1em] w-[1em] align-[-0.15em]" style={{ color: "var(--c-bluedark)" }} aria-label="энергия" /> к общей
+          энергии). Улучшенный выдаёт ступени повыше и копит больше зарядов.
         </p>
       </div>
     );
@@ -101,9 +185,14 @@ export default function GameSelectionInfoModal({
           </span>
           <div>
             <p className="text-sm font-black text-[var(--c-browndark)]">{def.name}</p>
-            <p className="text-[11px] text-[var(--c-brown)]">Уровень: {GENERATOR_INFO_LEVEL_STUB}</p>
+            <p className="text-[11px] text-[var(--c-brown)]">Уровень: {cell ? generatorLevelOf(cell) : 1}</p>
           </div>
         </div>
+        {cell && selectedCell != null ? (
+          <ul>
+            <GeneratorUpgradeRow cell={cell} index={selectedCell} progState={progState} onUpgrade={onUpgradeGenerator} />
+          </ul>
+        ) : null}
         <p>
           <span className="font-bold text-[var(--c-brown)]">Энергия для выдач:</span> {energy} / {maxEnergy} (та же шкала, что
           вверху экрана).
@@ -115,7 +204,7 @@ export default function GameSelectionInfoModal({
             </p>
             {lvl1 ? (
               <p>
-                <span className="font-bold text-[var(--c-brown)]">Создаёт:</span> предмет 1-го уровня — <ItemIcon itemId={lvl1.id} size={18} className="inline-block align-middle" /> {lvl1.name}
+                <span className="font-bold text-[var(--c-brown)]">Первая ступень:</span> <ItemIcon itemId={lvl1.id} size={18} className="inline-block align-middle" /> {lvl1.name}
               </p>
             ) : null}
           </>

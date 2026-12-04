@@ -23,7 +23,15 @@ if (built.status !== 0) { console.log('FAIL сборка не собралась
 // Сервер живёт ровно столько, сколько эта проверка: уходит с ней и при падении, и при Ctrl+C.
 const srv = spawn(npx, ['vite', 'preview', `--base=${BASE}`, '--port', String(PORT), '--strictPort'],
   { stdio: ['ignore', 'ignore', 'inherit'], shell: process.platform === 'win32' });
-const stop = () => { try { srv.kill(); } catch { /* уже мёртв */ } };
+// На Windows сервер запущен через оболочку, и srv.kill() гасит только её: vite preview
+// оставался сиротой, держал порт и унаследованный вывод — следующий прогон падал на занятом
+// порту, а прогон через конвейер не заканчивался. Гасим всё дерево процессов.
+const stop = () => {
+  try {
+    if (process.platform === 'win32' && srv.pid) spawnSync('taskkill', ['/pid', String(srv.pid), '/T', '/F'], { stdio: 'ignore' });
+    else srv.kill();
+  } catch { /* уже мёртв */ }
+};
 process.on('exit', stop);
 process.on('SIGINT', () => { stop(); process.exit(130); });
 

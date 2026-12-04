@@ -7,10 +7,12 @@
  * в скрытой вкладке не вызывается вовсе, так что таймер там бы встал.
  */
 
-import { GENERATOR_CHARGE_REGEN_MS, GENERATOR_MAX_CHARGES } from "../gameBalance";
+import { generatorLevelOf, generatorLevelStats } from "../generators";
 import type { GridCell } from "../types";
 
 export interface GeneratorChargeState {
+  /** Сколько зарядов вмещает генератор этого уровня. */
+  max: number;
   /** Сколько тапов доступно прямо сейчас. */
   charges: number;
   /** Сколько миллисекунд до следующего заряда; 0, когда заряды полны. */
@@ -23,16 +25,17 @@ export interface GeneratorChargeState {
  * пустыми генераторами, которых он не тратил.
  */
 export function generatorCharges(cell: GridCell, now: number = Date.now()): GeneratorChargeState {
-  const stored = cell.charges ?? GENERATOR_MAX_CHARGES;
-  if (stored >= GENERATOR_MAX_CHARGES) return { charges: GENERATOR_MAX_CHARGES, nextInMs: 0 };
+  const { maxCharges: cap, regenMs: regen } = generatorLevelStats(generatorLevelOf(cell));
+  const stored = cell.charges ?? cap;
+  if (stored >= cap) return { charges: cap, max: cap, nextInMs: 0 };
 
   const since = cell.chargesAt ?? now;
   const elapsed = Math.max(0, now - since);
-  const gained = Math.floor(elapsed / GENERATOR_CHARGE_REGEN_MS);
-  const charges = Math.min(GENERATOR_MAX_CHARGES, stored + gained);
-  if (charges >= GENERATOR_MAX_CHARGES) return { charges: GENERATOR_MAX_CHARGES, nextInMs: 0 };
+  const gained = Math.floor(elapsed / regen);
+  const charges = Math.min(cap, stored + gained);
+  if (charges >= cap) return { charges: cap, max: cap, nextInMs: 0 };
 
-  return { charges, nextInMs: GENERATOR_CHARGE_REGEN_MS - (elapsed % GENERATOR_CHARGE_REGEN_MS) };
+  return { charges, max: cap, nextInMs: regen - (elapsed % regen) };
 }
 
 /**
@@ -41,18 +44,19 @@ export function generatorCharges(cell: GridCell, now: number = Date.now()): Gene
  * и генератор восстанавливался бы тем медленнее, чем чаще по нему жмут.
  */
 export function spendGeneratorCharge(cell: GridCell, now: number = Date.now()): GridCell {
-  const stored = cell.charges ?? GENERATOR_MAX_CHARGES;
+  const { maxCharges: cap, regenMs: regen } = generatorLevelStats(generatorLevelOf(cell));
+  const stored = cell.charges ?? cap;
   const since = cell.chargesAt ?? now;
   const elapsed = Math.max(0, now - since);
-  const gained = stored >= GENERATOR_MAX_CHARGES ? 0 : Math.floor(elapsed / GENERATOR_CHARGE_REGEN_MS);
-  const current = Math.min(GENERATOR_MAX_CHARGES, stored + gained);
+  const gained = stored >= cap ? 0 : Math.floor(elapsed / regen);
+  const current = Math.min(cap, stored + gained);
   if (current <= 0) return cell;
 
   const next = current - 1;
   // Полный генератор начинает отсчёт от момента первой траты; неполный
   // продолжает свой, сдвинутый на уже выданные заряды.
   const chargesAt =
-    current >= GENERATOR_MAX_CHARGES ? now : since + gained * GENERATOR_CHARGE_REGEN_MS;
+    current >= cap ? now : since + gained * regen;
 
   return { ...cell, charges: next, chargesAt };
 }

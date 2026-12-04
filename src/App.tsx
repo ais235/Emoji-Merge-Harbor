@@ -87,6 +87,7 @@ import { playSfx } from "./utils/playSfx";
 import CoinFlyBurst, { type CoinFlyBurstSpec } from "./components/CoinFlyBurst";
 import { pickEmptyCellForGeneratorSpawn } from "./utils/grid";
 import { formatChargeWait, generatorCharges, spendGeneratorCharge } from "./utils/generatorCharges";
+import { checkGeneratorUpgrade, generatorLevelOf, rollGeneratorTier, upgradedGeneratorCell } from "./generators";
 import { hasEffectiveMoves } from "./utils/availableMoves";
 import { migrateLegacyGridCell } from "./utils/gridUnlockHelpers";
 import { buildInitialGrid, type BuildInitialGridResult } from "./utils/buildInitialGrid";
@@ -95,7 +96,7 @@ import {
   handleOrderFieldProgress,
   migrateFieldProgressFromGrid,
 } from "./utils/mergeFieldProgress";
-import { emptyGridCell, generatorGridCell, itemGridCell, withSyncedItemMeta } from "./utils/gridCells";
+import { emptyGridCell, generatorGridCell, itemGridCell, movedGridCell, withSyncedItemMeta } from "./utils/gridCells";
 import {
   bumpMaxSeenItemLevelFromGrid,
 } from "./utils/sessionGridProgress";
@@ -107,8 +108,6 @@ import {
   ENERGY_MAX_DEFAULT,
   ENERGY_ORDER_COMPLETE_BONUS,
   ENERGY_REGEN_INTERVAL_MS,
-  GENERATOR_TIER2_CHANCE,
-  GENERATOR_TIER3_CHANCE,
 } from "./gameBalance";
 import { AbstractAdService } from "./services/AbstractAdService";
 import {
@@ -201,17 +200,6 @@ function placeInitialGenerator(grid: GridCell[], zone: ActiveZone): GridCell[] {
   return next;
 }
 
-/** После обмена предметами между клетками. */
-function gridCellAfterPlacingItem(newItem: string | null): GridCell {
-  if (!newItem) {
-    return emptyGridCell();
-  }
-  const d = ALL_ITEMS[newItem];
-  if (d && itemIsGenerator(d)) {
-    return generatorGridCell(newItem);
-  }
-  return withSyncedItemMeta(itemGridCell(newItem));
-}
 
 /** Два тапа сливают предметы только если это реально слияние; обмен местами остаётся за драгом. */
 function canMergeGridPair(grid: GridCell[], from: number, to: number): boolean {
@@ -1112,13 +1100,14 @@ export default function App() {
         return;
       }
 
+      // Обмен переносит клетки целиком. Раньше обе пересобирались по id предмета, и
+      // перетащенный генератор приезжал с полными зарядами (бесплатная перезарядка), а
+      // теперь терял бы и купленный уровень.
       const newGrid = state.grid.map((c) => ({ ...c }));
       const cellA = newGrid[from];
       const cellB = newGrid[to];
-      const itemA = cellA.item;
-      const itemB = cellB.item;
-      newGrid[from] = gridCellAfterPlacingItem(itemB);
-      newGrid[to] = gridCellAfterPlacingItem(itemA);
+      newGrid[from] = movedGridCell(cellB);
+      newGrid[to] = movedGridCell(cellA);
 
       setState({ ...state, grid: newGrid });
       setSelectedCell(null);
@@ -1221,15 +1210,11 @@ export default function App() {
     // Смешанная выдача: обычно первый уровень, изредка — сразу второй или третий.
     // Выше уже виденного не поднимаемся, иначе генератор обгонит цепочку слияний
     // и покажет предмет, до которого игрок ещё не дошёл сам.
+    // Ступень и удачу задаёт уровень генератора (src/generators.ts).
     const seenCap = Math.max(1, progState.maxSeenItemLevel);
-    const tierRoll = Math.random();
-    let tier = 1;
-    if (tierRoll < GENERATOR_TIER3_CHANCE) tier = 3;
-    else if (tierRoll < GENERATOR_TIER3_CHANCE + GENERATOR_TIER2_CHANCE) tier = 2;
-    tier = Math.min(tier, seenCap, chain.items.length);
-
-    let spawnItemId = (chain.items[tier - 1] ?? lvl1).id;
-    let lucky = tier > 1;
+    const roll = rollGeneratorTier(generatorLevelOf(cell), chain.items.length, seenCap);
+    let spawnItemId = (chain.items[roll.tier - 1] ?? lvl1).id;
+    let lucky = roll.lucky;
     if (Math.random() < GENERATOR_RESOURCE_DROP_CHANCE) {
       spawnItemId = Math.random() < 0.5 ? COIN_PICKUP_ITEM_ID : ENERGY_PICKUP_ITEM_ID;
       lucky = true;
@@ -1269,6 +1254,23 @@ export default function App() {
       window.setTimeout(() => setFreeSpawnFlashIndex((cur) => (cur === spawnIdx ? null : cur)), 900);
     }
     return true;
+  };
+
+  /** Улучшение генератора за монеты: уровень +1, заряды нового уровня сразу полные. */
+  const handleUpgradeGenerator = (index: number) => {
+    if (!state || !progState) return;
+    const cell = state.grid[index];
+    const def = cell?.item ? ALL_ITEMS[cell.item] : null;
+    if (!cell || cell.cellType !== "generator" || !def || !itemIsGenerator(def)) return;
+    const chainLength = ITEM_CHAINS[def.spawnsChainId]?.items.length ?? 0;
+    const check = checkGeneratorUpgrade(generatorLevelOf(cell), chainLength, progState.level, progState.coins);
+    if (check.ok === false) return;
+    const grid = [...state.grid];
+    grid[index] = upgradedGeneratorCell(cell);
+    setProgState({ ...progState, coins: progState.coins - check.cost });
+    setState({ ...state, grid });
+    playSfx("merge", 0.5);
+    showToast(`${def.name}: уровень ${check.nextLevel}`);
   };
 
   const handleCellClick = (index: number, _shiftKey = false) => {
@@ -1929,6 +1931,7 @@ export default function App() {
           onCellClick={handleCellClick}
           onCellPairDrop={handleCellPairDrop}
           onCompleteOrder={handleCompleteOrder}
+          onUpgradeGenerator={handleUpgradeGenerator}
           onOpenTutorial={() => setShowTutorial(true)}
           mergePopIndex={cellMergePopIndex}
           cellUnlockedFlashIndices={cellUnlockedFlashIndices}

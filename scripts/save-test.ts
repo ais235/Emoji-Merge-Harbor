@@ -57,6 +57,21 @@ for (const file of fixtures) {
   }
 }
 
+// v1 → v2: генераторы получают уровень 1, потраченные заряды не возвращаются.
+{
+  const v1 = JSON.parse(readFileSync(new URL("v1-generator-charges.json", dir), "utf8"));
+  const res = migrateSave(v1);
+  if (res.ok) {
+    const gens = (res.save.gameState.grid as Record<string, unknown>[]).filter((c) => c.cellType === "generator");
+    check(gens.length > 0 && gens.every((c) => c.genLevel === 1), "v1: у генераторов после переноса записан уровень 1");
+    const cells = gens.map((c) => migrateLegacyGridCell(c));
+    check(cells.every((c) => c.genLevel === 1 && c.charges === 4), "v1: загрузка клетки сохраняет уровень и потраченные заряды");
+  }
+  // Купленный уровень переживает загрузку клетки.
+  const lvl5 = migrateLegacyGridCell({ cellType: "generator", item: "gen_hall", genLevel: 5, charges: 2, chargesAt: 1 });
+  check(lvl5.genLevel === 5, `купленный уровень генератора не теряется при загрузке (${lvl5.genLevel})`);
+}
+
 // Сохранение из будущей сборки не трогаем.
 check(!migrateSave({ saveVersion: SAVE_VERSION + 1, gameState: {}, progState: {} }).ok, "сохранение более новой версии не переносится");
 check(!migrateSave({ gameState: null, progState: {} }).ok, "битое сохранение отвергается");
