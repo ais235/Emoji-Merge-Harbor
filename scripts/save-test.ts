@@ -1,0 +1,83 @@
+/**
+ * Сохранения всех прошлых версий грузятся.
+ *
+ * В `scripts/save-fixtures/` лежит по образцу на каждую версию формата (`v<версия>-*.json`) —
+ * замороженный JSON, каким его писала сборка того времени. Образцы не перегенерировать:
+ * их смысл — быть старыми. Подняли SAVE_VERSION — добавь образец новой версии рядом.
+ *
+ *   npx tsx scripts/save-test.ts   — код 1 при любом провале
+ */
+import { readdirSync, readFileSync } from "node:fs";
+import { ALL_ITEMS } from "../src/types";
+import { migrateLegacyGridCell } from "../src/utils/gridUnlockHelpers";
+import { migrateSave, readSave, sanitizeSave, saveBackupKey, SAVE_KEY, SAVE_VERSION, serializeSave } from "../src/save/saveFormat";
+
+let failed = 0;
+const check = (ok: boolean, what: string) => {
+  if (!ok) failed++;
+  console.log(`${ok ? "PASS" : "FAIL"} ${what}`);
+};
+
+const dir = new URL("./save-fixtures/", import.meta.url);
+const fixtures = readdirSync(dir).filter((f) => /^v\d+-.*\.json$/.test(f)).sort();
+check(fixtures.length > 0, "есть образцы сохранений");
+for (let v = 0; v <= SAVE_VERSION; v++) {
+  // Образец нужен на каждую версию, кроме текущей, если её формат ещё не отличается от прошлой.
+  if (v < SAVE_VERSION) check(fixtures.some((f) => f.startsWith(`v${v}-`)), `есть образец версии ${v}`);
+}
+
+for (const file of fixtures) {
+  const raw = readFileSync(new URL(file, dir), "utf8");
+  const parsed = JSON.parse(raw);
+  const res = migrateSave(parsed);
+  check(res.ok, `${file}: переносится`);
+  if (!res.ok) continue;
+  check(res.save.saveVersion === SAVE_VERSION, `${file}: версия после переноса ${SAVE_VERSION}`);
+  const { save } = sanitizeSave(res.save);
+  const grid = save.gameState.grid as unknown[];
+  check(Array.isArray(grid) && grid.length === 9 * 12, `${file}: поле 9×12 на месте`);
+  const cells = grid.map((c) => migrateLegacyGridCell(c));
+  const unknown = cells.filter((c) => (c.item && !(c.item in ALL_ITEMS)) || (c.boxItem && !(c.boxItem in ALL_ITEMS)));
+  check(unknown.length === 0, `${file}: на поле нет неизвестных предметов`);
+  const orders = save.gameState.orders as Array<{ requirements?: Array<{ itemId: string }>; requiredItemId?: string }>;
+  const badOrder = orders.find((o) => (o.requirements?.map((r) => r.itemId) ?? [o.requiredItemId]).some((id) => !id || !(id in ALL_ITEMS)));
+  check(!badOrder, `${file}: в заказах нет неизвестных предметов`);
+  const coll = Object.keys((save.progState.collectedItems as object) ?? {});
+  check(coll.every((id) => id in ALL_ITEMS), `${file}: в коллекции нет неизвестных предметов`);
+  check(save.progState.level === parsed.progState.level && save.progState.coins === parsed.progState.coins, `${file}: уровень и монеты сохранились`);
+}
+
+// Образец v0 нарочно содержит предмет, которого нет в игре: чистка обязана его найти.
+{
+  const v0 = JSON.parse(readFileSync(new URL("v0-midgame.json", dir), "utf8"));
+  const res = migrateSave(v0);
+  if (res.ok) {
+    const { report } = sanitizeSave(res.save);
+    check(report.removedCells === 1 && report.removedOrderItems === 1 && report.removedCollection === 1, "чистка нашла неизвестный предмет на поле, в заказе и в коллекции");
+  }
+}
+
+// Сохранение из будущей сборки не трогаем.
+check(!migrateSave({ saveVersion: SAVE_VERSION + 1, gameState: {}, progState: {} }).ok, "сохранение более новой версии не переносится");
+check(!migrateSave({ gameState: null, progState: {} }).ok, "битое сохранение отвергается");
+
+// readSave на хранилище в памяти: перенос кладёт резервную копию, текущая версия — нет.
+{
+  const mem = new Map<string, string>();
+  const storage = { getItem: (k: string) => mem.get(k) ?? null, setItem: (k: string, v: string) => void mem.set(k, v) };
+  const v0raw = readFileSync(new URL("v0-midgame.json", dir), "utf8");
+  mem.set(SAVE_KEY, v0raw);
+  const r = readSave(storage);
+  check(r.status === "loaded" && r.migratedFrom === 0, "readSave переносит v0");
+  check(mem.get(saveBackupKey(0)) === v0raw, "перед переносом исходник лёг в резервный ключ");
+  const v = JSON.parse(v0raw);
+  mem.clear();
+  mem.set(SAVE_KEY, serializeSave(v.gameState, v.progState, v.ordersCompleted));
+  const r2 = readSave(storage);
+  check(r2.status === "loaded" && r2.migratedFrom === null && mem.size === 1, "текущая версия грузится без переноса и без копии");
+  mem.set(SAVE_KEY, JSON.stringify({ saveVersion: 99, gameState: {}, progState: {} }));
+  check(readSave(storage).status === "from_future", "readSave сообщает о сохранении из будущей сборки");
+}
+
+console.log(failed ? `\n${failed} провал(ов)` : "\nВсе сохранения грузятся");
+process.exit(failed ? 1 : 0);
