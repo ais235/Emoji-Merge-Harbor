@@ -8,7 +8,7 @@ import { adsAvailable } from "../services/AbstractAdService";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "motion/react";
-import { CircleAlert, Coins, HelpCircle, Sparkles } from "lucide-react";
+import { Archive, CircleAlert, Coins, HelpCircle, Sparkles } from "lucide-react";
 import {
   ALL_ITEMS,
   ITEM_CHAINS,
@@ -36,6 +36,8 @@ import { ItemIcon } from "../components/ItemIcon";
 import { ENERGY_AD_REWARD, ENERGY_REGEN_INTERVAL_MS } from "../gameBalance";
 import { formatChargeWait, generatorCharges } from "../utils/generatorCharges";
 import { anyGeneratorUpgradeReady, generatorLevelOf } from "../generators";
+import StorageModal from "../components/StorageModal";
+import { storageOf, storageUnlocked } from "../storage";
 
 const GRID_DRAG_THRESHOLD_PX = 12;
 
@@ -106,6 +108,11 @@ export interface GameScreenProps {
   onCompleteOrder: (orderId: string, orderInstanceId: string, deliverButtonRect?: DOMRect) => void;
   onOpenTutorial: () => void;
   onUpgradeGenerator: (cellIndex: number) => void;
+  /** Склад и продажа (`src/storage.ts`). */
+  onStoreCell: (cellIndex: number) => void;
+  onTakeFromStorage: (slot: number) => void;
+  onSellCell: (cellIndex: number) => void;
+  onBuyStorageSlot: () => void;
   selectedCell: number | null;
   mergePopIndex: number | null;
   /** Краткая подсветка соседних клеток после снятия препятствия */
@@ -151,6 +158,10 @@ function GameScreenContent({
   onCompleteOrder,
   onOpenTutorial,
   onUpgradeGenerator,
+  onStoreCell,
+  onTakeFromStorage,
+  onSellCell,
+  onBuyStorageSlot,
   selectedCell,
   mergePopIndex,
   cellUnlockedFlashIndices = [],
@@ -174,6 +185,9 @@ function GameScreenContent({
 }: GameScreenProps) {
   const [selectionInfoOpen, setSelectionInfoOpen] = useState(false);
   const genUpgradeReady = anyGeneratorUpgradeReady(state.grid, progState.level, progState.coins);
+  const [storageOpen, setStorageOpen] = useState(false);
+  const hasStorage = storageUnlocked(progState.level);
+  const storage = storageOf(state);
   const [orderItemInfoId, setOrderItemInfoId] = useState<string | null>(null);
   const [cellSize, setCellSize] = useState(36);
   // Без transform: scale — он ломал координаты для всего, что позиционируется скриптом
@@ -507,15 +521,37 @@ function GameScreenContent({
               />
             ) : null}
           </button>
-          <button
-            type="button"
-            onClick={onOpenTutorial}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--ds-radius-btn)] border transition-transform active:scale-[0.97]"
-            style={{ borderColor: "var(--c-peach2)", background: "var(--c-cream)", color: "var(--c-muted)" }}
-            aria-label="Справка по игре"
-          >
-            <HelpCircle className="h-5 w-5" />
-          </button>
+          {/* Со склада (кухня) его кнопка встаёт на место справки: третья кнопка в колонке
+              удлинила бы полосу заказов на 26 px за счёт поля. Справка переезжает в окно «!». */}
+          {hasStorage ? (
+            <button
+              type="button"
+              onClick={() => setStorageOpen(true)}
+              className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--ds-radius-btn)] border transition-transform active:scale-[0.97]"
+              style={{ borderColor: "var(--c-peach2)", background: "var(--c-cream)", color: "var(--c-brown)" }}
+              aria-label={`Склад, занято ${storage.items.length} из ${storage.slots}`}
+              data-storage-button
+            >
+              <Archive className="h-5 w-5" />
+              <span
+                className="pointer-events-none absolute -bottom-1 left-1/2 -translate-x-1/2 rounded-full border px-1 text-[11px] font-bold leading-[13px]"
+                style={{ background: "var(--c-cream)", borderColor: "var(--c-peach2)", color: "var(--c-browndark)" }}
+                aria-hidden
+              >
+                {storage.items.length}/{storage.slots}
+              </span>
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={onOpenTutorial}
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--ds-radius-btn)] border transition-transform active:scale-[0.97]"
+              style={{ borderColor: "var(--c-peach2)", background: "var(--c-cream)", color: "var(--c-muted)" }}
+              aria-label="Справка по игре"
+            >
+              <HelpCircle className="h-5 w-5" />
+            </button>
+          )}
         </div>
       </div>
 
@@ -906,6 +942,24 @@ function GameScreenContent({
         energy={state.energy}
         maxEnergy={state.maxEnergy}
         onUpgradeGenerator={onUpgradeGenerator}
+        onStoreCell={(i) => { onStoreCell(i); setSelectionInfoOpen(false); }}
+        onSellCell={(i) => { onSellCell(i); setSelectionInfoOpen(false); }}
+        onOpenTutorial={hasStorage ? () => { setSelectionInfoOpen(false); onOpenTutorial(); } : undefined}
+        storageFull={storage.items.length >= storage.slots}
+      />
+      <StorageModal
+        open={storageOpen}
+        onClose={() => setStorageOpen(false)}
+        items={storage.items}
+        slots={storage.slots}
+        grid={state.grid}
+        gridWidth={gridWidth}
+        selectedCell={selectedCell}
+        playerLevel={progState.level}
+        coins={progState.coins}
+        onStore={onStoreCell}
+        onTake={onTakeFromStorage}
+        onBuySlot={onBuyStorageSlot}
       />
 
       <MergeBurstParticles cellIndex={mergeBurstCellIndex} />

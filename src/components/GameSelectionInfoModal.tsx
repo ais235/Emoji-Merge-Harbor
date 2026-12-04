@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { HelpCircle, X, Zap } from "lucide-react";
+import { Coins, HelpCircle, X, Zap } from "lucide-react";
 import {
   ALL_ITEMS,
   ITEM_CHAINS,
@@ -17,6 +17,61 @@ import {
 } from "../types";
 import { ItemIcon } from "./ItemIcon";
 import { checkGeneratorUpgrade, generatorChainLength, generatorLevelOf, generatorLevelStats } from "../generators";
+import { useState } from "react";
+import { cellIsStorable, sellPrice, storageUnlocked } from "../storage";
+
+/**
+ * «На склад» и «Продать» для выделенного предмета. Продажа предмета 4-й ступени и выше —
+ * в два нажатия: он стоит заметных трудов, а кнопка рядом с соседней.
+ */
+function ItemActions({
+  cell,
+  index,
+  storageFull,
+  onStore,
+  onSell,
+}: {
+  cell: GridCell;
+  index: number;
+  storageFull: boolean;
+  onStore: (index: number) => void;
+  onSell: (index: number) => void;
+}) {
+  const [confirm, setConfirm] = useState(false);
+  if (!cellIsStorable(cell) || !cell.item) return null;
+  const price = sellPrice(cell.item);
+  const lvl = ALL_ITEMS[cell.item] && "level" in ALL_ITEMS[cell.item]! ? (ALL_ITEMS[cell.item] as { level: number }).level : 1;
+  const needConfirm = lvl >= 4 && !confirm;
+  return (
+    <div className="grid grid-cols-2 gap-2">
+      <button
+        type="button"
+        data-item-store={index}
+        disabled={storageFull}
+        onClick={() => onStore(index)}
+        className="flex min-h-11 items-center justify-center rounded-[var(--ds-radius-btn)] border px-2 text-[14px] font-bold disabled:opacity-60"
+        style={{ background: "var(--c-cream)", borderColor: "var(--c-peach2)", color: "var(--c-browndark)" }}
+      >
+        {storageFull ? "Склад полон" : "На склад"}
+      </button>
+      <button
+        type="button"
+        data-item-sell={index}
+        onClick={() => (needConfirm ? setConfirm(true) : onSell(index))}
+        className="flex min-h-11 items-center justify-center whitespace-nowrap rounded-[var(--ds-radius-btn)] border px-2 text-center text-[14px] font-bold leading-tight"
+        style={
+          confirm
+            ? { background: "var(--c-rosedark)", borderColor: "var(--c-rosedark)", color: "var(--c-cream)" }
+            : { background: "var(--c-cream)", borderColor: "var(--c-peach2)", color: "var(--c-browndark)" }
+        }
+      >
+        {confirm ? "Точно? +" : "Продать +"}
+        {price}
+        <Coins className="ml-0.5 h-4 w-4 shrink-0" style={{ color: "var(--c-golddark)" }} aria-label="монет" />
+      </button>
+    </div>
+  );
+}
 
 function rarityClass(rarity: string): string {
   if (rarity === "rare") return "border-[var(--c-bluedark)]";
@@ -109,6 +164,11 @@ export interface GameSelectionInfoModalProps {
   energy: number;
   maxEnergy: number;
   onUpgradeGenerator: (cellIndex: number) => void;
+  onStoreCell?: (cellIndex: number) => void;
+  onSellCell?: (cellIndex: number) => void;
+  /** Есть, когда кнопку справки сбоку занял склад: тогда справка открывается отсюда. */
+  onOpenTutorial?: () => void;
+  storageFull?: boolean;
 }
 
 export default function GameSelectionInfoModal({
@@ -120,6 +180,10 @@ export default function GameSelectionInfoModal({
   energy,
   maxEnergy,
   onUpgradeGenerator,
+  onStoreCell,
+  onSellCell,
+  onOpenTutorial,
+  storageFull = false,
 }: GameSelectionInfoModalProps) {
   if (!open) return null;
 
@@ -159,6 +223,24 @@ export default function GameSelectionInfoModal({
           Генератор: нажми — появится предмет (−1 <Zap className="inline h-[1em] w-[1em] align-[-0.15em]" style={{ color: "var(--c-bluedark)" }} aria-label="энергия" /> к общей
           энергии). Улучшенный выдаёт ступени повыше и копит больше зарядов.
         </p>
+        {storageUnlocked(progState.level) ? (
+          <p className="text-[11px] text-[var(--c-brown)]">
+            <strong>Склад и продажа:</strong> выдели предмет — здесь появятся «На склад» и «Продать». Склад открывается
+            кнопкой рядом с заказами.
+          </p>
+        ) : null}
+        {onOpenTutorial ? (
+          <button
+            type="button"
+            onClick={onOpenTutorial}
+            className="flex min-h-11 w-full items-center justify-center gap-2 rounded-[var(--ds-radius-btn)] border px-2 text-[14px] font-bold"
+            style={{ background: "var(--c-cream)", borderColor: "var(--c-peach2)", color: "var(--c-brown)" }}
+            aria-label="Справка по игре"
+          >
+            <HelpCircle className="h-5 w-5" aria-hidden />
+            Справка по игре
+          </button>
+        ) : null}
       </div>
     );
   } else if (itemIsResourcePickup(def)) {
@@ -230,6 +312,16 @@ export default function GameSelectionInfoModal({
             <p className="text-[11px] text-[var(--c-brown)]">Уровень в цепочке: {def.level}</p>
           </div>
         </div>
+        {cell && selectedCell != null && onStoreCell && onSellCell && storageUnlocked(progState.level) ? (
+          <ItemActions
+            key={selectedCell}
+            cell={cell}
+            index={selectedCell}
+            storageFull={storageFull}
+            onStore={onStoreCell}
+            onSell={onSellCell}
+          />
+        ) : null}
         {chain ? (
           <>
             <p className="font-bold text-[var(--c-browndark)]">{chain.name}</p>

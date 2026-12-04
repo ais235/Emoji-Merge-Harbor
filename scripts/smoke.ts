@@ -47,6 +47,19 @@ import {
 } from "../src/orderCeiling";
 import { roomFurnitureProgress } from "../src/progressionData";
 import {
+  STORAGE_FROM_LEVEL,
+  STORAGE_MAX_SLOTS,
+  STORAGE_START_SLOTS,
+  checkBuyStorageSlot,
+  sellCell,
+  sellPrice,
+  storageOf,
+  storageSlotCost,
+  storeCell,
+  takeFromStorage,
+} from "../src/storage";
+import { itemGridCell } from "../src/utils/gridCells";
+import {
   BOX_BONUS_LOOT_COINS,
   GENERATOR_CHARGE_REGEN_MS,
   GENERATOR_MAX_CHARGES,
@@ -584,6 +597,61 @@ ok("перетащенный генератор сохраняет уровен�
 ok("стартовая цепочка без зашитых id: ступень за краем прижимается к концу", () => {
   assert.equal(starterChainItemId(1), ITEM_CHAINS.hall_tea!.items[0]!.id);
   assert.equal(starterChainItemId(99), ITEM_CHAINS.hall_tea!.items.at(-1)!.id);
+});
+
+ok("склад: убрать и достать предмет, полный склад не берёт, пузырь и генератор не берутся", () => {
+  const { grid } = buildInitialGrid(9, 12, "hall");
+  const free = grid.findIndex((c) => c.cellType === "empty");
+  const g = [...grid];
+  g[free] = itemGridCell("hl3");
+  const L = STORAGE_FROM_LEVEL;
+  assert.equal(storeCell(g, [], 2, free, L - 1).ok, false, "до кухни склада нет");
+  const r = storeCell(g, [], 2, free, L);
+  assert.ok(r.ok === true);
+  if (r.ok !== true) return;
+  assert.deepEqual(r.storage, ["hl3"]);
+  assert.equal(r.grid[free]!.cellType, "empty", "клетка освободилась");
+  assert.equal(storeCell(g, ["hl1", "hl2"], 2, free, L).ok, false, "на полный склад не кладём");
+  const gen = grid.findIndex((c) => c.cellType === "generator");
+  assert.equal(storeCell(grid, [], 2, gen, L).ok, false, "генератор на склад не убирается");
+  const bub = [...g];
+  bub[free] = { ...g[free]!, bubbled: true };
+  assert.equal(storeCell(bub, [], 2, free, L).ok, false, "предмет в пузыре не убирается");
+  const t = takeFromStorage(r.grid, r.storage, 0, 9);
+  assert.ok(t.ok === true);
+  if (t.ok !== true) return;
+  assert.equal(t.storage.length, 0);
+  assert.equal(t.grid[t.placedAt!]!.item, "hl3", "предмет вернулся на поле");
+  // Поле без пустых клеток: достать нельзя, предмет остаётся на складе.
+  const packed = grid.map((c) => (c.cellType === "empty" ? itemGridCell("hl1") : c));
+  assert.equal(takeFromStorage(packed, ["hl3"], 0, 9).ok, false);
+});
+
+ok("продажа дешевле заказа: 1, 1, 2, 4 … монет; генератор не продаётся", () => {
+  assert.deepEqual([1, 2, 3, 4, 5, 6, 7].map((n) => sellPrice(`hl${n}`)), [1, 1, 2, 4, 8, 16, 32]);
+  const { grid } = buildInitialGrid(9, 12, "hall");
+  const gen = grid.findIndex((c) => c.cellType === "generator");
+  assert.equal(sellCell(grid, [], gen, 99).ok, false);
+  const free = grid.findIndex((c) => c.cellType === "empty");
+  const g = [...grid];
+  g[free] = itemGridCell("hl5");
+  const r = sellCell(g, [], free, STORAGE_FROM_LEVEL);
+  assert.ok(r.ok === true && r.coins === 8 && r.grid[free]!.cellType === "empty");
+});
+
+ok("места склада докупаются по растущей цене до 12; старое состояние — пустой склад на 2", () => {
+  assert.deepEqual(storageOf({}), { items: [], slots: STORAGE_START_SLOTS });
+  assert.deepEqual(storageOf({ storage: ["hl1", "nope"], storageSlots: 99 }), { items: ["hl1"], slots: STORAGE_MAX_SLOTS });
+  let prev = 0;
+  for (let s = STORAGE_START_SLOTS; s < STORAGE_MAX_SLOTS; s++) {
+    assert.ok(storageSlotCost(s) > prev, `место ${s + 1} не дороже прошлого`);
+    prev = storageSlotCost(s);
+  }
+  assert.equal(storageSlotCost(2), 100);
+  assert.equal(checkBuyStorageSlot(2, STORAGE_FROM_LEVEL, 99).ok, false, "без монет нельзя");
+  assert.equal(checkBuyStorageSlot(2, STORAGE_FROM_LEVEL, 100).ok, true);
+  assert.equal(checkBuyStorageSlot(STORAGE_MAX_SLOTS, 99, 1e9).ok, false, "выше 12 нельзя");
+  assert.equal(checkBuyStorageSlot(2, STORAGE_FROM_LEVEL - 1, 1e9).ok, false, "до кухни нельзя");
 });
 
 console.log(`\n${checks} проверок пройдено`);

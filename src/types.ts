@@ -535,6 +535,10 @@ export interface GameState {
   playZone: ActiveZone;
   /** Очереди открытия ящиков по зонам и накопленные слияния для темпа. */
   fieldProgress: FieldProgressState;
+  /** Склад: предметы, убранные с поля (`src/storage.ts`). Нет поля — пустой. */
+  storage?: ItemId[];
+  /** Слотов склада; нет поля — стартовые 2. */
+  storageSlots?: number;
 }
 
 const ROOM_ITEM_CHAINS_MAP: Record<string, ItemChain> = Object.fromEntries(

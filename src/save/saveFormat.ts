@@ -25,7 +25,7 @@ export const LAST_SAVE_AT_KEY = "emoji_merge_harbor_last_save_ts";
 export const saveBackupKey = (fromVersion: number) => `${SAVE_KEY}_backup_v${fromVersion}`;
 
 /** Текущая версия формата. Подняли — добавь перенос в `MIGRATIONS` и образец в save-fixtures. */
-export const SAVE_VERSION = 2;
+export const SAVE_VERSION = 3;
 
 /** Сырое сохранение: поля ещё не проверены, только форма верхнего уровня. */
 export type RawSave = {
@@ -57,6 +57,16 @@ export const MIGRATIONS: Record<number, (save: RawSave) => RawSave> = {
       );
     }
     return { ...save, gameState: gs, saveVersion: 2 };
+  },
+  /**
+   * v2 → v3: склад (`src/storage.ts`). Пустой, на стартовые 2 слота — записываем явно,
+   * чтобы формат v3 не зависел от умолчания в коде.
+   */
+  2: (save) => {
+    const gs = { ...save.gameState };
+    if (!Array.isArray(gs.storage)) gs.storage = [];
+    if (typeof gs.storageSlots !== "number") gs.storageSlots = 2;
+    return { ...save, gameState: gs, saveVersion: 3 };
   },
 };
 
@@ -103,7 +113,7 @@ const EMPTY_CELL_FIELDS = {
 
 const knownItem = (id: unknown) => typeof id === "string" && id in ALL_ITEMS;
 
-export type SanitizeReport = { removedCells: number; removedOrderItems: number; removedCollection: number };
+export type SanitizeReport = { removedCells: number; removedOrderItems: number; removedCollection: number; removedStorage: number };
 
 /**
  * Вычистить из сохранения предметы, которых нет в данных игры. Клетка с неизвестным предметом
@@ -112,7 +122,7 @@ export type SanitizeReport = { removedCells: number; removedOrderItems: number; 
  * предметом выбрасывается — нормализатор загрузки доберёт новый.
  */
 export function sanitizeSave(save: RawSave): { save: RawSave; report: SanitizeReport } {
-  const report: SanitizeReport = { removedCells: 0, removedOrderItems: 0, removedCollection: 0 };
+  const report: SanitizeReport = { removedCells: 0, removedOrderItems: 0, removedCollection: 0, removedStorage: 0 };
   const gs = { ...save.gameState };
   if (Array.isArray(gs.grid)) {
     gs.grid = gs.grid.map((cell) => {
@@ -136,6 +146,11 @@ export function sanitizeSave(save: RawSave): { save: RawSave; report: SanitizeRe
       if (!ok) report.removedOrderItems++;
       return ok;
     });
+  }
+  if (Array.isArray(gs.storage)) {
+    const kept = gs.storage.filter(knownItem);
+    report.removedStorage += gs.storage.length - kept.length;
+    gs.storage = kept;
   }
   const ps = { ...save.progState };
   if (isObject(ps.collectedItems)) {

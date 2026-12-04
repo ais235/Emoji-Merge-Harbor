@@ -35,7 +35,7 @@ const WINDOWS = [
 ];
 const only = process.env.QA_ONLY?.split(',');
 const windows = only ? WINDOWS.filter(([w, h]) => only.includes(`${w}x${h}`)) : WINDOWS;
-const SCREENS = (process.env.QA_SCREENS ?? 'newgame,dialog,menu,settings,game,orderready,iteminfo,geninfo,hub,room,daily,collection,shop').split(',');
+const SCREENS = (process.env.QA_SCREENS ?? 'newgame,dialog,menu,settings,game,orderready,iteminfo,geninfo,storage,hub,room,daily,collection,shop').split(',');
 
 mkdirSync(SHOTS, { recursive: true });
 const b = await chromium.launch();
@@ -148,6 +148,36 @@ const NAV = {
     await p.locator('[data-grid-cell-index]:has(img[src*="items/gen_"])').first().click({ timeout: 5000 });
     await p.waitForTimeout(300);
     await click(p, '[aria-label^="Информация о выделенной клетке"]');
+  },
+  // Склад с кухни (src/storage.ts): полный, 12 мест, предметы с самыми длинными названиями.
+  storage: async p => {
+    await p.evaluate(async () => {
+      const { ALL_ITEMS, itemIsMergeable } = await import('/src/types.ts');
+      const key = 'emoji_merge_harbor_state_v2';
+      const save = JSON.parse(localStorage.getItem(key));
+      const longest = Object.values(ALL_ITEMS).filter(d => itemIsMergeable(d) && d.chain !== 'meta_cobweb')
+        .sort((a, b) => b.name.length - a.name.length).slice(0, 12).map(d => d.id);
+      // Сюжет 12-го уровня не должен закрыть хаб: все реплики — уже показаны.
+      const { STORY_BEATS } = await import('/src/story/storyData.ts');
+      localStorage.setItem('shownBeats', JSON.stringify(STORY_BEATS.map(b => b.id)));
+      save.progState.level = 12;
+      save.gameState.storage = longest;
+      save.gameState.storageSlots = 12;
+      localStorage.setItem(key, JSON.stringify(save));
+    });
+    await p.reload();
+    await p.getByRole('button', { name: /Продолжить/ }).first().click({ timeout: 15_000 }).catch(() => {});
+    await p.waitForTimeout(500);
+    await NAV.game(p);
+    for (let i = 0; i < 4; i++) {
+      const cont = p.getByRole('button', { name: 'Продолжить', exact: true });
+      if (!(await cont.count())) break;
+      await cont.first().click();
+      await p.waitForTimeout(400);
+    }
+    await closeOverlays(p);
+    await click(p, '[data-storage-button]');
+    await p.waitForSelector('[data-storage-modal]', { timeout: 5000 });
   },
   hub: async p => { await NAV.game(p); await click(p, '[data-tut="home"]'); await closeOverlays(p); },
   room: async p => { await NAV.hub(p); await click(p, '[data-tut="room-hall"]'); },

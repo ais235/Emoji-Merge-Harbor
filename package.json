@@ -24,6 +24,7 @@
     "qa:merge": "node scripts/with-server.mjs scripts/qa-merge-required.mjs",
     "qa:save": "node scripts/with-server.mjs scripts/qa-save.mjs",
     "qa:generators": "node scripts/with-server.mjs scripts/qa-generator-upgrade.mjs",
+    "qa:storage": "node scripts/with-server.mjs scripts/qa-storage.mjs",
     "qa:subpath": "node scripts/qa-subpath.mjs"
   },
   "dependencies": {

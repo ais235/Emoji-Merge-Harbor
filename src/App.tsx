@@ -87,6 +87,7 @@ import { playSfx } from "./utils/playSfx";
 import CoinFlyBurst, { type CoinFlyBurstSpec } from "./components/CoinFlyBurst";
 import { pickEmptyCellForGeneratorSpawn } from "./utils/grid";
 import { formatChargeWait, generatorCharges, spendGeneratorCharge } from "./utils/generatorCharges";
+import { checkBuyStorageSlot, sellCell, storageOf, storeCell, takeFromStorage } from "./storage";
 import { checkGeneratorUpgrade, generatorLevelOf, rollGeneratorTier, upgradedGeneratorCell } from "./generators";
 import { hasEffectiveMoves } from "./utils/availableMoves";
 import { migrateLegacyGridCell } from "./utils/gridUnlockHelpers";
@@ -390,7 +391,14 @@ function hydrateGameStateFromStorage(
     })(),
     isFirstLaunch: g.isFirstLaunch !== false,
     playZone: inferredZone,
+    ...storageFieldsFromRaw(g),
   };
+}
+
+/** Склад из сырого сохранения: неизвестные предметы отброшены, слоты зажаты в допустимые. */
+function storageFieldsFromRaw(g: Record<string, unknown>): Pick<GameState, "storage" | "storageSlots"> {
+  const s = storageOf({ storage: g.storage as string[] | undefined, storageSlots: g.storageSlots as number | undefined });
+  return { storage: s.items, storageSlots: s.slots };
 }
 
 /** Валидное сохранение в localStorage (игровое состояние + прогрессия). */
@@ -1269,6 +1277,57 @@ export default function App() {
     showToast(`${def.name}: уровень ${check.nextLevel}`);
   };
 
+  /** Склад и продажа (`src/storage.ts`): функции чистые, здесь только применение к состоянию. */
+  const handleStoreCell = (index: number) => {
+    if (!state || !progState) return;
+    const st = storageOf(state);
+    const r = storeCell(state.grid, st.items, st.slots, index, progState.level);
+    if (r.ok === false) {
+      if ((r as { reason: string }).reason === "full") showToast("Склад полон — докупите место или достаньте предмет");
+      return;
+    }
+    setState({ ...state, grid: r.grid, storage: r.storage, storageSlots: st.slots });
+    setSelectedCell(null);
+    playSfx("merge", 0.3);
+  };
+
+  const handleTakeFromStorage = (slot: number) => {
+    if (!state) return;
+    const st = storageOf(state);
+    const r = takeFromStorage(state.grid, st.items, slot, GRID_WIDTH);
+    if (r.ok === false) {
+      if ((r as { reason: string }).reason === "no_empty_cell") showToast("На поле нет свободной клетки");
+      return;
+    }
+    setState({ ...state, grid: r.grid, storage: r.storage, storageSlots: st.slots });
+    setSelectedCell(null);
+    playSfx("merge", 0.3);
+  };
+
+  const handleSellCell = (index: number) => {
+    if (!state || !progState) return;
+    const st = storageOf(state);
+    const r = sellCell(state.grid, st.items, index, progState.level);
+    if (r.ok === false) return;
+    const coins = r.coins ?? 0;
+    setState({ ...state, grid: r.grid });
+    setProgState({ ...progState, coins: progState.coins + coins });
+    setSelectedCell(null);
+    playSfx("coin_land", 0.4);
+    showToast(`Продано: +${coins} монет`);
+  };
+
+  const handleBuyStorageSlot = () => {
+    if (!state || !progState) return;
+    const st = storageOf(state);
+    const c = checkBuyStorageSlot(st.slots, progState.level, progState.coins);
+    if (c.ok === false) return;
+    setProgState({ ...progState, coins: progState.coins - c.cost });
+    setState({ ...state, storage: st.items, storageSlots: st.slots + 1 });
+    playSfx("merge", 0.5);
+    showToast(`Склад: ${st.slots + 1} мест`);
+  };
+
   const handleCellClick = (index: number, _shiftKey = false) => {
     if (!state || !progState) return;
 
@@ -1926,6 +1985,10 @@ export default function App() {
           onCellPairDrop={handleCellPairDrop}
           onCompleteOrder={handleCompleteOrder}
           onUpgradeGenerator={handleUpgradeGenerator}
+          onStoreCell={handleStoreCell}
+          onTakeFromStorage={handleTakeFromStorage}
+          onSellCell={handleSellCell}
+          onBuyStorageSlot={handleBuyStorageSlot}
           onOpenTutorial={() => setShowTutorial(true)}
           mergePopIndex={cellMergePopIndex}
           cellUnlockedFlashIndices={cellUnlockedFlashIndices}

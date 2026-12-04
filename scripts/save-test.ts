@@ -72,6 +72,21 @@ for (const file of fixtures) {
   check(lvl5.genLevel === 5, `купленный уровень генератора не теряется при загрузке (${lvl5.genLevel})`);
 }
 
+// v2 → v3: появляется пустой склад на 2 слота, улучшенный генератор остаётся улучшенным.
+{
+  const v2 = JSON.parse(readFileSync(new URL("v2-generator-level.json", dir), "utf8"));
+  const res = migrateSave(v2);
+  if (res.ok) {
+    const gs = res.save.gameState;
+    check(Array.isArray(gs.storage) && (gs.storage as unknown[]).length === 0 && gs.storageSlots === 2, "v2: после переноса склад пуст, слотов 2");
+    const gen = (gs.grid as Record<string, unknown>[]).find((c) => c.cellType === "generator");
+    check(migrateLegacyGridCell(gen).genLevel === 3, "v2: купленный уровень генератора пережил перенос");
+  }
+  // Предмет, которого больше нет в игре, уходит и со склада.
+  const { save, report } = sanitizeSave({ saveVersion: SAVE_VERSION, gameState: { storage: ["hl2", "no_such_item"], storageSlots: 4 }, progState: {} });
+  check(report.removedStorage === 1 && (save.gameState.storage as string[]).join() === "hl2", "чистка убирает неизвестный предмет со склада");
+}
+
 // Сохранение из будущей сборки не трогаем.
 check(!migrateSave({ saveVersion: SAVE_VERSION + 1, gameState: {}, progState: {} }).ok, "сохранение более новой версии не переносится");
 check(!migrateSave({ gameState: null, progState: {} }).ok, "битое сохранение отвергается");
