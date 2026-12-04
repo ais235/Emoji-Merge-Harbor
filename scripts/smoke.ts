@@ -24,6 +24,7 @@ import {
 } from "../src/types";
 import { ZONE_TO_GENERATOR_ID } from "../src/roomMergeCatalog";
 import {
+  orderItemLevelWindow,
   playerTierMaxOrderItemLevel,
   playerTierMinOrderItemLevel,
 } from "../src/utils/sessionGridProgress";
@@ -181,6 +182,36 @@ ok("в окне заказов на любом уровне минимум 2 р�
     const inWindow = chain.items.filter(itemIsMergeable).filter((i) => i.level >= min && i.level <= max);
     assert.ok(inWindow.length >= 2, `уровень ${lvl}: в окне ${min}..${max} только ${inWindow.length} предмет(ов)`);
   }
+});
+
+ok("ни один заказ не просит предмет, который генератор выдаёт прямым тапом", () => {
+  // Слепая зона, за которую заплачено 4 декабря 2026: минимум окна был единицей, и первые
+  // четыре уровня merge-игры проходились без слияний — 399 тапов, 0 слияний за три минуты.
+  // Окно считается из двух величин, и опустить минимум мог любой из зажимов, поэтому
+  // проверяются обе: уровень игрока и «видел на поле».
+  for (let lvl = 1; lvl <= 70; lvl++) {
+    for (let seen = 1; seen <= 7; seen++) {
+      const w = orderItemLevelWindow(lvl, seen);
+      assert.ok(
+        w.min >= 2,
+        `уровень ${lvl}, видел ${seen}: окно ${w.min}..${w.max} просит первую ступень — её дают тапом, без слияния`
+      );
+      assert.ok(w.max >= w.min, `уровень ${lvl}, видел ${seen}: окно ${w.min}..${w.max} вывернуто`);
+    }
+  }
+});
+
+ok("новому игроку первый заказ требует слияния, а после него карточек становится больше", () => {
+  // maxSeenItemLevel нового игрока — 1: на поле только генератор и предметы первой ступени.
+  const start = orderItemLevelWindow(1, 1);
+  assert.equal(start.min, 2, "первый заказ обязан просить вторую ступень");
+  const chain = ITEM_CHAINS.hall_tea.items.filter(itemIsMergeable);
+  const poolStart = chain.filter((i) => i.level >= start.min && i.level <= start.max).length;
+  assert.equal(poolStart, 1, `на старте в пуле ${poolStart} предметов — ожидалась ровно одна карточка`);
+  // После первого слияния «видел» становится 2, и окно расширяется.
+  const after = orderItemLevelWindow(1, 2);
+  const poolAfter = chain.filter((i) => i.level >= after.min && i.level <= after.max).length;
+  assert.ok(poolAfter > poolStart, `после первого слияния пул не вырос: ${poolStart} → ${poolAfter}`);
 });
 
 ok("уровни открытия комнат совпадают в HUB_ZONES и в прогрессии", () => {

@@ -103,22 +103,24 @@ export function OrderCard({
           borderColor: "#c4a870",
         }}
       >
+        {/*
+          Собранный заказ: кнопка занимает место подноса, а не висит абсолютом над ним.
+          Прежняя кнопка была `absolute left-1/2 -translate-x-1/2 whitespace-nowrap` — то есть
+          шире своей карточки на любом окне (79 px против 44–99), и на 568×260 уезжала за левый
+          край экрана. В поток её добавить нельзя: 44 px высоты сверху карточки отняли бы их
+          у поля. Поднос, когда всё собрано, уже ничего не сообщает — показывать надо «отдай».
+        */}
         {allMet ? (
           <button
             type="button"
             data-tut="deliver"
-            className="absolute left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-[20px] border-none px-[18px] py-[5px] text-xs font-extrabold text-white shadow-[0_3px_0_#2E7D32] outline-none"
-            style={{
-              top: -14,
-              background: "#4CAF50",
-              cursor: "pointer",
-            }}
+            className="order-deliver flex w-full min-h-11 items-center justify-center self-stretch rounded-md border-none font-extrabold text-white outline-none"
+            style={{ background: "#4CAF50", boxShadow: "0 3px 0 #2E7D32", cursor: "pointer" }}
             onClick={(e) => onDeliver(order.id, order.instanceId, e.currentTarget.getBoundingClientRect())}
           >
             Отдать
           </button>
-        ) : null}
-
+        ) : (
         <div
           className="flex w-full min-h-0 items-center justify-center gap-1 rounded-md border-[1.5px] px-0.5 py-1"
           style={{
@@ -165,6 +167,7 @@ export function OrderCard({
             );
           })}
         </div>
+        )}
 
         {showCoinFly ? (
           <span

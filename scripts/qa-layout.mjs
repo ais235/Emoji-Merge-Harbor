@@ -35,7 +35,7 @@ const WINDOWS = [
 ];
 const only = process.env.QA_ONLY?.split(',');
 const windows = only ? WINDOWS.filter(([w, h]) => only.includes(`${w}x${h}`)) : WINDOWS;
-const SCREENS = (process.env.QA_SCREENS ?? 'newgame,dialog,menu,settings,game,iteminfo,geninfo,hub,room,daily,collection,shop').split(',');
+const SCREENS = (process.env.QA_SCREENS ?? 'newgame,dialog,menu,settings,game,orderready,iteminfo,geninfo,hub,room,daily,collection,shop').split(',');
 
 mkdirSync(SHOTS, { recursive: true });
 const b = await chromium.launch();
@@ -97,6 +97,50 @@ const NAV = {
   newgame: async () => {},
   dialog: async () => {},
   game: async p => { if (!(await p.locator('[data-grid-cell-index]').count())) { await click(p, '[data-tut="play"]'); } },
+  // Заказ собран: на карточке появляется «Отдать». Без этого состояния кнопки нет в DOM,
+  // и 216 зелёных сцен проверяли поле, в котором самого нажимаемого элемента игры не было:
+  // 4 декабря 2026 она оказалась 79×26 px и уезжала за левый край окна 568×260.
+  orderready: async p => {
+    await NAV.game(p);
+    await p.evaluate(async () => {
+      const { ALL_ITEMS } = await import('/src/types.ts');
+      const key = 'emoji_merge_harbor_state_v2';
+      const save = JSON.parse(localStorage.getItem(key));
+      const need = [];
+      for (const o of save.gameState.orders ?? []) {
+        for (const r of o.requirements ?? []) {
+          for (let i = 0; i < Math.max(1, r.count); i++) need.push(r.itemId);
+        }
+      }
+      const free = save.gameState.grid
+        .map((c, i) => ({ c, i }))
+        .filter(({ c }) => c.cellType === 'empty');
+      need.forEach((id, k) => {
+        const slot = free[k];
+        if (!slot) return;
+        const d = ALL_ITEMS[id];
+        save.gameState.grid[slot.i] = {
+          ...slot.c,
+          cellType: 'item',
+          item: id,
+          itemLevel: d?.level ?? 1,
+          chainId: d?.chain ?? null,
+        };
+      });
+      localStorage.setItem(key, JSON.stringify(save));
+    });
+    // После перезагрузки игра возвращается в меню: путь к полю тот же, каким идёт игрок.
+    await p.reload();
+    await p.getByRole('button', { name: /Продолжить/ }).click({ timeout: 15_000 }).catch(() => {});
+    await p.waitForTimeout(500);
+    await closeOverlays(p);
+    if (!(await p.locator('[data-grid-cell-index]').count())) {
+      await click(p, '[data-tut="play"]');
+      await closeOverlays(p);
+    }
+    // Сцена обязана быть той, за которую себя выдаёт: без кнопки проверять нечего.
+    await p.waitForSelector('[data-tut="deliver"]', { timeout: 15_000 });
+  },
   // Карточки-справки на поле: предмет из заказа и выделенный генератор (там жил эмодзи 🔍-генератора).
   iteminfo: async p => { await NAV.game(p); await click(p, '[title="Подсказка по предмету"]'); },
   geninfo: async p => {

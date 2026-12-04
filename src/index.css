@@ -85,6 +85,21 @@ body {
   width: 100%;
   min-width: 0;
   gap: 0.375rem;
+  /*
+   * Прокрутка внутрь полосы, а не сжатие карточек до нечитаемого.
+   * В низком ландшафте (568×260) полосе остаётся 208 px, треть — 44 px на карточку,
+   * и внутри неё не умещается ни кнопка под палец, ни слово «Отдать»: 4 декабря 2026
+   * кнопка оказалась 79×26 px и вылезала за левый край окна. Карточке дан пол ширины
+   * (--order-card-min), а лишние карточки уезжают в прокрутку, из которой их видно целиком.
+   */
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.orders-row::-webkit-scrollbar {
+  display: none;
 }
 
 /**
@@ -92,9 +107,11 @@ body {
  * 100% — ширина контента .orders-row (без padding родителя).
  */
 .order-card-slot {
-  flex: 0 0 calc((100% - 0.75rem) / 3);
-  max-width: calc((100% - 0.75rem) / 3);
-  min-width: 0;
+  /* Пол ширины: внутри карточки должны уместиться кнопка 44 px и подпись кеглем 11 px. */
+  --order-card-min: 80px;
+  flex: 0 0 max(var(--order-card-min), calc((100% - 0.75rem) / 3));
+  max-width: max(var(--order-card-min), calc((100% - 0.75rem) / 3));
+  min-width: var(--order-card-min);
 }
 
 /** Награда на карточке заказа — как ds-stat-pill в шапке (монетки + число), компактнее под узкую колонку */
@@ -1560,4 +1577,21 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .cell-bubble { animation: none; }
   .cell-bubble-pop .cell-bubble { animation: none; opacity: 0; }
+}
+
+/**
+ * Подпись «Отдать» на самой узкой карточке (80 px, из них 76 внутри рамки) должна
+ * уместиться в одну строку: 12 px на обычных окнах, 11 px на узких. Ниже 11 нельзя —
+ * это пол кегля для служебных подписей.
+ */
+.order-deliver {
+  font-size: 12px;
+  padding-inline: 4px;
+}
+
+@media (max-width: 400px), (max-height: 430px) {
+  .order-deliver {
+    font-size: 11px;
+    padding-inline: 2px;
+  }
 }

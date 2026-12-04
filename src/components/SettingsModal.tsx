@@ -87,6 +87,15 @@ export default function SettingsModal({
           <p className="pt-1 text-center text-[11px] leading-snug text-[var(--c-brown)]">
             Музыка: Lofi_Music_Library, Playlistsons (Pixabay), Alex McCulloch (CC0)
           </p>
+          {/*
+            Графика сгенерирована в проекте по своим промптам. Генератор ставил на
+            спрайт-листы подпись «Made with AI», а нарезчик срезает её вместе с верхней
+            полосой листа — значит, объявить генерацию надо отдельно. Полное описание
+            происхождения — docs/art-licenses.md.
+          */}
+          <p className="text-center text-[11px] leading-snug text-[var(--c-brown)]">
+            Графика сгенерирована ИИ по промптам автора
+          </p>
           <p className="text-center text-[12px] text-[var(--c-brown)]">Версия {__APP_VERSION__}</p>
         </div>
       </div>

@@ -35,18 +35,57 @@ export function bumpMaxSeenItemLevelFromGrid(prog: ProgressionState, grid: GridC
  * либо просили одно и то же, либо их просто не из чего было собрать.
  * Окно всегда шире одного уровня; сверху его всё равно ограничивает `maxSeenItemLevel + 1`.
  */
+
+/**
+ * Минимум — 2, а не 1, с самого первого заказа.
+ *
+ * Пока минимум был единицей, заказы до 5 уровня просили предметы, которые генератор выдаёт
+ * прямым тапом, и слияние в merge-игре становилось необязательным: независимая проверка
+ * 4 декабря 2026 прошла три минуты живой игрой нового игрока — 399 тапов, 0 слияний,
+ * 23 заказа сдано. Обучение при этом доходило до конца, ни разу не соединив два предмета.
+ *
+ * Единицу нельзя просить ни на каком уровне: предмет первой ступени даётся без игры.
+ * Генератор иногда выдаёт сразу вторую ступень (12%) и третью (3%) — это удача, которая
+ * ускоряет заказ, а не способ пройти игру мимо механики.
+ */
 export function playerTierMinOrderItemLevel(playerLevel: number): number {
-  if (playerLevel < 5) return 1;
   if (playerLevel < 15) return 2;
   return 3;
 }
 
+/**
+ * Потолок поднят на старте с 2 до 3 вместе с минимумом: при окне [2, 2] пул сводился
+ * к одному предмету, а слотов заказов не бывает больше, чем предметов в пуле, —
+ * игрок видел одну карточку до третьего уровня. Теперь первый заказ один (пока
+ * `maxSeenItemLevel` равен единице, потолок режется до 2), а после первого слияния
+ * окно становится [2, 3] и карточек снова две.
+ */
 export function playerTierMaxOrderItemLevel(playerLevel: number): number {
-  if (playerLevel < 3) return 2;
   if (playerLevel < 6) return 3;
   if (playerLevel < 10) return 4;
   if (playerLevel < 15) return 5;
   return 6;
+}
+
+/**
+ * Итоговое окно уровней для заказа — с учётом «видел на поле».
+ *
+ * Раньше этот расчёт жил в `App.tsx` внутри `sessionOrderCandidatePool`, и зажим
+ * `Math.min(orderMinLevel, orderMaxLevel)` мог молча опустить минимум до единицы, если
+ * потолок оказывался ниже минимума. Проверить это было нечем: функция не экспортировалась,
+ * а тесты смотрели только на границы по уровню игрока. Теперь расчёт один и под тестом.
+ *
+ * Верхняя граница — на ступень выше максимума «видел на поле»: это и есть стимул слить,
+ * а не донести готовое.
+ */
+export function orderItemLevelWindow(
+  playerLevel: number,
+  maxSeenItemLevel: number
+): { min: number; max: number } {
+  const tierMax = playerTierMaxOrderItemLevel(playerLevel);
+  const max = Math.min(Math.max(1, maxSeenItemLevel) + 1, tierMax);
+  const min = Math.min(playerTierMinOrderItemLevel(playerLevel), max);
+  return { min, max: Math.max(min, max) };
 }
 
 /** Сколько цепочек из активных на поле участвуют в пуле заказов. */

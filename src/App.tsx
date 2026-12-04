@@ -110,8 +110,7 @@ import {
 import { emptyGridCell, generatorGridCell, itemGridCell, withSyncedItemMeta } from "./utils/gridCells";
 import {
   bumpMaxSeenItemLevelFromGrid,
-  playerTierMaxOrderItemLevel,
-  playerTierMinOrderItemLevel,
+  orderItemLevelWindow,
   playerTierOrderChainSliceCount,
 } from "./utils/sessionGridProgress";
 import {
@@ -382,12 +381,7 @@ function sessionOrderCandidatePool(
   const chainsBase =
     chainsFromGens.length > 0 ? chainsFromGens : [ITEM_CHAINS[mergeChainIdForZone(zone)] ?? ITEM_CHAINS.hall_tea];
 
-  const tierMaxCap = playerTierMaxOrderItemLevel(level);
-  /** На 1 уровень выше максимума «видел на поле» — стимул к слияниям; не выше потолка по уровню игрока. */
-  const orderMaxLevel = Math.min(Math.max(1, maxSeenItemLevel) + 1, tierMaxCap);
-  const orderMinLevel = playerTierMinOrderItemLevel(level);
-  const allowedMinLevel = Math.max(1, Math.min(orderMinLevel, orderMaxLevel));
-  const allowedMaxLevel = Math.max(allowedMinLevel, orderMaxLevel);
+  const { min: allowedMinLevel, max: allowedMaxLevel } = orderItemLevelWindow(level, maxSeenItemLevel);
 
   const spawnChainIds = new Set(chainsBase.map((c) => c.id));
   const candidateIds = new Set<ItemId>();
