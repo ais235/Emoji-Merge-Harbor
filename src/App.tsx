@@ -341,10 +341,9 @@ function nextAvailableVisualUpgrade(prog: Pick<ProgressionState, "level" | "purc
 function hydrateGameStateFromStorage(
   raw: unknown,
   defaultLevel = 1,
-  maxSeenItemLevel = 1,
   progForOrderLimit: Pick<
     ProgressionState,
-    "purchasedUpgrades" | "level" | "totalOrdersCompleted"
+    "purchasedUpgrades" | "level" | "totalOrdersCompleted" | "collectedItems"
   > | null = null
 ): GameState | null {
   if (!raw || typeof raw !== "object") return null;
@@ -377,16 +376,15 @@ function hydrateGameStateFromStorage(
     lastEnergyRegenAt,
     orders: (() => {
       const rawO = Array.isArray(g.orders) ? normalizeOrdersFromStorage(g.orders) : [];
-      const limitProg: Pick<ProgressionState, "purchasedUpgrades" | "level" | "totalOrdersCompleted"> =
-        progForOrderLimit ?? { level: defaultLevel, purchasedUpgrades: [], totalOrdersCompleted: 0 };
-      const slots = activeOrderSlots(limitProg.level, maxSeenItemLevel, grid, inferredZone);
-      let o =
-        rawO.length > 0 ? rawO : createInitialOrders(grid, inferredZone, defaultLevel, maxSeenItemLevel);
-      o = repairActiveOrdersUniqueItemIds(o, limitProg.level, maxSeenItemLevel, grid, inferredZone);
+      const limitProg: Pick<ProgressionState, "purchasedUpgrades" | "level" | "totalOrdersCompleted" | "collectedItems"> =
+        progForOrderLimit ?? { level: defaultLevel, purchasedUpgrades: [], totalOrdersCompleted: 0, collectedItems: {} };
+      const slots = activeOrderSlots(limitProg, grid, inferredZone);
+      let o = rawO.length > 0 ? rawO : createInitialOrders(grid, inferredZone, limitProg);
+      o = repairActiveOrdersUniqueItemIds(o, limitProg, grid, inferredZone);
       let guard = 0;
       while (o.length < slots && guard < 12) {
         guard += 1;
-        o.push(generateNewOrder(limitProg.level, maxSeenItemLevel, grid, inferredZone, o));
+        o.push(generateNewOrder(limitProg, grid, inferredZone, o));
       }
       return o.slice(0, slots);
     })(),
@@ -406,7 +404,7 @@ function isValidPersistedSave(parsed: unknown): boolean {
   }
   if (pr.unlockedZones !== undefined && !Array.isArray(pr.unlockedZones)) return false;
   if (pr.purchasedUpgrades !== undefined && !Array.isArray(pr.purchasedUpgrades)) return false;
-  return hydrateGameStateFromStorage(p.gameState, 1, 1) !== null;
+  return hydrateGameStateFromStorage(p.gameState, 1) !== null;
 }
 
 export default function App() {
@@ -726,8 +724,7 @@ export default function App() {
    */
   useEffect(() => {
     if (currentScreen !== "game" || !state || !progState) return;
-    const maxSeenNow = bumpMaxSeenItemLevelFromGrid(progState, state.grid).maxSeenItemLevel;
-    const slotsNow = activeOrderSlots(progState.level, maxSeenNow, state.grid, state.playZone);
+    const slotsNow = activeOrderSlots(progState, state.grid, state.playZone);
     if (state.orders.length >= slotsNow) return;
 
     setState((s) => {
@@ -735,14 +732,13 @@ export default function App() {
       const p = progStateRef.current;
       if (!p) return s;
       const grid = s.grid;
-      const maxSeen = bumpMaxSeenItemLevelFromGrid(p, grid).maxSeenItemLevel;
-      const slots = activeOrderSlots(p.level, maxSeen, grid, s.playZone);
+      const slots = activeOrderSlots(p, grid, s.playZone);
       if (s.orders.length >= slots) return s;
       const o = [...s.orders];
       let guard = 0;
       while (o.length < slots && guard < 12) {
         guard += 1;
-        o.push(generateNewOrder(p.level, maxSeen, grid, s.playZone, o));
+        o.push(generateNewOrder(p, grid, s.playZone, o));
       }
       return o.length > s.orders.length ? { ...s, orders: o } : s;
     });
@@ -752,7 +748,8 @@ export default function App() {
     state?.playZone,
     state?.grid,
     progState?.level,
-    progState?.maxSeenItemLevel,
+    progState?.purchasedUpgrades,
+    progState?.collectedItems,
   ]);
 
   /** Реген считаем от часов, поэтому тикаем часто и дёшево — обновление стейта только когда что-то начислилось. */
@@ -857,7 +854,6 @@ export default function App() {
           const hydrated = hydrateGameStateFromStorage(
             (parsed as { gameState: unknown }).gameState,
             baseProg.level,
-            baseProg.maxSeenItemLevel,
             baseProg
           )!;
           setSaveLoadedFromDisk(true);
@@ -1380,12 +1376,11 @@ export default function App() {
     for (const i of clearIdx) gridAfterPickup[i] = emptyGridCell();
 
     const newOrders = prev.orders.filter((_, i) => i !== orderIndex);
-    const maxSeenForOrder = bumpMaxSeenItemLevelFromGrid(prog, gridAfterPickup).maxSeenItemLevel;
-    const orderSlots = activeOrderSlots(prog.level, maxSeenForOrder, gridAfterPickup, prev.playZone);
+    const orderSlots = activeOrderSlots(prog, gridAfterPickup, prev.playZone);
     let refillGuard = 0;
     while (newOrders.length < orderSlots && refillGuard < 12) {
       refillGuard += 1;
-      newOrders.push(generateNewOrder(prog.level, maxSeenForOrder, gridAfterPickup, prev.playZone, newOrders));
+      newOrders.push(generateNewOrder(prog, gridAfterPickup, prev.playZone, newOrders));
     }
 
     const manager = new ProgressionManager(prog);
@@ -1583,12 +1578,11 @@ export default function App() {
         let orders = s.orders;
         if (refillGameOrders) {
           const o = [...s.orders];
-          const maxSeen = bumpMaxSeenItemLevelFromGrid(nextProg, s.grid).maxSeenItemLevel;
-          const slots = activeOrderSlots(nextProg.level, maxSeen, s.grid, s.playZone);
+          const slots = activeOrderSlots(nextProg, s.grid, s.playZone);
           let guard = 0;
           while (o.length < slots && guard < 12) {
             guard += 1;
-            o.push(generateNewOrder(nextProg.level, maxSeen, s.grid, s.playZone, o));
+            o.push(generateNewOrder(nextProg, s.grid, s.playZone, o));
           }
           orders = o;
         }

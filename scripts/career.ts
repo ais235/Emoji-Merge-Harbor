@@ -18,7 +18,9 @@ import { EconomyManager, ProgressionManager } from "../src/progressionManager";
 import { orderRewardMultiplier, pickOrderComplexity } from "../src/gameBalance";
 import { orderRewardMult } from "../src/orders";
 import { defaultReconstructionState } from "../src/reconstruction";
-import { playerTierMaxOrderItemLevel, playerTierMinOrderItemLevel } from "../src/utils/sessionGridProgress";
+import { chainOrderWindow, storyZoneProgress } from "../src/orderCeiling";
+import { checkGeneratorUpgrade, generatorLevelStats, generatorUpgradeCost } from "../src/generators";
+import { playerTierOrderChainSliceCount } from "../src/utils/sessionGridProgress";
 import {
   ENERGY_MAX_DEFAULT,
   ENERGY_ORDER_COMPLETE_BONUS,
@@ -59,6 +61,11 @@ const events = new Map<number, string[]>(); // уровень → что слу�
 const addEv = (lv: number, t: string) => { if (!events.has(lv)) events.set(lv, []); events.get(lv)!.push(t); };
 const finishActiveS: number[] = [], finishEnergy: number[] = [], finishSessions: number[] = [];
 const finishLevel: number[] = [];
+/** Единиц первой ступени за тап генератора уровня L (база, ступень выше, удача +2). */
+const tapYieldAt = (L: number) => {
+  const g = generatorLevelStats(L);
+  return (1 - g.upChance - g.luckyChance) * 2 ** (g.baseTier - 1) + g.upChance * 2 ** g.baseTier + g.luckyChance * 2 ** (g.baseTier + 1);
+};
 
 for (let run = 0; run < RUNS; run++) {
   seed = 1000 + run * 7919;
@@ -72,6 +79,10 @@ for (let run = 0; run < RUNS; run++) {
   let metaDone = false;
   let activeS = 0, energySpent = 0, sessions = 1, bar = ENERGY_MAX_DEFAULT;
   const seenLevel = new Set<number>();
+  // Уровень генераторов. Бот держит все генераторы, из цепочек которых идут заказы, на одном
+  // уровне и улучшает их разом — так он платит за каждый. Новая цепочка в игре приходит с
+  // генератором 1-го уровня; здесь это упрощено, бот её сразу дотягивает.
+  let genLevel = 1;
   const visual = UPGRADES.filter((u) => u.effectType === "visual");
   while (orders < 3000) {
     orders++;
@@ -85,13 +96,17 @@ for (let run = 0; run < RUNS; run++) {
     const m = new ProgressionManager(st);
     const b = m.getActiveBonuses();
     // Энергия и время на заказ.
-    const lo = playerTierMinOrderItemLevel(st.level), hi = playerTierMaxOrderItemLevel(st.level);
+    // Окно ступеней — как у игры (src/orderCeiling.ts): цепочка из 7, потолок растёт по уровню
+    // генератора и купленной мебели.
+    const win = chainOrderWindow({ genLevel, chainLength: 7, seenTier: 99, zoneProgress: storyZoneProgress(st.purchasedUpgrades), roll: Math.random() });
+    const lo = win.min, hi = win.max;
+    const tapYield = tapYieldAt(genLevel);
     let taps = 0, merges = 0;
     const nUnits = complexity === "simple" ? 1 : complexity === "medium" ? (Math.random() < 0.3 ? 2 : 1) + (Math.random() < 0.2 ? 1 : 0) : 2 + (Math.random() < 0.6 ? 1 : 0);
     for (let k = 0; k < nUnits; k++) {
       const L = lo + Math.floor(Math.random() * (hi - lo + 1));
       const units = 2 ** (L - 1);
-      taps += units / TAP_YIELD;
+      taps += units / tapYield;
       // Слияний столько же, сколько пар: часть единиц приходит сразу парой-четвёркой,
       // но слить их всё равно надо — экономится только тап, а не слияние.
       merges += units - 1;
@@ -112,8 +127,18 @@ for (let run = 0; run < RUNS; run++) {
     st = m.getState();
     for (const z of HUB_ZONES) if (!zoneStart.has(z.id) && st.level >= z.unlockLevel) zoneStart.set(z.id, orders);
 
-    // Тратим: улучшения магазина первыми, потом самая дешёвая мебель.
+    // Тратим: улучшения магазина первыми, потом генераторы, потом самая дешёвая мебель.
     for (;;) {
+      const chainsNow = HUB_ZONES.filter((z) => st.level >= z.unlockLevel).length;
+      const nGen = playerTierOrderChainSliceCount(st.level, chainsNow);
+      const metaLeft = UPGRADES.some((u) => u.zone === "meta" && !st.purchasedUpgrades.includes(u.id) && st.level >= u.requiredLevel && u.cost <= st.coins);
+      const up = checkGeneratorUpgrade(genLevel, 7, st.level, Math.floor(st.coins / nGen));
+      if (!metaLeft && up.ok === true) {
+        st = { ...st, coins: st.coins - generatorUpgradeCost(genLevel) * nGen };
+        genLevel = up.nextLevel;
+        if (run === 0) addEv(st.level, `генераторы ×${nGen} → ур. ${genLevel}`);
+        continue;
+      }
       const can = UPGRADES.filter((u) => !st.purchasedUpgrades.includes(u.id) && st.level >= u.requiredLevel && u.cost <= st.coins &&
         (u.zone === "meta" || st.unlockedZones.includes(u.zone)))
         .sort((a, c) => Number(a.zone !== "meta") - Number(c.zone !== "meta") || a.cost - c.cost);

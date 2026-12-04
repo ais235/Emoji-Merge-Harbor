@@ -40,10 +40,12 @@ import {
 import { sessionOrderCandidatePool } from "../src/orders";
 import { movedGridCell } from "../src/utils/gridCells";
 import {
-  orderItemLevelWindow,
-  playerTierMaxOrderItemLevel,
-  playerTierMinOrderItemLevel,
-} from "../src/utils/sessionGridProgress";
+  ORDER_MIN_TIER,
+  chainOrderWindow,
+  orderTierGap,
+  storyZoneProgress,
+} from "../src/orderCeiling";
+import { roomFurnitureProgress } from "../src/progressionData";
 import {
   BOX_BONUS_LOOT_COINS,
   GENERATOR_CHARGE_REGEN_MS,
@@ -182,52 +184,94 @@ ok("у каждой цепочки уровни идут подряд с 1 (ин
   }
 });
 
-ok("окно уровней заказов всегда шире одного уровня", () => {
-  for (let lvl = 1; lvl <= 30; lvl++) {
-    const min = playerTierMinOrderItemLevel(lvl);
-    const max = playerTierMaxOrderItemLevel(lvl);
-    assert.ok(max > min, `уровень ${lvl}: окно ${min}..${max} схлопнулось в одну ступень`);
-  }
-});
+const W7 = (genLevel: number, seenTier: number, zoneProgress: number, roll?: number) =>
+  chainOrderWindow({ genLevel, chainLength: 7, seenTier, zoneProgress, roll });
 
-ok("в окне заказов на любом уровне минимум 2 разных предмета цепочки", () => {
-  const chain = ITEM_CHAINS.hall_tea;
-  for (let lvl = 1; lvl <= 20; lvl++) {
-    const min = playerTierMinOrderItemLevel(lvl);
-    const max = playerTierMaxOrderItemLevel(lvl);
-    const inWindow = chain.items.filter(itemIsMergeable).filter((i) => i.level >= min && i.level <= max);
-    assert.ok(inWindow.length >= 2, `уровень ${lvl}: в окне ${min}..${max} только ${inWindow.length} предмет(ов)`);
+ok("окно заказа по цепочке шире одной ступени, пока потолок не упёрся в предпоследнюю", () => {
+  for (let L = 1; L <= maxGeneratorLevelForChain(7); L++) {
+    for (let z = 1; z <= 25; z += 0.5) {
+      const w = W7(L, 99, z);
+      if (w.min < 6) assert.ok(w.max > w.min, `ген. ${L}, точка ${z}: окно ${w.min}..${w.max} схлопнулось в одну ступень`);
+      assert.ok(w.max <= 6, `ген. ${L}: заказ просит последнюю, 7-ю ступень — она для коллекции`);
+    }
   }
 });
 
 ok("ни один заказ не просит предмет, который генератор выдаёт прямым тапом", () => {
   // Слепая зона, за которую заплачено 4 декабря 2026: минимум окна был единицей, и первые
   // четыре уровня merge-игры проходились без слияний — 399 тапов, 0 слияний за три минуты.
-  // Окно считается из двух величин, и опустить минимум мог любой из зажимов, поэтому
-  // проверяются обе: уровень игрока и «видел на поле».
-  for (let lvl = 1; lvl <= 70; lvl++) {
-    for (let seen = 1; seen <= 7; seen++) {
-      const w = orderItemLevelWindow(lvl, seen);
-      assert.ok(
-        w.min >= 2,
-        `уровень ${lvl}, видел ${seen}: окно ${w.min}..${w.max} просит первую ступень — её дают тапом, без слияния`
-      );
-      assert.ok(w.max >= w.min, `уровень ${lvl}, видел ${seen}: окно ${w.min}..${w.max} вывернуто`);
+  // Окно считается из нескольких величин, и опустить минимум мог любой из зажимов.
+  for (let L = 1; L <= GENERATOR_MAX_LEVEL; L++) {
+    for (let seen = 1; seen <= 12; seen++) {
+      for (const z of [1, 2.5, 10, 25]) {
+        for (const roll of [undefined, 0, 0.999]) {
+          const w = chainOrderWindow({ genLevel: L, chainLength: 12, seenTier: seen, zoneProgress: z, roll });
+          assert.ok(w.min >= ORDER_MIN_TIER, `ген. ${L}, видел ${seen}: окно ${w.min}..${w.max} просит первую ступень`);
+          assert.ok(w.min > Math.ceil(generatorLevelStats(L).avgTier), `ген. ${L}: нижняя ступень ${w.min} выдаётся тапом`);
+          assert.ok(w.max >= w.min, `ген. ${L}, видел ${seen}: окно ${w.min}..${w.max} вывернуто`);
+        }
+      }
     }
   }
 });
 
 ok("новому игроку первый заказ требует слияния, а после него карточек становится больше", () => {
-  // maxSeenItemLevel нового игрока — 1: на поле только генератор и предметы первой ступени.
-  const start = orderItemLevelWindow(1, 1);
-  assert.equal(start.min, 2, "первый заказ обязан просить вторую ступень");
-  const chain = ITEM_CHAINS.hall_tea.items.filter(itemIsMergeable);
-  const poolStart = chain.filter((i) => i.level >= start.min && i.level <= start.max).length;
-  assert.equal(poolStart, 1, `на старте в пуле ${poolStart} предметов — ожидалась ровно одна карточка`);
-  // После первого слияния «видел» становится 2, и окно расширяется.
-  const after = orderItemLevelWindow(1, 2);
-  const poolAfter = chain.filter((i) => i.level >= after.min && i.level <= after.max).length;
-  assert.ok(poolAfter > poolStart, `после первого слияния пул не вырос: ${poolStart} → ${poolAfter}`);
+  // Новый игрок: генератор 1-го уровня, мебели нет, собрана только первая ступень.
+  const start = W7(1, 1, storyZoneProgress([]));
+  assert.deepEqual([start.min, start.max], [2, 2], "первый заказ обязан просить вторую ступень, и только её");
+  const after = W7(1, 2, storyZoneProgress([]));
+  assert.deepEqual([after.min, after.max], [2, 3], "после первого слияния окно — 2..3, как было");
+});
+
+ok("потолок растёт по мебели: пустое кафе — 1, обставленный зал — 2; в конце истории 4 ступени разрыва", () => {
+  assert.equal(storyZoneProgress([]), 1);
+  const hallIds = UPGRADES.filter((u) => u.zone === progressZoneId("hall")).map((u) => u.id);
+  const hall = roomFurnitureProgress("hall", hallIds);
+  assert.ok(hall.total > 0 && hall.bought === hall.total, "мебель зала берётся из её же списка улучшений");
+  assert.equal(storyZoneProgress(hallIds), 2);
+  assert.equal(orderTierGap(1), 2);
+  assert.equal(orderTierGap(25), 4);
+  // Финал таблицы прогрессии: выдача 7 + разрыв 4 = потолок 11 из 12.
+  assert.equal(chainOrderWindow({ genLevel: 13, chainLength: 12, seenTier: 12, zoneProgress: 25 }).ceiling, 11);
+  let prev = 0;
+  for (let z = 1; z <= 25; z += 0.25) {
+    const c = W7(1, 99, z).ceiling;
+    assert.ok(c >= prev, `точка ${z}: потолок упал ${prev} → ${c}`);
+    prev = c;
+  }
+});
+
+ok("новая верхняя ступень входит постепенно: доля заказов с ней равна дробной части потолка", () => {
+  const z = 2; // зал обставлен: разрыв 2,41, потолок 3,41 у генератора 1-го уровня
+  const w0 = W7(1, 99, z);
+  const frac = w0.ceiling - Math.floor(w0.ceiling);
+  assert.ok(frac > 0.3 && frac < 0.5, `ожидалась дробная часть около 0,4, а не ${frac}`);
+  let top = 0;
+  const N = 1000;
+  for (let i = 0; i < N; i++) if (W7(1, 99, z, (i + 0.5) / N).max === Math.floor(w0.ceiling) + 1) top++;
+  assert.ok(Math.abs(top / N - frac) < 0.01, `верхнюю ступень просят ${top / N}, ожидалось ${frac}`);
+  // Без броска (подсчёт слотов) неполная ступень входит в пул.
+  assert.equal(w0.max, Math.floor(w0.ceiling) + 1);
+});
+
+ok("потолок у каждой цепочки свой: собранная 6-я ступень чая не поднимает заказы новой цепочки", () => {
+  // Слепая зона старого окна: «видел» был один на всю игру. Слил чай до 6-й — и цепочка,
+  // чей генератор только что пришёл, сразу просила 5-ю и 6-ю.
+  const { grid } = buildInitialGrid(9, 12, "hall");
+  const free = grid.findIndex((c) => c.cellType === "empty");
+  assert.ok(free >= 0, "нет пустой клетки под второй генератор");
+  grid[free] = generatorGridCell(ZONE_TO_GENERATOR_ID.kitchen);
+  const kitchenChain = (ALL_ITEMS[ZONE_TO_GENERATOR_ID.kitchen] as { spawnsChainId: string }).spawnsChainId;
+  const tea = ITEM_CHAINS.hall_tea!.items.filter(itemIsMergeable);
+  const collectedItems = Object.fromEntries(tea.slice(0, 6).map((i) => [i.id, true]));
+  const allHall = UPGRADES.filter((u) => u.zone === progressZoneId("hall") || u.zone === progressZoneId("kitchen")).map((u) => u.id);
+  const pool = sessionOrderCandidatePool({ level: 20, purchasedUpgrades: allHall, collectedItems }, grid, "hall").ids;
+  const lv = (id: string) => (ALL_ITEMS[id] as { level: number }).level;
+  const ch = (id: string) => (ALL_ITEMS[id] as { chain: string }).chain;
+  const kitchenTop = Math.max(...pool.filter((id) => ch(id) === kitchenChain).map(lv));
+  const teaTop = Math.max(...pool.filter((id) => ch(id) === "hall_tea").map(lv));
+  assert.equal(kitchenTop, 2, `новая цепочка просит до ${kitchenTop}-й ступени, хотя в ней собрана только первая`);
+  assert.ok(teaTop >= 4, `чай с собранной 6-й просит только до ${teaTop}-й`);
 });
 
 ok("уровни открытия комнат совпадают в HUB_ZONES и в прогрессии", () => {
@@ -504,7 +548,7 @@ ok("заказ не просит то, что улучшенный генера�
     const chainId = (ALL_ITEMS[grid[gi]!.item!] as { spawnsChainId: string }).spawnsChainId;
     const min = minOrderTierForGeneratorLevel(L);
     assert.ok(min > Math.ceil(generatorLevelStats(L).avgTier), `ур. ${L}: нижняя ступень заказа ${min} выдаётся тапом`);
-    const pool = sessionOrderCandidatePool(65, 7, grid, "hall").ids;
+    const pool = sessionOrderCandidatePool({ level: 65, purchasedUpgrades: [], collectedItems: Object.fromEntries(ITEM_CHAINS[chainId]!.items.map((i) => [i.id, true])) }, grid, "hall").ids;
     const low = pool.filter((id) => (ALL_ITEMS[id] as { chain?: string; level?: number }).chain === chainId && (ALL_ITEMS[id] as { level: number }).level < min);
     assert.deepEqual(low, [], `ур. ${L}: в заказах ступени ниже ${min}`);
   }

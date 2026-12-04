@@ -147,7 +147,7 @@ const NAV = {
     await NAV.game(p);
     await p.locator('[data-grid-cell-index]:has(img[src*="items/gen_"])').first().click({ timeout: 5000 });
     await p.waitForTimeout(300);
-    await click(p, '[aria-label="Информация о выделенной клетке"]');
+    await click(p, '[aria-label^="Информация о выделенной клетке"]');
   },
   hub: async p => { await NAV.game(p); await click(p, '[data-tut="home"]'); await closeOverlays(p); },
   room: async p => { await NAV.hub(p); await click(p, '[data-tut="room-hall"]'); },

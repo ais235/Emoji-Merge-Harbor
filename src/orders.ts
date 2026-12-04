@@ -5,7 +5,7 @@
  * Награда считается в одном месте — `orderReward`: раньше формула была скопирована в App.tsx
  * дважды и в бот карьеры, и правка в одной копии молча расходилась с другими.
  */
-import { STARTER_CHAIN_ID, starterChainItemId } from "./roomMergeCatalog";
+import { MAX_CHAIN_TIERS, STARTER_CHAIN_ID, starterChainItemId } from "./roomMergeCatalog";
 import {
   ALL_ITEMS,
   ITEM_CHAINS,
@@ -28,27 +28,15 @@ import {
 } from "./types";
 import { EconomyManager } from "./progressionManager";
 import { orderRewardMultiplier, pickOrderComplexity, type OrderComplexity } from "./gameBalance";
-import { orderItemLevelWindow, playerTierOrderChainSliceCount } from "./utils/sessionGridProgress";
+import { playerTierOrderChainSliceCount } from "./utils/sessionGridProgress";
 import { randomId } from "./utils/uid";
-import { generatorLevelOf, minOrderTierForGeneratorLevel } from "./generators";
-
-/**
- * Нижняя ступень заказа по каждой цепочке, у которой на поле есть генератор: на одну выше
- * того, что генератор выдаёт сам. Улучшенный генератор выдаёт ступени повыше, и заказ,
- * просящий их, сдавался бы без единого слияния. Несколько генераторов одной цепочки —
- * по самому сильному.
- */
-export function chainMinOrderTiers(grid: GridCell[]): Map<string, number> {
-  const m = new Map<string, number>();
-  for (const c of grid) {
-    if (c.cellType !== "generator" || !c.item) continue;
-    const d = ALL_ITEMS[c.item];
-    if (!d || !itemIsGenerator(d)) continue;
-    const min = minOrderTierForGeneratorLevel(generatorLevelOf(c));
-    m.set(d.spawnsChainId, Math.max(m.get(d.spawnsChainId) ?? 0, min));
-  }
-  return m;
-}
+import {
+  chainGeneratorLevels,
+  chainOrderWindow,
+  chainSeenTiers,
+  storyZoneProgress,
+  type OrderProgress,
+} from "./orderCeiling";
 
 /** Множитель награды за сложность заказа и число предметов в нём. */
 export function orderRewardMult(complexity: OrderComplexity, totalUnits: number, slots: number): number {
@@ -84,23 +72,47 @@ export function mergeableItemsInChain(chain: ItemChain): MergeableItemDefinition
  * Пул предметов, из которых можно собрать заказ текущей сессии.
  * Единственный источник правды для `buildRandomSessionOrder` и подсчёта слотов —
  * раньше этот расчёт был скопирован в две функции слово в слово.
+ *
+ * Окно ступеней у каждой цепочки своё (`src/orderCeiling.ts`). `roll` — бросок за дробную
+ * часть потолков: заказ бросает его один раз, подсчёт слотов не бросает вовсе.
  */
 export function sessionOrderCandidatePool(
-  level: number,
-  maxSeenItemLevel: number,
+  prog: OrderProgress,
   grid: GridCell[],
-  zone: ActiveZone
-): { ids: ItemId[]; chainsBase: ItemChain[]; allowedMinLevel: number; allowedMaxLevel: number } {
+  zone: ActiveZone,
+  roll?: number
+): { ids: ItemId[]; chainsBase: ItemChain[]; windowFor: (chainId: string) => { min: number; max: number } } {
+  const level = prog.level;
   const chainsFromGens = chainsFromGridGenerators(grid);
   const chainsBase =
     chainsFromGens.length > 0 ? chainsFromGens : [ITEM_CHAINS[mergeChainIdForZone(zone)] ?? ITEM_CHAINS[STARTER_CHAIN_ID]!];
 
-  const { min: allowedMinLevel, max: allowedMaxLevel } = orderItemLevelWindow(level, maxSeenItemLevel);
+  const genLevels = chainGeneratorLevels(grid);
+  const seen = chainSeenTiers(prog.collectedItems, grid);
+  const zoneProgress = storyZoneProgress(prog.purchasedUpgrades ?? []);
+  const windows = new Map<string, { min: number; max: number }>();
+  const windowFor = (chainId: string) => {
+    let w = windows.get(chainId);
+    if (!w) {
+      const chain = ITEM_CHAINS[chainId];
+      w = chainOrderWindow({
+        genLevel: genLevels.get(chainId) ?? 1,
+        chainLength: chain ? mergeableItemsInChain(chain).length : MAX_CHAIN_TIERS,
+        seenTier: seen.get(chainId) ?? 1,
+        zoneProgress,
+        roll,
+      });
+      windows.set(chainId, w);
+    }
+    return w;
+  };
+  const inWindow = (chainId: string, lv: number) => {
+    const w = windowFor(chainId);
+    return lv >= w.min && lv <= w.max;
+  };
 
   const spawnChainIds = new Set(chainsBase.map((c) => c.id));
   const candidateIds = new Set<ItemId>();
-  const chainMin = chainMinOrderTiers(grid);
-  const belowChainMin = (d: MergeableItemDefinition) => d.level < (chainMin.get(d.chain) ?? 0);
 
   const levelOnCell = (cell: GridCell, def: MergeableItemDefinition): number =>
     cell.cellType === "cobweb" ? Math.max(1, cell.itemLevel) : def.level;
@@ -110,14 +122,13 @@ export function sessionOrderCandidatePool(
     if (!c.item || isCobwebUnknownPlaceholder(c)) continue;
     const d = ALL_ITEMS[c.item];
     if (!d || !itemIsMergeable(d)) continue;
-    const lv = levelOnCell(c, d);
-    if (lv < allowedMinLevel || lv > allowedMaxLevel || belowChainMin(d)) continue;
+    if (!inWindow(d.chain, levelOnCell(c, d)) || !inWindow(d.chain, d.level)) continue;
     candidateIds.add(c.item);
   }
 
   for (const ch of chainsBase) {
     for (const it of mergeableItemsInChain(ch)) {
-      if (it.level >= allowedMinLevel && it.level <= allowedMaxLevel && !belowChainMin(it)) candidateIds.add(it.id);
+      if (inWindow(ch.id, it.level)) candidateIds.add(it.id);
     }
   }
 
@@ -129,18 +140,13 @@ export function sessionOrderCandidatePool(
     if (!d || !itemIsMergeable(d)) continue;
     const onGrid = grid.some((cell) => {
       if (cell.item !== id || (cell.cellType !== "item" && cell.cellType !== "cobweb")) return false;
-      const lv = levelOnCell(cell, d);
-      return lv >= allowedMinLevel && lv <= allowedMaxLevel;
+      return inWindow(d.chain, levelOnCell(cell, d));
     });
-    const spawnable =
-      d.level >= allowedMinLevel &&
-      d.level <= allowedMaxLevel &&
-      spawnChainIds.has(d.chain) &&
-      allowedChainIds.has(d.chain);
+    const spawnable = inWindow(d.chain, d.level) && spawnChainIds.has(d.chain) && allowedChainIds.has(d.chain);
     if (!onGrid && !spawnable) candidateIds.delete(id);
   }
 
-  return { ids: [...candidateIds], chainsBase, allowedMinLevel, allowedMaxLevel };
+  return { ids: [...candidateIds], chainsBase, windowFor };
 }
 
 /** Портрет, которого ещё нет среди активных заказов (иначе на экране два одинаковых гостя). */
@@ -152,19 +158,14 @@ export function pickCustomerAvatar(existing: Order[]): string {
 }
 
 export function buildRandomSessionOrder(
-  level: number,
-  maxSeenItemLevel: number,
+  prog: OrderProgress,
   grid: GridCell[],
   zone: ActiveZone,
   orderId: string,
   existingOrders: Order[] = []
 ): Order {
-  const { ids: candidateIds, chainsBase, allowedMinLevel, allowedMaxLevel } = sessionOrderCandidatePool(
-    level,
-    maxSeenItemLevel,
-    grid,
-    zone
-  );
+  const level = prog.level;
+  const { ids: candidateIds, chainsBase, windowFor } = sessionOrderCandidatePool(prog, grid, zone, Math.random());
 
   const poolShuffled = [...candidateIds].sort(() => Math.random() - 0.5);
   const complexity = pickOrderComplexity(level);
@@ -180,10 +181,8 @@ export function buildRandomSessionOrder(
 
   if (requirements.length === 0) {
     for (const ch of chainsBase) {
-      const chainMin = chainMinOrderTiers(grid).get(ch.id) ?? 0;
-      const pool = mergeableItemsInChain(ch).filter(
-        (x) => x.level >= Math.max(allowedMinLevel, chainMin) && x.level <= allowedMaxLevel
-      );
+      const w = windowFor(ch.id);
+      const pool = mergeableItemsInChain(ch).filter((x) => x.level >= w.min && x.level <= w.max);
       if (pool.length > 0) {
         const pick = pool[Math.floor(Math.random() * pool.length)]!;
         requirements.push({ itemId: pick.id, count: 1 });
@@ -193,9 +192,10 @@ export function buildRandomSessionOrder(
   }
   if (requirements.length === 0) {
     const mergeables = mergeableItemsInChain(ITEM_CHAINS[STARTER_CHAIN_ID]!);
+    const w = windowFor(STARTER_CHAIN_ID);
     const pick =
-      mergeables.find((x) => x.level >= allowedMinLevel && x.level <= allowedMaxLevel) ??
-      mergeables.filter((x) => x.level <= allowedMaxLevel).at(-1) ??
+      mergeables.find((x) => x.level >= w.min && x.level <= w.max) ??
+      mergeables.filter((x) => x.level <= w.max).at(-1) ??
       mergeables[0];
     if (pick) requirements.push({ itemId: pick.id, count: 1 });
   }
@@ -226,13 +226,12 @@ export function activeOrderSlotsForPool(poolSize: number): number {
 }
 
 export function activeOrderSlots(
-  level: number,
-  maxSeenItemLevel: number,
+  prog: OrderProgress,
   grid: GridCell[],
   zone: ActiveZone
 ): number {
   return activeOrderSlotsForPool(
-    eligibleMergeableItemIdsForSessionOrder(level, maxSeenItemLevel, grid, zone).length
+    eligibleMergeableItemIdsForSessionOrder(prog, grid, zone).length
   );
 }
 
@@ -255,12 +254,11 @@ export function orderConflictsWithExisting(candidate: Order, existing: Order[]):
 }
 
 export function eligibleMergeableItemIdsForSessionOrder(
-  level: number,
-  maxSeenItemLevel: number,
+  prog: OrderProgress,
   grid: GridCell[],
   zone: ActiveZone
 ): ItemId[] {
-  return sessionOrderCandidatePool(level, maxSeenItemLevel, grid, zone).ids;
+  return sessionOrderCandidatePool(prog, grid, zone).ids;
 }
 
 export function patchOrderRewardsFromRequirements(order: Order, level: number): Order {
@@ -273,8 +271,7 @@ export function patchOrderRewardsFromRequirements(order: Order, level: number): 
 export function forceUniqueOrderAgainstExisting(
   order: Order,
   existing: Order[],
-  level: number,
-  maxSeenItemLevel: number,
+  prog: OrderProgress,
   grid: GridCell[],
   zone: ActiveZone
 ): Order {
@@ -283,7 +280,7 @@ export function forceUniqueOrderAgainstExisting(
     for (const id of collectOrderItemIds(o)) used.add(id);
   }
 
-  const pool = eligibleMergeableItemIdsForSessionOrder(level, maxSeenItemLevel, grid, zone).filter((id) => !used.has(id));
+  const pool = eligibleMergeableItemIdsForSessionOrder(prog, grid, zone).filter((id) => !used.has(id));
   const poolShuffled = [...pool].sort(() => Math.random() - 0.5);
 
   let pi = 0;
@@ -303,15 +300,14 @@ export function forceUniqueOrderAgainstExisting(
   }
 
   let next: Order = { ...order, requirements: nextReq };
-  next = patchOrderRewardsFromRequirements(next, level);
+  next = patchOrderRewardsFromRequirements(next, prog.level);
   return next;
 }
 
 /** Починить уже сохранённые заказы: убрать пересечения itemId между активными заказами. */
 export function repairActiveOrdersUniqueItemIds(
   orders: Order[],
-  level: number,
-  maxSeenItemLevel: number,
+  prog: OrderProgress,
   grid: GridCell[],
   zone: ActiveZone
 ): Order[] {
@@ -321,7 +317,7 @@ export function repairActiveOrdersUniqueItemIds(
     if (!o) continue;
     const prev = out;
     if (orderConflictsWithExisting(o, prev)) {
-      o = forceUniqueOrderAgainstExisting(o, prev, level, maxSeenItemLevel, grid, zone);
+      o = forceUniqueOrderAgainstExisting(o, prev, prog, grid, zone);
     }
     out.push(o);
   }
@@ -330,20 +326,19 @@ export function repairActiveOrdersUniqueItemIds(
 
 export function buildUniqueRandomOrder(
   existing: Order[],
-  level: number,
-  maxSeenItemLevel: number,
+  prog: OrderProgress,
   grid: GridCell[],
   zone: ActiveZone,
   orderId: string
 ): Order {
   let attempts = 0;
-  let order = buildRandomSessionOrder(level, maxSeenItemLevel, grid, zone, orderId, existing);
+  let order = buildRandomSessionOrder(prog, grid, zone, orderId, existing);
   while (attempts < 22 && orderConflictsWithExisting(order, existing)) {
     attempts += 1;
-    order = buildRandomSessionOrder(level, maxSeenItemLevel, grid, zone, `${orderId}_u${attempts}`, existing);
+    order = buildRandomSessionOrder(prog, grid, zone, `${orderId}_u${attempts}`, existing);
   }
   if (orderConflictsWithExisting(order, existing)) {
-    order = forceUniqueOrderAgainstExisting(order, existing, level, maxSeenItemLevel, grid, zone);
+    order = forceUniqueOrderAgainstExisting(order, existing, prog, grid, zone);
   }
   return order;
 }
@@ -351,14 +346,13 @@ export function buildUniqueRandomOrder(
 export function createInitialOrders(
   grid: GridCell[],
   zone: ActiveZone,
-  level: number,
-  maxSeenItemLevel: number
+  prog: OrderProgress
 ): Order[] {
-  const slots = activeOrderSlots(level, maxSeenItemLevel, grid, zone);
+  const slots = activeOrderSlots(prog, grid, zone);
   const out: Order[] = [];
   let i = 0;
   while (out.length < slots) {
-    out.push(buildUniqueRandomOrder(out, level, maxSeenItemLevel, grid, zone, `o${i + 1}`));
+    out.push(buildUniqueRandomOrder(out, prog, grid, zone, `o${i + 1}`));
     i += 1;
     if (i > 20) break;
   }
@@ -372,7 +366,7 @@ export function createInitialOrders(
  * Предполагается, что на 1-м уровне активных заказов два (`activeOrderSlots`).
  */
 export function createTutorialOrders(grid: GridCell[]): Order[] {
-  const base = createInitialOrders(grid, "hall", 1, 1);
+  const base = createInitialOrders(grid, "hall", { level: 1, purchasedUpgrades: [], collectedItems: {} });
   const chain = mergeableItemsInChain(ITEM_CHAINS[STARTER_CHAIN_ID]!);
   const wanted = [chain[1]?.id, chain[0]?.id];
   // Монеты двух первых заказов вместе покрывают первую мебель (стул, 50).
@@ -386,16 +380,14 @@ export function createTutorialOrders(grid: GridCell[]): Order[] {
 }
 
 export function generateNewOrder(
-  level: number,
-  maxSeenItemLevel: number,
+  prog: OrderProgress,
   grid: GridCell[],
   zone: ActiveZone,
   existingOrders: Order[]
 ): Order {
   return buildUniqueRandomOrder(
     existingOrders,
-    level,
-    maxSeenItemLevel,
+    prog,
     grid,
     zone,
     Math.random().toString(36).slice(2, 11)
