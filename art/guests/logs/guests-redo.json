@@ -1,0 +1,50 @@
+{
+  "name": "guests-redo",
+  "provider": "codex",
+  "status": "ok",
+  "started": "2026-12-06T01:57:08",
+  "model": "codex image_gen",
+  "size_requested": "1536x512",
+  "size_sent": "1536x512",
+  "quality": null,
+  "seed": null,
+  "prompt_source": "inline",
+  "refs": [
+    {
+      "path": "public/avatars/customer_mechanic.webp",
+      "label": "style reference only: drawing style, outline and shading; do not copy this face"
+    }
+  ],
+  "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = style reference only: drawing style, outline and shading; do not copy this face\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA grid of 3 columns by 1 rows of character portraits for a cozy mobile cafe game, same painted anime-like style as the reference: soft cel shading, warm thin brown outline, friendly smile, looking at the viewer. Each cell: one person, a bust from the waist up, centred in its cell with wide empty background around, the head in the upper half of the cell, the hands close to the chest so they are visible right under the face. Every person must look clearly different from the others: different face shape, age, skin tone, hair colour and hairstyle exactly as described. No numbers, labels, grid lines, frames or background scenery. cell 1 (row 1, column 1): a slim cheerful man in his thirties with neat side-parted blond hair, clean-shaven, light skin, light grey suit, white shirt and teal tie, holding a tablet against his chest with one hand and giving a small wave with the other. cell 2 (row 1, column 2): a stocky friendly East Asian man in his forties with a short black buzz cut and light stubble, red baseball cap worn backwards, clean dark-blue work overalls with a round name patch and a rag in the chest pocket, holding a big silver wrench at chest height; no dirt or smudges. cell 3 (row 1, column 3): a strong young woman with a long blonde braid over her shoulder, red fire helmet, red-and-yellow firefighter jacket with reflective stripes, gloved hand giving a thumbs up at chest height, no hose and nothing else in her hands.\n\nCanvas: 1536x512 px (3:1 landscape); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+  "raw": "art/raw\\guests-redo.png",
+  "out": "art/gen\\guests-redo.png",
+  "request_id": "01a2486c-f31d-7210-af6b-4826e89b5020",
+  "native_alpha_returned": false,
+  "size_raw": "2172x724",
+  "size_final": "1536x512",
+  "alpha": {
+    "requested": "key",
+    "plan": "key",
+    "validation": {
+      "ok": false,
+      "kind": "opaque",
+      "has_alpha_channel": false,
+      "clear_frac": 0.0
+    },
+    "method": "key",
+    "key": {
+      "key_requested": "#FF00FF",
+      "border_match": 1.0,
+      "key_used": "#F803F7",
+      "thresholds": [
+        0.035,
+        0.145
+      ],
+      "transparent_frac": 0.4669,
+      "partial_frac": 0.0073
+    },
+    "fit": "stretch"
+  },
+  "warnings": [],
+  "seconds": 78.9
+}
