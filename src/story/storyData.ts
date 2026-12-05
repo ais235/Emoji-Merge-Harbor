@@ -20,7 +20,7 @@ export type StoryChoice = {
 };
 
 /** guest — Незнакомка до того, как назвалась; vera — она же после (те же портреты). */
-export type StoryNpc = "lena" | "tom" | "guest" | "vera";
+export type StoryNpc = "lena" | "tom" | "guest" | "vera" | (string & {});
 
 export type StoryBeat = {
   id: string;

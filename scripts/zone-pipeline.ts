@@ -20,7 +20,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import os from "node:os";
 import sharp from "sharp";
-import type { PackArtOrigin, PackFurniture, ZonePack } from "../src/content/zonePack";
+import type { PackArtOrigin, PackCharacter, PackFurniture, ZonePack } from "../src/content/zonePack";
 import { TABLE_ROWS } from "../src/progressionTable";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
@@ -66,6 +66,8 @@ type Brief = {
     items: { id: string; name: string; emoji: string; description?: string; prompt: string }[];
   };
   story?: unknown[];
+  /** Новые персонажи: `look` — как выглядит, по-английски, для портрета. */
+  npcs?: (PackCharacter & { look: string })[];
 };
 
 // ── Геометрия комнаты (пиксели фона 1408×768) ───────────────────────────────
@@ -127,6 +129,7 @@ const readBrief = (id: string): Brief => JSON.parse(fs.readFileSync(path.join(zo
 const BG_REF = path.join(ROOT, "public/rooms/kitchen-bg.webp");
 const FURNITURE_REF = path.join(ROOT, "public/rooms/kitchen/kitchen_corner.webp");
 const ITEM_REF = path.join(ROOT, "public/items/hl5.webp");
+const PORTRAIT_REF = path.join(ROOT, "public/avatars/guest_warm.webp");
 
 /**
  * Задания по этапам: каждый следующий опирается на готовый предыдущий, поэтому `jobs` + `gen`
@@ -189,6 +192,17 @@ async function jobs(id: string) {
       });
     }
   }
+  for (const c of b.npcs ?? []) {
+    list.push({
+      name: `${id}-npc-${c.id}`,
+      prompt:
+        `Character portrait for a cozy cafe story game, same style, framing, line art and soft colours as the reference portrait: ${c.look} ` +
+        "Waist-up, facing slightly to the left, friendly calm expression, plain background.",
+      ref: [`${PORTRAIT_REF}=portrait style and framing reference`],
+      size: "1024x1536",
+      alpha: "key",
+    });
+  }
   if (b.chain) {
     for (const it of [b.chain.generator, ...b.chain.items]) {
       list.push({
@@ -247,6 +261,14 @@ async function cut(id: string) {
     // Обрезаем прозрачные поля, длинная сторона — 300 px (как у мебели кафе).
     const trimmed = await sharp(genOut(id, `${id}-${f.id}`)).trim({ threshold: 1 }).toBuffer();
     await sharp(trimmed).resize(300, 300, { fit: "inside" }).modulate({ saturation: b.room.saturation ?? 1 }).webp({ quality: 88, alphaQuality: 100 }).toFile(path.join(ROOT, `public/rooms/${id}/${f.id}.webp`));
+  }
+  for (const c of b.npcs ?? []) {
+    // Портрет — как у своих персонажей: 512×768, фигура по низу кадра.
+    const trimmed = await sharp(genOut(id, `${id}-npc-${c.id}`)).trim({ threshold: 1 }).toBuffer();
+    await sharp(trimmed)
+      .resize(512, 768, { fit: "contain", position: "bottom", background: { r: 0, g: 0, b: 0, alpha: 0 } })
+      .webp({ quality: 88, alphaQuality: 100 })
+      .toFile(path.join(ROOT, `public/avatars/${c.id}_neutral.webp`));
   }
   if (b.chain) {
     for (const it of [b.chain.generator, ...b.chain.items]) {
@@ -368,6 +390,8 @@ async function pack(id: string) {
     art.push(origin(id, `${id}-${p.f.id}`, `/rooms/${id}/${p.f.id}.webp`));
   }
   let chain: ZonePack["chain"];
+  const npcs = (b.npcs ?? []).map(({ look: _l, ...c }) => (void _l, c));
+  for (const c of npcs) art.push(origin(id, `${id}-npc-${c.id}`, `/avatars/${c.id}_neutral.webp`));
   if (b.chain) {
     const strip = <T extends { prompt: string }>(x: T) => {
       const { prompt: _p, ...r } = x;
@@ -388,6 +412,7 @@ async function pack(id: string) {
     furniture,
     ...(chain ? { chain } : {}),
     ...(b.story ? { story: b.story as ZonePack["story"] } : {}),
+    ...(npcs.length ? { npcs } : {}),
     art,
   };
   fs.writeFileSync(path.join(ROOT, "src/content/zones", `${id}.json`), JSON.stringify(out, null, 2) + "\n");
@@ -424,6 +449,40 @@ async function preview(id: string) {
   console.log(`${id}: превью art/zones/${id}/preview.png (сверху игра, снизу лист)`);
 }
 
+/**
+ * Разметка листа для глаза: лист с сеткой координат через 50 px (`art/zones/<id>/boxes.png`) — по
+ * ней пишется `box` каждого предмета. Автоматом рамки не находятся: генератор перерисовывает свет
+ * по всей комнате, а деревянная мебель на деревянной стене почти не отличается от фона.
+ * Вырезки по готовым рамкам — `art/zones/<id>/crops.png` (после `jobs`), ими рамки и проверяются.
+ */
+async function boxes(id: string) {
+  const W = BG_W, H = BG_H;
+  const lines: string[] = [];
+  for (let x = 0; x <= W; x += 50)
+    lines.push(`<line x1="${x}" y1="0" x2="${x}" y2="${H}" stroke="#${x % 100 ? "0ff" : "f0f"}" stroke-opacity="0.45" stroke-width="1"/>`, x % 100 ? "" : `<text x="${x + 2}" y="14" font-size="13" font-family="Arial" fill="#f0f">${x}</text>`);
+  for (let y = 0; y <= H; y += 50)
+    lines.push(`<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="#${y % 100 ? "0ff" : "f0f"}" stroke-opacity="0.45" stroke-width="1"/>`, y % 100 ? "" : `<text x="2" y="${y - 2}" font-size="13" font-family="Arial" fill="#f0f">${y}</text>`);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${lines.join("")}</svg>`;
+  await sharp(genOut(id, `${id}-room`)).resize(W, H, { fit: "cover" }).composite([{ input: Buffer.from(svg) }]).png().toFile(path.join(zoneDir(id), "boxes.png"));
+  console.log(`${id}: лист с сеткой → art/zones/${id}/boxes.png`);
+}
+
+/** Контактный лист вырезок по рамкам — проверить глазом, что каждая рамка взяла свой предмет целиком. */
+async function cropsSheet(id: string) {
+  const dir = path.join(zoneDir(id), "crops");
+  const files = fs.readdirSync(dir).filter((f) => f.endsWith(".png")).sort();
+  const T = 220, cols = 6, rows = Math.ceil(files.length / cols);
+  const tiles = await Promise.all(
+    files.map(async (f, i) => ({
+      input: await sharp(path.join(dir, f)).resize(T, T, { fit: "contain", background: "#ddd" }).flatten({ background: "#ddd" }).png().toBuffer(),
+      left: (i % cols) * (T + 6),
+      top: Math.floor(i / cols) * (T + 6),
+    })),
+  );
+  await sharp({ create: { width: cols * (T + 6), height: rows * (T + 6), channels: 3, background: "#fff" } }).composite(tiles).png().toFile(path.join(zoneDir(id), "crops.png"));
+  console.log(`${id}: вырезки ${files.map((f) => f.slice(0, -4)).join(", ")} → art/zones/${id}/crops.png`);
+}
+
 /** Пересобирает `src/content/zones/index.ts` по файлам пакетов в папке. */
 function writeIndex() {
   const dir = path.join(ROOT, "src/content/zones");
@@ -449,10 +508,14 @@ export const ZONE_PACKS: ZonePack[] = (
 async function main() {
   const [id, step] = process.argv.slice(2);
   if (!id || !step) {
-    console.error("usage: npx tsx scripts/zone-pipeline.ts <id> jobs|gen|cut|pack|preview|all");
+    console.error("usage: npx tsx scripts/zone-pipeline.ts <id> jobs|gen|boxes|cut|pack|preview|all");
     process.exit(2);
   }
-  if (step === "jobs" || step === "all") await jobs(id);
+  if (step === "boxes") await boxes(id);
+  if (step === "jobs" || step === "all") {
+    await jobs(id);
+    if (fs.existsSync(path.join(zoneDir(id), "crops"))) await cropsSheet(id);
+  }
   if (step === "gen" || step === "all") gen(id);
   if (step === "cut" || step === "all") await cut(id);
   if (step === "pack" || step === "all") await pack(id);

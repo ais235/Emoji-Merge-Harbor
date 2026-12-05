@@ -76,8 +76,10 @@ function texts(p: ZonePack): [string, string][] {
 }
 
 /** Картинки пакета: путь от корня сайта → что это. */
-function images(p: ZonePack): { src: string; kind: "bg" | "furniture" | "item" }[] {
-  const out: { src: string; kind: "bg" | "furniture" | "item" }[] = [{ src: p.room.bgImage, kind: "bg" }];
+type ImgKind = "bg" | "furniture" | "item" | "portrait";
+function images(p: ZonePack): { src: string; kind: ImgKind }[] {
+  const out: { src: string; kind: ImgKind }[] = [{ src: p.room.bgImage, kind: "bg" }];
+  for (const c of p.npcs ?? []) out.push({ src: `/avatars/${c.id}_neutral.webp`, kind: "portrait" });
   for (const f of p.furniture) out.push({ src: f.image ?? `/rooms/${p.id}/${f.id}.webp`, kind: "furniture" });
   if (p.chain) {
     out.push({ src: `/items/${p.chain.generator.id}.webp`, kind: "item" });
@@ -145,7 +147,7 @@ async function checkLayout(p: ZonePack) {
   if (VERBOSE) console.log(`  ${p.id}: худшее наложение ${(worst * 100).toFixed(0)}% (${worstPair})`);
 }
 
-async function checkImage(p: ZonePack, src: string, kind: "bg" | "furniture" | "item") {
+async function checkImage(p: ZonePack, src: string, kind: ImgKind) {
   const file = publicFile(src);
   if (!fs.existsSync(file)) return fail(p.id, `нет картинки ${src}`);
   const meta = await sharp(file).metadata();
@@ -153,6 +155,8 @@ async function checkImage(p: ZonePack, src: string, kind: "bg" | "furniture" | "
     if (Math.abs((meta.width ?? 0) - BG_W) > 2 || Math.abs((meta.height ?? 0) - BG_H) > 2) fail(p.id, `фон ${src}: ${meta.width}×${meta.height}, нужен ${BG_W}×${BG_H}`);
     return;
   }
+  // Портрет — как у своих персонажей: 512×768 с прозрачностью.
+  if (kind === "portrait" && (meta.width !== 512 || meta.height !== 768)) fail(p.id, `${src}: ${meta.width}×${meta.height}, нужно 512×768`);
   if (kind === "item" && (meta.width !== 192 || meta.height !== 192)) fail(p.id, `${src}: ${meta.width}×${meta.height}, нужно 192×192`);
   if (kind === "furniture" && Math.max(meta.width ?? 0, meta.height ?? 0) > 640) fail(p.id, `${src}: ${meta.width}×${meta.height}, больше 640 px`);
   if (!meta.hasAlpha) return fail(p.id, `${src}: нет прозрачности`);
@@ -258,12 +262,20 @@ async function main() {
   }
   const zoneIds = new Set(ZONE_PACKS.map((p) => p.id));
   const upgradeIds = new Set(ZONE_PACKS.flatMap((p) => p.furniture.map((f) => f.id)));
+  const npcIds = new Set(["lena", "tom", "guest", "vera"]);
+  for (const p of ZONE_PACKS)
+    for (const c of p.npcs ?? []) {
+      if (npcIds.has(c.id)) fail(p.id, `персонаж «${c.id}» уже есть`);
+      npcIds.add(c.id);
+      if (!c.name?.trim() || EMOJI.test(c.name)) fail(p.id, `персонаж «${c.id}»: имя «${c.name}»`);
+      if (!fs.existsSync(path.join(ROOT, "public/avatars", `${c.id}_neutral.webp`))) fail(p.id, `персонаж «${c.id}»: нет портрета /avatars/${c.id}_neutral.webp`);
+    }
   for (const p of ZONE_PACKS) {
     for (const b of p.story ?? []) {
       const c = b.condition;
       if ((c.type === "zone_unlocked" || c.type === "room_complete") && !zoneIds.has(c.zone)) fail(p.id, `сцена ${b.id}: нет зоны «${c.zone}»`);
       if (c.type === "upgrade_bought" && !upgradeIds.has(c.upgradeId)) fail(p.id, `сцена ${b.id}: нет мебели «${c.upgradeId}»`);
-      if (!["lena", "tom", "guest", "vera"].includes(b.npc)) fail(p.id, `сцена ${b.id}: нет портрета «${b.npc}»`);
+      if (!npcIds.has(b.npc)) fail(p.id, `сцена ${b.id}: нет портрета «${b.npc}»`);
       for (const t of [b.text, ...b.choices.map((ch) => ch.label)]) {
         if (!t?.trim()) fail(p.id, `сцена ${b.id}: пустой текст`);
         else if (EMOJI.test(t)) fail(p.id, `сцена ${b.id}: эмодзи в тексте «${t}»`);

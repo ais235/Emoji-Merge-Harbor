@@ -18,5 +18,7 @@ art/requests/
 art/zones/*/gen/
 art/zones/*/rejected/**/*.png
 art/zones/*/crops/
+art/zones/*/crops.png
+art/zones/*/boxes.png
 art/zones/*/critic.png
 art/zones/*/preview.png

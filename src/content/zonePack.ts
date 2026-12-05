@@ -9,6 +9,9 @@
 
 export type PackNpc = "lena" | "tom";
 
+/** Персонаж сцены из пакета: портрет один, `/avatars/<id>_neutral.webp`. */
+export type PackCharacter = { id: string; name: string; color: string; emoji: string };
+
 export type PackFurniture = {
   /** id улучшения: им же называется картинка `public/rooms/<зона>/<id>.webp`. */
   id: string;
@@ -64,7 +67,8 @@ export type PackStoryBeat = {
     | { type: "room_complete"; zone: string }
     | { type: "upgrade_bought"; upgradeId: string }
     | { type: "level"; value: number };
-  npc: "lena" | "tom" | "guest" | "vera";
+  /** lena | tom | guest | vera или персонаж из `npcs` какой-нибудь зоны. */
+  npc: string;
   text: string;
   choices: [{ label: string; nextBeatId: string | null }, { label: string; nextBeatId: string | null }];
   shownOnce: boolean;
@@ -90,5 +94,7 @@ export type ZonePack = {
   chain?: PackChain;
   /** Сцены зоны; идут в очередь сюжета после сцен кафе. */
   story?: PackStoryBeat[];
+  /** Персонажи, которые впервые появляются в этой зоне (говорят в сценах). */
+  npcs?: PackCharacter[];
   art: PackArtOrigin | PackArtOrigin[];
 };

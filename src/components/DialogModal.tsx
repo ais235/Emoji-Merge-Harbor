@@ -11,6 +11,7 @@ import type React from "react";
 
 import { useEffect, useState } from "react";
 import type { StoryBeat } from "../story/storyData";
+import { ZONE_PACKS } from "../content/zones";
 import { publicAssetUrl } from "../utils/assetUrl";
 
 interface NPCStyle {
@@ -22,8 +23,8 @@ interface NPCStyle {
   avatarFallback: string;
 }
 
-/** Ключи должны совпадать с `StoryBeat["npc"]`: lena | tom | guest | vera */
-const NPC_STYLE: Record<StoryBeat["npc"], NPCStyle> = {
+/** Свои персонажи; к ним добавляются персонажи из пакетов зон (`npcs`). */
+const BASE_NPC_STYLE: Record<string, NPCStyle> = {
   lena: {
     name: "Лена",
     file: "lena",
@@ -52,6 +53,16 @@ const NPC_STYLE: Record<StoryBeat["npc"], NPCStyle> = {
     avatar: "/avatars/guest_warm.webp",
     avatarFallback: "🎭",
   },
+};
+
+const NPC_STYLE: Record<string, NPCStyle> = {
+  ...BASE_NPC_STYLE,
+  ...Object.fromEntries(
+    ZONE_PACKS.flatMap((p) => p.npcs ?? []).map((c) => [
+      c.id,
+      { name: c.name, file: c.id, color: c.color, avatar: `/avatars/${c.id}_neutral.webp`, avatarFallback: c.emoji },
+    ]),
+  ),
 };
 
 /** Эмоция аватара по id бита (нет записи → neutral). */
