@@ -117,10 +117,11 @@ export function priceFurniture(row: number, items: { size: number }[]): { cost: 
   const order = items.map((_, i) => i).sort((a, b) => weights[a]! - weights[b]!);
   const lvl = new Array<number>(n);
   order.forEach((idx, k) => {
-    // Последний предмет открывается со входом в следующую зону; у последней зоны следующей нет —
-    // потолок последний уровень игры (иначе финал не дособрать: «требует ур. 101»).
-    const last = TABLE_ROWS[TABLE_ROWS.length - 1]!.levelTo;
-    lvl[idx] = Math.min(last, r.levelFrom + Math.round((k * (r.levelTo + 1 - r.levelFrom)) / Math.max(1, n - 1)));
+    // Вся мебель открывается за первые два уровня зоны, дальше её держат монеты. Раньше последний
+    // предмет ждал входа в следующую зону — комнату нельзя было закончить быстрее 5–6 дней при правиле
+    // «не больше 5», а когда мебель держали уровни, в дни без нового уровня покупать было нечего
+    // (бот карьеры, 05.12.2026).
+    lvl[idx] = r.levelFrom + Math.round((k * Math.min(1, r.levelTo - r.levelFrom)) / Math.max(1, n - 1));
   });
   // Рост цены внутри зоны: предмет позже по уровню на ~40% дороже первого.
   const raw = items.map((_, i) => weights[i]! * (1 + (0.4 * (lvl[i]! - r.levelFrom)) / LEVEL_SPAN(r)));

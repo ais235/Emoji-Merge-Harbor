@@ -40,16 +40,8 @@ import {
   type OrderProgress,
 } from "./orderCeiling";
 
-/**
- * Среднее число строк и предметов в заказе этой сложности — те же доли, что у
- * `buildRandomSessionOrder`: средний — 1 строка (68%) или 2, каждая на 2 штуки с шансом 22%;
- * сложный — 2 строки (60%) или 3, по 2 штуки с шансом 45%.
- */
-export const ORDER_SHAPE: Record<OrderComplexity, { slots: number; units: number }> = {
-  simple: { slots: 1, units: 1 },
-  medium: { slots: 1.32, units: 1.32 * 1.22 },
-  hard: { slots: 2.4, units: 2.4 * 1.45 },
-};
+export { ORDER_SHAPE } from "./gameBalance";
+import { ORDER_SHAPE } from "./gameBalance";
 
 /** Средняя базовая награда заказа на этом уровне — до множителя по таблице. */
 export function expectedBaseOrderReward(level: number): { coins: number; xp: number } {

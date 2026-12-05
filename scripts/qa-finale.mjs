@@ -1,6 +1,6 @@
 // Финал достижим из игры и показывается ровно один раз.
 //
-// Сохранение «70-й уровень, куплено всё, кроме одного предмета сада». Тест покупает
+// Сохранение «конец кафе, куплена вся мебель первого акта, кроме одного предмета сада». Тест покупает
 // последний предмет так, как это делает игрок (комната → «Купить»), возвращается домой,
 // проходит накопившиеся сюжетные сцены и ждёт финал. Потом перезагрузка — финала нет,
 // на фасаде «Кафе снова открыто!».
@@ -27,9 +27,13 @@ const LAST = 'garden_pond';
 await p.evaluate(async last => {
   const key = 'emoji_merge_harbor_state_v2';
   const save = JSON.parse(localStorage.getItem(key));
-  const { UPGRADES } = await import('/src/progressionData.ts');
-  const visual = UPGRADES.filter(u => u.effectType === 'visual');
-  save.progState.level = 70;
+  const { UPGRADES, HUB_ZONES } = await import('/src/progressionData.ts');
+  const { progressZoneId } = await import('/src/types.ts');
+  // Финал — первого акта (кафе). Уровень — конец кафе: с 25 зонами на 70-м открыто 18 комнат,
+  // и их сцен накапливалось больше, чем тест закрывает (05.12.2026).
+  const cafe = new Set(HUB_ZONES.filter(z => z.act === 1).map(z => progressZoneId(z.id)));
+  const visual = UPGRADES.filter(u => u.effectType === 'visual' && cafe.has(u.zone));
+  save.progState.level = Math.max(...visual.map(u => u.requiredLevel));
   save.progState.coins = visual.find(u => u.id === last).cost + 10;
   save.progState.purchasedUpgrades = visual.map(u => u.id).filter(id => id !== last);
   save.progState.unlockedZones = ['hall', 'kitchen', 'bedroom', 'bathroom', 'terrace', 'office', 'lounge', 'secret_room', 'garden'];

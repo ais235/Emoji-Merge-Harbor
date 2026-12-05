@@ -36,7 +36,7 @@ import { checkGeneratorUpgrade, generatorLevelStats } from "../src/generators";
 import { playerTierOrderChainSliceCount } from "../src/utils/sessionGridProgress";
 import { checkBuyStorageSlot, STORAGE_START_SLOTS } from "../src/storage";
 import { GENERATOR_RESOURCE_DROP_CHANCE, progressZoneId, type ProgressionState } from "../src/types";
-import { CAFE_ZONES, ENERGY_PER_DAY, MAX_DAYS_PER_ZONE, TABLE_ROWS } from "../src/progressionTable";
+import { CAFE_ZONES, MAX_DAYS_PER_ZONE, TABLE_ROWS } from "../src/progressionTable";
 import { ROOM_MERGE_CHAINS, ZONE_TO_GENERATOR_ID } from "../src/roomMergeCatalog";
 
 const RUNS = Number(process.env.RUNS ?? 20);
@@ -60,6 +60,7 @@ const tapYieldAt = (L: number) => {
 
 const visual = UPGRADES.filter((u) => u.effectType === "visual");
 const metaAll = UPGRADES.filter((u) => u.zone === "meta");
+const roomOrder = (zone: string) => HUB_ZONES.findIndex((z) => progressZoneId(z.id) === zone);
 const furnitureOf = (zoneId: string) => visual.filter((u) => u.zone === progressZoneId(zoneId as never));
 
 type ZoneStat = { open: number[]; done: number[]; orders: number[] };
@@ -68,7 +69,8 @@ const finishDay: number[] = [], metaDoneDay: number[] = [], finishLevel: number[
 const emptyDays: number[][] = [];
 const idleCoinsPeak: number[] = [];
 const dayLog: string[] = [];
-const epo: { e: number; u: number; n: number }[] = [];
+const epo: { e: number; u: number; n: number; c: number; nc: number; g?: number; m?: number; f?: number; s?: number }[] = [];
+const spend = (k: "g" | "m" | "f" | "s", v: number, run: number, zi: number) => { if (run === 0 && epo[zi]) epo[zi]![k] = (epo[zi]![k] ?? 0) + v; };
 const dayE: number[] = [], dayZ: number[] = [];
 let metaLeft0: string[] = [];
 
@@ -119,7 +121,7 @@ for (let run = 0; run < RUNS; run++) {
           pending = { complexity, units, slots: nSlots };
           if (run === 0) {
             // --epo: цена заказа и энергия за день по зонам — сверка с таблицей (energyPerOrder, energyPerDay).
-            const zi = zoneOrders0.size - 1, x = (epo[zi] ??= { e: 0, u: 0, n: 0 });
+            const zi = zoneOrders0.size - 1, x = (epo[zi] ??= { e: 0, u: 0, n: 0, c: 0, nc: 0 });
             x.e += energy; x.u += units; x.n++;
             dayE[day] = (dayE[day] ?? 0) + energy; dayZ[day] = zi;
           }
@@ -148,6 +150,7 @@ for (let run = 0; run < RUNS; run++) {
         m.addXp(Math.round(base.xp * mult * lv.xp));
         m.addCoins(coins);
         st = m.getState();
+        if (run === 0) { const x = epo[zoneOrders0.size - 1]; if (x) { x.c += coins; x.nc++; } }
         pending = null;
         orders++; ordersToday++;
         bar = Math.min(ENERGY_MAX_DEFAULT + b.energy_max, bar + ENERGY_ORDER_COMPLETE_BONUS);
@@ -155,7 +158,7 @@ for (let run = 0; run < RUNS; run++) {
         for (const z of HUB_ZONES) {
           if (st.level >= z.unlockLevel && !zoneOrders0.has(z.id)) {
             zoneOrders0.set(z.id, orders);
-            zoneStats.get(z.id)!.open.push(day);
+            zoneStats.get(z.id)!.open.push(day + s / SESSIONS_PER_DAY);
             if (z.id !== "hall") news.push(`КОМНАТА ${z.displayName}`);
           }
         }
@@ -165,28 +168,42 @@ for (let run = 0; run < RUNS; run++) {
           const chainsNow = new Set(HUB_ZONES.filter((z) => st.level >= z.unlockLevel).map((z) => ZONE_TO_GENERATOR_ID[z.id])).size;
           const nGen = playerTierOrderChainSliceCount(st.level, chainsNow);
           while (gens.length < nGen) gens.push(1);
-          // Улучшаем самый слабый генератор: по одному, как игрок в игре.
+          const can = UPGRADES.filter((u) => !st.purchasedUpgrades.includes(u.id) && st.level >= u.requiredLevel && u.cost <= st.coins &&
+            (u.zone === "meta" || st.level >= (HUB_ZONES.find((z) => progressZoneId(z.id) === u.zone)?.unlockLevel ?? 999)));
+          // Мебель — первой и сначала самой ранней недоделанной комнаты: ради неё игрок и играет, и идёт по
+          // истории комната за комнатой. Раньше бот сперва отдавал всё генераторам и магазину, и с новой
+          // цепочкой (догнать её генератор с 1-го уровня — десятки тысяч) комната стояла по 3–4 дня.
+          const fu = can.filter((u) => u.zone !== "meta").sort((a, c) => roomOrder(a.zone) - roomOrder(c.zone) || a.cost - c.cost)[0];
+          if (fu) {
+            st = { ...st, coins: st.coins - fu.cost, purchasedUpgrades: [...st.purchasedUpgrades, fu.id] }; spend("f", fu.cost, run, zoneOrders0.size - 1);
+            news.push("мебель: " + fu.name);
+            continue;
+          }
+          // Генераторы и магазин — на то, что останется сверх ближайшей вещи комнаты: копилку на мебель игрок
+          // не тратит. Раньше бот отдавал их генераторам и магазину, как только следующая вещь была не по
+          // карману, и на последнюю дорогую вещь комнаты не мог накопить по 3–4 дня.
+          const waiting = UPGRADES.filter((x) => x.zone !== "meta" && !st.purchasedUpgrades.includes(x.id) && st.level >= x.requiredLevel &&
+            st.level >= (HUB_ZONES.find((z) => progressZoneId(z.id) === x.zone)?.unlockLevel ?? 999))
+            .sort((a, c) => roomOrder(a.zone) - roomOrder(c.zone) || a.cost - c.cost)[0];
+          // Потом самый слабый генератор: по одному, как игрок в игре.
           const gi = gens.indexOf(Math.min(...gens));
           const up = checkGeneratorUpgrade(gens[gi]!, CHAIN_LEN, st.level, st.coins);
-          if (up.ok === true) {
-            st = { ...st, coins: st.coins - up.cost };
+          if (up.ok === true && st.coins - up.cost >= (waiting?.cost ?? 0)) {
+            st = { ...st, coins: st.coins - up.cost }; spend("g", up.cost, run, zoneOrders0.size - 1);
             gens[gi] = up.nextLevel;
             news.push(`генератор → ур. ${up.nextLevel}`);
             continue;
           }
-          const can = UPGRADES.filter((u) => !st.purchasedUpgrades.includes(u.id) && st.level >= u.requiredLevel && u.cost <= st.coins &&
-            (u.zone === "meta" || st.level >= (HUB_ZONES.find((z) => progressZoneId(z.id) === u.zone)?.unlockLevel ?? 999)))
-            .sort((a, c) => Number(a.zone !== "meta") - Number(c.zone !== "meta") || a.cost - c.cost);
-          const u = can[0];
+          const u = can.filter((x) => x.zone === "meta" && st.coins - x.cost >= (waiting?.cost ?? 0)).sort((a, c) => a.cost - c.cost)[0];
           if (u) {
-            st = { ...st, coins: st.coins - u.cost, purchasedUpgrades: [...st.purchasedUpgrades, u.id] };
-            news.push((u.zone === "meta" ? "улучш.: " : "мебель: ") + u.name);
+            st = { ...st, coins: st.coins - u.cost, purchasedUpgrades: [...st.purchasedUpgrades, u.id] }; spend("m", u.cost, run, zoneOrders0.size - 1);
+            news.push("улучш.: " + u.name);
             continue;
           }
           const furnitureOpen = visual.some((v) => !st.purchasedUpgrades.includes(v.id) && st.level >= v.requiredLevel);
           const sl = checkBuyStorageSlot(slots, st.level, st.coins);
           if (!furnitureOpen && sl.ok === true) {
-            st = { ...st, coins: st.coins - sl.cost }; slots++;
+            st = { ...st, coins: st.coins - sl.cost }; slots++; spend("s", sl.cost, run, zoneOrders0.size - 1);
             news.push(`склад → ${slots}`);
             continue;
           }
@@ -197,7 +214,7 @@ for (let run = 0; run < RUNS; run++) {
           const zs = zoneStats.get(z.id)!;
           if (zs.done.length > run || !zoneOrders0.has(z.id)) continue;
           if (furnitureOf(z.id).every((u) => st.purchasedUpgrades.includes(u.id))) {
-            zs.done.push(day);
+            zs.done.push(day + s / SESSIONS_PER_DAY);
             zs.orders.push(orders - zoneOrders0.get(z.id)!);
             news.push(`обставлена: ${z.displayName}`);
           }
@@ -211,7 +228,7 @@ for (let run = 0; run < RUNS; run++) {
     if (st.level > lvl0) news.unshift(`ур. ${st.level}`);
     // «Пустой» день — ни уровня, ни мебели, ни генератора, ни комнаты.
     if (news.length === 0) empties.push(day);
-    if (run === 0) dayLog.push(`д.${String(day).padStart(3)} | ${String(ordersToday).padStart(3)} зак. | ур.${String(st.level).padStart(3)} | ген.${gens.join('')} | ${String(st.coins).padStart(5)} мон. | ${news.join("; ") || "— ничего нового —"}`);
+    if (run === 0) dayLog.push(`д.${String(day).padStart(3)} | ${String(ordersToday).padStart(3)} зак. | ур.${String(st.level).padStart(3)} | ген.${Math.min(...gens)}–${Math.max(...gens)}×${gens.length} | ${String(st.coins).padStart(5)} мон. | ${news.join("; ") || "— ничего нового —"}`);
   }
   if (run === 0) metaLeft0 = metaAll.filter((u) => !st.purchasedUpgrades.includes(u.id)).map((u) => `${u.name} (${u.cost})`);
   if (!finished) finishDay.push(Infinity);
@@ -222,6 +239,7 @@ for (let run = 0; run < RUNS; run++) {
 
 const med = (a: number[]) => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)] ?? NaN; };
 const f1 = (x: number) => (Number.isFinite(x) ? x.toFixed(0) : "—");
+const f1d = (x: number) => (Number.isFinite(x) ? x.toFixed(1).replace(".", ",") : "—");
 
 console.log(`Бот карьеры по дням: ${RUNS} прогонов, ${SESSIONS_PER_DAY} захода в день (медианы)\n`);
 console.log("Комната              откр.(табл.)  обставлена   дней(табл.)  заказов(табл.)");
@@ -229,12 +247,15 @@ const fails: string[] = [];
 HUB_ZONES.forEach((z, i) => {
   const zs = zoneStats.get(z.id)!;
   const row = TABLE_ROWS[i]!;
-  const open = med(zs.open), done = med(zs.done), days = done - open + 1;
+  // Дни комнаты — по заходам: от захода, где она открылась, до захода, где куплен последний предмет,
+  // включительно. Раньше считались целые дни плюс один, и комната с вечера одного дня до утра
+  // пятого выходила в 6 дней вместо 4,3 (05.12.2026).
+  const open = med(zs.open), done = med(zs.done), days = done - open + 1 / SESSIONS_PER_DAY;
   console.log(
     `${z.displayName.padEnd(20)} д.${f1(open).padStart(3)} (${row.dayFrom.toFixed(1).padStart(4)})   д.${f1(done).padStart(3)}   ` +
-      `${f1(days).padStart(4)} (${row.days.toFixed(1)})   ${f1(med(zs.orders)).padStart(6)} (${row.orders})`
+      `${f1d(days).padStart(4)} (${row.days.toFixed(1)})   ${f1(med(zs.orders)).padStart(6)} (${row.orders})`
   );
-  if (!(days <= MAX_DAYS_PER_ZONE)) fails.push(`${z.displayName}: ${f1(days)} дн. на комнату (правило — не больше ${MAX_DAYS_PER_ZONE})`);
+  if (!(Math.round(days * 10) / 10 <= MAX_DAYS_PER_ZONE)) fails.push(`${z.displayName}: ${f1d(days)} дн. на комнату (правило — не больше ${MAX_DAYS_PER_ZONE})`);
 });
 // Финиш — последняя зона, для которой есть пакет (при 9 пакетах — кафе).
 const fin = med(finishDay), tableFin = TABLE_ROWS[HUB_ZONES.length - 1]!.dayTo;
@@ -257,7 +278,7 @@ if (process.argv.includes("--epo"))
     const days = dayE.flatMap((e, d) => (e && dayZ[d] === i ? [e] : []));
     const perDay = days.length ? days.reduce((a, b) => a + b, 0) / days.length : NaN;
     const r = TABLE_ROWS[i]!;
-    console.log(`зона ${i + 1}: энергия/заказ ${(x.e / x.n).toFixed(1)} (табл. ${r.energyPerOrder.toFixed(1)}), энергия/день ${Math.round(perDay)} (табл. ${ENERGY_PER_DAY}), предметов ${(x.u / x.n).toFixed(2)}`);
+    console.log(`зона ${i + 1}: энергия/заказ ${(x.e / x.n).toFixed(1)} (табл. ${r.energyPerOrder.toFixed(1)}), энергия/день ${Math.round(perDay)} (табл. ${Math.round(r.energyPerDay)}), предметов ${(x.u / x.n).toFixed(2)}, монет/заказ ${Math.round(x.c / x.nc)} (табл. ${r.coins}, бюджет мебели ${r.furnitureBudget} = ${Math.round(r.furnitureBudget / r.orders)}/заказ); доход ${x.c}: ген ${x.g ?? 0}, магазин ${x.m ?? 0}, мебель ${x.f ?? 0}, склад ${x.s ?? 0}`);
   }
 if (process.argv.includes("--days")) {
   console.log("\nПо дням (прогон 0):");

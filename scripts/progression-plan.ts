@@ -14,13 +14,15 @@ import {
   CHAIN_INTRO,
   CHAIN_LEN,
   LEVELS_PER_ZONE,
-  ENERGY_PER_DAY,
+  RESOURCE_DROP_CHANCE,
+  SESSIONS_PER_DAY,
   MAX_DAYS_PER_ZONE,
   TABLE_ROWS as rows,
   TARGET_DAYS,
   ZONES,
   ordersPerDayTarget,
 } from "../src/progressionTable";
+import { GENERATOR_RESOURCE_DROP_CHANCE } from "../src/types";
 
 // ── Проверка правила темпа ───────────────────────────────────────────────────
 const fails: string[] = [];
@@ -28,7 +30,7 @@ const totalDays = rows.at(-1)!.dayTo;
 if (totalDays < TARGET_DAYS * 0.95) fails.push(`основная история ${totalDays.toFixed(0)} дн. < ${TARGET_DAYS}`);
 for (const r of rows) {
   if (r.days > MAX_DAYS_PER_ZONE) fails.push(`зона ${r.z} длится ${r.days} дн. > ${MAX_DAYS_PER_ZONE}`);
-  const target = ordersPerDayTarget(r.z);
+  const target = ordersPerDayTarget(r.z, r.energyPerDay);
   if (r.ordersPerDay < target * 0.7 || r.ordersPerDay > target * 1.4)
     fails.push(`зона ${r.z}: ${r.ordersPerDay.toFixed(0)} заказов в день — вне 0,7…1,4 от цели ${target.toFixed(0)}`);
   // Новое в зоне: мебель есть всегда; плюс цепочка, механика или ступень генератора — хотя бы раз в 3 зоны.
@@ -38,6 +40,7 @@ for (let z = 1; z <= ZONES - 2; z++) {
   if (!win.some((r, i) => r.newChain || r.mechanic || (i > 0 && r.gen > win[i - 1]!.gen) || (i > 0 && r.hi > win[i - 1]!.hi)))
     fails.push(`зоны ${z}–${z + 2}: ни новой цепочки, ни механики, ни роста генератора или потолка`);
 }
+if (RESOURCE_DROP_CHANCE !== GENERATOR_RESOURCE_DROP_CHANCE) fails.push(`RESOURCE_DROP_CHANCE ${RESOURCE_DROP_CHANCE} ≠ ${GENERATOR_RESOURCE_DROP_CHANCE} в types.ts`);
 const chainsTotal = Object.keys(CHAIN_INTRO).length;
 const itemsTotal = chainsTotal * CHAIN_LEN;
 const furnitureTotal = rows.reduce((s, r) => s + r.furniture, 0);
@@ -53,7 +56,7 @@ md.push("План — [plan-dolgaya-igra.md](plan-dolgaya-igra.md), мерка �
 md.push("");
 md.push("## Итог");
 md.push("");
-md.push(`- Основная история: **${f1(totalDays)} дня** у игрока, который заходит 3 раза в день (${ENERGY_PER_DAY} энергии в сутки).`);
+md.push(`- Основная история: **${f1(totalDays)} дня** у игрока, который заходит ${SESSIONS_PER_DAY} раза в день (${Math.round(rows[0]!.energyPerDay)}–${Math.round(Math.max(...rows.map((r) => r.energyPerDay)))} энергии в сутки: потолок с улучшениями магазина плюс возврат за каждый заказ).`);
 md.push(`- Зон: ${ZONES} (акт 1 — кафе, 9; акт 2 — улица, 8; акт 3 — гавань, 8). Уровней игрока: ~${LEVELS_PER_ZONE * ZONES}.`);
 md.push(`- Заказов за историю: ~${ordersTotal} (сейчас 308). Предметов мебели: ${furnitureTotal} (сейчас 79).`);
 md.push(`- Цепочек: ${chainsTotal} × ${CHAIN_LEN} ступеней = ${itemsTotal} предметов (сейчас 63; из нынешних 9 цепочек 8 остаются и удлиняются, «мистика» уходит в события).`);
@@ -68,7 +71,7 @@ md.push("");
 md.push("- **Потолок** — самая высокая ступень, которую просят заказы (7,4 = до 7-й, а 40% заказов уже 8-ю: новая ступень входит постепенно); **выдача** — средняя ступень, которую выдаёт генератор (3,4 = 3-я, с шансом 40% 4-я).");
 md.push("  Разрыв растёт плавно от 2 до 4 ступеней, поэтому предмет стоит 4–16 энергии, а не сотни: длину дают число заказов и рост генераторов.");
 md.push("- **Энергия/заказ** — средняя цена заказа с учётом числа предметов в нём.");
-md.push("- **Мебель, бюджет** — сколько монет игрок заработает в зоне и отдаст на её мебель (65% дохода; остальное — генераторы, склад, перекраска).");
+md.push("- **Мебель, бюджет** — сколько монет игрок отдаст на мебель зоны: доход с прибавками магазина минус генераторы (подъём открытых цепочек и догон новой с 1-го уровня, поровну на две зоны), из остатка 60% в кафе, к 15-й зоне 70%; остальное — магазин, ступени I–XII которого таблица покупает из этих монет.");
 md.push("");
 md.push("## Зоны");
 md.push("");

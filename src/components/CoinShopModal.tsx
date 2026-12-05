@@ -105,7 +105,10 @@ export default function CoinShopModal({
             </span>
           </div>
           <ul className="space-y-2">
-            {SHOP_UPGRADES.map((u) => {
+            {/* 60 улучшений: сверху то, что можно взять, дальше по уровню открытия, купленное — в конце. */}
+            {[...SHOP_UPGRADES]
+              .sort((a, b) => Number(purchasedUpgrades.includes(a.id)) - Number(purchasedUpgrades.includes(b.id)) || a.requiredLevel - b.requiredLevel || a.cost - b.cost)
+              .map((u) => {
               const owned = purchasedUpgrades.includes(u.id);
               const isUnlocked = level >= u.requiredLevel;
               const canAfford = coins >= u.cost;

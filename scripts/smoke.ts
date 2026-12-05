@@ -237,16 +237,18 @@ ok("новому игроку первый заказ требует слиян�
   assert.deepEqual([after.min, after.max], [2, 3], "после первого слияния окно — 2..3, как было");
 });
 
-ok("потолок растёт по мебели: пустое кафе — 1, обставленный зал — 2; в конце истории 4 ступени разрыва", () => {
+ok("потолок растёт по мебели: пустое кафе — 1, обставленный зал — 2; в конце истории 4,5 ступени разрыва", () => {
   assert.equal(storyZoneProgress([]), 1);
   const hallIds = UPGRADES.filter((u) => u.zone === progressZoneId("hall")).map((u) => u.id);
   const hall = roomFurnitureProgress("hall", hallIds);
   assert.ok(hall.total > 0 && hall.bought === hall.total, "мебель зала берётся из её же списка улучшений");
   assert.equal(storyZoneProgress(hallIds), 2);
   assert.equal(orderTierGap(1), 2);
-  assert.equal(orderTierGap(25), 4);
-  // Финал таблицы прогрессии: выдача 7 + разрыв 4 = потолок 11 из 12.
-  assert.equal(chainOrderWindow({ genLevel: 13, chainLength: 12, seenTier: 12, zoneProgress: 25 }).ceiling, 11);
+  assert.equal(orderTierGap(25), 4.5);
+  // Финал таблицы прогрессии: выдача 7 + разрыв 4,5 = 11,5, но заказ не просит выше 11-й из 12.
+  const fin = chainOrderWindow({ genLevel: 13, chainLength: 12, seenTier: 12, zoneProgress: 25, roll: 0 });
+  assert.equal(fin.ceiling, 11.5);
+  assert.equal(fin.max, 11);
   let prev = 0;
   for (let z = 1; z <= 25; z += 0.25) {
     const c = W7(1, 99, z).ceiling;
@@ -256,7 +258,7 @@ ok("потолок растёт по мебели: пустое кафе — 1, 
 });
 
 ok("новая верхняя ступень входит постепенно: доля заказов с ней равна дробной части потолка", () => {
-  const z = 2; // зал обставлен: разрыв 2,41, потолок 3,41 у генератора 1-го уровня
+  const z = 1.5; // зал обставлен наполовину: разрыв 2,36, потолок 3,36 у генератора 1-го уровня
   const w0 = W7(1, 99, z);
   const frac = w0.ceiling - Math.floor(w0.ceiling);
   assert.ok(frac > 0.3 && frac < 0.5, `ожидалась дробная часть около 0,4, а не ${frac}`);

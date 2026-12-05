@@ -111,10 +111,8 @@ export function maxGeneratorLevelForPlayer(playerLevel: number): number {
   return Math.min(GENERATOR_MAX_LEVEL, 1 + Math.floor((playerLevel - 1) / 8));
 }
 
-/** Цена перехода с `level` на `level + 1`. */
-export function generatorUpgradeCost(level: number): number {
-  return Math.round((200 * Math.pow(1.4, Math.max(0, level - 1))) / 10) * 10;
-}
+export { generatorUpgradeCost } from "./gameBalance";
+import { generatorUpgradeCost } from "./gameBalance";
 
 export type GeneratorUpgradeCheck =
   | { ok: true; cost: number; nextLevel: number }

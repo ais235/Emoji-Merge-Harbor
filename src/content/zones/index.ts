@@ -42,6 +42,6 @@ export const ALL_ZONE_PACKS: ZonePack[] = (
  * отдаёт заказ за пару тапов, и бот карьеры проходит акты 2–3 за один день (25 зон за 18 дней
  * при 88,5 по таблице). Поднять до 25, когда цепочки удлинятся и `career --check` станет зелёным.
  */
-export const PLAYABLE_ROWS = 10;
+export const PLAYABLE_ROWS = 25;
 
 export const ZONE_PACKS: ZonePack[] = ALL_ZONE_PACKS.filter((p) => p.row <= PLAYABLE_ROWS);
