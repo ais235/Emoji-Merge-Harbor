@@ -12,7 +12,7 @@
       "floor": {
         "back": [
           690,
-          318
+          278
         ],
         "left": [
           201,
@@ -23,7 +23,8 @@
           508
         ]
       }
-    }
+    },
+    "saturation": 0.78
   },
   "furnitureLine": "Сквер понемногу просыпается и шумит.",
   "enterLines": [
@@ -168,7 +169,8 @@
         272,
         1162,
         540
-      ]
+      ],
+      "place": "box"
     },
     {
       "id": "fountain_table",
@@ -183,7 +185,8 @@
         408,
         690,
         578
-      ]
+      ],
+      "place": "box"
     },
     {
       "id": "fountain_bicycle",
@@ -207,14 +210,15 @@
       "emoji": "🖍️",
       "description": "Попрыгать может каждый",
       "line": "Вера прыгнула два раза и сказала, что хватит.",
-      "prompt": "A chalk hopscotch drawing in pastel colours on the cobblestones.",
+      "prompt": "Only the pastel chalk lines of a hopscotch grid, drawn flat on the ground and seen in the same isometric perspective as the crop: thin soft pink, yellow, mint and lilac chalk strokes. No pavement, no stones, no ground, no tile under it: nothing but the chalk lines themselves.",
       "box": [
         626,
         576,
         792,
         710
       ],
-      "flat": true
+      "flat": true,
+      "saturation": 0.6
     }
   ],
   "story": [

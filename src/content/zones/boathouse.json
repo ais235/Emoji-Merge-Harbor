@@ -1,0 +1,387 @@
+{
+  "id": "boathouse",
+  "row": 19,
+  "name": "Лодочная станция",
+  "emoji": "⛵",
+  "room": {
+    "bgColor": "#EDF2F5",
+    "bgEmoji": "⛵",
+    "bgImage": "/rooms/boathouse-bg.webp"
+  },
+  "furnitureLine": "На станции снова скрипят доски и пахнет краской.",
+  "enterLines": [
+    {
+      "npc": "lena",
+      "text": "Дверь открыта, а внутри кто-то насвистывает. Зайдём?"
+    }
+  ],
+  "furniture": [
+    {
+      "id": "boathouse_oars",
+      "name": "Стойка с вёслами",
+      "label": "Вёсла",
+      "emoji": "🚣",
+      "description": "Пара на каждую лодку",
+      "line": "Вёсла как новые. Ося сам их шкурил.",
+      "cost": 850,
+      "requiredLevel": 74,
+      "z": 5,
+      "x": 48.37,
+      "y": 34.47,
+      "size": 35.22
+    },
+    {
+      "id": "boathouse_table",
+      "name": "Штурманский столик",
+      "label": "Столик",
+      "emoji": "🗺️",
+      "description": "Карта бухты и компас",
+      "line": "На карте Ося отметил все мели. Почерком, как у бабушки.",
+      "cost": 1220,
+      "requiredLevel": 75,
+      "z": 8,
+      "x": 19.39,
+      "y": 54.36,
+      "size": 56.36
+    },
+    {
+      "id": "boathouse_lamp",
+      "name": "Корабельная лампа",
+      "label": "Лампа",
+      "emoji": "🪔",
+      "description": "Латунь и стекло",
+      "line": "Лампа горит ровно, как на настоящем судне.",
+      "cost": 720,
+      "requiredLevel": 73,
+      "z": 3,
+      "x": 17.47,
+      "y": 40.72,
+      "size": 22.21
+    },
+    {
+      "id": "boathouse_chest",
+      "name": "Морской сундук",
+      "label": "Сундук",
+      "emoji": "🧳",
+      "description": "Ося хранит в нём тельняшки",
+      "line": "В сундуке тельняшки и пачка старых открыток.",
+      "cost": 1430,
+      "requiredLevel": 76,
+      "z": 6,
+      "x": 33.17,
+      "y": 50.38,
+      "size": 60.78
+    },
+    {
+      "id": "boathouse_photo",
+      "name": "Снимок лодки",
+      "label": "Снимок",
+      "emoji": "🖼️",
+      "description": "Та самая пристань",
+      "line": "На снимке та же пристань и та же лодка.",
+      "cost": 740,
+      "requiredLevel": 73,
+      "z": 0,
+      "x": 42.83,
+      "y": 32.1,
+      "size": 22.93
+    },
+    {
+      "id": "boathouse_boat",
+      "name": "Голубая лодка",
+      "label": "Лодка",
+      "emoji": "🛶",
+      "description": "Та самая, со снимка",
+      "line": "Лодка снова голубая, с белой полосой. Как на снимке.",
+      "cost": 2110,
+      "requiredLevel": 77,
+      "z": 7,
+      "x": 64.28,
+      "y": 47.44,
+      "size": 114.84
+    },
+    {
+      "id": "boathouse_wheel",
+      "name": "Штурвал",
+      "label": "Штурвал",
+      "emoji": "☸️",
+      "description": "С настоящего катера",
+      "line": "Штурвал Ося снял с катера, на котором ходил сорок лет.",
+      "cost": 960,
+      "requiredLevel": 74,
+      "z": 1,
+      "x": 59.87,
+      "y": 31.25,
+      "size": 39.58
+    },
+    {
+      "id": "boathouse_ropes",
+      "name": "Полка с канатами",
+      "label": "Канаты",
+      "emoji": "🪢",
+      "description": "Узлы на любой случай",
+      "line": "Ося обещал научить меня вязать морской узел.",
+      "cost": 1370,
+      "requiredLevel": 76,
+      "z": 2,
+      "x": 72.23,
+      "y": 36.93,
+      "size": 61.8
+    },
+    {
+      "id": "boathouse_stove",
+      "name": "Печка-буржуйка",
+      "label": "Печка",
+      "emoji": "🔥",
+      "description": "Греет и чайник, и руки",
+      "line": "Чайник на печке закипает быстрее, чем в кафе.",
+      "cost": 940,
+      "requiredLevel": 74,
+      "z": 9,
+      "x": 79.33,
+      "y": 51.04,
+      "size": 40.86
+    },
+    {
+      "id": "boathouse_chair",
+      "name": "Капитанский стул",
+      "label": "Стул",
+      "emoji": "🪑",
+      "description": "Сюда садится только Ося",
+      "line": "Ося сел и сказал: вот теперь я дома.",
+      "cost": 1350,
+      "requiredLevel": 76,
+      "z": 10,
+      "x": 49.36,
+      "y": 57.01,
+      "size": 58.86
+    },
+    {
+      "id": "boathouse_paint",
+      "name": "Краска и стремянка",
+      "label": "Краска",
+      "emoji": "🎨",
+      "description": "Голубая, для бортов",
+      "line": "Голубая краска та же, что у Тома в мастерской.",
+      "cost": 1210,
+      "requiredLevel": 75,
+      "z": 11,
+      "x": 60.58,
+      "y": 60.61,
+      "size": 56.37
+    },
+    {
+      "id": "boathouse_rug",
+      "name": "Верёвочный коврик",
+      "label": "Коврик",
+      "emoji": "🟤",
+      "description": "Сплетён из старого каната",
+      "line": "Коврик Ося сплёл сам долгой зимой.",
+      "flat": true,
+      "cost": 1700,
+      "requiredLevel": 77,
+      "z": 4,
+      "x": 47.94,
+      "y": 73.58,
+      "size": 79.88
+    }
+  ],
+  "story": [
+    {
+      "id": "boathouse_unlock",
+      "condition": {
+        "type": "zone_unlocked",
+        "zone": "boathouse"
+      },
+      "npc": "lena",
+      "text": "Лодочная станция. На двери замок висит для вида, а внутри кто-то чинит лодку.",
+      "choices": [
+        {
+          "label": "Постучать",
+          "nextBeatId": "boathouse_unlock_b"
+        },
+        {
+          "label": "Позвать Тома",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "boathouse_unlock_b",
+      "condition": {
+        "type": "zone_unlocked",
+        "zone": "boathouse"
+      },
+      "npc": "osya",
+      "text": "Ося я. Капитан, хоть и в отставке. А ты, выходит, внучка нашей хозяйки?",
+      "choices": [
+        {
+          "label": "Да, это я",
+          "nextBeatId": null
+        },
+        {
+          "label": "Вы со снимка!",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true,
+      "chainOnly": true
+    },
+    {
+      "id": "boathouse_boat_scene",
+      "condition": {
+        "type": "upgrade_bought",
+        "upgradeId": "boathouse_boat"
+      },
+      "npc": "osya",
+      "text": "Лодку я красил под цвет ставен кафе. Твоя бабушка настояла, а я и не спорил.",
+      "choices": [
+        {
+          "label": "Узнаю бабушку",
+          "nextBeatId": null
+        },
+        {
+          "label": "Красиво вышло",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "boathouse_done",
+      "condition": {
+        "type": "room_complete",
+        "zone": "boathouse"
+      },
+      "npc": "osya",
+      "text": "Лодка на ходу! А на снимке, глянь, рядом со мной Тамара. Её уху ела вся пристань.",
+      "choices": [
+        {
+          "label": "Где её найти?",
+          "nextBeatId": null
+        },
+        {
+          "label": "Уху я хочу",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    }
+  ],
+  "npcs": [
+    {
+      "id": "osya",
+      "name": "Ося",
+      "color": "#2F6F8F",
+      "emoji": "⚓"
+    }
+  ],
+  "art": [
+    {
+      "file": "/rooms/boathouse-bg.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = composition reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nEmpty isometric room for a cozy cafe merge game. Match the reference image exactly in camera angle, wall height, floor diamond size and position, framing and the soft blurred backdrop around the room (reference = composition and style). Two back walls and the floor, open front, completely empty: no furniture, no props, no people. This room is the inside of an old seaside boathouse: left wall of horizontal weathered wooden planks painted soft faded blue with one wide wooden-framed window showing the sea, right wall of whitewashed vertical wooden boards, the floor of wide warm honey-brown wooden planks. Warm, cozy, tidy and friendly, not dirty, not dark.\n\nCanvas: 1408x768 px (11:6 landscape); if that exact size is unavailable, use the closest size with the same aspect ratio.",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "art/zones/boathouse/room.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = room to furnish, keep it unchanged\nImage 2 = furniture style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nFurnish this exact empty isometric room. Keep the room itself identical to the reference: same walls, window, floor, skirting boards, camera angle, framing and blurred backdrop. Only add furniture, standing neatly and logically like in a carefully designed cozy room: every piece aligned to the floor and wall lines in the same isometric perspective as the room, backs flush against the walls, nothing floating, nothing crossing the skirting boards, no piece overlapping another, the middle of the floor left open. Furniture: along the left blue plank wall, starting from the back corner: a rack of wooden oars standing upright in the back corner; then a small wooden chart table with a nautical map and a brass compass against the wall to the left of the window; above the chart table on the wall a brass ship's wall lamp with a glass chimney; a wooden sea chest with rope handles on the floor under the window against the wall; to the right of the window on the wall a framed old black-and-white photograph of a boat at a pier. Along the right white wall, from the back corner: a small wooden rowing boat painted blue with a white stripe, resting on two wooden trestles along the wall, bow towards the back corner; above the boat on the white wall a wooden ship's steering wheel mounted on the wall; coils of thick rope and a few cork floats on a low shelf against the wall after the boat; a small black cast-iron pot-bellied stove with a kettle on top against the wall near the front. Standing on their own, slightly in front of the boat and leaving the centre clear: a weathered wooden captain's chair with a striped cushion; two paint buckets and brushes next to a small wooden stepladder. Near the open front edge of the floor: a flat round braided rope rug in natural beige.\n\nCanvas: 1408x768 px (11:6 landscape); if that exact size is unavailable, use the closest size with the same aspect ratio.",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/boathouse/boathouse_oars.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A rack of wooden oars standing upright. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/boathouse/boathouse_table.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A small wooden chart table with a nautical map and a brass compass. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/boathouse/boathouse_lamp.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A brass ship's wall lamp with a glass chimney. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/boathouse/boathouse_chest.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A wooden sea chest with rope handles. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/boathouse/boathouse_photo.webp",
+      "origin": "own",
+      "model": "codex / codex built-in image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A framed old black-and-white photograph of a boat at a pier. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/boathouse/boathouse_boat.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A small wooden rowing boat painted blue with a white stripe, resting on two wooden trestles. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/boathouse/boathouse_wheel.webp",
+      "origin": "own",
+      "model": "codex / codex built-in image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A wooden ship's steering wheel mounted on the wall. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/boathouse/boathouse_ropes.webp",
+      "origin": "own",
+      "model": "codex / codex built-in image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: Coils of thick rope and a few cork floats on a wooden wall shelf. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/boathouse/boathouse_stove.webp",
+      "origin": "own",
+      "model": "codex / codex built-in image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A small black cast-iron pot-bellied stove with a kettle on top. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/boathouse/boathouse_chair.webp",
+      "origin": "own",
+      "model": "codex / codex built-in image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A weathered wooden captain's chair with a striped cushion. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/boathouse/boathouse_paint.webp",
+      "origin": "own",
+      "model": "codex / codex built-in image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: Two paint buckets and brushes next to a small wooden stepladder. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/boathouse/boathouse_rug.webp",
+      "origin": "own",
+      "model": "codex / codex built-in image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A flat round braided rope rug in natural beige. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/avatars/osya_neutral.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = portrait style and framing reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nCharacter portrait for a cozy cafe story game, same style, framing, line art and soft colours as the reference portrait: an elderly man around 75, short white beard, tanned weathered face with kind squinting eyes, navy and white striped sailor shirt under an open old navy pea coat, a faded captain's cap, a pipe sticking out of his breast pocket Waist-up, facing slightly to the left, friendly calm expression, plain background.\n\nCanvas: 1024x1536 px (2:3 portrait); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    }
+  ]
+}

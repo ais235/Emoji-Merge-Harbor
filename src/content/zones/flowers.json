@@ -1,0 +1,474 @@
+{
+  "id": "flowers",
+  "row": 11,
+  "name": "Цветочная лавка",
+  "emoji": "💐",
+  "room": {
+    "bgColor": "#F7EEEA",
+    "bgEmoji": "💐",
+    "bgImage": "/rooms/flowers-bg.webp"
+  },
+  "furnitureLine": "В лавке пахнет мокрыми стеблями и розами.",
+  "enterLines": [
+    {
+      "npc": "lena",
+      "text": "Лавка прямо напротив кафе. Из окна видно нашу дверь!"
+    }
+  ],
+  "furniture": [
+    {
+      "id": "flowers_cooler",
+      "name": "Цветочная витрина",
+      "label": "Витрина",
+      "emoji": "🌹",
+      "description": "Розы стоят свежими неделю",
+      "line": "За стеклом розы как будто только что срезали.",
+      "cost": 550,
+      "requiredLevel": 41,
+      "z": 7,
+      "x": 18.89,
+      "y": 50.09,
+      "size": 52.91
+    },
+    {
+      "id": "flowers_buckets",
+      "name": "Вёдра с цветами",
+      "label": "Вёдра",
+      "emoji": "🪣",
+      "description": "Тюльпаны, пионы, ромашки",
+      "line": "Прохожие замедляют шаг у окна. Работает!",
+      "cost": 720,
+      "requiredLevel": 43,
+      "z": 6,
+      "x": 30.47,
+      "y": 53.69,
+      "size": 64.73
+    },
+    {
+      "id": "flowers_counter",
+      "name": "Прилавок",
+      "label": "Прилавок",
+      "emoji": "🛎️",
+      "description": "С колокольчиком для гостей",
+      "line": "Динь! Первый покупатель уже звонит в колокольчик.",
+      "cost": 820,
+      "requiredLevel": 44,
+      "z": 4,
+      "x": 43.39,
+      "y": 45.27,
+      "size": 68.9
+    },
+    {
+      "id": "flowers_board",
+      "name": "Меловая доска",
+      "label": "Доска",
+      "emoji": "🖍️",
+      "description": "Цены и цветок дня",
+      "line": "Вера написала: «Цветок дня — тот, что вам нравится».",
+      "cost": 480,
+      "requiredLevel": 41,
+      "z": 0,
+      "x": 41.05,
+      "y": 30.59,
+      "size": 35.98
+    },
+    {
+      "id": "flowers_shelf",
+      "name": "Полка с горшками",
+      "label": "Горшки",
+      "emoji": "🪴",
+      "description": "Зелень, которая живёт годами",
+      "line": "Каждому горшку Нина дала имя. Я пока запомнила три.",
+      "cost": 610,
+      "requiredLevel": 42,
+      "z": 3,
+      "x": 55.33,
+      "y": 37.59,
+      "size": 59.02
+    },
+    {
+      "id": "flowers_table",
+      "name": "Стол флориста",
+      "label": "Стол",
+      "emoji": "✂️",
+      "description": "Здесь рождаются букеты",
+      "line": "Ленты, ножницы, шпагат — всё под рукой у Нины.",
+      "cost": 900,
+      "requiredLevel": 45,
+      "z": 5,
+      "x": 65.34,
+      "y": 50.47,
+      "size": 69.83
+    },
+    {
+      "id": "flowers_planters",
+      "name": "Подвесные кашпо",
+      "label": "Кашпо",
+      "emoji": "🌿",
+      "description": "Плющ спускается до самого стола",
+      "line": "Плющ скоро доберётся до потолка. Нина только рада.",
+      "cost": 810,
+      "requiredLevel": 44,
+      "z": 1,
+      "x": 69.53,
+      "y": 36.55,
+      "size": 67.74
+    },
+    {
+      "id": "flowers_bicycle",
+      "name": "Велосипед с корзиной",
+      "label": "Велосипед",
+      "emoji": "🚲",
+      "description": "Доставка по всему кварталу",
+      "line": "Звонок у велосипеда тот же, что и тридцать лет назад.",
+      "cost": 730,
+      "requiredLevel": 43,
+      "z": 9,
+      "x": 76.21,
+      "y": 55.21,
+      "size": 64.81
+    },
+    {
+      "id": "flowers_cart",
+      "name": "Цветочная тележка",
+      "label": "Тележка",
+      "emoji": "🌻",
+      "description": "Утром её выкатят на улицу",
+      "line": "Утром выкатим тележку к кафе, пусть улица цветёт.",
+      "cost": 630,
+      "requiredLevel": 42,
+      "z": 8,
+      "x": 46.73,
+      "y": 55.87,
+      "size": 56.81
+    },
+    {
+      "id": "flowers_rug",
+      "name": "Коврик у двери",
+      "label": "Коврик",
+      "emoji": "🟫",
+      "description": "Чтобы лепестки не разлетались",
+      "line": "Лепестки теперь остаются на коврике, а не в кафе.",
+      "flat": true,
+      "cost": 1300,
+      "requiredLevel": 45,
+      "z": 2,
+      "x": 47.3,
+      "y": 73.39,
+      "size": 124.98
+    }
+  ],
+  "chain": {
+    "id": "flowers_bouquets",
+    "name": "Букеты",
+    "generator": {
+      "id": "gen_flowers",
+      "name": "Садовые ножницы",
+      "emoji": "✂️"
+    },
+    "items": [
+      {
+        "id": "fw1",
+        "name": "Ромашка",
+        "emoji": "🌼",
+        "description": "Простая и солнечная"
+      },
+      {
+        "id": "fw2",
+        "name": "Тюльпан",
+        "emoji": "🌷",
+        "description": "Первый весенний цветок"
+      },
+      {
+        "id": "fw3",
+        "name": "Роза",
+        "emoji": "🌹",
+        "description": "Алая, с капелькой росы"
+      },
+      {
+        "id": "fw4",
+        "name": "Ваза с ромашками",
+        "emoji": "🏺",
+        "description": "Для столика у окна"
+      },
+      {
+        "id": "fw5",
+        "name": "Букет в крафте",
+        "emoji": "🎀",
+        "description": "Перевязан лентой"
+      },
+      {
+        "id": "fw6",
+        "name": "Корзина цветов",
+        "emoji": "🧺",
+        "description": "Хватит на весь зал"
+      },
+      {
+        "id": "fw7",
+        "name": "Свадебный букет",
+        "emoji": "💐",
+        "description": "Пионы, розы и жемчуг"
+      }
+    ]
+  },
+  "story": [
+    {
+      "id": "flowers_unlock",
+      "condition": {
+        "type": "zone_unlocked",
+        "zone": "flowers"
+      },
+      "npc": "vera",
+      "text": "Я решила: остаюсь. Открою цветочную лавку прямо напротив кафе. Поможешь мне?",
+      "choices": [
+        {
+          "label": "Конечно!",
+          "nextBeatId": null
+        },
+        {
+          "label": "А кто с цветами?",
+          "nextBeatId": "flowers_unlock_b"
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "flowers_unlock_b",
+      "condition": {
+        "type": "zone_unlocked",
+        "zone": "flowers"
+      },
+      "npc": "vera",
+      "text": "Нина, та, что на снимке с букетом. Живёт через две улицы, я ей уже позвонила.",
+      "choices": [
+        {
+          "label": "Ждём её",
+          "nextBeatId": null
+        },
+        {
+          "label": "Вот это новость",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true,
+      "chainOnly": true
+    },
+    {
+      "id": "flowers_nina",
+      "condition": {
+        "type": "upgrade_bought",
+        "upgradeId": "flowers_table"
+      },
+      "npc": "nina",
+      "text": "Стол флориста! Я за таким тридцать лет вязала букеты. Руки сами всё вспоминают.",
+      "choices": [
+        {
+          "label": "Научите меня?",
+          "nextBeatId": null
+        },
+        {
+          "label": "Он ваш",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "flowers_bicycle_memory",
+      "condition": {
+        "type": "upgrade_bought",
+        "upgradeId": "flowers_bicycle"
+      },
+      "npc": "nina",
+      "text": "На таком я каждое утро возила букеты в кафе. Твоя бабушка ставила их на каждый стол.",
+      "choices": [
+        {
+          "label": "Давайте снова",
+          "nextBeatId": null
+        },
+        {
+          "label": "Как в кафе",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "flowers_done",
+      "condition": {
+        "type": "room_complete",
+        "zone": "flowers"
+      },
+      "npc": "nina",
+      "text": "Лавка открыта! А хлеб для кафе пёк Гриша. Его пекарня на углу так и стоит.",
+      "choices": [
+        {
+          "label": "Сходим к нему",
+          "nextBeatId": null
+        },
+        {
+          "label": "Он ещё там?",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    }
+  ],
+  "npcs": [
+    {
+      "id": "nina",
+      "name": "Нина",
+      "color": "#B4677A",
+      "emoji": "💐"
+    }
+  ],
+  "art": [
+    {
+      "file": "/rooms/flowers-bg.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = composition reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nEmpty isometric room for a cozy cafe merge game. Match the reference image exactly in camera angle, wall height, floor diamond size and position, framing and the soft blurred backdrop around the room (reference = composition and style). Two back walls and the floor, open front, completely empty: no furniture, no props, no people. This room is a small old flower shop on a quiet street: left wall of whitewashed brick with a soft cream tint, right wall of vertical wooden boards painted pale dusty pink, floor of warm terracotta tiles with a few soft worn patches, one tall wooden-framed shop window with small panes on the left wall. Warm, fresh and cozy, not dirty, not dark.\n\nCanvas: 1408x768 px (11:6 landscape); if that exact size is unavailable, use the closest size with the same aspect ratio.",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "art/zones/flowers/room.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = room to furnish, keep it unchanged\nImage 2 = furniture style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nFurnish this exact empty isometric room. Keep the room itself identical to the reference: same walls, window, floor, skirting boards, camera angle, framing and blurred backdrop. Only add furniture, standing neatly and logically like in a carefully designed cozy room: every piece aligned to the floor and wall lines in the same isometric perspective as the room, backs flush against the walls, nothing floating, nothing crossing the skirting boards, no piece overlapping another, the middle of the floor left open. Furniture: along the left brick wall, starting from the back corner: a vintage glass-door flower cooler cabinet with buckets of roses inside standing in the back corner; then under the window a low tiered wooden stand with zinc buckets of fresh flowers; then a wooden shop counter with a brass bell and a roll of kraft wrapping paper, pushed against the brick wall to the right of the window; above the counter on the brick wall a small chalkboard in a wooden frame with a hand-written price list. Along the right pink wall, from the back corner: a tall wooden shelf with potted plants in clay pots pushed against the wall; a wooden florist worktable with ribbons, scissors and twine, against the wall; above the worktable on the pink wall a wooden wall rack with macrame hanging planters and trailing ivy; a vintage cream bicycle with a wicker basket full of flowers leaning against the pink wall closer to the front. On the floor slightly in front of the counter: a small wooden flower cart on two wheels with bunches of flowers. Near the open front edge of the floor: a flat woven jute rug with a pale pink border.\n\nCanvas: 1408x768 px (11:6 landscape); if that exact size is unavailable, use the closest size with the same aspect ratio.",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/flowers/flowers_cooler.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/flowers/JOBS.json, задание flowers-flowers_cooler",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/flowers/flowers_buckets.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/flowers/JOBS.json, задание flowers-flowers_buckets",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/flowers/flowers_counter.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/flowers/JOBS.json, задание flowers-flowers_counter",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/flowers/flowers_board.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/flowers/JOBS.json, задание flowers-flowers_board",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/flowers/flowers_shelf.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/flowers/JOBS.json, задание flowers-flowers_shelf",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/flowers/flowers_table.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/flowers/JOBS.json, задание flowers-flowers_table",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/flowers/flowers_planters.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/flowers/JOBS.json, задание flowers-flowers_planters",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/flowers/flowers_bicycle.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/flowers/JOBS.json, задание flowers-flowers_bicycle",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/flowers/flowers_cart.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/flowers/JOBS.json, задание flowers-flowers_cart",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/flowers/flowers_rug.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/flowers/JOBS.json, задание flowers-flowers_rug",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/avatars/nina_neutral.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = portrait style and framing reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nCharacter portrait for a cozy cafe story game, same style, framing, line art and soft colours as the reference portrait: A kind woman about 70, silver hair in a loose bun, reading glasses on a beaded cord, green linen apron over a floral blouse, a sprig of lavender tucked in the apron pocket. Waist-up, facing slightly to the left, friendly calm expression, plain background.\n\nCanvas: 1024x1536 px (2:3 portrait); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/gen_flowers.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = icon style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA pair of vintage garden pruning shears with worn wooden handles and a green twine loop. Game item icon, one object, front three-quarter view, same style as the reference icon.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/fw1.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = icon style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA single white daisy with a yellow centre and a short green stem. Game item icon, one object, front three-quarter view, same style as the reference icon.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/fw2.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = icon style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA single pink tulip on a green stem with two leaves. Game item icon, one object, front three-quarter view, same style as the reference icon.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/fw3.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = icon style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA single red rose on a long stem with a drop of dew on a petal. Game item icon, one object, front three-quarter view, same style as the reference icon.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/fw4.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = icon style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA small cream ceramic vase with a bunch of daisies. Game item icon, one object, front three-quarter view, same style as the reference icon.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/fw5.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = icon style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA mixed bouquet of tulips and roses wrapped in kraft paper and tied with a pink ribbon. Game item icon, one object, front three-quarter view, same style as the reference icon.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/fw6.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = icon style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA wicker basket overflowing with peonies, roses and greenery. Game item icon, one object, front three-quarter view, same style as the reference icon.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/fw7.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = icon style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA lush round bridal bouquet of white peonies and blush roses with pearl pins and a satin ribbon. Game item icon, one object, front three-quarter view, same style as the reference icon.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    }
+  ]
+}

@@ -11,8 +11,8 @@
     "geo": {
       "floor": {
         "back": [
-          705,
-          300
+          677,
+          277
         ],
         "left": [
           172,
@@ -23,7 +23,8 @@
           502
         ]
       }
-    }
+    },
+    "saturation": 0.75
   },
   "furnitureLine": "На рынке снова торгуются и смеются.",
   "enterLines": [
@@ -139,7 +140,8 @@
         1187,
         347
       ],
-      "hang": true
+      "hang": true,
+      "place": "box"
     },
     {
       "id": "market_milk",
@@ -215,7 +217,8 @@
         789,
         717
       ],
-      "flat": true
+      "flat": true,
+      "saturation": 0.62
     }
   ],
   "story": [

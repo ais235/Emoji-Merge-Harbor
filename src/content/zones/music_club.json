@@ -1,0 +1,390 @@
+{
+  "id": "music_club",
+  "row": 14,
+  "name": "Музыкальный клуб",
+  "emoji": "🎷",
+  "room": {
+    "bgColor": "#F3ECF2",
+    "bgEmoji": "🎷",
+    "bgImage": "/rooms/music_club-bg.webp"
+  },
+  "furnitureLine": "В клубе снова кто-то тихонько напевает.",
+  "enterLines": [
+    {
+      "npc": "tom",
+      "text": "Клуб! По субботам тут играли так, что в кафе через дорогу было слышно."
+    },
+    {
+      "npc": "lena",
+      "text": "Пыльно, но акустика какая! Даже шаги звучат."
+    }
+  ],
+  "furniture": [
+    {
+      "id": "music_club_piano",
+      "name": "Пианино",
+      "label": "Пианино",
+      "emoji": "🎹",
+      "description": "Настроено заново",
+      "line": "Лев пробежал по клавишам и улыбнулся. Звучит!",
+      "cost": 960,
+      "requiredLevel": 55,
+      "z": 8,
+      "x": 20.74,
+      "y": 55.49,
+      "size": 63.81
+    },
+    {
+      "id": "music_club_books",
+      "name": "Полка с книжками",
+      "label": "Книжки",
+      "emoji": "📚",
+      "description": "Откуда тут детские книги?",
+      "line": "Сказки, азбука, раскраска. Странные книжки для клуба.",
+      "cost": 890,
+      "requiredLevel": 55,
+      "z": 6,
+      "x": 32.17,
+      "y": 53.22,
+      "size": 38.34
+    },
+    {
+      "id": "music_club_bar",
+      "name": "Барная стойка",
+      "label": "Стойка",
+      "emoji": "🍹",
+      "description": "Лимонад для музыкантов",
+      "line": "За стойкой Том. Говорит, всегда мечтал наливать лимонад.",
+      "cost": 1070,
+      "requiredLevel": 56,
+      "z": 5,
+      "x": 43.25,
+      "y": 45.74,
+      "size": 64.41
+    },
+    {
+      "id": "music_club_posters",
+      "name": "Афиши концертов",
+      "label": "Афиши",
+      "emoji": "🖼️",
+      "description": "Лев на каждой второй",
+      "line": "На афише молодой Лев с саксофоном. Кудрявый!",
+      "cost": 790,
+      "requiredLevel": 54,
+      "z": 0,
+      "x": 42.68,
+      "y": 30.02,
+      "size": 45.33
+    },
+    {
+      "id": "music_club_records",
+      "name": "Полка с пластинками",
+      "label": "Пластинки",
+      "emoji": "💿",
+      "description": "Джаз, вальсы, романсы",
+      "line": "Лев знает каждую пластинку по царапинам на конверте.",
+      "cost": 690,
+      "requiredLevel": 53,
+      "z": 3,
+      "x": 55.61,
+      "y": 39.96,
+      "size": 47.94
+    },
+    {
+      "id": "music_club_bass",
+      "name": "Контрабас",
+      "label": "Контрабас",
+      "emoji": "🎻",
+      "description": "Выше Тома ростом",
+      "line": "Том попробовал сыграть. Контрабас обиделся и загудел.",
+      "cost": 570,
+      "requiredLevel": 53,
+      "z": 4,
+      "x": 61.51,
+      "y": 43.84,
+      "size": 30.38
+    },
+    {
+      "id": "music_club_sofa",
+      "name": "Бархатный диван",
+      "label": "Диван",
+      "emoji": "🛋️",
+      "description": "Слушать музыку лёжа",
+      "line": "С дивана видно и сцену, и окно. Лучшее место.",
+      "cost": 1420,
+      "requiredLevel": 57,
+      "z": 7,
+      "x": 73.51,
+      "y": 54.55,
+      "size": 100.69
+    },
+    {
+      "id": "music_club_sconces",
+      "name": "Настенные бра",
+      "label": "Бра",
+      "emoji": "💡",
+      "description": "Мягкий свет для вечеров",
+      "line": "Свет стал тёплым, как в старом кино.",
+      "cost": 900,
+      "requiredLevel": 55,
+      "z": 1,
+      "x": 74.43,
+      "y": 39.68,
+      "size": 57.39
+    },
+    {
+      "id": "music_club_stage",
+      "name": "Сцена",
+      "label": "Сцена",
+      "emoji": "🎤",
+      "description": "Маленькая, но настоящая",
+      "line": "Сцена готова. Осталось уговорить Льва на неё подняться.",
+      "cost": 780,
+      "requiredLevel": 54,
+      "z": 9,
+      "x": 30.18,
+      "y": 63.73,
+      "size": 48.37
+    },
+    {
+      "id": "music_club_table",
+      "name": "Столик со свечой",
+      "label": "Столик",
+      "emoji": "🕯️",
+      "description": "На двоих, у самой сцены",
+      "line": "Вера заняла столик первой. Сказала — по старой памяти.",
+      "cost": 1110,
+      "requiredLevel": 56,
+      "z": 10,
+      "x": 64.49,
+      "y": 64.2,
+      "size": 72.45
+    },
+    {
+      "id": "music_club_rug",
+      "name": "Ковёр для танцев",
+      "label": "Ковёр",
+      "emoji": "🟥",
+      "description": "Тут кружились пары",
+      "line": "Ковёр помнит, как здесь танцевали. Скоро вспомнит снова.",
+      "flat": true,
+      "cost": 1520,
+      "requiredLevel": 57,
+      "z": 2,
+      "x": 47.09,
+      "y": 73.96,
+      "size": 96.76
+    }
+  ],
+  "story": [
+    {
+      "id": "music_club_unlock",
+      "condition": {
+        "type": "zone_unlocked",
+        "zone": "music_club"
+      },
+      "npc": "lev",
+      "text": "Это мой клуб. Был когда-то. За пианино я не садился лет двадцать.",
+      "choices": [
+        {
+          "label": "Пора вспомнить",
+          "nextBeatId": null
+        },
+        {
+          "label": "Почему?",
+          "nextBeatId": "music_club_unlock_b"
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "music_club_unlock_b",
+      "condition": {
+        "type": "zone_unlocked",
+        "zone": "music_club"
+      },
+      "npc": "lev",
+      "text": "Кафе закрылось, клуб опустел. Граммофон я отдал твоей бабушке — пусть хоть там играет.",
+      "choices": [
+        {
+          "label": "Он играет",
+          "nextBeatId": null
+        },
+        {
+          "label": "Вернём музыку",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true,
+      "chainOnly": true
+    },
+    {
+      "id": "music_club_piano_tuned",
+      "condition": {
+        "type": "upgrade_bought",
+        "upgradeId": "music_club_piano"
+      },
+      "npc": "lev",
+      "text": "Настроено! Сыграю ту, под которую твоя бабушка с Верой танцевали. Только не смейся.",
+      "choices": [
+        {
+          "label": "Играйте!",
+          "nextBeatId": null
+        },
+        {
+          "label": "Позову Веру",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "music_club_vera",
+      "condition": {
+        "type": "upgrade_bought",
+        "upgradeId": "music_club_stage"
+      },
+      "npc": "vera",
+      "text": "Лев на сцене, как в тот вечер. Я думала, никогда больше этого не услышу.",
+      "choices": [
+        {
+          "label": "Потанцуем?",
+          "nextBeatId": null
+        },
+        {
+          "label": "Слушайте",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "music_club_done",
+      "condition": {
+        "type": "room_complete",
+        "zone": "music_club"
+      },
+      "npc": "lena",
+      "text": "Клуб снова звучит! А на полке у окна детские книжки, зачитанные до дыр. Откуда они тут?",
+      "choices": [
+        {
+          "label": "Спросим Льва",
+          "nextBeatId": null
+        },
+        {
+          "label": "Посмотрю ближе",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    }
+  ],
+  "npcs": [
+    {
+      "id": "lev",
+      "name": "Лев",
+      "color": "#6B5B95",
+      "emoji": "🎷"
+    }
+  ],
+  "art": [
+    {
+      "file": "/rooms/music_club-bg.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = composition reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nEmpty isometric room for a cozy cafe merge game. Match the reference image exactly in camera angle, wall height, floor diamond size and position, framing and the soft blurred backdrop around the room (reference = composition and style). Two back walls and the floor, open front, completely empty: no furniture, no props, no people. This room is a small old neighbourhood music club: left wall of warm dark-honey wooden panels, right wall of plaster painted soft plum-rose with a faint vintage pattern, floor of polished warm walnut parquet in a herringbone pattern, one tall window with a wooden frame and heavy cream curtains on the left wall. Warm, intimate and cozy, softly lit, not dirty, not dark.\n\nCanvas: 1408x768 px (11:6 landscape); if that exact size is unavailable, use the closest size with the same aspect ratio.",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "art/zones/music_club/room.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = room to furnish, keep it unchanged\nImage 2 = furniture style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nFurnish this exact empty isometric room. Keep the room itself identical to the reference: same walls, window, floor, skirting boards, camera angle, framing and blurred backdrop. Only add furniture, standing neatly and logically like in a carefully designed cozy room: every piece aligned to the floor and wall lines in the same isometric perspective as the room, backs flush against the walls, nothing floating, nothing crossing the skirting boards, no piece overlapping another, the middle of the floor left open. Furniture: along the left wooden wall, starting from the back corner: an old upright piano in dark walnut with a stool standing in the back corner; then under the window a low wooden bookcase filled with old worn children's books; then a small wooden bar counter with two tall stools, pushed against the wooden wall to the right of the window; above the bar counter on the wooden wall a group of framed vintage concert posters. Along the right plum wall, from the back corner: a tall wooden shelf full of vinyl records pushed against the wall; a double bass on a wooden stand against the wall; a deep burgundy velvet sofa with two cushions, its back to the plum wall, facing into the room; above the sofa on the plum wall a pair of brass wall sconces with cream glass shades. On the floor slightly in front of the piano: a low round wooden stage platform with a vintage microphone stand. Closer to the front, on the right: a small round café table with two chairs and a candle. Near the open front edge of the floor: a flat oval rug in deep red and gold patterns.\n\nCanvas: 1408x768 px (11:6 landscape); if that exact size is unavailable, use the closest size with the same aspect ratio.",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/music_club/music_club_piano.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/music_club/JOBS.json, задание music_club-music_club_piano",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/music_club/music_club_books.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/music_club/JOBS.json, задание music_club-music_club_books",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/music_club/music_club_bar.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/music_club/JOBS.json, задание music_club-music_club_bar",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/music_club/music_club_posters.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/music_club/JOBS.json, задание music_club-music_club_posters",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/music_club/music_club_records.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/music_club/JOBS.json, задание music_club-music_club_records",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/music_club/music_club_bass.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/music_club/JOBS.json, задание music_club-music_club_bass",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/music_club/music_club_sofa.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/music_club/JOBS.json, задание music_club-music_club_sofa",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/music_club/music_club_sconces.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/music_club/JOBS.json, задание music_club-music_club_sconces",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/music_club/music_club_stage.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/music_club/JOBS.json, задание music_club-music_club_stage",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/music_club/music_club_table.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/music_club/JOBS.json, задание music_club-music_club_table",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/music_club/music_club_rug.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/music_club/JOBS.json, задание music_club-music_club_rug",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/avatars/lev_neutral.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = portrait style and framing reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nCharacter portrait for a cozy cafe story game, same style, framing, line art and soft colours as the reference portrait: A tall lean man about 70, wavy silver hair a little too long, neat grey beard, dark burgundy waistcoat over a white shirt with rolled sleeves, a loosened bow tie, long musician's fingers. Waist-up, facing slightly to the left, friendly calm expression, plain background.\n\nCanvas: 1024x1536 px (2:3 portrait); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    }
+  ]
+}

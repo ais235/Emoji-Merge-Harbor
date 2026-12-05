@@ -11,8 +11,8 @@
     "geo": {
       "floor": {
         "back": [
-          700,
-          297
+          698,
+          277
         ],
         "left": [
           205,
@@ -23,7 +23,8 @@
           500
         ]
       }
-    }
+    },
+    "saturation": 0.69
   },
   "furnitureLine": "Ещё немного, и можно гасить свет и включать кино.",
   "enterLines": [
@@ -62,7 +63,8 @@
         628,
         360
       ],
-      "hang": true
+      "hang": true,
+      "saturation": 0.6
     },
     {
       "id": "cinema_poster",

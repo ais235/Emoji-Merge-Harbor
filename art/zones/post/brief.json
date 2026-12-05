@@ -11,8 +11,8 @@
     "geo": {
       "floor": {
         "back": [
-          700,
-          320
+          689,
+          288
         ],
         "left": [
           198,
@@ -23,7 +23,8 @@
           513
         ]
       }
-    }
+    },
+    "saturation": 0.85
   },
   "furnitureLine": "На почте снова шуршат конверты.",
   "enterLines": [
@@ -179,11 +180,12 @@
       "line": "Первое письмо в ящике — от Тома. Кому — не говорит.",
       "prompt": "A red vintage pillar mailbox with a letter slot and a small crown-shaped top.",
       "box": [
-        302,
-        458,
-        404,
-        666
-      ]
+        340,
+        395,
+        442,
+        585
+      ],
+      "place": "box"
     },
     {
       "id": "post_rug",

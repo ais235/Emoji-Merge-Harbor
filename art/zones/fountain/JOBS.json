@@ -121,7 +121,7 @@
  },
  {
   "name": "fountain-fountain_hopscotch",
-  "prompt": "Draw exactly the object shown in the reference crop, alone: A chalk hopscotch drawing in pastel colours on the cobblestones. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: Only the pastel chalk lines of a hopscotch grid, drawn flat on the ground and seen in the same isometric perspective as the crop: thin soft pink, yellow, mint and lilac chalk strokes. No pavement, no stones, no ground, no tile under it: nothing but the chalk lines themselves. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
   "ref": [
    "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\fountain\\crops\\fountain_hopscotch.png=the object to draw, keep its exact shape and angle"
   ],

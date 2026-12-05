@@ -1,0 +1,111 @@
+[
+ {
+  "id": "bakery_rack",
+  "err": 29,
+  "cx": 636,
+  "cy": 250,
+  "width": 196,
+  "uv": {
+   "u": 0.35,
+   "v": 0.16
+  }
+ },
+ {
+  "id": "bakery_flour",
+  "err": 24.9,
+  "cx": 493,
+  "cy": 381,
+  "width": 178,
+  "uv": {
+   "u": 0.64,
+   "v": 0.15
+  }
+ },
+ {
+  "id": "bakery_display",
+  "err": 20,
+  "cx": 304,
+  "cy": 426,
+  "width": 223,
+  "uv": {
+   "u": 1.01,
+   "v": 0.13
+  }
+ },
+ {
+  "id": "bakery_jars",
+  "err": 19.5,
+  "cx": 284,
+  "cy": 280,
+  "width": 160
+ },
+ {
+  "id": "bakery_oven",
+  "err": 24.3,
+  "cx": 865,
+  "cy": 264,
+  "width": 221,
+  "uv": {
+   "u": 0.11,
+   "v": 0.53
+  }
+ },
+ {
+  "id": "bakery_peels",
+  "err": 19.3,
+  "cx": 999,
+  "cy": 278,
+  "width": 93
+ },
+ {
+  "id": "bakery_mixer",
+  "err": 22.2,
+  "cx": 1086,
+  "cy": 416,
+  "width": 149,
+  "uv": {
+   "u": 0.11,
+   "v": 0.93
+  }
+ },
+ {
+  "id": "bakery_clock",
+  "err": 15.5,
+  "cx": 1108,
+  "cy": 258,
+  "width": 72
+ },
+ {
+  "id": "bakery_table",
+  "err": 20.1,
+  "cx": 796,
+  "cy": 442,
+  "width": 232,
+  "uv": {
+   "u": 0.43,
+   "v": 0.69
+  }
+ },
+ {
+  "id": "bakery_bistro",
+  "err": 0,
+  "cx": 883,
+  "cy": 533,
+  "width": 276,
+  "uv": {
+   "u": 0.55,
+   "v": 0.98
+  }
+ },
+ {
+  "id": "bakery_rug",
+  "err": 22,
+  "cx": 557,
+  "cy": 623,
+  "width": 342,
+  "uv": {
+   "u": 1.02,
+   "v": 0.92
+  }
+ }
+]

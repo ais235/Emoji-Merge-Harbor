@@ -11,8 +11,8 @@
     "geo": {
       "floor": {
         "back": [
-          690,
-          330
+          669,
+          302
         ],
         "left": [
           208,
@@ -23,7 +23,8 @@
           519
         ]
       }
-    }
+    },
+    "saturation": 0.74
   },
   "furnitureLine": "Площадь шумит, как в лучшие годы.",
   "enterLines": [
@@ -97,7 +98,8 @@
         674,
         304
       ],
-      "hang": true
+      "hang": true,
+      "place": "box"
     },
     {
       "id": "harbor_square_flowers",
@@ -157,7 +159,8 @@
         418,
         918,
         502
-      ]
+      ],
+      "place": "box"
     },
     {
       "id": "harbor_square_umbrella",

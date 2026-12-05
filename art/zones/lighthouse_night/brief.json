@@ -11,8 +11,8 @@
     "geo": {
       "floor": {
         "back": [
-          712,
-          295
+          684,
+          247
         ],
         "left": [
           195,
@@ -23,7 +23,8 @@
           484
         ]
       }
-    }
+    },
+    "saturation": 0.71
   },
   "furnitureLine": "Под маяком становится всё теплее.",
   "enterLines": [
@@ -93,7 +94,9 @@
         692,
         200
       ],
-      "hang": true
+      "hang": true,
+      "place": "box",
+      "saturation": 0.6
     },
     {
       "id": "lighthouse_night_samovar",

@@ -1,0 +1,517 @@
+{
+  "id": "lighthouse",
+  "row": 21,
+  "name": "Маяк",
+  "emoji": "🗼",
+  "room": {
+    "bgColor": "#EEF2F0",
+    "bgEmoji": "🗼",
+    "bgImage": "/rooms/lighthouse-bg.webp"
+  },
+  "furnitureLine": "Маяк понемногу оживает, как и его хозяин.",
+  "enterLines": [
+    {
+      "npc": "lena",
+      "text": "Тамара сказала, смотритель что-то хранил для бабушки. Постучим?"
+    }
+  ],
+  "furniture": [
+    {
+      "id": "lighthouse_stairs",
+      "name": "Винтовая лестница",
+      "label": "Лестница",
+      "emoji": "🪜",
+      "description": "Наверх, к самому огню",
+      "line": "Сто двенадцать ступенек. Пётр Ильич считает их каждое утро.",
+      "cost": 1240,
+      "requiredLevel": 83,
+      "z": 4,
+      "x": 48.15,
+      "y": 34,
+      "size": 50.16
+    },
+    {
+      "id": "lighthouse_desk",
+      "name": "Стол смотрителя",
+      "label": "Стол",
+      "emoji": "📒",
+      "description": "Вахтенный журнал на месте",
+      "line": "В журнале каждый день за сорок лет. И почерк ни разу не дрогнул.",
+      "cost": 1760,
+      "requiredLevel": 85,
+      "z": 6,
+      "x": 38.57,
+      "y": 46.97,
+      "size": 64.75
+    },
+    {
+      "id": "lighthouse_barometer",
+      "name": "Барометр",
+      "label": "Барометр",
+      "emoji": "🌡️",
+      "description": "Обещает ясную погоду",
+      "line": "Стрелка на «ясно». Пётр Ильич говорит, он не врёт с шестьдесят третьего.",
+      "cost": 840,
+      "requiredLevel": 81,
+      "z": 0,
+      "x": 38.64,
+      "y": 32.1,
+      "size": 26.16
+    },
+    {
+      "id": "lighthouse_stove",
+      "name": "Печка с чайником",
+      "label": "Печка",
+      "emoji": "🫖",
+      "description": "Чай для смотрителя и гостей",
+      "line": "Чайник уже свистит. На маяке гостей без чая не отпускают.",
+      "cost": 1410,
+      "requiredLevel": 84,
+      "z": 8,
+      "x": 21.09,
+      "y": 54.26,
+      "size": 52.51
+    },
+    {
+      "id": "lighthouse_bookcase",
+      "name": "Шкаф с картами",
+      "label": "Карты",
+      "emoji": "🗺️",
+      "description": "Морские карты всей гавани",
+      "line": "На одной карте карандашом отмечено кафе. Кто-то обвёл его дважды.",
+      "cost": 1530,
+      "requiredLevel": 84,
+      "z": 5,
+      "x": 59.3,
+      "y": 40.15,
+      "size": 66.05
+    },
+    {
+      "id": "lighthouse_chest",
+      "name": "Сундук с письмами",
+      "label": "Сундук",
+      "emoji": "📦",
+      "description": "Его открывали только для неё",
+      "line": "Сундук тяжёлый, будто внутри не бумага, а целые годы.",
+      "cost": 1250,
+      "requiredLevel": 83,
+      "z": 7,
+      "x": 67.76,
+      "y": 55.02,
+      "size": 47.3
+    },
+    {
+      "id": "lighthouse_rocker",
+      "name": "Кресло-качалка",
+      "label": "Качалка",
+      "emoji": "🪑",
+      "description": "Скрипит, как старый друг",
+      "line": "Пётр Ильич сел, качнулся и сказал: вот теперь дома.",
+      "cost": 1600,
+      "requiredLevel": 84,
+      "z": 10,
+      "x": 74.86,
+      "y": 58.81,
+      "size": 68
+    },
+    {
+      "id": "lighthouse_picture",
+      "name": "Картина с маяком",
+      "label": "Картина",
+      "emoji": "🖼️",
+      "description": "Маяк в ясный день",
+      "line": "На картине маяк, а у его подножия две крошечные фигурки.",
+      "cost": 1100,
+      "requiredLevel": 82,
+      "z": 1,
+      "x": 72.8,
+      "y": 39.58,
+      "size": 43.74
+    },
+    {
+      "id": "lighthouse_lantern",
+      "name": "Морской фонарь",
+      "label": "Фонарь",
+      "emoji": "🏮",
+      "description": "Светит даже в шторм",
+      "line": "Фонарь горит ровно. Как маяк, только поменьше.",
+      "cost": 830,
+      "requiredLevel": 81,
+      "z": 2,
+      "x": 81.53,
+      "y": 42.71,
+      "size": 27.63
+    },
+    {
+      "id": "lighthouse_telescope",
+      "name": "Подзорная труба",
+      "label": "Труба",
+      "emoji": "🔭",
+      "description": "Видно весь квартал",
+      "line": "В трубу видно наше кафе! И Тома на крыльце.",
+      "cost": 1100,
+      "requiredLevel": 82,
+      "z": 9,
+      "x": 32.53,
+      "y": 57.58,
+      "size": 44.79
+    },
+    {
+      "id": "lighthouse_rope",
+      "name": "Канат и буй",
+      "label": "Буй",
+      "emoji": "🛟",
+      "description": "Морской порядок у двери",
+      "line": "Канат свёрнут ровно, по-морскому. Ося бы одобрил.",
+      "cost": 1100,
+      "requiredLevel": 82,
+      "z": 11,
+      "x": 26.07,
+      "y": 67.05,
+      "size": 41.1
+    },
+    {
+      "id": "lighthouse_rug",
+      "name": "Плетёный коврик",
+      "label": "Коврик",
+      "emoji": "🟦",
+      "description": "Мягко ногам после ступенек",
+      "line": "После ста ступенек по коврику идёшь, как по траве.",
+      "flat": true,
+      "cost": 2410,
+      "requiredLevel": 85,
+      "z": 3,
+      "x": 50.36,
+      "y": 73.86,
+      "size": 114.74
+    }
+  ],
+  "chain": {
+    "id": "lighthouse_lights",
+    "name": "Огни",
+    "generator": {
+      "id": "gen_lights",
+      "name": "Коробок спичек",
+      "emoji": "🔥"
+    },
+    "items": [
+      {
+        "id": "lt1",
+        "name": "Спичка",
+        "emoji": "🔥",
+        "description": "Маленький огонёк"
+      },
+      {
+        "id": "lt2",
+        "name": "Свеча",
+        "emoji": "🕯️",
+        "description": "Тёплый свет на столе"
+      },
+      {
+        "id": "lt3",
+        "name": "Масляная лампа",
+        "emoji": "🪔",
+        "description": "Как у первых смотрителей"
+      },
+      {
+        "id": "lt4",
+        "name": "Бумажный фонарик",
+        "emoji": "🏮",
+        "description": "Для праздничного вечера"
+      },
+      {
+        "id": "lt5",
+        "name": "Карманный фонарь",
+        "emoji": "🔦",
+        "description": "Луч в любую темноту"
+      },
+      {
+        "id": "lt6",
+        "name": "Гирлянда огней",
+        "emoji": "💡",
+        "description": "Светится вся улица"
+      },
+      {
+        "id": "lt7",
+        "name": "Линза маяка",
+        "emoji": "💎",
+        "description": "Огонь видно за много миль"
+      }
+    ]
+  },
+  "story": [
+    {
+      "id": "lighthouse_unlock",
+      "condition": {
+        "type": "zone_unlocked",
+        "zone": "lighthouse"
+      },
+      "npc": "keeper",
+      "text": "Значит, ты внучка. Я Пётр Ильич. Тридцать лет храню кое-что для твоей бабушки. Дождался.",
+      "choices": [
+        {
+          "label": "Что храните?",
+          "nextBeatId": "lighthouse_unlock_b"
+        },
+        {
+          "label": "Здравствуйте",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "lighthouse_unlock_b",
+      "condition": {
+        "type": "zone_unlocked",
+        "zone": "lighthouse"
+      },
+      "npc": "keeper",
+      "text": "Она приносила письма и просила спрятать. Говорила: отправлю, когда наберусь смелости.",
+      "choices": [
+        {
+          "label": "Покажете?",
+          "nextBeatId": null
+        },
+        {
+          "label": "Какие письма?",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true,
+      "chainOnly": true
+    },
+    {
+      "id": "lighthouse_chest",
+      "condition": {
+        "type": "upgrade_bought",
+        "upgradeId": "lighthouse_chest"
+      },
+      "npc": "lena",
+      "text": "Это письма маме. Десятки. На каждом адрес и марка, и ни одно так и не ушло.",
+      "choices": [
+        {
+          "label": "Почему?",
+          "nextBeatId": "lighthouse_chest_b"
+        },
+        {
+          "label": "Прочту одно",
+          "nextBeatId": "lighthouse_chest_b"
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "lighthouse_chest_b",
+      "condition": {
+        "type": "upgrade_bought",
+        "upgradeId": "lighthouse_chest"
+      },
+      "npc": "vera",
+      "text": "Она и с мамой твоей ждала, кто напишет первой. Как со мной. Упрямые мы были.",
+      "choices": [
+        {
+          "label": "Я не буду ждать",
+          "nextBeatId": null
+        },
+        {
+          "label": "Как жаль",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true,
+      "chainOnly": true
+    },
+    {
+      "id": "lighthouse_done",
+      "condition": {
+        "type": "room_complete",
+        "zone": "lighthouse"
+      },
+      "npc": "keeper",
+      "text": "Маяк снова светит. А у гавани летом крутили кино. Экран до сих пор стоит, только зарос.",
+      "choices": [
+        {
+          "label": "Посмотрим!",
+          "nextBeatId": null
+        },
+        {
+          "label": "Кино у моря?",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    }
+  ],
+  "npcs": [
+    {
+      "id": "keeper",
+      "name": "Пётр Ильич",
+      "color": "#5E7A5A",
+      "emoji": "🧓"
+    }
+  ],
+  "art": [
+    {
+      "file": "/rooms/lighthouse-bg.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = furnished room to empty, keep the room identical\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nEmpty this exact isometric room: remove every piece of furniture and every prop (spiral staircase, desk, barometer, stove, bookcase, chest, rocking chair, painting, wall lantern, telescope, rope, buoy, rug) and paint the wall and floor behind them where they stood. Keep everything else pixel-identical to the reference: same walls, the round porthole window, stone and panelled wall textures, skirting boards, floor tiles, camera angle, framing, room size and the blurred backdrop. Two back walls and the floor, open front, completely empty: no furniture, no props, no people.\n\nCanvas: 1408x768 px (11:6 landscape); if that exact size is unavailable, use the closest size with the same aspect ratio.",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "art/zones/lighthouse/room.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = room to furnish, keep it unchanged\nImage 2 = furniture style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nFurnish this exact empty isometric room. Keep the room itself identical to the reference: same walls, window, floor, skirting boards, camera angle, framing and blurred backdrop. Only add furniture, standing neatly and logically like in a carefully designed cozy room: every piece aligned to the floor and wall lines in the same isometric perspective as the room, backs flush against the walls, nothing floating, nothing crossing the skirting boards, no piece overlapping another, the middle of the floor left open. Furniture: along the left stone wall, starting from the back corner: a narrow black wrought-iron spiral staircase rising in the back corner; then a sturdy old oak writing desk with an open logbook and an ink pen, pushed against the stone wall to the right of the porthole window; above the desk on the stone wall a round brass barometer in a carved wooden case; a small cast-iron wood stove with an enamel kettle on top against the wall near the front. Along the right blue panelled wall, from the back corner: a tall wooden bookcase filled with rolled sea charts and old books pushed against the wall; a small wooden sea chest with brass corners and a closed lid on the floor next to it; a wooden rocking chair with a plaid wool cushion, its back to the blue wall, facing into the room; above the rocking chair on the blue wall a framed oil painting of a white lighthouse by the sea; a brass ship oil lantern on a wall bracket mounted on the blue wall closer to the front. Standing on the floor slightly in front of the desk: a brass telescope on a wooden tripod. In the front corner by the stove: a neat coil of thick rope with a red and white buoy. Near the open front edge of the floor: a flat round braided rug in navy, cream and rust stripes.\n\nCanvas: 1408x768 px (11:6 landscape); if that exact size is unavailable, use the closest size with the same aspect ratio.",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/lighthouse/lighthouse_stairs.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/lighthouse/JOBS.json, задание lighthouse-lighthouse_stairs",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/lighthouse/lighthouse_desk.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/lighthouse/JOBS.json, задание lighthouse-lighthouse_desk",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/lighthouse/lighthouse_barometer.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/lighthouse/JOBS.json, задание lighthouse-lighthouse_barometer",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/lighthouse/lighthouse_stove.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/lighthouse/JOBS.json, задание lighthouse-lighthouse_stove",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/lighthouse/lighthouse_bookcase.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/lighthouse/JOBS.json, задание lighthouse-lighthouse_bookcase",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/lighthouse/lighthouse_chest.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/lighthouse/JOBS.json, задание lighthouse-lighthouse_chest",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/lighthouse/lighthouse_rocker.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/lighthouse/JOBS.json, задание lighthouse-lighthouse_rocker",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/lighthouse/lighthouse_picture.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/lighthouse/JOBS.json, задание lighthouse-lighthouse_picture",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/lighthouse/lighthouse_lantern.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/lighthouse/JOBS.json, задание lighthouse-lighthouse_lantern",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/lighthouse/lighthouse_telescope.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/lighthouse/JOBS.json, задание lighthouse-lighthouse_telescope",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/lighthouse/lighthouse_rope.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/lighthouse/JOBS.json, задание lighthouse-lighthouse_rope",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/lighthouse/lighthouse_rug.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/lighthouse/JOBS.json, задание lighthouse-lighthouse_rug",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/avatars/keeper_neutral.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = portrait style and framing reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nCharacter portrait for a cozy cafe story game, same style, framing, line art and soft colours as the reference portrait: A kind lighthouse keeper in his mid-seventies, short white beard and bushy eyebrows, weathered face with laugh lines, dark green knitted fisherman sweater, navy cap with a small brass badge, round wire glasses on a cord. Waist-up, facing slightly to the left, friendly calm expression, plain background.\n\nCanvas: 1024x1536 px (2:3 portrait); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/gen_lights.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = icon style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA small vintage cardboard matchbox, half open, with a few wooden matches inside. Game item icon, one object, front three-quarter view, same style as the reference icon.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/lt1.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = icon style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA single burning wooden match with a small flame. Game item icon, one object, front three-quarter view, same style as the reference icon.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/lt2.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = icon style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA lit white wax candle in a simple brass holder. Game item icon, one object, front three-quarter view, same style as the reference icon.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/lt3.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = icon style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA small lit clay oil lamp with a warm flame. Game item icon, one object, front three-quarter view, same style as the reference icon.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/lt4.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = icon style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA glowing round red paper lantern with a tassel. Game item icon, one object, front three-quarter view, same style as the reference icon.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/lt5.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = icon style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA vintage metal pocket flashlight casting a beam of light. Game item icon, one object, front three-quarter view, same style as the reference icon.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/lt6.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = icon style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA short string of warm glowing round light bulbs. Game item icon, one object, front three-quarter view, same style as the reference icon.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/lt7.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = icon style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA large glowing glass Fresnel lighthouse lens with brass rings. Game item icon, one object, front three-quarter view, same style as the reference icon.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    }
+  ]
+}

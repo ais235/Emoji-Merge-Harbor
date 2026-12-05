@@ -1,0 +1,126 @@
+[
+ {
+  "id": "lighthouse_night_pole",
+  "err": 21.9,
+  "cx": 239,
+  "cy": 347,
+  "width": 54,
+  "uv": {
+   "u": 0.93,
+   "v": 0.02
+  }
+ },
+ {
+  "id": "lighthouse_night_wreath",
+  "err": 30.8,
+  "cx": 402,
+  "cy": 259,
+  "width": 84
+ },
+ {
+  "id": "lighthouse_night_bench",
+  "err": 17.3,
+  "cx": 602,
+  "cy": 303,
+  "width": 236,
+  "uv": {
+   "u": 0.46,
+   "v": 0.16
+  }
+ },
+ {
+  "id": "lighthouse_night_lights",
+  "err": 0,
+  "cx": 592,
+  "cy": 162,
+  "width": 200
+ },
+ {
+  "id": "lighthouse_night_samovar",
+  "err": 28.8,
+  "cx": 317,
+  "cy": 421,
+  "width": 157,
+  "uv": {
+   "u": 0.97,
+   "v": 0.17
+  }
+ },
+ {
+  "id": "lighthouse_night_cake",
+  "err": 23.2,
+  "cx": 777,
+  "cy": 262,
+  "width": 114,
+  "uv": {
+   "u": 0.13,
+   "v": 0.32
+  }
+ },
+ {
+  "id": "lighthouse_night_seachest",
+  "err": 22.1,
+  "cx": 895,
+  "cy": 331,
+  "width": 149,
+  "uv": {
+   "u": 0.09,
+   "v": 0.55
+  }
+ },
+ {
+  "id": "lighthouse_night_accordion",
+  "err": 25.4,
+  "cx": 1028,
+  "cy": 369,
+  "width": 92,
+  "uv": {
+   "u": 0.07,
+   "v": 0.76
+  }
+ },
+ {
+  "id": "lighthouse_night_basket",
+  "err": 20.5,
+  "cx": 1122,
+  "cy": 422,
+  "width": 128,
+  "uv": {
+   "u": 0.07,
+   "v": 0.94
+  }
+ },
+ {
+  "id": "lighthouse_night_camera",
+  "err": 26.2,
+  "cx": 916,
+  "cy": 509,
+  "width": 117,
+  "uv": {
+   "u": 0.55,
+   "v": 0.99
+  }
+ },
+ {
+  "id": "lighthouse_night_candles",
+  "err": 22.6,
+  "cx": 432,
+  "cy": 549,
+  "width": 108,
+  "uv": {
+   "u": 1.01,
+   "v": 0.48
+  }
+ },
+ {
+  "id": "lighthouse_night_blanket",
+  "err": 23.3,
+  "cx": 660,
+  "cy": 626,
+  "width": 357,
+  "uv": {
+   "u": 1.01,
+   "v": 0.97
+  }
+ }
+]

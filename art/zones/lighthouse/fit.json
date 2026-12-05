@@ -1,0 +1,122 @@
+[
+ {
+  "id": "lighthouse_stairs",
+  "err": 28,
+  "cx": 678,
+  "cy": 215,
+  "width": 144,
+  "uv": {
+   "u": 0.16,
+   "v": 0.14
+  }
+ },
+ {
+  "id": "lighthouse_desk",
+  "err": 21.3,
+  "cx": 543,
+  "cy": 352,
+  "width": 186,
+  "uv": {
+   "u": 0.47,
+   "v": 0.09
+  }
+ },
+ {
+  "id": "lighthouse_barometer",
+  "err": 19.8,
+  "cx": 544,
+  "cy": 195,
+  "width": 75
+ },
+ {
+  "id": "lighthouse_stove",
+  "err": 17.2,
+  "cx": 297,
+  "cy": 429,
+  "width": 151,
+  "uv": {
+   "u": 0.98,
+   "v": 0.15
+  }
+ },
+ {
+  "id": "lighthouse_bookcase",
+  "err": 24.5,
+  "cx": 835,
+  "cy": 280,
+  "width": 190,
+  "uv": {
+   "u": 0.09,
+   "v": 0.48
+  }
+ },
+ {
+  "id": "lighthouse_chest",
+  "err": 22.3,
+  "cx": 954,
+  "cy": 437,
+  "width": 136,
+  "uv": {
+   "u": 0.11,
+   "v": 0.69
+  }
+ },
+ {
+  "id": "lighthouse_rocker",
+  "err": 23.3,
+  "cx": 1054,
+  "cy": 477,
+  "width": 195,
+  "uv": {
+   "u": 0.25,
+   "v": 0.96
+  }
+ },
+ {
+  "id": "lighthouse_picture",
+  "err": 15.9,
+  "cx": 1025,
+  "cy": 274,
+  "width": 126
+ },
+ {
+  "id": "lighthouse_lantern",
+  "err": 26.5,
+  "cx": 1148,
+  "cy": 307,
+  "width": 79
+ },
+ {
+  "id": "lighthouse_telescope",
+  "err": 19.4,
+  "cx": 458,
+  "cy": 464,
+  "width": 129,
+  "uv": {
+   "u": 0.83,
+   "v": 0.35
+  }
+ },
+ {
+  "id": "lighthouse_rope",
+  "err": 25.8,
+  "cx": 367,
+  "cy": 564,
+  "width": 118,
+  "uv": {
+   "u": 0.97,
+   "v": 0.37
+  }
+ },
+ {
+  "id": "lighthouse_rug",
+  "err": 24,
+  "cx": 709,
+  "cy": 636,
+  "width": 330,
+  "uv": {
+   "u": 0.89,
+   "v": 0.93
+  }
+ }
+]

@@ -1,0 +1,122 @@
+[
+ {
+  "id": "cinema_booth",
+  "err": 22.8,
+  "cx": 683,
+  "cy": 221,
+  "width": 126,
+  "uv": {
+   "u": 0.15,
+   "v": 0.12
+  }
+ },
+ {
+  "id": "cinema_screen",
+  "err": 7.8,
+  "cx": 524,
+  "cy": 236,
+  "width": 200
+ },
+ {
+  "id": "cinema_poster",
+  "err": 13.6,
+  "cx": 380,
+  "cy": 285,
+  "width": 84
+ },
+ {
+  "id": "cinema_shelf",
+  "err": 24.4,
+  "cx": 393,
+  "cy": 408,
+  "width": 114,
+  "uv": {
+   "u": 0.75,
+   "v": 0.07
+  }
+ },
+ {
+  "id": "cinema_cart",
+  "err": 24.3,
+  "cx": 794,
+  "cy": 276,
+  "width": 108,
+  "uv": {
+   "u": 0.09,
+   "v": 0.3
+  }
+ },
+ {
+  "id": "cinema_bench",
+  "err": 17.3,
+  "cx": 916,
+  "cy": 351,
+  "width": 192,
+  "uv": {
+   "u": 0.1,
+   "v": 0.61
+  }
+ },
+ {
+  "id": "cinema_lamps",
+  "err": 29.1,
+  "cx": 963,
+  "cy": 176,
+  "width": 426
+ },
+ {
+  "id": "cinema_deckchairs",
+  "err": 19.5,
+  "cx": 1104,
+  "cy": 447,
+  "width": 196,
+  "uv": {
+   "u": 0.18,
+   "v": 1.01
+  }
+ },
+ {
+  "id": "cinema_basket",
+  "err": 13.5,
+  "cx": 1030,
+  "cy": 403,
+  "width": 91,
+  "uv": {
+   "u": 0.06,
+   "v": 0.72
+  }
+ },
+ {
+  "id": "cinema_projector",
+  "err": 15.1,
+  "cx": 522,
+  "cy": 467,
+  "width": 120,
+  "uv": {
+   "u": 0.84,
+   "v": 0.51
+  }
+ },
+ {
+  "id": "cinema_chairs",
+  "err": 21.3,
+  "cx": 715,
+  "cy": 454,
+  "width": 266,
+  "uv": {
+   "u": 0.67,
+   "v": 0.53
+  }
+ },
+ {
+  "id": "cinema_blanket",
+  "err": 11.8,
+  "cx": 763,
+  "cy": 598,
+  "width": 357,
+  "uv": {
+   "u": 0.88,
+   "v": 0.95
+  }
+ }
+]

@@ -1,0 +1,118 @@
+[
+ {
+  "id": "embankment_lamp",
+  "err": 26.1,
+  "cx": 255,
+  "cy": 252,
+  "width": 102
+ },
+ {
+  "id": "embankment_bench",
+  "err": 21.2,
+  "cx": 432,
+  "cy": 435,
+  "width": 240,
+  "uv": {
+   "u": 0.86,
+   "v": 0.25
+  }
+ },
+ {
+  "id": "embankment_lifebuoy",
+  "err": 23.6,
+  "cx": 427,
+  "cy": 286,
+  "width": 82
+ },
+ {
+  "id": "embankment_telescope",
+  "err": 20.2,
+  "cx": 283,
+  "cy": 480,
+  "width": 82,
+  "uv": {
+   "u": 0.99,
+   "v": 0.19
+  }
+ },
+ {
+  "id": "embankment_barrels",
+  "err": 23.7,
+  "cx": 787,
+  "cy": 323,
+  "width": 126,
+  "uv": {
+   "u": 0.06,
+   "v": 0.36
+  }
+ },
+ {
+  "id": "embankment_nets",
+  "err": 0,
+  "cx": 808,
+  "cy": 195,
+  "width": 139
+ },
+ {
+  "id": "embankment_pots",
+  "err": 16.4,
+  "cx": 965,
+  "cy": 405,
+  "width": 174,
+  "uv": {
+   "u": 0.09,
+   "v": 0.74
+  }
+ },
+ {
+  "id": "embankment_sign",
+  "err": 18.3,
+  "cx": 1080,
+  "cy": 288,
+  "width": 105
+ },
+ {
+  "id": "embankment_bollard",
+  "err": 14.6,
+  "cx": 1088,
+  "cy": 507,
+  "width": 111,
+  "uv": {
+   "u": 0.2,
+   "v": 0.99
+  }
+ },
+ {
+  "id": "embankment_cart",
+  "err": 20.8,
+  "cx": 587,
+  "cy": 350,
+  "width": 173,
+  "uv": {
+   "u": 0.5,
+   "v": 0.29
+  }
+ },
+ {
+  "id": "embankment_anchor",
+  "err": 30.2,
+  "cx": 702,
+  "cy": 369,
+  "width": 71,
+  "uv": {
+   "u": 0.28,
+   "v": 0.33
+  }
+ },
+ {
+  "id": "embankment_mat",
+  "err": 24.5,
+  "cx": 575,
+  "cy": 635,
+  "width": 385,
+  "uv": {
+   "u": 1.02,
+   "v": 0.98
+  }
+ }
+]

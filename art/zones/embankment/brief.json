@@ -11,8 +11,8 @@
     "geo": {
       "floor": {
         "back": [
-          692,
-          362
+          662,
+          297
         ],
         "left": [
           182,
@@ -23,7 +23,8 @@
           522
         ]
       }
-    }
+    },
+    "saturation": 0.85
   },
   "furnitureLine": "Набережная снова пахнет морем, а не крапивой.",
   "enterLines": [
@@ -46,7 +47,8 @@
         80,
         308,
         422
-      ]
+      ],
+      "hang": true
     },
     {
       "id": "embankment_bench",
@@ -123,7 +125,8 @@
         877,
         282
       ],
-      "hang": true
+      "hang": true,
+      "place": "box"
     },
     {
       "id": "embankment_pots",

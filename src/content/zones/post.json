@@ -1,0 +1,496 @@
+{
+  "id": "post",
+  "row": 13,
+  "name": "Почта",
+  "emoji": "✉️",
+  "room": {
+    "bgColor": "#EEF2F4",
+    "bgEmoji": "✉️",
+    "bgImage": "/rooms/post-bg.webp"
+  },
+  "furnitureLine": "На почте снова шуршат конверты.",
+  "enterLines": [
+    {
+      "npc": "lena",
+      "text": "Квитанция отсюда. Может, кто-то помнит, что было с тем письмом?"
+    }
+  ],
+  "furniture": [
+    {
+      "id": "post_sorter",
+      "name": "Шкаф для писем",
+      "label": "Шкаф",
+      "emoji": "🗄️",
+      "description": "Каждой улице своя ячейка",
+      "line": "В ячейках ещё лежат открытки, которые никто не забрал.",
+      "cost": 710,
+      "requiredLevel": 50,
+      "z": 9,
+      "x": 19.03,
+      "y": 49.53,
+      "size": 54.55
+    },
+    {
+      "id": "post_bench",
+      "name": "Скамья для ожидания",
+      "label": "Скамья",
+      "emoji": "🪑",
+      "description": "Посидеть, пока ищут посылку",
+      "line": "На скамье уже сидят две соседки и обсуждают новости.",
+      "cost": 990,
+      "requiredLevel": 52,
+      "z": 5,
+      "x": 31.04,
+      "y": 52.84,
+      "size": 70.45
+    },
+    {
+      "id": "post_counter",
+      "name": "Почтовая стойка",
+      "label": "Стойка",
+      "emoji": "⚖️",
+      "description": "С весами для посылок",
+      "line": "Весы показывают точно до грамма. Зоя проверила на булочке.",
+      "cost": 1120,
+      "requiredLevel": 53,
+      "z": 3,
+      "x": 43.96,
+      "y": 44.41,
+      "size": 64.61
+    },
+    {
+      "id": "post_clock",
+      "name": "Часы над стойкой",
+      "label": "Часы",
+      "emoji": "🕰️",
+      "description": "Почта открыта с девяти",
+      "line": "Часы идут, и Зоя опять приходит ровно к девяти.",
+      "cost": 540,
+      "requiredLevel": 49,
+      "z": 0,
+      "x": 41.69,
+      "y": 28.79,
+      "size": 29.87
+    },
+    {
+      "id": "post_parcels",
+      "name": "Гора посылок",
+      "label": "Посылки",
+      "emoji": "📦",
+      "description": "Кому-то их очень ждут",
+      "line": "Одна посылка подписана на кафе! Зоя хитро молчит.",
+      "cost": 800,
+      "requiredLevel": 51,
+      "z": 4,
+      "x": 57.95,
+      "y": 47.25,
+      "size": 57.07
+    },
+    {
+      "id": "post_desk",
+      "name": "Конторка для писем",
+      "label": "Конторка",
+      "emoji": "🖋️",
+      "description": "Написать пару строк от руки",
+      "line": "Я написала открытку Вере. Просто так, на память.",
+      "cost": 810,
+      "requiredLevel": 51,
+      "z": 6,
+      "x": 68.75,
+      "y": 51.7,
+      "size": 54.41
+    },
+    {
+      "id": "post_stamps",
+      "name": "Коллекция марок",
+      "label": "Марки",
+      "emoji": "🖼️",
+      "description": "Марки со всего света",
+      "line": "Тут есть марка с маяком нашей гавани. Красивая.",
+      "cost": 910,
+      "requiredLevel": 52,
+      "z": 1,
+      "x": 71.73,
+      "y": 37.78,
+      "size": 59.54
+    },
+    {
+      "id": "post_fern",
+      "name": "Папоротник",
+      "label": "Папоротник",
+      "emoji": "🌿",
+      "description": "Подарок из цветочной лавки",
+      "line": "Нина принесла папоротник и велела поливать по средам.",
+      "cost": 710,
+      "requiredLevel": 50,
+      "z": 8,
+      "x": 79.62,
+      "y": 53.69,
+      "size": 52.28
+    },
+    {
+      "id": "post_trolley",
+      "name": "Почтовая тележка",
+      "label": "Тележка",
+      "emoji": "🛒",
+      "description": "Возит письма по кварталу",
+      "line": "Тележка скрипит, но Зоя говорит, это для солидности.",
+      "cost": 790,
+      "requiredLevel": 51,
+      "z": 7,
+      "x": 45.95,
+      "y": 54.17,
+      "size": 53.68
+    },
+    {
+      "id": "post_mailbox",
+      "name": "Почтовый ящик",
+      "label": "Ящик",
+      "emoji": "📮",
+      "description": "Красный, как раньше",
+      "line": "Первое письмо в ящике — от Тома. Кому — не говорит.",
+      "cost": 550,
+      "requiredLevel": 49,
+      "z": 10,
+      "x": 27.77,
+      "y": 60.04,
+      "size": 29.09
+    },
+    {
+      "id": "post_rug",
+      "name": "Ковёр у стойки",
+      "label": "Ковёр",
+      "emoji": "🟦",
+      "description": "Тише шаги, теплее ногам",
+      "line": "С ковром на почте стало тише и уютнее.",
+      "flat": true,
+      "cost": 1690,
+      "requiredLevel": 53,
+      "z": 2,
+      "x": 54.69,
+      "y": 73.39,
+      "size": 143.33
+    }
+  ],
+  "chain": {
+    "id": "post_letters",
+    "name": "Письма и посылки",
+    "generator": {
+      "id": "gen_post",
+      "name": "Почтовая сумка",
+      "emoji": "👜"
+    },
+    "items": [
+      {
+        "id": "pt1",
+        "name": "Марка",
+        "emoji": "🏷️",
+        "description": "Крошечная, с зубчиками"
+      },
+      {
+        "id": "pt2",
+        "name": "Открытка",
+        "emoji": "💌",
+        "description": "Привет с моря"
+      },
+      {
+        "id": "pt3",
+        "name": "Конверт",
+        "emoji": "✉️",
+        "description": "Подписан от руки"
+      },
+      {
+        "id": "pt4",
+        "name": "Пачка писем",
+        "emoji": "📨",
+        "description": "Перевязана бечёвкой"
+      },
+      {
+        "id": "pt5",
+        "name": "Бандероль",
+        "emoji": "📦",
+        "description": "В крафте и с марками"
+      },
+      {
+        "id": "pt6",
+        "name": "Посылка с бантом",
+        "emoji": "🎁",
+        "description": "Подарок издалека"
+      },
+      {
+        "id": "pt7",
+        "name": "Дорожный сундучок",
+        "emoji": "🧳",
+        "description": "Полон писем и подарков"
+      }
+    ]
+  },
+  "story": [
+    {
+      "id": "post_unlock",
+      "condition": {
+        "type": "zone_unlocked",
+        "zone": "post"
+      },
+      "npc": "zoya",
+      "text": "Почту закрыли, а ключ я так и не сдала! Заходите, только под ноги смотрите.",
+      "choices": [
+        {
+          "label": "Наведём порядок",
+          "nextBeatId": null
+        },
+        {
+          "label": "Вы почтальон?",
+          "nextBeatId": "post_unlock_b"
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "post_unlock_b",
+      "condition": {
+        "type": "zone_unlocked",
+        "zone": "post"
+      },
+      "npc": "zoya",
+      "text": "Тридцать лет с сумкой по этим улицам. Каждый дом знаю. И кто кому пишет — тоже.",
+      "choices": [
+        {
+          "label": "Вот это память",
+          "nextBeatId": null
+        },
+        {
+          "label": "Мне нужна помощь",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true,
+      "chainOnly": true
+    },
+    {
+      "id": "post_letter",
+      "condition": {
+        "type": "upgrade_bought",
+        "upgradeId": "post_counter"
+      },
+      "npc": "zoya",
+      "text": "Эту квитанцию я помню. Письмо Вере твоя бабушка сдала, а через час пришла и забрала.",
+      "choices": [
+        {
+          "label": "Почему?",
+          "nextBeatId": "post_letter_b"
+        },
+        {
+          "label": "Не может быть",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "post_letter_b",
+      "condition": {
+        "type": "upgrade_bought",
+        "upgradeId": "post_counter"
+      },
+      "npc": "zoya",
+      "text": "Сказала: «А вдруг не ответит? Лучше уж не знать». Испугалась она, вот и всё.",
+      "choices": [
+        {
+          "label": "Расскажу Вере",
+          "nextBeatId": null
+        },
+        {
+          "label": "Как жаль",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true,
+      "chainOnly": true
+    },
+    {
+      "id": "post_done",
+      "condition": {
+        "type": "room_complete",
+        "zone": "post"
+      },
+      "npc": "zoya",
+      "text": "Почта работает! А граммофон в вашем кафе — Льва. Он со снимка, живёт над старым клубом.",
+      "choices": [
+        {
+          "label": "Зайдём к нему",
+          "nextBeatId": null
+        },
+        {
+          "label": "Тот граммофон?",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    }
+  ],
+  "npcs": [
+    {
+      "id": "zoya",
+      "name": "Зоя",
+      "color": "#4F7FA8",
+      "emoji": "✉️"
+    }
+  ],
+  "art": [
+    {
+      "file": "/rooms/post-bg.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = composition reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nEmpty isometric room for a cozy cafe merge game. Match the reference image exactly in camera angle, wall height, floor diamond size and position, framing and the soft blurred backdrop around the room (reference = composition and style). Two back walls and the floor, open front, completely empty: no furniture, no props, no people. This room is a small old neighbourhood post office: left wall with soft light-blue painted plaster above a wooden wainscot of warm oak panels, right wall of pale cream-yellow painted plaster, floor of black and cream checkerboard tiles with a few soft worn patches, one arched window with a wooden frame on the left wall. Warm, tidy and friendly, not dirty, not dark.\n\nCanvas: 1408x768 px (11:6 landscape); if that exact size is unavailable, use the closest size with the same aspect ratio.",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "art/zones/post/room.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = room to furnish, keep it unchanged\nImage 2 = furniture style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nFurnish this exact empty isometric room. Keep the room itself identical to the reference: same walls, window, floor, skirting boards, camera angle, framing and blurred backdrop. Only add furniture, standing neatly and logically like in a carefully designed cozy room: every piece aligned to the floor and wall lines in the same isometric perspective as the room, backs flush against the walls, nothing floating, nothing crossing the skirting boards, no piece overlapping another, the middle of the floor left open. Furniture: along the left blue wall, starting from the back corner: a tall wooden pigeonhole sorting cabinet with letters and envelopes standing in the back corner; then under the window a long wooden waiting bench with a cushion; then a wooden post office counter with a brass parcel scale on top, pushed against the blue wall to the right of the window; above the counter on the blue wall a round station wall clock with a white face. Along the right cream wall, from the back corner: a stack of brown paper parcels tied with string on a wooden pallet in the back corner; a slanted wooden writing desk with an inkwell and a pen against the wall; above the writing desk on the cream wall a framed collection of postage stamps; a tall potted fern in a blue ceramic pot against the cream wall closer to the front. On the floor slightly in front of the counter: a wooden postal trolley with a canvas mail sack. Closer to the front, on the left: a red vintage pillar mailbox. Near the open front edge of the floor: a flat rectangular wool rug in navy blue with a cream border.\n\nCanvas: 1408x768 px (11:6 landscape); if that exact size is unavailable, use the closest size with the same aspect ratio.",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/post/post_sorter.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/post/JOBS.json, задание post-post_sorter",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/post/post_bench.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/post/JOBS.json, задание post-post_bench",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/post/post_counter.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/post/JOBS.json, задание post-post_counter",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/post/post_clock.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/post/JOBS.json, задание post-post_clock",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/post/post_parcels.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/post/JOBS.json, задание post-post_parcels",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/post/post_desk.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/post/JOBS.json, задание post-post_desk",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/post/post_stamps.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/post/JOBS.json, задание post-post_stamps",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/post/post_fern.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/post/JOBS.json, задание post-post_fern",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/post/post_trolley.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/post/JOBS.json, задание post-post_trolley",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/post/post_mailbox.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/post/JOBS.json, задание post-post_mailbox",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/post/post_rug.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/post/JOBS.json, задание post-post_rug",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/avatars/zoya_neutral.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = portrait style and framing reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nCharacter portrait for a cozy cafe story game, same style, framing, line art and soft colours as the reference portrait: A lively woman about 65, short curly grey hair, rosy cheeks, bright eyes, navy blue postal jacket with brass buttons, a leather mail bag strap over her shoulder, a bright red scarf. Waist-up, facing slightly to the left, friendly calm expression, plain background.\n\nCanvas: 1024x1536 px (2:3 portrait); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/gen_post.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = icon style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA worn brown leather postal satchel with a long strap and a brass buckle, letters peeking out. Game item icon, one object, front three-quarter view, same style as the reference icon.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/pt1.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = icon style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA single postage stamp with perforated edges and a little lighthouse picture. Game item icon, one object, front three-quarter view, same style as the reference icon.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/pt2.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = icon style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA single picture postcard with a sea view and a stamp in the corner. Game item icon, one object, front three-quarter view, same style as the reference icon.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/pt3.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = icon style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA cream paper envelope with a hand-written address and a red wax seal. Game item icon, one object, front three-quarter view, same style as the reference icon.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/pt4.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = icon style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA small bundle of letters tied with twine. Game item icon, one object, front three-quarter view, same style as the reference icon.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/pt5.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = icon style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA small parcel wrapped in brown kraft paper with stamps and string. Game item icon, one object, front three-quarter view, same style as the reference icon.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/pt6.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = icon style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA brown paper parcel tied with a red ribbon bow and a paper tag. Game item icon, one object, front three-quarter view, same style as the reference icon.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/pt7.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = icon style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA small vintage travel trunk with brass corners, overflowing with letters and wrapped gifts. Game item icon, one object, front three-quarter view, same style as the reference icon.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    }
+  ]
+}

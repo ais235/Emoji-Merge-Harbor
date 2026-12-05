@@ -1,0 +1,501 @@
+{
+  "id": "pier",
+  "row": 23,
+  "name": "Пирс",
+  "emoji": "⚓",
+  "room": {
+    "bgColor": "#EDF3F6",
+    "bgEmoji": "⚓",
+    "bgImage": "/rooms/pier-bg.webp"
+  },
+  "furnitureLine": "Пирс понемногу наряжается к празднику.",
+  "enterLines": [
+    {
+      "npc": "tom",
+      "text": "Праздник устроим тут. С пирса видна вся гавань, а гавани видно нас."
+    }
+  ],
+  "furniture": [
+    {
+      "id": "pier_crates",
+      "name": "Ящики с припасами",
+      "label": "Ящики",
+      "emoji": "📦",
+      "description": "Всё нужное для праздника",
+      "line": "В ящиках флажки, лампочки и банка Гришиного варенья. На всякий случай.",
+      "cost": 900,
+      "requiredLevel": 89,
+      "z": 5,
+      "x": 47.44,
+      "y": 38.73,
+      "size": 33.2
+    },
+    {
+      "id": "pier_stall",
+      "name": "Лимонадный прилавок",
+      "label": "Лимонад",
+      "emoji": "🍋",
+      "description": "Холодный лимонад для гостей",
+      "line": "Лимонад по бабушкиному рецепту. Первый стакан выпил Ося, второй тоже.",
+      "cost": 1640,
+      "requiredLevel": 92,
+      "z": 6,
+      "x": 38.35,
+      "y": 40.81,
+      "size": 67.97
+    },
+    {
+      "id": "pier_bunting",
+      "name": "Флажки",
+      "label": "Флажки",
+      "emoji": "🎏",
+      "description": "Цветная гирлянда над пирсом",
+      "line": "Флажки шьёт Нина. Ни один не повторяется.",
+      "cost": 2240,
+      "requiredLevel": 93,
+      "z": 0,
+      "x": 39.2,
+      "y": 24.97,
+      "size": 103.01
+    },
+    {
+      "id": "pier_bell",
+      "name": "Рында",
+      "label": "Рында",
+      "emoji": "🔔",
+      "description": "Зовёт гостей на праздник",
+      "line": "Ося ударил в рынду, и с набережной помахали в ответ.",
+      "cost": 860,
+      "requiredLevel": 89,
+      "z": 3,
+      "x": 17.54,
+      "y": 42.52,
+      "size": 24.37
+    },
+    {
+      "id": "pier_barrel",
+      "name": "Бочка",
+      "label": "Бочка",
+      "emoji": "🛢️",
+      "description": "И стол, и место для корзин",
+      "line": "На бочке можно поставить кружку, корзину или кота. Кот согласен.",
+      "cost": 1050,
+      "requiredLevel": 90,
+      "z": 10,
+      "x": 18.18,
+      "y": 56.25,
+      "size": 37.59
+    },
+    {
+      "id": "pier_nets",
+      "name": "Рыболовные сети",
+      "label": "Сети",
+      "emoji": "🕸️",
+      "description": "Сушатся на солнце",
+      "line": "Сети сушатся на перилах. Пахнет морем и немного ухой.",
+      "cost": 1310,
+      "requiredLevel": 91,
+      "z": 1,
+      "x": 57.53,
+      "y": 35.42,
+      "size": 44.97
+    },
+    {
+      "id": "pier_flowers",
+      "name": "Ящики с цветами",
+      "label": "Цветы",
+      "emoji": "🌸",
+      "description": "Пирс в цвету",
+      "line": "Нина принесла герань. Говорит, ветер ей нипочём.",
+      "cost": 1880,
+      "requiredLevel": 92,
+      "z": 7,
+      "x": 60.09,
+      "y": 46.21,
+      "size": 83.26
+    },
+    {
+      "id": "pier_bench",
+      "name": "Скамья у перил",
+      "label": "Скамья",
+      "emoji": "🪑",
+      "description": "Смотреть, как приходят лодки",
+      "line": "Отсюда видно каждую лодку. И каждого, кто идёт к кафе.",
+      "cost": 1730,
+      "requiredLevel": 92,
+      "z": 9,
+      "x": 74.01,
+      "y": 53.31,
+      "size": 66.76
+    },
+    {
+      "id": "pier_ring",
+      "name": "Спасательный круг",
+      "label": "Круг",
+      "emoji": "🛟",
+      "description": "На всякий случай",
+      "line": "Круг повесили для порядка. Ося говорит, лучше пусть висит без дела.",
+      "cost": 990,
+      "requiredLevel": 90,
+      "z": 2,
+      "x": 78.41,
+      "y": 42.8,
+      "size": 30.38
+    },
+    {
+      "id": "pier_bollard",
+      "name": "Швартовая тумба",
+      "label": "Тумба",
+      "emoji": "⚓",
+      "description": "Лодку Оси встретит первой",
+      "line": "К тумбе швартуют Осину лодку. Узел он завязал с закрытыми глазами.",
+      "cost": 1020,
+      "requiredLevel": 90,
+      "z": 11,
+      "x": 80.68,
+      "y": 61.74,
+      "size": 35.85
+    },
+    {
+      "id": "pier_sign",
+      "name": "Праздничная вывеска",
+      "label": "Вывеска",
+      "emoji": "🪧",
+      "description": "Добро пожаловать!",
+      "line": "Буквы рисовали все вместе. Вышло криво, зато от души.",
+      "cost": 1260,
+      "requiredLevel": 91,
+      "z": 8,
+      "x": 29.9,
+      "y": 53.22,
+      "size": 48.04
+    },
+    {
+      "id": "pier_mat",
+      "name": "Джутовая дорожка",
+      "label": "Дорожка",
+      "emoji": "🟫",
+      "description": "Ведёт гостей к лимонаду",
+      "line": "Дорожка ведёт прямо к лимонаду. Гости не заблудятся.",
+      "flat": true,
+      "cost": 3210,
+      "requiredLevel": 93,
+      "z": 4,
+      "x": 37.5,
+      "y": 71.31,
+      "size": 147.54
+    }
+  ],
+  "chain": {
+    "id": "pier_festive",
+    "name": "Праздничное",
+    "generator": {
+      "id": "gen_festive",
+      "name": "Праздничный сундук",
+      "emoji": "🎁"
+    },
+    "items": [
+      {
+        "id": "fs1",
+        "name": "Ленточка",
+        "emoji": "🎀",
+        "description": "Для банта на двери"
+      },
+      {
+        "id": "fs2",
+        "name": "Флажок",
+        "emoji": "🚩",
+        "description": "Машет на ветру"
+      },
+      {
+        "id": "fs3",
+        "name": "Воздушный шарик",
+        "emoji": "🎈",
+        "description": "Рвётся в небо"
+      },
+      {
+        "id": "fs4",
+        "name": "Гирлянда флажков",
+        "emoji": "🎏",
+        "description": "Цветная, как лето"
+      },
+      {
+        "id": "fs5",
+        "name": "Бумажный фонарь",
+        "emoji": "🏮",
+        "description": "Светится к вечеру"
+      },
+      {
+        "id": "fs6",
+        "name": "Хлопушка",
+        "emoji": "🎉",
+        "description": "Конфетти во все стороны"
+      },
+      {
+        "id": "fs7",
+        "name": "Фейерверк",
+        "emoji": "🎆",
+        "description": "Главное украшение вечера"
+      }
+    ]
+  },
+  "story": [
+    {
+      "id": "pier_unlock",
+      "condition": {
+        "type": "zone_unlocked",
+        "zone": "pier"
+      },
+      "npc": "tom",
+      "text": "До праздника неделя. Вся улица в деле: Нина шьёт флажки, Гриша печёт, Лев репетирует.",
+      "choices": [
+        {
+          "label": "А я украшу пирс",
+          "nextBeatId": null
+        },
+        {
+          "label": "Успеем?",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "pier_bollard",
+      "condition": {
+        "type": "upgrade_bought",
+        "upgradeId": "pier_bollard"
+      },
+      "npc": "osya",
+      "text": "Швартовку проверил. Моя лодка встанет вот здесь, вся во флажках. Как в тот день на снимке.",
+      "choices": [
+        {
+          "label": "Будет красиво",
+          "nextBeatId": null
+        },
+        {
+          "label": "Покатаете нас?",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "pier_letter",
+      "condition": {
+        "type": "upgrade_bought",
+        "upgradeId": "pier_sign"
+      },
+      "npc": "zoya",
+      "text": "Тебе письмо! Сама донесла, по старой памяти. Смотри, обратный адрес от мамы.",
+      "choices": [
+        {
+          "label": "Открою!",
+          "nextBeatId": "pier_letter_b"
+        },
+        {
+          "label": "Руки дрожат",
+          "nextBeatId": "pier_letter_b"
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "pier_letter_b",
+      "condition": {
+        "type": "upgrade_bought",
+        "upgradeId": "pier_sign"
+      },
+      "npc": "lena",
+      "text": "Всего три слова: «Я приеду. Мама». Перечитала раз двадцать и всё равно не верю.",
+      "choices": [
+        {
+          "label": "Она приедет!",
+          "nextBeatId": null
+        },
+        {
+          "label": "Надо всё успеть",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true,
+      "chainOnly": true
+    },
+    {
+      "id": "pier_done",
+      "condition": {
+        "type": "room_complete",
+        "zone": "pier"
+      },
+      "npc": "lena",
+      "text": "Пирс готов. Осталась площадь гавани. Там и встретим гостей. И маму.",
+      "choices": [
+        {
+          "label": "Вперёд!",
+          "nextBeatId": null
+        },
+        {
+          "label": "Позову Тома",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    }
+  ],
+  "art": [
+    {
+      "file": "/rooms/pier-bg.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = composition reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nEmpty isometric room for a cozy cafe merge game. Match the reference image exactly in camera angle, wall height, floor diamond size and position, framing and the soft blurred backdrop around the room (reference = composition and style). Two back walls and the floor, open front, completely empty: no furniture, no props, no people. This place is the end of an old wooden harbour pier: left wall is the side of a small boat shed of horizontal wooden boards painted faded sky blue, right wall is a white wooden pier railing with thick rope, with calm sea and sky behind it, floor of weathered pale wooden planks, one wide wooden door with a small round window in the left shed wall. Sunny, fresh and friendly, not dirty, not dark.\n\nCanvas: 1408x768 px (11:6 landscape); if that exact size is unavailable, use the closest size with the same aspect ratio.",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "art/zones/pier/room.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = room to furnish, keep it unchanged\nImage 2 = furniture style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nFurnish this exact empty isometric room. Keep the room itself identical to the reference: same walls, window, floor, skirting boards, camera angle, framing and blurred backdrop. Only add furniture, standing neatly and logically like in a carefully designed cozy room: every piece aligned to the floor and wall lines in the same isometric perspective as the room, backs flush against the walls, nothing floating, nothing crossing the skirting boards, no piece overlapping another, the middle of the floor left open. Furniture: along the left blue shed wall, starting from the back corner: a stack of three wooden fruit crates in the back corner; then a small wooden lemonade stall with a striped yellow awning and glass jugs against the shed wall; a string of colourful triangular fabric bunting flags strung along the top of the shed wall above the stall; a polished brass ship bell on a wall bracket on the shed wall closer to the front; an old oak barrel with iron hoops on the floor under the bell. Along the right white railing, from the back corner: a draped old fishing net with cork floats draped over the railing; two long wooden planter boxes with red geraniums along the railing below the nets; a weathered wooden bench with a backrest, its back to the railing, facing into the pier; a red and white life ring with a rope hanging on the railing above the bench. Standing on the planks: a black iron mooring bollard with a thick rope looped around it near the right railing at the front, and a painted wooden welcome sign on a wooden easel slightly in front of the stall. Near the open front edge of the floor: a flat long woven jute runner mat.\n\nCanvas: 1408x768 px (11:6 landscape); if that exact size is unavailable, use the closest size with the same aspect ratio.",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/pier/pier_crates.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/pier/JOBS.json, задание pier-pier_crates",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/pier/pier_stall.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/pier/JOBS.json, задание pier-pier_stall",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/pier/pier_bunting.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/pier/JOBS.json, задание pier-pier_bunting",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/pier/pier_bell.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/pier/JOBS.json, задание pier-pier_bell",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/pier/pier_barrel.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/pier/JOBS.json, задание pier-pier_barrel",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/pier/pier_nets.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/pier/JOBS.json, задание pier-pier_nets",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/pier/pier_flowers.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/pier/JOBS.json, задание pier-pier_flowers",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/pier/pier_bench.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/pier/JOBS.json, задание pier-pier_bench",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/pier/pier_ring.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/pier/JOBS.json, задание pier-pier_ring",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/pier/pier_bollard.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/pier/JOBS.json, задание pier-pier_bollard",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/pier/pier_sign.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/pier/JOBS.json, задание pier-pier_sign",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/pier/pier_mat.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/pier/JOBS.json, задание pier-pier_mat",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/gen_festive.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = icon style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA small painted wooden chest with an open lid, ribbons and confetti spilling out. Game item icon, one object, front three-quarter view, same style as the reference icon.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/fs1.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = icon style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA single curled pink satin ribbon tied in a bow. Game item icon, one object, front three-quarter view, same style as the reference icon.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/fs2.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = icon style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA small triangular red fabric flag on a wooden stick. Game item icon, one object, front three-quarter view, same style as the reference icon.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/fs3.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = icon style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA shiny red balloon on a curly string. Game item icon, one object, front three-quarter view, same style as the reference icon.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/fs4.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = icon style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA short string of colourful triangular bunting flags. Game item icon, one object, front three-quarter view, same style as the reference icon.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/fs5.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = icon style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA glowing round paper lantern with a gold tassel. Game item icon, one object, front three-quarter view, same style as the reference icon.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/fs6.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = icon style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA party popper bursting with colourful confetti and streamers. Game item icon, one object, front three-quarter view, same style as the reference icon.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/fs7.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = icon style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA bright colourful firework burst with golden sparkles. Game item icon, one object, front three-quarter view, same style as the reference icon.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    }
+  ]
+}

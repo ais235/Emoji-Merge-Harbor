@@ -1,0 +1,500 @@
+{
+  "id": "bakery",
+  "row": 12,
+  "name": "Пекарня",
+  "emoji": "🥖",
+  "room": {
+    "bgColor": "#F8EFE2",
+    "bgEmoji": "🥖",
+    "bgImage": "/rooms/bakery-bg.webp"
+  },
+  "furnitureLine": "Пахнет корочкой — значит, дело идёт.",
+  "enterLines": [
+    {
+      "npc": "lena",
+      "text": "Пекарня на углу! Бабушка каждое утро присылала меня сюда за хлебом."
+    },
+    {
+      "npc": "tom",
+      "text": "Печь тут знатная. Если трубу прочистить — ещё сто лет простоит."
+    }
+  ],
+  "furniture": [
+    {
+      "id": "bakery_rack",
+      "name": "Хлебный стеллаж",
+      "label": "Стеллаж",
+      "emoji": "🍞",
+      "description": "Батоны, багеты, караваи",
+      "line": "Полки ломятся от хлеба. Гриша сияет.",
+      "cost": 700,
+      "requiredLevel": 47,
+      "z": 4,
+      "x": 45.17,
+      "y": 37.31,
+      "size": 68.28
+    },
+    {
+      "id": "bakery_flour",
+      "name": "Мешки с мукой",
+      "label": "Мука",
+      "emoji": "🌾",
+      "description": "Запас на целую неделю",
+      "line": "Мука везде, даже у Тома на усах.",
+      "cost": 700,
+      "requiredLevel": 47,
+      "z": 6,
+      "x": 35.01,
+      "y": 49.72,
+      "size": 61.84
+    },
+    {
+      "id": "bakery_display",
+      "name": "Витрина с выпечкой",
+      "label": "Витрина",
+      "emoji": "🥐",
+      "description": "Всё, что вышло из печи",
+      "line": "Круассаны за стеклом исчезают быстрее, чем остывают.",
+      "cost": 870,
+      "requiredLevel": 48,
+      "z": 9,
+      "x": 21.59,
+      "y": 53.98,
+      "size": 77.69
+    },
+    {
+      "id": "bakery_jars",
+      "name": "Полка с банками",
+      "label": "Банки",
+      "emoji": "🍯",
+      "description": "Мёд, корица, мак",
+      "line": "Гриша говорит, корица у него та же, что брала бабушка.",
+      "cost": 620,
+      "requiredLevel": 46,
+      "z": 1,
+      "x": 20.17,
+      "y": 40.15,
+      "size": 55.83
+    },
+    {
+      "id": "bakery_oven",
+      "name": "Хлебная печь",
+      "label": "Печь",
+      "emoji": "🔥",
+      "description": "Сердце пекарни",
+      "line": "Печь гудит, как раньше. На улице уже принюхиваются.",
+      "cost": 750,
+      "requiredLevel": 47,
+      "z": 5,
+      "x": 61.43,
+      "y": 38.64,
+      "size": 77.07
+    },
+    {
+      "id": "bakery_peels",
+      "name": "Хлебные лопаты",
+      "label": "Лопаты",
+      "emoji": "🥄",
+      "description": "Длинные, отполированные руками",
+      "line": "Ручки у лопат гладкие — столько лет хлеб сажали.",
+      "cost": 460,
+      "requiredLevel": 45,
+      "z": 2,
+      "x": 70.95,
+      "y": 39.96,
+      "size": 32.49
+    },
+    {
+      "id": "bakery_mixer",
+      "name": "Тестомес",
+      "label": "Тестомес",
+      "emoji": "🥣",
+      "description": "Старый, но месит на совесть",
+      "line": "Тестомес урчит, а Гриша ему подпевает.",
+      "cost": 590,
+      "requiredLevel": 46,
+      "z": 7,
+      "x": 77.13,
+      "y": 53.03,
+      "size": 51.79
+    },
+    {
+      "id": "bakery_clock",
+      "name": "Настенные часы",
+      "label": "Часы",
+      "emoji": "🕰️",
+      "description": "Встают в пекарне раньше всех",
+      "line": "Часы снова идут. Ровно шесть — время первого хлеба.",
+      "cost": 420,
+      "requiredLevel": 45,
+      "z": 0,
+      "x": 78.69,
+      "y": 38.07,
+      "size": 24.92
+    },
+    {
+      "id": "bakery_table",
+      "name": "Стол для теста",
+      "label": "Стол",
+      "emoji": "🫓",
+      "description": "Тут тесто отдыхает и растёт",
+      "line": "Гриша дал мне скалку. Получилось кривовато, но моё!",
+      "cost": 930,
+      "requiredLevel": 48,
+      "z": 8,
+      "x": 56.53,
+      "y": 55.49,
+      "size": 80.72
+    },
+    {
+      "id": "bakery_bistro",
+      "name": "Столик для чая",
+      "label": "Столик",
+      "emoji": "☕",
+      "description": "Булочка с чаем — прямо тут",
+      "line": "Соседи уже заняли столик и не спешат уходить.",
+      "cost": 1080,
+      "requiredLevel": 49,
+      "z": 10,
+      "x": 62.71,
+      "y": 64.11,
+      "size": 96.05
+    },
+    {
+      "id": "bakery_rug",
+      "name": "Дорожка у входа",
+      "label": "Дорожка",
+      "emoji": "🟨",
+      "description": "Мука остаётся у порога",
+      "line": "Теперь мучные следы не тянутся до самого кафе.",
+      "flat": true,
+      "cost": 1500,
+      "requiredLevel": 49,
+      "z": 3,
+      "x": 39.56,
+      "y": 72.63,
+      "size": 118.97
+    }
+  ],
+  "chain": {
+    "id": "bakery_pastry",
+    "name": "Выпечка",
+    "generator": {
+      "id": "gen_bakery",
+      "name": "Мешок муки",
+      "emoji": "🌾"
+    },
+    "items": [
+      {
+        "id": "bk1",
+        "name": "Горсть муки",
+        "emoji": "🥄",
+        "description": "С этого всё начинается"
+      },
+      {
+        "id": "bk2",
+        "name": "Тесто",
+        "emoji": "🫓",
+        "description": "Мягкое и тёплое"
+      },
+      {
+        "id": "bk3",
+        "name": "Булочка",
+        "emoji": "🥯",
+        "description": "С маком сверху"
+      },
+      {
+        "id": "bk4",
+        "name": "Батон",
+        "emoji": "🥖",
+        "description": "Хрустит на всю кухню"
+      },
+      {
+        "id": "bk5",
+        "name": "Круассан",
+        "emoji": "🥐",
+        "description": "Слоёный, на сливочном"
+      },
+      {
+        "id": "bk6",
+        "name": "Яблочный пирог",
+        "emoji": "🥧",
+        "description": "По бабушкиному рецепту"
+      },
+      {
+        "id": "bk7",
+        "name": "Праздничный торт",
+        "emoji": "🎂",
+        "description": "Три яруса и ягоды"
+      }
+    ]
+  },
+  "story": [
+    {
+      "id": "bakery_unlock",
+      "condition": {
+        "type": "zone_unlocked",
+        "zone": "bakery"
+      },
+      "npc": "grisha",
+      "text": "Ты внучка хозяйки кафе? Проходи! Печь давно остыла, но я её ещё растоплю.",
+      "choices": [
+        {
+          "label": "Поможем!",
+          "nextBeatId": null
+        },
+        {
+          "label": "Вы Гриша?",
+          "nextBeatId": "bakery_unlock_b"
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "bakery_unlock_b",
+      "condition": {
+        "type": "zone_unlocked",
+        "zone": "bakery"
+      },
+      "npc": "grisha",
+      "text": "Он самый. Каждое утро в шесть носил твоей бабушке горячий хлеб. Она платила пирогами.",
+      "choices": [
+        {
+          "label": "Похоже на неё",
+          "nextBeatId": null
+        },
+        {
+          "label": "Честный обмен",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true,
+      "chainOnly": true
+    },
+    {
+      "id": "bakery_pages",
+      "condition": {
+        "type": "upgrade_bought",
+        "upgradeId": "bakery_oven"
+      },
+      "npc": "grisha",
+      "text": "Печь горит! И я вспомнил: у меня же страницы из её книжки рецептов. Дала переписать.",
+      "choices": [
+        {
+          "label": "Покажите!",
+          "nextBeatId": "bakery_pages_b"
+        },
+        {
+          "label": "Вот это да",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "bakery_pages_b",
+      "condition": {
+        "type": "upgrade_bought",
+        "upgradeId": "bakery_oven"
+      },
+      "npc": "lena",
+      "text": "Бабушкин почерк! Тут тот самый пирог, которого не хватало в книжке. Страницы нашлись.",
+      "choices": [
+        {
+          "label": "Испечём его",
+          "nextBeatId": null
+        },
+        {
+          "label": "Спасибо, Гриша",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true,
+      "chainOnly": true
+    },
+    {
+      "id": "bakery_done",
+      "condition": {
+        "type": "room_complete",
+        "zone": "bakery"
+      },
+      "npc": "lena",
+      "text": "Между страницами почтовая квитанция. Та самая неделя, когда бабушка писала Вере.",
+      "choices": [
+        {
+          "label": "Спросим на почте",
+          "nextBeatId": null
+        },
+        {
+          "label": "Покажу Вере",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    }
+  ],
+  "npcs": [
+    {
+      "id": "grisha",
+      "name": "Гриша",
+      "color": "#B8864A",
+      "emoji": "🥖"
+    }
+  ],
+  "art": [
+    {
+      "file": "/rooms/bakery-bg.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = composition reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nEmpty isometric room for a cozy cafe merge game. Match the reference image exactly in camera angle, wall height, floor diamond size and position, framing and the soft blurred backdrop around the room (reference = composition and style). Two back walls and the floor, open front, completely empty: no furniture, no props, no people. This room is a small old neighbourhood bakery: left wall of warm cream plaster with a soft honey tint, right wall of pale red-orange brick, floor of worn wide honey-coloured wooden planks, one square window with a wooden frame and a little striped awning outside on the left wall. Warm, golden and cozy, not dirty, not dark.\n\nCanvas: 1408x768 px (11:6 landscape); if that exact size is unavailable, use the closest size with the same aspect ratio.",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "art/zones/bakery/room.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = room to furnish, keep it unchanged\nImage 2 = furniture style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nFurnish this exact empty isometric room. Keep the room itself identical to the reference: same walls, window, floor, skirting boards, camera angle, framing and blurred backdrop. Only add furniture, standing neatly and logically like in a carefully designed cozy room: every piece aligned to the floor and wall lines in the same isometric perspective as the room, backs flush against the walls, nothing floating, nothing crossing the skirting boards, no piece overlapping another, the middle of the floor left open. Furniture: along the left cream wall, starting from the back corner: a tall wooden rack with bread loaves and baguettes on slatted shelves standing in the back corner; then under the window three burlap flour sacks on a low wooden pallet; then a glass display counter with pastries and pies, pushed against the cream wall to the right of the window; above the display counter on the cream wall a wooden wall shelf with glass jars of honey and spices. Along the right brick wall, from the back corner: a large brick bread oven with an arched cast-iron door built into the back corner; next to it on the brick wall a wall rack with long wooden bread peels; a vintage cream enamel dough mixer on a low wooden stand against the brick wall; above the mixer on the brick wall a round vintage wall clock with a wooden rim. On the floor slightly in front of the oven: a wooden kneading table with a ball of dough, a rolling pin and a dusting of flour. Closer to the front, on the right: a small round bistro table with two wooden chairs. Near the open front edge of the floor: a flat striped cotton runner rug in cream and wheat yellow.\n\nCanvas: 1408x768 px (11:6 landscape); if that exact size is unavailable, use the closest size with the same aspect ratio.",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/bakery/bakery_rack.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/bakery/JOBS.json, задание bakery-bakery_rack",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/bakery/bakery_flour.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/bakery/JOBS.json, задание bakery-bakery_flour",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/bakery/bakery_display.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/bakery/JOBS.json, задание bakery-bakery_display",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/bakery/bakery_jars.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/bakery/JOBS.json, задание bakery-bakery_jars",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/bakery/bakery_oven.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/bakery/JOBS.json, задание bakery-bakery_oven",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/bakery/bakery_peels.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/bakery/JOBS.json, задание bakery-bakery_peels",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/bakery/bakery_mixer.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/bakery/JOBS.json, задание bakery-bakery_mixer",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/bakery/bakery_clock.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/bakery/JOBS.json, задание bakery-bakery_clock",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/bakery/bakery_table.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/bakery/JOBS.json, задание bakery-bakery_table",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/bakery/bakery_bistro.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/bakery/JOBS.json, задание bakery-bakery_bistro",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/bakery/bakery_rug.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/bakery/JOBS.json, задание bakery-bakery_rug",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/avatars/grisha_neutral.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = portrait style and framing reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nCharacter portrait for a cozy cafe story game, same style, framing, line art and soft colours as the reference portrait: A plump good-natured man about 70, round rosy face, bushy white moustache, white baker's cap, rolled-up sleeves of a striped shirt, flour-dusted white apron. Waist-up, facing slightly to the left, friendly calm expression, plain background.\n\nCanvas: 1024x1536 px (2:3 portrait); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/gen_bakery.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = icon style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA small burlap sack of flour tied with string, a little flour spilling from the top. Game item icon, one object, front three-quarter view, same style as the reference icon.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/bk1.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = icon style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA small wooden scoop full of white flour. Game item icon, one object, front three-quarter view, same style as the reference icon.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/bk2.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = icon style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA round ball of soft pale dough on a floured wooden board. Game item icon, one object, front three-quarter view, same style as the reference icon.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/bk3.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = icon style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA single round golden bun sprinkled with poppy seeds. Game item icon, one object, front three-quarter view, same style as the reference icon.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/bk4.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = icon style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA long crusty golden bread loaf with diagonal cuts. Game item icon, one object, front three-quarter view, same style as the reference icon.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/bk5.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = icon style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA single flaky golden butter croissant. Game item icon, one object, front three-quarter view, same style as the reference icon.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/bk6.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = icon style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA round apple pie with a lattice crust and a slice cut out. Game item icon, one object, front three-quarter view, same style as the reference icon.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/bk7.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = icon style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA three-tier cream celebration cake decorated with fresh berries and little sugar flowers. Game item icon, one object, front three-quarter view, same style as the reference icon.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    }
+  ]
+}

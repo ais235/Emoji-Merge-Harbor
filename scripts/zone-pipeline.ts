@@ -38,6 +38,10 @@ type BriefFurniture = Omit<PackFurniture, "cost" | "requiredLevel" | "z" | "x" |
   box: [number, number, number, number];
   /** Висит на стене: не проверяется, стоит ли он на полу. */
   hang?: boolean;
+  /** "box" — ставить по рамке, а не поиском по листу (гирлянды, сети: тонкое и сквозное). */
+  place?: "box";
+  /** Своя насыщенность поверх зональной — светлым коврам и экранам зональной мало. */
+  saturation?: number;
   /** Что нарисовать, по-английски: только предмет, без стиля — стиль добавляет библия. */
   prompt: string;
 };
@@ -112,7 +116,10 @@ export function priceFurniture(row: number, items: { size: number }[]): { cost: 
   const order = items.map((_, i) => i).sort((a, b) => weights[a]! - weights[b]!);
   const lvl = new Array<number>(n);
   order.forEach((idx, k) => {
-    lvl[idx] = r.levelFrom + Math.round((k * (r.levelTo + 1 - r.levelFrom)) / Math.max(1, n - 1));
+    // Последний предмет открывается со входом в следующую зону; у последней зоны следующей нет —
+    // потолок последний уровень игры (иначе финал не дособрать: «требует ур. 101»).
+    const last = TABLE_ROWS[TABLE_ROWS.length - 1]!.levelTo;
+    lvl[idx] = Math.min(last, r.levelFrom + Math.round((k * (r.levelTo + 1 - r.levelFrom)) / Math.max(1, n - 1)));
   });
   // Рост цены внутри зоны: предмет позже по уровню на ~40% дороже первого.
   const raw = items.map((_, i) => weights[i]! * (1 + (0.4 * (lvl[i]! - r.levelFrom)) / LEVEL_SPAN(r)));
@@ -251,6 +258,34 @@ function gen(id: string) {
 const genOut = (id: string, name: string) => path.join(zoneDir(id), "gen", `${name}.png`);
 const logOf = (id: string, name: string) => path.join(zoneDir(id), "logs", `${name}.json`);
 
+/**
+ * Снимает остатки ключевого фона (#ff00ff), которые не ушли при вырезании: в просветах между
+ * планками скамейки, в спицах колеса, в ячейках сети. Пурпур — точка, где зелёного меньше половины
+ * от красного и синего, а красный с синим близки; такие точки и кайма в 1 px вокруг них с заметным
+ * пурпурным оттенком становятся прозрачными. Розовые цветы и лаванда сюда не попадают: в них много
+ * зелёного. Только для мебели — у значков цепочек бывают настоящие пурпурные цветы.
+ */
+async function despill(file: string) {
+  const { data, info } = await sharp(file).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { width: W, height: H } = info, N = W * H;
+  const px = (p: number) => [data[p * 4]!, data[p * 4 + 1]!, data[p * 4 + 2]!] as const;
+  const strong = new Uint8Array(N);
+  for (let p = 0; p < N; p++) {
+    const [r, g, b] = px(p);
+    // Пурпур ключа — и красный без зелёного, что остаётся от смеси ключа со спицами или ячейками
+    // сети после вычитания фона (140,0,40). Настоящие красные в игре несут зелёный: ящик ~0.2 от красного.
+    if (data[p * 4 + 3]! > 0 && ((r > 120 && b > 90 && g * 2 < Math.min(r, b) && Math.abs(r - b) < 90) || (r > 90 && g < r * 0.06 && b < r * 0.6))) strong[p] = 1;
+  }
+  for (let p = 0; p < N; p++) {
+    if (strong[p]) { data[p * 4 + 3] = 0; continue; }
+    const [r, g, b] = px(p), x = p % W, y = (p - x) / W;
+    if (Math.min(r, b) - g < 30 || Math.abs(r - b) > 90) continue;
+    for (const q of [p - 1, p + 1, p - W, p + W])
+      if (q >= 0 && q < N && Math.abs((q % W) - x) <= 1 && Math.abs(Math.floor(q / W) - y) <= 1 && strong[q]) { data[p * 4 + 3] = 0; break; }
+  }
+  return sharp(data, { raw: { width: W, height: H, channels: 4 } }).png().toBuffer();
+}
+
 async function cut(id: string) {
   const b = readBrief(id);
   fs.mkdirSync(path.join(ROOT, "public/rooms", id), { recursive: true });
@@ -259,8 +294,8 @@ async function cut(id: string) {
   await sharp(genOut(id, `${id}-room`)).resize(BG_W, BG_H, { fit: "cover" }).webp({ quality: 80 }).toFile(path.join(zoneDir(id), "room.webp"));
   for (const f of b.furniture) {
     // Обрезаем прозрачные поля, длинная сторона — 300 px (как у мебели кафе).
-    const trimmed = await sharp(genOut(id, `${id}-${f.id}`)).trim({ threshold: 1 }).toBuffer();
-    await sharp(trimmed).resize(300, 300, { fit: "inside" }).modulate({ saturation: b.room.saturation ?? 1 }).webp({ quality: 88, alphaQuality: 100 }).toFile(path.join(ROOT, `public/rooms/${id}/${f.id}.webp`));
+    const trimmed = await sharp(await despill(genOut(id, `${id}-${f.id}`))).trim({ threshold: 1 }).toBuffer();
+    await sharp(trimmed).resize(300, 300, { fit: "inside" }).modulate({ saturation: f.saturation ?? b.room.saturation ?? 1 }).webp({ quality: 88, alphaQuality: 100 }).toFile(path.join(ROOT, `public/rooms/${id}/${f.id}.webp`));
   }
   for (const c of b.npcs ?? []) {
     // Портрет — как у своих персонажей: 512×768, фигура по низу кадра.
@@ -355,14 +390,25 @@ async function pack(id: string) {
   const placed: { f: BriefFurniture; cx: number; cy: number; width: number; bottom: number; err: number; uv?: { u: number; v: number } }[] = [];
   for (const f of b.furniture) {
     const file = path.join(ROOT, "public/rooms", id, `${f.id}.webp`);
-    const m = await matchOnSheet(sheet, file, f.box);
     const lp = await lowestPoint(file);
+    // Тонкое и сквозное (гирлянды, сети) поиск по пикселям не находит: за ним на вырезке пёстрая
+    // стена, а у предмета почти нет непрозрачных точек. Такое вписывается в свою рамку, низом к низу.
+    const m =
+      f.place === "box"
+        ? (() => {
+            const [x0, y0, x1, y1] = f.box;
+            const width = Math.min(x1 - x0, ((y1 - y0) * lp.W) / lp.H);
+            return { cx: (x0 + x1) / 2, cy: y1 - (width * lp.H) / lp.W / 2, width, err: 0 };
+          })()
+        : await matchOnSheet(sheet, file, f.box);
     const k = m.width / lp.W;
     const bottom = m.cy + (lp.y - lp.H / 2) * k;
     const p = { f, ...m, bottom, uv: f.hang ? undefined : floorUV(b.room.geo, m.cx + (lp.x - lp.W / 2) * k, bottom) };
     placed.push(p);
     if (m.err > MATCH_MAX) errs.push(`${f.id}: на листе не нашёлся (ошибка ${m.err} > ${MATCH_MAX}) — перегенерировать по вырезке`);
-    if (p.uv && (p.uv.u < -0.02 || p.uv.v < -0.02 || p.uv.u > 1.02 || p.uv.v > 1.02))
+    // Допуск 0.06: стоящее спиной к стене касается её на несколько процентов (пол замерен по плинтусу),
+    // а промах — это 0.1 и больше (почтовый ящик за краем пола стоял на 1.19).
+    if (p.uv && (p.uv.u < -0.06 || p.uv.v < -0.06 || p.uv.u > 1.06 || p.uv.v > 1.06))
       errs.push(`${f.id}: стоит за полом (u ${p.uv.u.toFixed(2)}, v ${p.uv.v.toFixed(2)})`);
   }
   fs.writeFileSync(
@@ -376,8 +422,8 @@ async function pack(id: string) {
   const order = placed.slice().sort((x, y) => rank(x) - rank(y)).map((p) => p.f.id);
   const furniture: PackFurniture[] = [];
   for (const [i, p] of placed.entries()) {
-    const { box: _b, prompt: _p, hang: _h, ...rest } = p.f;
-    void _b; void _p; void _h;
+    const { box: _b, prompt: _p, hang: _h, place: _pl, saturation: _s, ...rest } = p.f;
+    void _b; void _p; void _h; void _pl; void _s;
     furniture.push({
       ...rest,
       cost: prices[i]!.cost,

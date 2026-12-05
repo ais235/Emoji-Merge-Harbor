@@ -1,0 +1,408 @@
+{
+  "id": "lighthouse_night",
+  "row": 25,
+  "name": "Маяк ночью",
+  "emoji": "🌙",
+  "room": {
+    "bgColor": "#E9ECF3",
+    "bgEmoji": "🌙",
+    "bgImage": "/rooms/lighthouse_night-bg.webp"
+  },
+  "furnitureLine": "Под маяком становится всё теплее.",
+  "enterLines": [
+    {
+      "npc": "lena",
+      "text": "Огонь маяка зажёгся. А вон, у пристани, кто-то машет. Мама?"
+    }
+  ],
+  "furniture": [
+    {
+      "id": "lighthouse_night_pole",
+      "name": "Фонарь на шесте",
+      "label": "Фонарь",
+      "emoji": "🏮",
+      "description": "Освещает тропинку к маяку",
+      "line": "Фонарь на шесте видно с пристани. По нему мама и найдёт дорогу.",
+      "cost": 1000,
+      "requiredLevel": 97,
+      "z": 7,
+      "x": 16.97,
+      "y": 46.5,
+      "size": 18.72
+    },
+    {
+      "id": "lighthouse_night_wreath",
+      "name": "Венок на двери",
+      "label": "Венок",
+      "emoji": "💐",
+      "description": "Нина сплела из полевых цветов",
+      "line": "Нина сплела венок из всего, что цвело у гавани. Дверь маяка как праздничная.",
+      "cost": 1120,
+      "requiredLevel": 97,
+      "z": 1,
+      "x": 28.55,
+      "y": 38.16,
+      "size": 29.11
+    },
+    {
+      "id": "lighthouse_night_bench",
+      "name": "Скамья с подушками",
+      "label": "Скамья",
+      "emoji": "🛋️",
+      "description": "Места хватит всем со снимка",
+      "line": "На скамье поместились все. Пришлось потесниться, но никто не против.",
+      "cost": 2290,
+      "requiredLevel": 100,
+      "z": 4,
+      "x": 42.76,
+      "y": 42.33,
+      "size": 82
+    },
+    {
+      "id": "lighthouse_night_lights",
+      "name": "Огоньки на маяке",
+      "label": "Огоньки",
+      "emoji": "✨",
+      "description": "Маяк в праздничном свете",
+      "line": "Огоньки бегут вверх по стене маяка, прямо к большому огню.",
+      "cost": 2060,
+      "requiredLevel": 100,
+      "z": 0,
+      "x": 42.05,
+      "y": 28.95,
+      "size": 69.6
+    },
+    {
+      "id": "lighthouse_night_samovar",
+      "name": "Самовар",
+      "label": "Самовар",
+      "emoji": "🫖",
+      "description": "Чай до самого утра",
+      "line": "Пётр Ильич раздувает самовар. Говорит, чай на маяке особенный.",
+      "cost": 1880,
+      "requiredLevel": 100,
+      "z": 9,
+      "x": 22.51,
+      "y": 53.5,
+      "size": 54.66
+    },
+    {
+      "id": "lighthouse_night_cake",
+      "name": "Праздничный торт",
+      "label": "Торт",
+      "emoji": "🎂",
+      "description": "Гриша пёк всю ночь",
+      "line": "Гриша испёк торт в три яруса. На верхнем глазурью: «Снова вместе».",
+      "cost": 1350,
+      "requiredLevel": 98,
+      "z": 3,
+      "x": 55.18,
+      "y": 38.45,
+      "size": 39.8
+    },
+    {
+      "id": "lighthouse_night_seachest",
+      "name": "Сундук Оси",
+      "label": "Сундук",
+      "emoji": "🧳",
+      "description": "И скамья, и стол, и память",
+      "line": "На Осином сундуке теперь сидят двое и спорят, чья лодка быстрее.",
+      "cost": 1800,
+      "requiredLevel": 100,
+      "z": 5,
+      "x": 63.57,
+      "y": 44.98,
+      "size": 51.99
+    },
+    {
+      "id": "lighthouse_night_accordion",
+      "name": "Аккордеон Льва",
+      "label": "Аккордеон",
+      "emoji": "🪗",
+      "description": "Песня, которую знают все",
+      "line": "Лев заиграл, и первой запела Зоя. Потом все остальные.",
+      "cost": 1260,
+      "requiredLevel": 98,
+      "z": 6,
+      "x": 73.01,
+      "y": 48.58,
+      "size": 31.91
+    },
+    {
+      "id": "lighthouse_night_basket",
+      "name": "Корзина с пледами",
+      "label": "Пледы",
+      "emoji": "🧺",
+      "description": "Ночью с моря свежо",
+      "line": "Пледы раздала Тамара. Сказала: простудитесь, лечить буду ухой.",
+      "cost": 1550,
+      "requiredLevel": 99,
+      "z": 8,
+      "x": 79.69,
+      "y": 53.6,
+      "size": 44.56
+    },
+    {
+      "id": "lighthouse_night_camera",
+      "name": "Фотоаппарат",
+      "label": "Снимок",
+      "emoji": "📷",
+      "description": "Для нового снимка",
+      "line": "Фотоаппарат на месте. Осталось собрать всех в кадр.",
+      "cost": 1380,
+      "requiredLevel": 98,
+      "z": 11,
+      "x": 65.06,
+      "y": 61.84,
+      "size": 40.55
+    },
+    {
+      "id": "lighthouse_night_candles",
+      "name": "Свечи в банках",
+      "label": "Свечи",
+      "emoji": "🕯️",
+      "description": "Тёплые огоньки у ног",
+      "line": "Свечи в банках мигают, будто тоже радуются.",
+      "cost": 1510,
+      "requiredLevel": 99,
+      "z": 10,
+      "x": 30.68,
+      "y": 65.63,
+      "size": 37.67
+    },
+    {
+      "id": "lighthouse_night_blanket",
+      "name": "Лоскутный плед",
+      "label": "Плед",
+      "emoji": "🟪",
+      "description": "Для тех, кто сидит на земле",
+      "line": "На пледе устроились те, кому не хватило скамьи. Им веселее всех.",
+      "flat": true,
+      "cost": 3250,
+      "requiredLevel": 100,
+      "z": 2,
+      "x": 46.88,
+      "y": 72.92,
+      "size": 124.16
+    }
+  ],
+  "story": [
+    {
+      "id": "lighthouse_night_unlock",
+      "condition": {
+        "type": "zone_unlocked",
+        "zone": "lighthouse_night"
+      },
+      "npc": "mama",
+      "text": "Здравствуй, Лена. Я всё боялась, что не узнаю улицу. А узнала с первого шага.",
+      "choices": [
+        {
+          "label": "Мама!",
+          "nextBeatId": "lighthouse_night_unlock_b"
+        },
+        {
+          "label": "Ты приехала",
+          "nextBeatId": "lighthouse_night_unlock_b"
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "lighthouse_night_unlock_b",
+      "condition": {
+        "type": "zone_unlocked",
+        "zone": "lighthouse_night"
+      },
+      "npc": "lena",
+      "text": "Мам, у меня для тебя бабушкины письма. Она писала тебе все эти годы. Просто не отправляла.",
+      "choices": [
+        {
+          "label": "Прочтём вместе",
+          "nextBeatId": null
+        },
+        {
+          "label": "Потом, не спеши",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true,
+      "chainOnly": true
+    },
+    {
+      "id": "lighthouse_night_photo",
+      "condition": {
+        "type": "upgrade_bought",
+        "upgradeId": "lighthouse_night_camera"
+      },
+      "npc": "lena",
+      "text": "Все со снимка тут: Вера, Нина, Гриша, Зоя, Лев, Ося, Тамара. И мы с мамой. Снимаемся!",
+      "choices": [
+        {
+          "label": "Сыр!",
+          "nextBeatId": null
+        },
+        {
+          "label": "Все в кадр!",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "lighthouse_night_done",
+      "condition": {
+        "type": "room_complete",
+        "zone": "lighthouse_night"
+      },
+      "npc": "mama",
+      "text": "Повесим новый снимок у двери кафе, рядом со старым? Я бы, пожалуй, осталась на лето.",
+      "choices": [
+        {
+          "label": "Оставайся",
+          "nextBeatId": "lighthouse_night_done_b"
+        },
+        {
+          "label": "Хоть навсегда",
+          "nextBeatId": "lighthouse_night_done_b"
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "lighthouse_night_done_b",
+      "condition": {
+        "type": "room_complete",
+        "zone": "lighthouse_night"
+      },
+      "npc": "tom",
+      "text": "А утром кафе откроется как обычно. Гости придут к завтраку, так что не засиживаемся!",
+      "choices": [
+        {
+          "label": "До утра!",
+          "nextBeatId": null
+        },
+        {
+          "label": "Ещё по чаю",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true,
+      "chainOnly": true
+    }
+  ],
+  "npcs": [
+    {
+      "id": "mama",
+      "name": "Ольга",
+      "color": "#9E6B8E",
+      "emoji": "👩"
+    }
+  ],
+  "art": [
+    {
+      "file": "/rooms/lighthouse_night-bg.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = composition reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nEmpty isometric room for a cozy cafe merge game. Match the reference image exactly in camera angle, wall height, floor diamond size and position, framing and the soft blurred backdrop around the room (reference = composition and style). Two back walls and the floor, open front, completely empty: no furniture, no props, no people. This place is a stone terrace at the foot of a lighthouse on a warm summer evening: left wall is the curved base of the lighthouse tower in white and soft red painted stone with one arched wooden door, right wall is a low whitewashed stone parapet with a deep blue twilight sea and first stars behind it, floor of large smooth sandy stone slabs. Lit by many warm golden lights, cozy and festive, gentle blue dusk, not dirty, not dark.\n\nCanvas: 1408x768 px (11:6 landscape); if that exact size is unavailable, use the closest size with the same aspect ratio.",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "art/zones/lighthouse_night/room.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = room to furnish, keep it unchanged\nImage 2 = furniture style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nFurnish this exact empty isometric room. Keep the room itself identical to the reference: same walls, window, floor, skirting boards, camera angle, framing and blurred backdrop. Only add furniture, standing neatly and logically like in a carefully designed cozy room: every piece aligned to the floor and wall lines in the same isometric perspective as the room, backs flush against the walls, nothing floating, nothing crossing the skirting boards, no piece overlapping another, the middle of the floor left open. Furniture: along the left lighthouse wall, starting from the back corner: a tall brass candle lantern on a black iron pole in the back corner; then a round wreath of wildflowers and ribbons hanging on the arched door; a long wooden bench with colourful patchwork cushions against the lighthouse wall to the right of the door; a string of warm glowing fairy lights strung along the lighthouse wall above the bench; a polished brass samovar on a small wooden table with glass cups against the wall closer to the front. Along the right stone parapet, from the back corner: a small table with a tall three-tier cream cake topped with berries along the parapet; an old wooden sea chest with rope handles and a cushion on top next to it; a red accordion resting on a wooden stool against the parapet; a big wicker basket with folded wool blankets at the parapet closer to the front. Standing on the slabs: a vintage wooden camera on a tall tripod near the front right, pointed at the bench, and a cluster of glass jar lanterns with lit candles near the front left. Near the open front edge of the floor: a flat large patchwork picnic blanket.\n\nCanvas: 1408x768 px (11:6 landscape); if that exact size is unavailable, use the closest size with the same aspect ratio.",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/lighthouse_night/lighthouse_night_pole.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/lighthouse_night/JOBS.json, задание lighthouse_night-lighthouse_night_pole",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/lighthouse_night/lighthouse_night_wreath.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/lighthouse_night/JOBS.json, задание lighthouse_night-lighthouse_night_wreath",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/lighthouse_night/lighthouse_night_bench.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/lighthouse_night/JOBS.json, задание lighthouse_night-lighthouse_night_bench",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/lighthouse_night/lighthouse_night_lights.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/lighthouse_night/JOBS.json, задание lighthouse_night-lighthouse_night_lights",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/lighthouse_night/lighthouse_night_samovar.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/lighthouse_night/JOBS.json, задание lighthouse_night-lighthouse_night_samovar",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/lighthouse_night/lighthouse_night_cake.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/lighthouse_night/JOBS.json, задание lighthouse_night-lighthouse_night_cake",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/lighthouse_night/lighthouse_night_seachest.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/lighthouse_night/JOBS.json, задание lighthouse_night-lighthouse_night_seachest",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/lighthouse_night/lighthouse_night_accordion.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/lighthouse_night/JOBS.json, задание lighthouse_night-lighthouse_night_accordion",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/lighthouse_night/lighthouse_night_basket.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/lighthouse_night/JOBS.json, задание lighthouse_night-lighthouse_night_basket",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/lighthouse_night/lighthouse_night_camera.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/lighthouse_night/JOBS.json, задание lighthouse_night-lighthouse_night_camera",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/lighthouse_night/lighthouse_night_candles.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/lighthouse_night/JOBS.json, задание lighthouse_night-lighthouse_night_candles",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/lighthouse_night/lighthouse_night_blanket.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/lighthouse_night/JOBS.json, задание lighthouse_night-lighthouse_night_blanket",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/avatars/mama_neutral.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = portrait style and framing reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nCharacter portrait for a cozy cafe story game, same style, framing, line art and soft colours as the reference portrait: A gentle woman around fifty, Lena's mother, shoulder-length chestnut hair with a few grey strands tied back loosely, warm brown eyes, soft smile, cream linen blouse under a dusty-plum cardigan, small silver locket, carrying a worn travel bag strap over her shoulder. Waist-up, facing slightly to the left, friendly calm expression, plain background.\n\nCanvas: 1024x1536 px (2:3 portrait); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    }
+  ]
+}

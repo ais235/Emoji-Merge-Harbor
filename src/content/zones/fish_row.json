@@ -1,0 +1,387 @@
+{
+  "id": "fish_row",
+  "row": 20,
+  "name": "Рыбный ряд",
+  "emoji": "🐟",
+  "room": {
+    "bgColor": "#EEF5F2",
+    "bgEmoji": "🐟",
+    "bgImage": "/rooms/fish_row-bg.webp"
+  },
+  "furnitureLine": "В рыбном ряду снова зазывают покупателей.",
+  "enterLines": [
+    {
+      "npc": "tom",
+      "text": "Рыбный ряд! Раньше тут с утра пахло дымком и укропом."
+    }
+  ],
+  "furniture": [
+    {
+      "id": "fish_row_counter",
+      "name": "Рыбный прилавок",
+      "label": "Прилавок",
+      "emoji": "🐟",
+      "description": "Свежий улов на льду",
+      "line": "Утренний улов уже на льду. Ося принёс первым.",
+      "cost": 1990,
+      "requiredLevel": 81,
+      "z": 7,
+      "x": 37.93,
+      "y": 48.11,
+      "size": 114.36
+    },
+    {
+      "id": "fish_row_scales",
+      "name": "Эмалевые весы",
+      "label": "Весы",
+      "emoji": "⚖️",
+      "description": "Белые, с круглой шкалой",
+      "line": "Весы показывают точно. Тамара проверяет каждое утро.",
+      "cost": 700,
+      "requiredLevel": 77,
+      "z": 4,
+      "x": 48.58,
+      "y": 34.56,
+      "size": 19.4
+    },
+    {
+      "id": "fish_row_sign",
+      "name": "Вывеска-рыба",
+      "label": "Вывеска",
+      "emoji": "🪧",
+      "description": "Бирюзовая, как ставни",
+      "line": "Деревянная рыба над прилавком — видно издалека.",
+      "cost": 980,
+      "requiredLevel": 78,
+      "z": 0,
+      "x": 44.32,
+      "y": 27.18,
+      "size": 46.2
+    },
+    {
+      "id": "fish_row_baskets",
+      "name": "Корзины с уловом",
+      "label": "Корзины",
+      "emoji": "🧺",
+      "description": "Рыба и лимоны",
+      "line": "Лимоны к рыбе — это Тамара так придумала.",
+      "cost": 1170,
+      "requiredLevel": 79,
+      "z": 9,
+      "x": 21.31,
+      "y": 56.63,
+      "size": 58.62
+    },
+    {
+      "id": "fish_row_lamp",
+      "name": "Зелёная лампа",
+      "label": "Лампа",
+      "emoji": "💡",
+      "description": "На кованом кронштейне",
+      "line": "Под лампой и вечером видно, что почём.",
+      "cost": 710,
+      "requiredLevel": 77,
+      "z": 2,
+      "x": 18.82,
+      "y": 39.11,
+      "size": 25.66
+    },
+    {
+      "id": "fish_row_crates",
+      "name": "Голубые ящики",
+      "label": "Ящики",
+      "emoji": "📦",
+      "description": "Для улова и для сидения",
+      "line": "Ящики пригодились: на них сидят и ждут уху.",
+      "cost": 850,
+      "requiredLevel": 78,
+      "z": 5,
+      "x": 56.04,
+      "y": 40.15,
+      "size": 33.76
+    },
+    {
+      "id": "fish_row_stove",
+      "name": "Котёл с ухой",
+      "label": "Уха",
+      "emoji": "🍲",
+      "description": "По рецепту из меню кафе",
+      "line": "Уха как в бабушкином меню. Пахнет на весь ряд!",
+      "cost": 1480,
+      "requiredLevel": 80,
+      "z": 6,
+      "x": 65.77,
+      "y": 47.16,
+      "size": 72.62
+    },
+    {
+      "id": "fish_row_shelf",
+      "name": "Полка со специями",
+      "label": "Специи",
+      "emoji": "🌿",
+      "description": "Лавровый лист и укроп",
+      "line": "Банки подписаны рукой Тамары. Строго, по алфавиту.",
+      "cost": 1150,
+      "requiredLevel": 79,
+      "z": 1,
+      "x": 65.06,
+      "y": 32.2,
+      "size": 55.93
+    },
+    {
+      "id": "fish_row_smokehouse",
+      "name": "Коптильня",
+      "label": "Коптильня",
+      "emoji": "🔥",
+      "description": "Дымок на всю гавань",
+      "line": "Дымок из коптильни долетает до самого маяка.",
+      "cost": 970,
+      "requiredLevel": 78,
+      "z": 8,
+      "x": 79.4,
+      "y": 50.28,
+      "size": 47.31
+    },
+    {
+      "id": "fish_row_table",
+      "name": "Длинный стол",
+      "label": "Стол",
+      "emoji": "🍽️",
+      "description": "Места хватит всем",
+      "line": "За этим столом поместится вся компания со снимка.",
+      "cost": 2100,
+      "requiredLevel": 81,
+      "z": 11,
+      "x": 39.63,
+      "y": 60.42,
+      "size": 112.87
+    },
+    {
+      "id": "fish_row_cart",
+      "name": "Тележка рыбника",
+      "label": "Тележка",
+      "emoji": "🛒",
+      "description": "С ящиком для льда",
+      "line": "На тележке Ося возит улов прямо от пристани.",
+      "cost": 1470,
+      "requiredLevel": 80,
+      "z": 10,
+      "x": 60.51,
+      "y": 60.89,
+      "size": 75.15
+    },
+    {
+      "id": "fish_row_mat",
+      "name": "Бирюзовая дорожка",
+      "label": "Дорожка",
+      "emoji": "🟩",
+      "description": "В полоску, как тельняшка",
+      "line": "Ося сказал: дорожка в полоску — это по-нашему.",
+      "flat": true,
+      "cost": 1800,
+      "requiredLevel": 80,
+      "z": 3,
+      "x": 51.21,
+      "y": 73.96,
+      "size": 107.92
+    }
+  ],
+  "story": [
+    {
+      "id": "fish_row_unlock",
+      "condition": {
+        "type": "zone_unlocked",
+        "zone": "fish_row"
+      },
+      "npc": "osya",
+      "text": "Тамара здесь, никуда не делась. Только ряд закрыла, когда кафе опустело.",
+      "choices": [
+        {
+          "label": "Пойдём к ней",
+          "nextBeatId": "fish_row_unlock_b"
+        },
+        {
+          "label": "Откроем ряд",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "fish_row_unlock_b",
+      "condition": {
+        "type": "zone_unlocked",
+        "zone": "fish_row"
+      },
+      "npc": "tamara",
+      "text": "Кто тут по моему ряду ходит? Ой... Ты же вылитая хозяйка. Иди сюда, обниму.",
+      "choices": [
+        {
+          "label": "Здравствуйте!",
+          "nextBeatId": null
+        },
+        {
+          "label": "Вы Тамара?",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true,
+      "chainOnly": true
+    },
+    {
+      "id": "fish_row_soup",
+      "condition": {
+        "type": "upgrade_bought",
+        "upgradeId": "fish_row_stove"
+      },
+      "npc": "tamara",
+      "text": "Уха по бабушкиному рецепту. То есть по моему! Мы с ней год спорили про лавровый лист.",
+      "choices": [
+        {
+          "label": "Кто победил?",
+          "nextBeatId": null
+        },
+        {
+          "label": "Налейте тарелку",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "fish_row_done",
+      "condition": {
+        "type": "room_complete",
+        "zone": "fish_row"
+      },
+      "npc": "tamara",
+      "text": "Ряд живой! Слушай, Пётр Ильич с маяка что-то хранил для твоей бабушки. Сходи к нему.",
+      "choices": [
+        {
+          "label": "Схожу сегодня",
+          "nextBeatId": null
+        },
+        {
+          "label": "Что хранил?",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    }
+  ],
+  "npcs": [
+    {
+      "id": "tamara",
+      "name": "Тамара",
+      "color": "#A8573B",
+      "emoji": "🍲"
+    }
+  ],
+  "art": [
+    {
+      "file": "/rooms/fish_row-bg.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = composition reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nEmpty isometric room for a cozy cafe merge game. Match the reference image exactly in camera angle, wall height, floor diamond size and position, framing and the soft blurred backdrop around the room (reference = composition and style). Two back walls and the floor, open front, completely empty: no furniture, no props, no people. This is a corner of an old harbour fish row seen as an open corner: left wall is a row of small shop fronts of painted wooden boards in faded turquoise with one wide shop window with a white frame, right wall is an old harbour wall of light warm sandstone blocks, the floor is clean light grey stone slabs. Fresh, bright, warm and tidy, not dirty, not dark.\n\nCanvas: 1408x768 px (11:6 landscape); if that exact size is unavailable, use the closest size with the same aspect ratio.",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "art/zones/fish_row/room.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = room to furnish, keep it unchanged\nImage 2 = furniture style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nFurnish this exact empty isometric room. Keep the room itself identical to the reference: same walls, window, floor, skirting boards, camera angle, framing and blurred backdrop. Only add furniture, standing neatly and logically like in a carefully designed cozy room: every piece aligned to the floor and wall lines in the same isometric perspective as the room, backs flush against the walls, nothing floating, nothing crossing the skirting boards, no piece overlapping another, the middle of the floor left open. Furniture: along the left turquoise shop fronts, starting from the back corner: a long wooden fish counter with crushed ice and silver fish in the back corner, its back to the wall; a white enamel shop scale with a round dial on a small stand next to the counter; above the counter on the wall a wooden shop sign shaped like a fish, painted turquoise; wicker baskets with fresh fish and lemons on the ground under the window against the wall; to the right of the window on the wall a green enamel pendant lamp hanging from a wall bracket. Along the right sandstone wall, from the back corner: a stack of blue wooden fish crates in the back corner; a big copper pot of fish soup on a small two-burner camping stove on a wooden table against the wall; above it on the sandstone wall a wooden wall shelf with jars of spices and dried herbs; a small wooden smokehouse cabinet with a little chimney against the wall near the front. Standing on their own, slightly in front of the counter and leaving the centre clear: a long wooden picnic table with two benches; a small fishmonger's cart with an ice box and big wheels. Near the open front edge of the floor: a flat woven mat in turquoise and white stripes lying on the floor.\n\nCanvas: 1408x768 px (11:6 landscape); if that exact size is unavailable, use the closest size with the same aspect ratio.",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/fish_row/fish_row_counter.webp",
+      "origin": "own",
+      "model": "codex / codex built-in image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A long wooden fish counter with crushed ice and silver fish. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/fish_row/fish_row_scales.webp",
+      "origin": "own",
+      "model": "codex / codex built-in image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A white enamel shop scale with a round dial. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/fish_row/fish_row_sign.webp",
+      "origin": "own",
+      "model": "codex / codex built-in image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A wooden shop sign shaped like a fish, painted turquoise. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/fish_row/fish_row_baskets.webp",
+      "origin": "own",
+      "model": "codex / codex built-in image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: Wicker baskets with fresh fish and lemons. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/fish_row/fish_row_lamp.webp",
+      "origin": "own",
+      "model": "codex / codex built-in image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A green enamel pendant lamp hanging from a wall bracket. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/fish_row/fish_row_crates.webp",
+      "origin": "own",
+      "model": "codex / codex built-in image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A stack of blue wooden fish crates. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/fish_row/fish_row_stove.webp",
+      "origin": "own",
+      "model": "codex / codex built-in image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A big copper pot of fish soup on a small two-burner camping stove on a wooden table. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/fish_row/fish_row_shelf.webp",
+      "origin": "own",
+      "model": "codex / codex built-in image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A wooden wall shelf with jars of spices and dried herbs. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/fish_row/fish_row_smokehouse.webp",
+      "origin": "own",
+      "model": "codex / codex built-in image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A small wooden smokehouse cabinet with a little chimney. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/fish_row/fish_row_table.webp",
+      "origin": "own",
+      "model": "codex / codex built-in image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A long wooden picnic table with two benches. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/fish_row/fish_row_cart.webp",
+      "origin": "own",
+      "model": "codex / codex built-in image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A small fishmonger's cart with an ice box and big wheels. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/fish_row/fish_row_mat.webp",
+      "origin": "own",
+      "model": "codex / codex built-in image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A flat woven mat in turquoise and white stripes lying on the floor. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/avatars/tamara_neutral.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = portrait style and framing reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nCharacter portrait for a cozy cafe story game, same style, framing, line art and soft colours as the reference portrait: an elderly woman around 70, stout and cheerful, silver hair in a bun under a red polka-dot kerchief, rosy cheeks, white apron over a floral dress with rolled-up sleeves, holding a wooden ladle Waist-up, facing slightly to the left, friendly calm expression, plain background.\n\nCanvas: 1024x1536 px (2:3 portrait); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    }
+  ]
+}

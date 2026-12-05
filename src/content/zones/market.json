@@ -1,0 +1,372 @@
+{
+  "id": "market",
+  "row": 17,
+  "name": "Рынок",
+  "emoji": "🧺",
+  "room": {
+    "bgColor": "#F7EEDF",
+    "bgEmoji": "🧺",
+    "bgImage": "/rooms/market-bg.webp"
+  },
+  "furnitureLine": "На рынке снова торгуются и смеются.",
+  "enterLines": [
+    {
+      "npc": "lena",
+      "text": "Бабушка ходила сюда по субботам. Говорила, без рынка улица не улица."
+    }
+  ],
+  "furniture": [
+    {
+      "id": "market_fruit",
+      "name": "Фруктовый прилавок",
+      "label": "Фрукты",
+      "emoji": "🍎",
+      "description": "Яблоки из ближних садов",
+      "line": "Яблоки как те, что бабушка пекла в шарлотку.",
+      "cost": 990,
+      "requiredLevel": 67,
+      "z": 7,
+      "x": 19.67,
+      "y": 50.19,
+      "size": 53.67
+    },
+    {
+      "id": "market_scales",
+      "name": "Рыночные весы",
+      "label": "Весы",
+      "emoji": "⚖️",
+      "description": "Гири начищены до блеска",
+      "line": "Весы честные — Зоя проверила на своей сумке.",
+      "cost": 620,
+      "requiredLevel": 65,
+      "z": 8,
+      "x": 15.7,
+      "y": 55.4,
+      "size": 25.52
+    },
+    {
+      "id": "market_sign",
+      "name": "Расписная вывеска",
+      "label": "Вывеска",
+      "emoji": "🪧",
+      "description": "Морковка и яблоко на доске",
+      "line": "Вывеску расписал Том. Морковка вышла как живая.",
+      "cost": 780,
+      "requiredLevel": 66,
+      "z": 1,
+      "x": 17.9,
+      "y": 37.69,
+      "size": 36.41
+    },
+    {
+      "id": "market_honey",
+      "name": "Столик с мёдом",
+      "label": "Мёд",
+      "emoji": "🍯",
+      "description": "Липовый, гречишный, цветочный",
+      "line": "Гриша уже выпросил банку липового для пирогов.",
+      "cost": 810,
+      "requiredLevel": 66,
+      "z": 4,
+      "x": 44.6,
+      "y": 42.71,
+      "size": 41.92
+    },
+    {
+      "id": "market_clock",
+      "name": "Часы над входом",
+      "label": "Часы",
+      "emoji": "🕰️",
+      "description": "Пошли с первого завода",
+      "line": "Часы пошли! Теперь никто не опоздает к открытию.",
+      "cost": 660,
+      "requiredLevel": 65,
+      "z": 0,
+      "x": 43.89,
+      "y": 27.37,
+      "size": 27.54
+    },
+    {
+      "id": "market_veg",
+      "name": "Овощной прилавок",
+      "label": "Овощи",
+      "emoji": "🥕",
+      "description": "Морковь прямо с грядки",
+      "line": "Корзинки полны. Тамара бы оценила такую морковь.",
+      "cost": 1030,
+      "requiredLevel": 67,
+      "z": 5,
+      "x": 56.25,
+      "y": 42.8,
+      "size": 57.16
+    },
+    {
+      "id": "market_garland",
+      "name": "Флажки",
+      "label": "Флажки",
+      "emoji": "🎏",
+      "description": "Как к празднику",
+      "line": "С флажками рынок сразу будто в выходной.",
+      "cost": 2160,
+      "requiredLevel": 69,
+      "z": 2,
+      "x": 68.36,
+      "y": 38.49,
+      "size": 156.26
+    },
+    {
+      "id": "market_milk",
+      "name": "Молочная тележка",
+      "label": "Молоко",
+      "emoji": "🥛",
+      "description": "Бидоны с утренним молоком",
+      "line": "Молоко к кофе теперь берём прямо здесь.",
+      "cost": 830,
+      "requiredLevel": 66,
+      "z": 6,
+      "x": 65.34,
+      "y": 48.96,
+      "size": 47.32
+    },
+    {
+      "id": "market_crates",
+      "name": "Ящики с урожаем",
+      "label": "Урожай",
+      "emoji": "🎃",
+      "description": "Тыквы и кочаны горкой",
+      "line": "Такую тыкву одной не унести. Позовём Тома.",
+      "cost": 1140,
+      "requiredLevel": 68,
+      "z": 9,
+      "x": 76.21,
+      "y": 55.4,
+      "size": 59.39
+    },
+    {
+      "id": "market_cart",
+      "name": "Тачка с арбузами",
+      "label": "Арбузы",
+      "emoji": "🍉",
+      "description": "Каждый звенит, если постучать",
+      "line": "Нина стучит по каждому арбузу. Говорит, так надо.",
+      "cost": 1260,
+      "requiredLevel": 68,
+      "z": 10,
+      "x": 28.05,
+      "y": 63.83,
+      "size": 69.23
+    },
+    {
+      "id": "market_stage",
+      "name": "Маленькая сцена",
+      "label": "Сцена",
+      "emoji": "🎤",
+      "description": "Для музыки в базарный день",
+      "line": "Сцена готова. Осталось уговорить Льва сыграть.",
+      "cost": 1350,
+      "requiredLevel": 68,
+      "z": 11,
+      "x": 65.34,
+      "y": 64.3,
+      "size": 82.33
+    },
+    {
+      "id": "market_mat",
+      "name": "Плетёная дорожка",
+      "label": "Дорожка",
+      "emoji": "🟫",
+      "description": "Чтобы не скользить",
+      "line": "По дорожке и с полными корзинами идти легко.",
+      "flat": true,
+      "cost": 1510,
+      "requiredLevel": 69,
+      "z": 3,
+      "x": 47.16,
+      "y": 75.19,
+      "size": 88.82
+    }
+  ],
+  "story": [
+    {
+      "id": "market_unlock",
+      "condition": {
+        "type": "zone_unlocked",
+        "zone": "market"
+      },
+      "npc": "lena",
+      "text": "Мэрия думает, что квартал пустой. Покажем, что он живой: устроим праздник улицы!",
+      "choices": [
+        {
+          "label": "Отличная мысль",
+          "nextBeatId": "market_unlock_b"
+        },
+        {
+          "label": "А успеем?",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "market_unlock_b",
+      "condition": {
+        "type": "zone_unlocked",
+        "zone": "market"
+      },
+      "npc": "grisha",
+      "text": "Праздник без пирогов не бывает. Я напеку на всю улицу, только скажите когда.",
+      "choices": [
+        {
+          "label": "Договорились",
+          "nextBeatId": null
+        },
+        {
+          "label": "Гриша, вы чудо",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true,
+      "chainOnly": true
+    },
+    {
+      "id": "market_stage_scene",
+      "condition": {
+        "type": "upgrade_bought",
+        "upgradeId": "market_stage"
+      },
+      "npc": "lev",
+      "text": "Сцена есть, значит, будет и музыка. Соберу ребят, как в старые времена.",
+      "choices": [
+        {
+          "label": "Ждём вас",
+          "nextBeatId": null
+        },
+        {
+          "label": "А кто ребята?",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "market_done",
+      "condition": {
+        "type": "room_complete",
+        "zone": "market"
+      },
+      "npc": "vera",
+      "text": "Праздник надо делать у гавани. Там раньше гуляла вся улица. Только набережная заросла.",
+      "choices": [
+        {
+          "label": "Расчистим",
+          "nextBeatId": null
+        },
+        {
+          "label": "Идём смотреть",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    }
+  ],
+  "art": [
+    {
+      "file": "/rooms/market-bg.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = composition reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nEmpty isometric room for a cozy cafe merge game. Match the reference image exactly in camera angle, wall height, floor diamond size and position, framing and the soft blurred backdrop around the room (reference = composition and style). Two back walls and the floor, open front, completely empty: no furniture, no props, no people. This is a corner of a small old street market seen as an open corner: left wall is the facade of an old market hall in warm butter-yellow plaster with one wide arched wooden doorway, right wall is a low weathered wooden fence painted soft sky blue, the floor is worn warm sandy stone slabs. Sunny, lively, warm and tidy, not dirty, not dark.\n\nCanvas: 1408x768 px (11:6 landscape); if that exact size is unavailable, use the closest size with the same aspect ratio.",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "art/zones/market/room.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = room to furnish, keep it unchanged\nImage 2 = furniture style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nFurnish this exact empty isometric room. Keep the room itself identical to the reference: same walls, window, floor, skirting boards, camera angle, framing and blurred backdrop. Only add furniture, standing neatly and logically like in a carefully designed cozy room: every piece aligned to the floor and wall lines in the same isometric perspective as the room, backs flush against the walls, nothing floating, nothing crossing the skirting boards, no piece overlapping another, the middle of the floor left open. Furniture: along the left yellow facade, starting from the back corner: a wooden market stall with a striped awning and crates of apples and pears in the back corner, its back to the facade; a vintage cast-iron market scale with brass weights standing on a wooden barrel next to it against the facade; above them on the facade a hand-painted wooden shop sign with a painted carrot and apple, no letters; to the right of the doorway a small wooden table with jars of honey and a checkered cloth against the facade; above the honey table on the facade a round vintage station-style wall clock with a cream face. Along the right blue fence, from the back corner: a wooden market stall with a green awning and baskets of vegetables with its back to the fence; above it on the fence a string of colourful triangular bunting flags; a small dairy cart with metal milk cans and a wooden wheel against the fence; a stack of wooden crates with pumpkins and cabbages against the fence near the front. Standing on their own, slightly in front of the stalls and leaving the centre clear: a wooden hand cart with large spoked wheels loaded with watermelons; a low wooden platform stage with a little railing and a stool for a musician. Near the open front edge of the floor: a flat woven jute mat in natural and red stripes lying on the ground.\n\nCanvas: 1408x768 px (11:6 landscape); if that exact size is unavailable, use the closest size with the same aspect ratio.",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/market/market_fruit.webp",
+      "origin": "own",
+      "model": "codex / codex built-in image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A wooden market stall with a striped awning and crates of apples and pears. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/market/market_scales.webp",
+      "origin": "own",
+      "model": "codex / codex built-in image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A vintage cast-iron market scale with brass weights standing on a wooden barrel. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/market/market_sign.webp",
+      "origin": "own",
+      "model": "codex / codex built-in image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A hand-painted wooden shop sign with a painted carrot and apple, no letters. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/market/market_honey.webp",
+      "origin": "own",
+      "model": "codex / codex built-in image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A small wooden table with jars of honey and a checkered cloth. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/market/market_clock.webp",
+      "origin": "own",
+      "model": "codex / codex built-in image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A round vintage station-style wall clock with a cream face. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/market/market_veg.webp",
+      "origin": "own",
+      "model": "codex / codex built-in image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A wooden market stall with a green awning and baskets of vegetables. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/market/market_garland.webp",
+      "origin": "own",
+      "model": "codex / codex built-in image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A string of colourful triangular bunting flags. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/market/market_milk.webp",
+      "origin": "own",
+      "model": "codex / codex built-in image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A small dairy cart with metal milk cans and a wooden wheel. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/market/market_crates.webp",
+      "origin": "own",
+      "model": "codex / codex built-in image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A stack of wooden crates with pumpkins and cabbages. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/market/market_cart.webp",
+      "origin": "own",
+      "model": "codex / codex built-in image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A wooden hand cart with large spoked wheels loaded with watermelons. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/market/market_stage.webp",
+      "origin": "own",
+      "model": "codex / codex built-in image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A low wooden platform stage with a little railing and a stool for a musician. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/market/market_mat.webp",
+      "origin": "own",
+      "model": "codex / codex built-in image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A flat woven jute mat in natural and red stripes lying on the ground. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    }
+  ]
+}

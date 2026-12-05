@@ -1,0 +1,372 @@
+{
+  "id": "fountain",
+  "row": 16,
+  "name": "Сквер с фонтаном",
+  "emoji": "⛲",
+  "room": {
+    "bgColor": "#EEF3EA",
+    "bgEmoji": "⛲",
+    "bgImage": "/rooms/fountain-bg.webp"
+  },
+  "furnitureLine": "Сквер понемногу просыпается и шумит.",
+  "enterLines": [
+    {
+      "npc": "tom",
+      "text": "Вот он, наш сквер. Фонтан молчит лет десять, а скамейки помнят всех."
+    }
+  ],
+  "furniture": [
+    {
+      "id": "fountain_basin",
+      "name": "Фонтан",
+      "label": "Фонтан",
+      "emoji": "⛲",
+      "description": "Снова журчит, как раньше",
+      "line": "Фонтан заработал! Дети уже бросают монетки.",
+      "cost": 1030,
+      "requiredLevel": 63,
+      "z": 4,
+      "x": 48.44,
+      "y": 43.28,
+      "size": 46.08
+    },
+    {
+      "id": "fountain_bench",
+      "name": "Скамейка",
+      "label": "Скамейка",
+      "emoji": "🪑",
+      "description": "Для разговоров и голубей",
+      "line": "Мама, наверное, тоже сидела тут с книжкой.",
+      "cost": 1270,
+      "requiredLevel": 64,
+      "z": 6,
+      "x": 36.65,
+      "y": 49.91,
+      "size": 61.57
+    },
+    {
+      "id": "fountain_lantern",
+      "name": "Фонарь на стене",
+      "label": "Фонарь",
+      "emoji": "🏮",
+      "description": "Светит тем, кто засиделся",
+      "line": "Теперь можно сидеть и после заката.",
+      "cost": 740,
+      "requiredLevel": 62,
+      "z": 0,
+      "x": 40.55,
+      "y": 30.78,
+      "size": 22.86
+    },
+    {
+      "id": "fountain_planter",
+      "name": "Ящик с геранью",
+      "label": "Герань",
+      "emoji": "🌺",
+      "description": "Нина выбирала цвет сама",
+      "line": "Нина сказала: красная герань — к хорошим новостям.",
+      "cost": 880,
+      "requiredLevel": 62,
+      "z": 7,
+      "x": 25.99,
+      "y": 53.98,
+      "size": 37.3
+    },
+    {
+      "id": "fountain_board",
+      "name": "Доска объявлений",
+      "label": "Объявления",
+      "emoji": "📋",
+      "description": "Новости улицы на кнопках",
+      "line": "Первое объявление уже висит: Гриша ищет помощника.",
+      "cost": 860,
+      "requiredLevel": 62,
+      "z": 11,
+      "x": 21.24,
+      "y": 61.93,
+      "size": 36.84
+    },
+    {
+      "id": "fountain_lamp",
+      "name": "Уличный фонарь",
+      "label": "Фонарь",
+      "emoji": "💡",
+      "description": "Высокий, чугунный, свой",
+      "line": "Фонарь горит — значит, сквер снова чей-то.",
+      "cost": 630,
+      "requiredLevel": 61,
+      "z": 3,
+      "x": 56.82,
+      "y": 35.61,
+      "size": 18.03
+    },
+    {
+      "id": "fountain_cart",
+      "name": "Тележка с мороженым",
+      "label": "Мороженое",
+      "emoji": "🍦",
+      "description": "Пломбир в вафельном стаканчике",
+      "line": "Том взял два пломбира и сделал вид, что оба себе.",
+      "cost": 1040,
+      "requiredLevel": 63,
+      "z": 5,
+      "x": 63.92,
+      "y": 46.31,
+      "size": 54.57
+    },
+    {
+      "id": "fountain_birdhouse",
+      "name": "Скворечник",
+      "label": "Скворечник",
+      "emoji": "🐦",
+      "description": "Жильцы въехали в тот же день",
+      "line": "В скворечнике уже кто-то поселился!",
+      "cost": 670,
+      "requiredLevel": 61,
+      "z": 1,
+      "x": 72.16,
+      "y": 40.91,
+      "size": 22.15
+    },
+    {
+      "id": "fountain_tree",
+      "name": "Молодая липа",
+      "label": "Липа",
+      "emoji": "🌳",
+      "description": "Через пару лет даст тень",
+      "line": "Посадили липу. Пусть растёт вместе с улицей.",
+      "cost": 1130,
+      "requiredLevel": 64,
+      "z": 8,
+      "x": 77.56,
+      "y": 54.83,
+      "size": 48.72
+    },
+    {
+      "id": "fountain_table",
+      "name": "Столик на двоих",
+      "label": "Столик",
+      "emoji": "☕",
+      "description": "Для кофе на свежем воздухе",
+      "line": "Зоя первой заняла столик. И, кажется, не уйдёт.",
+      "cost": 1600,
+      "requiredLevel": 65,
+      "z": 9,
+      "x": 40.48,
+      "y": 60.32,
+      "size": 76.5
+    },
+    {
+      "id": "fountain_bicycle",
+      "name": "Велосипед с корзинкой",
+      "label": "Велосипед",
+      "emoji": "🚲",
+      "description": "Кто-то оставил с цветами",
+      "line": "Чей велосипед? Корзинка полна ромашек.",
+      "cost": 1480,
+      "requiredLevel": 65,
+      "z": 10,
+      "x": 62.57,
+      "y": 61.46,
+      "size": 71.64
+    },
+    {
+      "id": "fountain_hopscotch",
+      "name": "Классики мелом",
+      "label": "Классики",
+      "emoji": "🖍️",
+      "description": "Попрыгать может каждый",
+      "line": "Вера прыгнула два раза и сказала, что хватит.",
+      "flat": true,
+      "cost": 1220,
+      "requiredLevel": 64,
+      "z": 2,
+      "x": 50.28,
+      "y": 74.43,
+      "size": 51.82
+    }
+  ],
+  "story": [
+    {
+      "id": "fountain_unlock",
+      "condition": {
+        "type": "zone_unlocked",
+        "zone": "fountain"
+      },
+      "npc": "tom",
+      "text": "Весь квартал вышел с граблями. А раньше тут вся улица гуляла по вечерам.",
+      "choices": [
+        {
+          "label": "Расскажи",
+          "nextBeatId": "fountain_unlock_b"
+        },
+        {
+          "label": "Приведём в порядок",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "fountain_unlock_b",
+      "condition": {
+        "type": "zone_unlocked",
+        "zone": "fountain"
+      },
+      "npc": "tom",
+      "text": "У фонтана назначали свидания. Твоя бабушка выносила сюда пирожки в корзинке.",
+      "choices": [
+        {
+          "label": "Вернём это",
+          "nextBeatId": null
+        },
+        {
+          "label": "Пирожки за мной",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true,
+      "chainOnly": true
+    },
+    {
+      "id": "fountain_music",
+      "condition": {
+        "type": "upgrade_bought",
+        "upgradeId": "fountain_basin"
+      },
+      "npc": "lev",
+      "text": "Под журчание и играть легче. Посижу тут с аккордеоном, если никто не против.",
+      "choices": [
+        {
+          "label": "Играйте, Лев",
+          "nextBeatId": null
+        },
+        {
+          "label": "Мы только за",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "fountain_done",
+      "condition": {
+        "type": "room_complete",
+        "zone": "fountain"
+      },
+      "npc": "zoya",
+      "text": "Лена, тебе письмо из мэрии. Квартал хотят продать под застройку. Вот так новость.",
+      "choices": [
+        {
+          "label": "Не отдадим",
+          "nextBeatId": null
+        },
+        {
+          "label": "Что же делать?",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    }
+  ],
+  "art": [
+    {
+      "file": "/rooms/fountain-bg.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = composition reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nEmpty isometric room for a cozy cafe merge game. Match the reference image exactly in camera angle, wall height, floor diamond size and position, framing and the soft blurred backdrop around the room (reference = composition and style). Two back walls and the floor, open front, completely empty: no furniture, no props, no people. This is a small cozy town square seen as an open corner: left wall is the facade of a low old house in warm cream plaster with one tall arched shop window with a wooden frame, right wall is a neatly trimmed green hedge with a low black wrought-iron fence in front of it, the floor is warm grey-beige cobblestone paving laid in soft arcs. Sunny, warm, tidy and friendly, not dirty, not dark.\n\nCanvas: 1408x768 px (11:6 landscape); if that exact size is unavailable, use the closest size with the same aspect ratio.",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "art/zones/fountain/room.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = room to furnish, keep it unchanged\nImage 2 = furniture style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nFurnish this exact empty isometric room. Keep the room itself identical to the reference: same walls, window, floor, skirting boards, camera angle, framing and blurred backdrop. Only add furniture, standing neatly and logically like in a carefully designed cozy room: every piece aligned to the floor and wall lines in the same isometric perspective as the room, backs flush against the walls, nothing floating, nothing crossing the skirting boards, no piece overlapping another, the middle of the floor left open. Furniture: along the left cream facade, starting from the back corner: a round stone fountain with a small tiered bowl and a gentle stream of water in the back corner where the facade meets the hedge; then a green wooden park bench with curved cast-iron legs, its back to the facade to the right of the window; above the bench on the facade a black wrought-iron wall lantern with a warm glowing glass lamp; a large square wooden planter box with blooming red geraniums on the ground under the window against the facade; a small wooden notice board on two posts with pinned paper notes against the facade near the front. Along the right hedge, from the back corner: a tall black cast-iron street lamp with a round glass lantern on top close to the hedge; a small striped ice cream cart with a canopy and two wheels parked along the hedge; a small painted wooden birdhouse with a tiny round entrance fixed on the iron fence above the cart; a young linden tree in a round stone planter against the hedge near the front. Standing on their own, slightly in front of the bench and leaving the centre clear: a small round metal bistro table with two folding chairs; a vintage cream bicycle with a wicker basket of flowers, standing on its kickstand. Near the open front edge of the floor: a chalk hopscotch drawing in pastel colours on the cobblestones.\n\nCanvas: 1408x768 px (11:6 landscape); if that exact size is unavailable, use the closest size with the same aspect ratio.",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/fountain/fountain_basin.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A round stone fountain with a small tiered bowl and a gentle stream of water. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/fountain/fountain_bench.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A green wooden park bench with curved cast-iron legs. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/fountain/fountain_lantern.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A black wrought-iron wall lantern with a warm glowing glass lamp. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/fountain/fountain_planter.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A large square wooden planter box with blooming red geraniums. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/fountain/fountain_board.webp",
+      "origin": "own",
+      "model": "codex / codex built-in image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A small wooden notice board on two posts with pinned paper notes. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/fountain/fountain_lamp.webp",
+      "origin": "own",
+      "model": "codex / codex built-in image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A tall black cast-iron street lamp with a round glass lantern on top. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/fountain/fountain_cart.webp",
+      "origin": "own",
+      "model": "codex / codex built-in image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A small striped ice cream cart with a canopy and two wheels. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/fountain/fountain_birdhouse.webp",
+      "origin": "own",
+      "model": "codex / codex built-in image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A small painted wooden birdhouse with a tiny round entrance. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/fountain/fountain_tree.webp",
+      "origin": "own",
+      "model": "codex / codex built-in image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A young linden tree in a round stone planter. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/fountain/fountain_table.webp",
+      "origin": "own",
+      "model": "codex / codex built-in image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A small round metal bistro table with two folding chairs. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/fountain/fountain_bicycle.webp",
+      "origin": "own",
+      "model": "codex / codex built-in image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A vintage cream bicycle with a wicker basket of flowers, standing on its kickstand. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/fountain/fountain_hopscotch.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: Only the pastel chalk lines of a hopscotch grid, drawn flat on the ground and seen in the same isometric perspective as the crop: thin soft pink, yellow, mint and lilac chalk strokes. No pavement, no stones, no ground, no tile under it: nothing but the chalk lines themselves. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    }
+  ]
+}

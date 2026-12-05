@@ -1,0 +1,126 @@
+[
+ {
+  "id": "library_bookcase",
+  "err": 23.5,
+  "cx": 270,
+  "cy": 360,
+  "width": 157,
+  "uv": {
+   "u": 0.98,
+   "v": 0.04
+  }
+ },
+ {
+  "id": "library_ladder",
+  "err": 21.3,
+  "cx": 306,
+  "cy": 412,
+  "width": 95,
+  "uv": {
+   "u": 0.89,
+   "v": 0.12
+  }
+ },
+ {
+  "id": "library_desk",
+  "err": 25.2,
+  "cx": 442,
+  "cy": 392,
+  "width": 200,
+  "uv": {
+   "u": 0.72,
+   "v": 0.1
+  }
+ },
+ {
+  "id": "library_catalog",
+  "err": 24.3,
+  "cx": 598,
+  "cy": 312,
+  "width": 136,
+  "uv": {
+   "u": 0.39,
+   "v": 0.14
+  }
+ },
+ {
+  "id": "library_map",
+  "err": 23.9,
+  "cx": 595,
+  "cy": 146,
+  "width": 110
+ },
+ {
+  "id": "library_spines",
+  "err": 23.2,
+  "cx": 830,
+  "cy": 267,
+  "width": 160,
+  "uv": {
+   "u": 0.09,
+   "v": 0.46
+  }
+ },
+ {
+  "id": "library_kids",
+  "err": 19.8,
+  "cx": 959,
+  "cy": 371,
+  "width": 142,
+  "uv": {
+   "u": 0.07,
+   "v": 0.67
+  }
+ },
+ {
+  "id": "library_armchair",
+  "err": 15.6,
+  "cx": 1063,
+  "cy": 433,
+  "width": 211,
+  "uv": {
+   "u": 0.22,
+   "v": 0.86
+  }
+ },
+ {
+  "id": "library_lamp",
+  "err": 14.9,
+  "cx": 1073,
+  "cy": 260,
+  "width": 82
+ },
+ {
+  "id": "library_globe",
+  "err": 21.9,
+  "cx": 708,
+  "cy": 324,
+  "width": 80,
+  "uv": {
+   "u": 0.22,
+   "v": 0.26
+  }
+ },
+ {
+  "id": "library_trolley",
+  "err": 20,
+  "cx": 903,
+  "cy": 567,
+  "width": 137,
+  "uv": {
+   "u": 0.61,
+   "v": 0.97
+  }
+ },
+ {
+  "id": "library_rug",
+  "err": 17.5,
+  "cx": 654,
+  "cy": 600,
+  "width": 316,
+  "uv": {
+   "u": 0.91,
+   "v": 0.83
+  }
+ }
+]

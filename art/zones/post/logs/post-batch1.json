@@ -1,0 +1,50 @@
+{
+  "name": "post-batch1",
+  "provider": "codex",
+  "status": "ok",
+  "started": "2026-12-05T19:05:06",
+  "model": "codex image_gen",
+  "size_requested": "1536x1024",
+  "size_sent": "1536x1024",
+  "quality": null,
+  "seed": null,
+  "prompt_source": "inline",
+  "refs": [
+    {
+      "path": "art\\zones\\post\\gen\\post-batch1-ref.png",
+      "label": "grid of crops, redraw each object in its own cell"
+    }
+  ],
+  "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = grid of crops, redraw each object in its own cell\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nThe reference is a grid of 3 columns by 2 rows; each cell holds a crop of one piece of furniture from a room. Redraw the same grid: in every cell draw only that cell's object, alone, centred in its cell, with the same shape, isometric angle, proportions, colours and details as in its crop; complete any part hidden behind other objects. Nothing else from the crops: no wall, no floor, no window, no other furniture, no floor shadow. Keep wide empty background between cells; no object may cross into a neighbouring cell. Leave a cell empty if it is empty in the reference. No numbers, labels or grid lines. cell 1 (row 1, column 1): A tall wooden pigeonhole sorting cabinet with letters and envelopes in the cells. cell 2 (row 1, column 2): A long wooden waiting bench with a striped cushion. cell 3 (row 1, column 3): A wooden post office counter with a brass parcel scale on top. cell 4 (row 2, column 1): A round station wall clock with a white face, black numerals and a dark metal rim. cell 5 (row 2, column 2): A stack of brown paper parcels tied with string on a wooden pallet. cell 6 (row 2, column 3): A slanted wooden writing desk with an inkwell and a pen.\n\nCanvas: 1536x1024 px (3:2 landscape); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+  "raw": "art/raw\\post-batch1.png",
+  "out": "art/gen\\post-batch1.png",
+  "request_id": "01a246f3-b795-75f2-b3b2-a662a5072893",
+  "native_alpha_returned": false,
+  "size_raw": "1536x1024",
+  "size_final": "1536x1024",
+  "alpha": {
+    "requested": "key",
+    "plan": "key",
+    "validation": {
+      "ok": false,
+      "kind": "opaque",
+      "has_alpha_channel": false,
+      "clear_frac": 0.0
+    },
+    "method": "key",
+    "key": {
+      "key_requested": "#FF00FF",
+      "border_match": 1.0,
+      "key_used": "#FC03F9",
+      "thresholds": [
+        0.035,
+        0.145
+      ],
+      "transparent_frac": 0.652,
+      "partial_frac": 0.0072
+    },
+    "fit": "none"
+  },
+  "warnings": [],
+  "seconds": 130.9
+}

@@ -1,0 +1,122 @@
+[
+ {
+  "id": "market_fruit",
+  "err": 24.4,
+  "cx": 277,
+  "cy": 386,
+  "width": 154,
+  "uv": {
+   "u": 0.91,
+   "v": 0.06
+  }
+ },
+ {
+  "id": "market_scales",
+  "err": 16,
+  "cx": 221,
+  "cy": 441,
+  "width": 73,
+  "uv": {
+   "u": 0.97,
+   "v": 0.07
+  }
+ },
+ {
+  "id": "market_sign",
+  "err": 11.7,
+  "cx": 252,
+  "cy": 254,
+  "width": 105
+ },
+ {
+  "id": "market_honey",
+  "err": 19.2,
+  "cx": 628,
+  "cy": 307,
+  "width": 120,
+  "uv": {
+   "u": 0.28,
+   "v": 0.17
+  }
+ },
+ {
+  "id": "market_clock",
+  "err": 15.9,
+  "cx": 618,
+  "cy": 145,
+  "width": 79
+ },
+ {
+  "id": "market_veg",
+  "err": 19.8,
+  "cx": 792,
+  "cy": 308,
+  "width": 164,
+  "uv": {
+   "u": 0.16,
+   "v": 0.42
+  }
+ },
+ {
+  "id": "market_garland",
+  "err": 0,
+  "cx": 963,
+  "cy": 262,
+  "width": 449
+ },
+ {
+  "id": "market_milk",
+  "err": 18.1,
+  "cx": 920,
+  "cy": 373,
+  "width": 136,
+  "uv": {
+   "u": 0.15,
+   "v": 0.58
+  }
+ },
+ {
+  "id": "market_crates",
+  "err": 15.1,
+  "cx": 1073,
+  "cy": 441,
+  "width": 171,
+  "uv": {
+   "u": 0.13,
+   "v": 0.93
+  }
+ },
+ {
+  "id": "market_cart",
+  "err": 20.4,
+  "cx": 395,
+  "cy": 530,
+  "width": 199,
+  "uv": {
+   "u": 1.02,
+   "v": 0.41
+  }
+ },
+ {
+  "id": "market_stage",
+  "err": 17.7,
+  "cx": 920,
+  "cy": 535,
+  "width": 237,
+  "uv": {
+   "u": 0.57,
+   "v": 0.98
+  }
+ },
+ {
+  "id": "market_mat",
+  "err": 20.8,
+  "cx": 664,
+  "cy": 650,
+  "width": 255,
+  "uv": {
+   "u": 0.98,
+   "v": 1
+  }
+ }
+]

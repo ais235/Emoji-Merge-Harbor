@@ -1,0 +1,392 @@
+{
+  "id": "cinema",
+  "row": 22,
+  "name": "Летний кинотеатр",
+  "emoji": "🎬",
+  "room": {
+    "bgColor": "#F4EFE4",
+    "bgEmoji": "🎬",
+    "bgImage": "/rooms/cinema-bg.webp"
+  },
+  "furnitureLine": "Ещё немного, и можно гасить свет и включать кино.",
+  "enterLines": [
+    {
+      "npc": "tom",
+      "text": "Тут по пятницам собиралась вся улица. Я на последнем ряду сидел."
+    }
+  ],
+  "furniture": [
+    {
+      "id": "cinema_booth",
+      "name": "Билетная будка",
+      "label": "Касса",
+      "emoji": "🎟️",
+      "description": "Билет за улыбку",
+      "line": "В окошке кассы нашлась пачка билетов. На всех одно слово: «Пятница».",
+      "cost": 1050,
+      "requiredLevel": 86,
+      "z": 4,
+      "x": 48.51,
+      "y": 34.56,
+      "size": 43.88
+    },
+    {
+      "id": "cinema_screen",
+      "name": "Белый экран",
+      "label": "Экран",
+      "emoji": "🎞️",
+      "description": "Большое кино у моря",
+      "line": "Экран отстирали, и на него уже садятся чайки. Значит, ровный.",
+      "cost": 1550,
+      "requiredLevel": 88,
+      "z": 1,
+      "x": 37.22,
+      "y": 35.98,
+      "size": 69.57
+    },
+    {
+      "id": "cinema_poster",
+      "name": "Старая афиша",
+      "label": "Афиша",
+      "emoji": "🖼️",
+      "description": "Фильм, который все помнят",
+      "line": "На афише фильм, на который бабушка водила маму. Лена узнала из письма.",
+      "cost": 810,
+      "requiredLevel": 85,
+      "z": 2,
+      "x": 26.99,
+      "y": 40.63,
+      "size": 29.23
+    },
+    {
+      "id": "cinema_shelf",
+      "name": "Полка с плёнками",
+      "label": "Плёнки",
+      "emoji": "📼",
+      "description": "Коробки с любимыми фильмами",
+      "line": "На каждой коробке чья-то пометка: «смешное», «до слёз», «только летом».",
+      "cost": 1030,
+      "requiredLevel": 86,
+      "z": 8,
+      "x": 27.91,
+      "y": 52.27,
+      "size": 39.55
+    },
+    {
+      "id": "cinema_cart",
+      "name": "Тележка с попкорном",
+      "label": "Попкорн",
+      "emoji": "🍿",
+      "description": "Пахнет на всю гавань",
+      "line": "Запах попкорна долетел до пирса. Ося уже спрашивает, когда сеанс.",
+      "cost": 1010,
+      "requiredLevel": 86,
+      "z": 5,
+      "x": 56.39,
+      "y": 39.77,
+      "size": 37.51
+    },
+    {
+      "id": "cinema_bench",
+      "name": "Скамейка",
+      "label": "Скамейка",
+      "emoji": "🪑",
+      "description": "Для тех, кто пришёл заранее",
+      "line": "На спинке вырезаны две буквы и сердечко. Том делает вид, что не знает чьи.",
+      "cost": 1380,
+      "requiredLevel": 87,
+      "z": 6,
+      "x": 65.06,
+      "y": 46.88,
+      "size": 66.68
+    },
+    {
+      "id": "cinema_lamps",
+      "name": "Гирлянда лампочек",
+      "label": "Огоньки",
+      "emoji": "💡",
+      "description": "Тёплый свет над рядами",
+      "line": "Лампочки зажглись разом, и даже Том сказал: красиво.",
+      "cost": 2630,
+      "requiredLevel": 89,
+      "z": 0,
+      "x": 68.39,
+      "y": 30.3,
+      "size": 148.36
+    },
+    {
+      "id": "cinema_deckchairs",
+      "name": "Шезлонги",
+      "label": "Шезлонги",
+      "emoji": "🏖️",
+      "description": "Смотреть кино полулёжа",
+      "line": "В шезлонге кино смотрится вдвое лучше. Проверено Верой.",
+      "cost": 1520,
+      "requiredLevel": 88,
+      "z": 9,
+      "x": 78.41,
+      "y": 55.97,
+      "size": 68.21
+    },
+    {
+      "id": "cinema_basket",
+      "name": "Корзина с пледами",
+      "label": "Пледы",
+      "emoji": "🧺",
+      "description": "Когда с моря тянет прохладой",
+      "line": "Вечером с моря свежо. Пледов хватит на всех, даже на опоздавших.",
+      "cost": 850,
+      "requiredLevel": 85,
+      "z": 7,
+      "x": 73.15,
+      "y": 51.8,
+      "size": 31.76
+    },
+    {
+      "id": "cinema_projector",
+      "name": "Кинопроектор",
+      "label": "Проектор",
+      "emoji": "📽️",
+      "description": "Стрекочет, как в прежние годы",
+      "line": "Проектор застрекотал, и на экране побежали буквы. Работает!",
+      "cost": 1150,
+      "requiredLevel": 87,
+      "z": 11,
+      "x": 37.07,
+      "y": 57.86,
+      "size": 41.71
+    },
+    {
+      "id": "cinema_chairs",
+      "name": "Ряд стульев",
+      "label": "Стулья",
+      "emoji": "💺",
+      "description": "Места для всей улицы",
+      "line": "Стульев ровно столько, сколько людей было на бабушкином снимке. Совпадение?",
+      "cost": 1810,
+      "requiredLevel": 88,
+      "z": 10,
+      "x": 50.78,
+      "y": 56.63,
+      "size": 92.66
+    },
+    {
+      "id": "cinema_blanket",
+      "name": "Плед для пикника",
+      "label": "Плед",
+      "emoji": "🟥",
+      "description": "Для первого ряда на полу",
+      "line": "Дети занимают плед ещё до начала. Первый ряд, как-никак.",
+      "flat": true,
+      "cost": 2390,
+      "requiredLevel": 89,
+      "z": 3,
+      "x": 54.19,
+      "y": 70.27,
+      "size": 124.34
+    }
+  ],
+  "story": [
+    {
+      "id": "cinema_unlock",
+      "condition": {
+        "type": "zone_unlocked",
+        "zone": "cinema"
+      },
+      "npc": "lena",
+      "text": "В одном письме бабушка пишет: «Помнишь, как мы с тобой ходили сюда на кино?» Это она маме.",
+      "choices": [
+        {
+          "label": "Почистим всё",
+          "nextBeatId": null
+        },
+        {
+          "label": "Мама помнит?",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "cinema_reels",
+      "condition": {
+        "type": "upgrade_bought",
+        "upgradeId": "cinema_shelf"
+      },
+      "npc": "lev",
+      "text": "Пока меняли плёнку, я играл здесь на пианино. Публика не расходилась. Сыграю и теперь.",
+      "choices": [
+        {
+          "label": "Сыграйте!",
+          "nextBeatId": null
+        },
+        {
+          "label": "Вы тапёр?",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "cinema_letter",
+      "condition": {
+        "type": "upgrade_bought",
+        "upgradeId": "cinema_projector"
+      },
+      "npc": "lena",
+      "text": "Бабушка ждала. Вера ждала. А я не буду. Сегодня же напишу маме сама.",
+      "choices": [
+        {
+          "label": "Пишу сейчас",
+          "nextBeatId": "cinema_letter_b"
+        },
+        {
+          "label": "Что написать?",
+          "nextBeatId": "cinema_letter_b"
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "cinema_letter_b",
+      "condition": {
+        "type": "upgrade_bought",
+        "upgradeId": "cinema_projector"
+      },
+      "npc": "vera",
+      "text": "Напиши просто: скучаю, приезжай. Остальное скажете друг другу, когда увидитесь.",
+      "choices": [
+        {
+          "label": "Так и напишу",
+          "nextBeatId": null
+        },
+        {
+          "label": "Отправлю утром",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true,
+      "chainOnly": true
+    },
+    {
+      "id": "cinema_done",
+      "condition": {
+        "type": "room_complete",
+        "zone": "cinema"
+      },
+      "npc": "tom",
+      "text": "Письмо ушло? Вот и славно. Теперь за праздник: пирс сам себя не украсит.",
+      "choices": [
+        {
+          "label": "Идём на пирс",
+          "nextBeatId": null
+        },
+        {
+          "label": "Позову всех",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    }
+  ],
+  "art": [
+    {
+      "file": "/rooms/cinema-bg.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = composition reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nEmpty isometric room for a cozy cafe merge game. Match the reference image exactly in camera angle, wall height, floor diamond size and position, framing and the soft blurred backdrop around the room (reference = composition and style). Two back walls and the floor, open front, completely empty: no furniture, no props, no people. This place is a small open-air summer cinema by the harbour: left wall is a tall cream-plastered brick wall of an old house, right wall is a neat green hedge with a low white wooden fence in front of it, floor of warm honey-coloured wooden decking planks, one wooden door painted teal in the left wall near the front. Warm summer evening light, cozy and friendly, not dirty, not dark.\n\nCanvas: 1408x768 px (11:6 landscape); if that exact size is unavailable, use the closest size with the same aspect ratio.",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "art/zones/cinema/room.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = room to furnish, keep it unchanged\nImage 2 = furniture style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nFurnish this exact empty isometric room. Keep the room itself identical to the reference: same walls, window, floor, skirting boards, camera angle, framing and blurred backdrop. Only add furniture, standing neatly and logically like in a carefully designed cozy room: every piece aligned to the floor and wall lines in the same isometric perspective as the room, backs flush against the walls, nothing floating, nothing crossing the skirting boards, no piece overlapping another, the middle of the floor left open. Furniture: along the left cream brick wall, starting from the back corner: a small striped red and white wooden ticket booth with a little window in the back corner; then a large white cinema screen in a simple wooden frame hanging on the brick wall in the middle; a framed vintage movie poster with a couple dancing on the brick wall closer to the front, above a low wooden shelf with round metal film reel cans standing against the wall. Along the right hedge wall, from the back corner: a red vintage popcorn cart with a glass top and spoked wheels against the hedge; a long wooden park bench with curved iron armrests, its back to the hedge, facing into the room; a string of warm round glowing light bulbs strung along the top of the hedge above the bench; two striped canvas deck chairs in blue and cream side by side against the hedge closer to the front; a wicker basket filled with folded wool plaid blankets on the floor between the bench and the deck chairs. Standing on the deck facing the screen: a vintage film projector with two reels on a tall wooden stand and, slightly in front of the right hedge, a row of four wooden folding chairs joined together. Near the open front edge of the floor: a flat red and white checkered picnic blanket.\n\nCanvas: 1408x768 px (11:6 landscape); if that exact size is unavailable, use the closest size with the same aspect ratio.",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/cinema/cinema_booth.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/cinema/JOBS.json, задание cinema-cinema_booth",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/cinema/cinema_screen.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/cinema/JOBS.json, задание cinema-cinema_screen",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/cinema/cinema_poster.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/cinema/JOBS.json, задание cinema-cinema_poster",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/cinema/cinema_shelf.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/cinema/JOBS.json, задание cinema-cinema_shelf",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/cinema/cinema_cart.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/cinema/JOBS.json, задание cinema-cinema_cart",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/cinema/cinema_bench.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/cinema/JOBS.json, задание cinema-cinema_bench",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/cinema/cinema_lamps.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/cinema/JOBS.json, задание cinema-cinema_lamps",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/cinema/cinema_deckchairs.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/cinema/JOBS.json, задание cinema-cinema_deckchairs",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/cinema/cinema_basket.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/cinema/JOBS.json, задание cinema-cinema_basket",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/cinema/cinema_projector.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/cinema/JOBS.json, задание cinema-cinema_projector",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/cinema/cinema_chairs.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/cinema/JOBS.json, задание cinema-cinema_chairs",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/cinema/cinema_blanket.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/cinema/JOBS.json, задание cinema-cinema_blanket",
+      "date": "2026-12-05"
+    }
+  ]
+}

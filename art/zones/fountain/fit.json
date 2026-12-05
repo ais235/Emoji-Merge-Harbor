@@ -1,0 +1,126 @@
+[
+ {
+  "id": "fountain_basin",
+  "err": 16.2,
+  "cx": 682,
+  "cy": 313,
+  "width": 132,
+  "uv": {
+   "u": 0.25,
+   "v": 0.23
+  }
+ },
+ {
+  "id": "fountain_bench",
+  "err": 16.2,
+  "cx": 516,
+  "cy": 383,
+  "width": 177,
+  "uv": {
+   "u": 0.61,
+   "v": 0.16
+  }
+ },
+ {
+  "id": "fountain_lantern",
+  "err": 19.3,
+  "cx": 571,
+  "cy": 181,
+  "width": 66
+ },
+ {
+  "id": "fountain_planter",
+  "err": 20.2,
+  "cx": 366,
+  "cy": 426,
+  "width": 107,
+  "uv": {
+   "u": 0.81,
+   "v": 0.13
+  }
+ },
+ {
+  "id": "fountain_board",
+  "err": 27.8,
+  "cx": 299,
+  "cy": 510,
+  "width": 106,
+  "uv": {
+   "u": 1.05,
+   "v": 0.33
+  }
+ },
+ {
+  "id": "fountain_lamp",
+  "err": 21,
+  "cx": 800,
+  "cy": 232,
+  "width": 52,
+  "uv": {
+   "u": 0.06,
+   "v": 0.27
+  }
+ },
+ {
+  "id": "fountain_cart",
+  "err": 22.7,
+  "cx": 900,
+  "cy": 345,
+  "width": 157,
+  "uv": {
+   "u": 0.14,
+   "v": 0.58
+  }
+ },
+ {
+  "id": "fountain_birdhouse",
+  "err": 23.6,
+  "cx": 1016,
+  "cy": 288,
+  "width": 64
+ },
+ {
+  "id": "fountain_tree",
+  "err": 0,
+  "cx": 1092,
+  "cy": 435,
+  "width": 140,
+  "uv": {
+   "u": 0.17,
+   "v": 0.97
+  }
+ },
+ {
+  "id": "fountain_table",
+  "err": 0,
+  "cx": 570,
+  "cy": 493,
+  "width": 220,
+  "uv": {
+   "u": 0.79,
+   "v": 0.53
+  }
+ },
+ {
+  "id": "fountain_bicycle",
+  "err": 27.6,
+  "cx": 881,
+  "cy": 505,
+  "width": 206,
+  "uv": {
+   "u": 0.43,
+   "v": 0.92
+  }
+ },
+ {
+  "id": "fountain_hopscotch",
+  "err": 32,
+  "cx": 708,
+  "cy": 642,
+  "width": 149,
+  "uv": {
+   "u": 0.97,
+   "v": 0.93
+  }
+ }
+]

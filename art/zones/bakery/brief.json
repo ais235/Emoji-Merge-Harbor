@@ -11,8 +11,8 @@
     "geo": {
       "floor": {
         "back": [
-          700,
-          284
+          690,
+          279
         ],
         "left": [
           202,
@@ -23,7 +23,8 @@
           505
         ]
       }
-    }
+    },
+    "saturation": 0.68
   },
   "furnitureLine": "Пахнет корочкой — значит, дело идёт.",
   "enterLines": [
@@ -184,11 +185,12 @@
       "line": "Соседи уже заняли столик и не спешат уходить.",
       "prompt": "A small round bistro table with two wooden chairs.",
       "box": [
-        746,
-        486,
-        1040,
-        670
-      ]
+        736,
+        441,
+        1030,
+        625
+      ],
+      "place": "box"
     },
     {
       "id": "bakery_rug",
@@ -204,7 +206,8 @@
         800,
         736
       ],
-      "flat": true
+      "flat": true,
+      "saturation": 0.55
     }
   ],
   "story": [

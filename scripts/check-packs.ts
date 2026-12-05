@@ -17,7 +17,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
-import { ZONE_PACKS } from "../src/content/zones";
+import { ALL_ZONE_PACKS as ZONE_PACKS, PLAYABLE_ROWS } from "../src/content/zones";
 import type { PackArtOrigin, ZonePack } from "../src/content/zonePack";
 import { MAX_CHAIN_TIERS, STARTER_CHAIN_ID } from "../src/roomMergeCatalog";
 import { TABLE_ROWS, ZONES, ZONE_LIST } from "../src/progressionTable";
@@ -134,6 +134,8 @@ async function checkLayout(p: ZonePack) {
   for (let i = 0; i < owners.length; i++) {
     for (let j = i + 1; j < owners.length; j++) {
       if (flat[i] || flat[j]) continue;
+      const fi = furniture[i]!, fj = furniture[j]!;
+      if (fi.leansOn === fj.id || fj.leansOn === fi.id) continue;
       let both = 0;
       const A = owners[i]!, B = owners[j]!;
       for (let q = 0; q < A.length; q++) if (A[q]! >= 0 && B[q]! >= 0) both++;
@@ -160,13 +162,14 @@ async function checkImage(p: ZonePack, src: string, kind: ImgKind) {
   if (kind === "item" && (meta.width !== 192 || meta.height !== 192)) fail(p.id, `${src}: ${meta.width}×${meta.height}, нужно 192×192`);
   if (kind === "furniture" && Math.max(meta.width ?? 0, meta.height ?? 0) > 640) fail(p.id, `${src}: ${meta.width}×${meta.height}, больше 640 px`);
   if (!meta.hasAlpha) return fail(p.id, `${src}: нет прозрачности`);
-  // Фон снят: углы прозрачные, и непрозрачного не меньше 10% (не пустая картинка).
+  // Фон снят: углы прозрачные, и непрозрачного не меньше 5% (не пустая картинка).
   const m = await alphaMask(file);
   const corners = [0, m.w - 1, (m.h - 1) * m.w, m.h * m.w - 1].map((i) => m.a[i]!);
   if (corners.some((a) => a > 16)) fail(p.id, `${src}: фон не снят — непрозрачный угол`);
   let solid = 0;
   for (const a of m.a) if (a >= 128) solid++;
-  if (solid / m.a.length < 0.1) fail(p.id, `${src}: почти пустая (${((solid / m.a.length) * 100).toFixed(0)}% непрозрачного)`);
+  // 5%: гирлянда лампочек честно занимает 7% своей рамки, а несработавший ключ даёт 0–2%.
+  if (solid / m.a.length < 0.05) fail(p.id, `${src}: почти пустая (${((solid / m.a.length) * 100).toFixed(0)}% непрозрачного)`);
 }
 
 function covered(p: ZonePack, src: string): PackArtOrigin | undefined {
@@ -260,6 +263,12 @@ async function main() {
     if (beatIds.has(b.id)) errors.push(`сюжет: сцена «${b.id}» повторяется`);
     beatIds.add(b.id);
   }
+  // Зоны, ещё не включённые в игру (PLAYABLE_ROWS), — их сцены в STORY_BEATS не попали.
+  for (const p of ZONE_PACKS.filter((q) => q.row > PLAYABLE_ROWS))
+    for (const b of p.story ?? []) {
+      if (beatIds.has(b.id)) errors.push(`сюжет: сцена «${b.id}» повторяется`);
+      beatIds.add(b.id);
+    }
   const zoneIds = new Set(ZONE_PACKS.map((p) => p.id));
   const upgradeIds = new Set(ZONE_PACKS.flatMap((p) => p.furniture.map((f) => f.id)));
   const npcIds = new Set(["lena", "tom", "guest", "vera"]);

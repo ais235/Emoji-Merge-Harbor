@@ -11,8 +11,8 @@
     "geo": {
       "floor": {
         "back": [
-          701,
-          296
+          690,
+          285
         ],
         "left": [
           195,
@@ -23,7 +23,8 @@
           506
         ]
       }
-    }
+    },
+    "saturation": 0.76
   },
   "furnitureLine": "Пирс понемногу наряжается к празднику.",
   "enterLines": [
@@ -77,7 +78,8 @@
         700,
         172
       ],
-      "hang": true
+      "hang": true,
+      "place": "box"
     },
     {
       "id": "pier_bell",
@@ -123,7 +125,9 @@
         174,
         884,
         286
-      ]
+      ],
+      "place": "box",
+      "hang": true
     },
     {
       "id": "pier_flowers",

@@ -36,6 +36,8 @@ export type PackFurniture = {
   image?: string;
   /** Лежит на полу (ковёр, коврик, дорожка): другая мебель может стоять на нём. */
   flat?: boolean;
+  /** Прислонён к другому предмету этой зоны (лестница к стеллажу): их наложение задумано. */
+  leansOn?: string;
 };
 
 export type PackChainItem = { id: string; name: string; emoji: string; description?: string };

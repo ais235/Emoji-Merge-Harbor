@@ -11,8 +11,8 @@
     "geo": {
       "floor": {
         "back": [
-          700,
-          325
+          688,
+          287
         ],
         "left": [
           198,
@@ -23,7 +23,8 @@
           512
         ]
       }
-    }
+    },
+    "saturation": 0.8
   },
   "furnitureLine": "В библиотеке снова тихо шуршат страницы.",
   "enterLines": [
@@ -61,7 +62,8 @@
         280,
         358,
         526
-      ]
+      ],
+      "leansOn": "library_bookcase"
     },
     {
       "id": "library_desk",

@@ -1,0 +1,118 @@
+[
+ {
+  "id": "boathouse_oars",
+  "err": 28.5,
+  "cx": 681,
+  "cy": 220,
+  "width": 101,
+  "uv": {
+   "u": 0.18,
+   "v": 0.12
+  }
+ },
+ {
+  "id": "boathouse_table",
+  "err": 21.3,
+  "cx": 273,
+  "cy": 430,
+  "width": 162,
+  "uv": {
+   "u": 0.96,
+   "v": 0.11
+  }
+ },
+ {
+  "id": "boathouse_lamp",
+  "err": 25.4,
+  "cx": 246,
+  "cy": 286,
+  "width": 64
+ },
+ {
+  "id": "boathouse_chest",
+  "err": 23.2,
+  "cx": 467,
+  "cy": 388,
+  "width": 175,
+  "uv": {
+   "u": 0.65,
+   "v": 0.13
+  }
+ },
+ {
+  "id": "boathouse_photo",
+  "err": 19.6,
+  "cx": 603,
+  "cy": 195,
+  "width": 66
+ },
+ {
+  "id": "boathouse_boat",
+  "err": 25.1,
+  "cx": 905,
+  "cy": 357,
+  "width": 330,
+  "uv": {
+   "u": 0.15,
+   "v": 0.71
+  }
+ },
+ {
+  "id": "boathouse_wheel",
+  "err": 20.9,
+  "cx": 843,
+  "cy": 186,
+  "width": 114
+ },
+ {
+  "id": "boathouse_ropes",
+  "err": 20.7,
+  "cx": 1017,
+  "cy": 246,
+  "width": 178
+ },
+ {
+  "id": "boathouse_stove",
+  "err": 22.4,
+  "cx": 1117,
+  "cy": 395,
+  "width": 117,
+  "uv": {
+   "u": 0.14,
+   "v": 0.98
+  }
+ },
+ {
+  "id": "boathouse_chair",
+  "err": 25.4,
+  "cx": 695,
+  "cy": 458,
+  "width": 169,
+  "uv": {
+   "u": 0.64,
+   "v": 0.65
+  }
+ },
+ {
+  "id": "boathouse_paint",
+  "err": 21.6,
+  "cx": 853,
+  "cy": 496,
+  "width": 162,
+  "uv": {
+   "u": 0.5,
+   "v": 0.84
+  }
+ },
+ {
+  "id": "boathouse_rug",
+  "err": 20.5,
+  "cx": 675,
+  "cy": 633,
+  "width": 230,
+  "uv": {
+   "u": 0.93,
+   "v": 0.89
+  }
+ }
+]

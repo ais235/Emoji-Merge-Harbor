@@ -1,0 +1,122 @@
+[
+ {
+  "id": "fish_row_counter",
+  "err": 21.8,
+  "cx": 534,
+  "cy": 364,
+  "width": 329,
+  "uv": {
+   "u": 0.68,
+   "v": 0.18
+  }
+ },
+ {
+  "id": "fish_row_scales",
+  "err": 19.9,
+  "cx": 684,
+  "cy": 221,
+  "width": 56,
+  "uv": {
+   "u": -0.05,
+   "v": -0.05
+  }
+ },
+ {
+  "id": "fish_row_sign",
+  "err": 20.4,
+  "cx": 624,
+  "cy": 143,
+  "width": 133
+ },
+ {
+  "id": "fish_row_baskets",
+  "err": 22.6,
+  "cx": 300,
+  "cy": 454,
+  "width": 168,
+  "uv": {
+   "u": 0.94,
+   "v": 0.12
+  }
+ },
+ {
+  "id": "fish_row_lamp",
+  "err": 21.6,
+  "cx": 265,
+  "cy": 269,
+  "width": 74
+ },
+ {
+  "id": "fish_row_crates",
+  "err": 27.8,
+  "cx": 789,
+  "cy": 280,
+  "width": 97,
+  "uv": {
+   "u": 0.04,
+   "v": 0.25
+  }
+ },
+ {
+  "id": "fish_row_stove",
+  "err": 24.2,
+  "cx": 926,
+  "cy": 354,
+  "width": 209,
+  "uv": {
+   "u": 0.12,
+   "v": 0.67
+  }
+ },
+ {
+  "id": "fish_row_shelf",
+  "err": 21.5,
+  "cx": 916,
+  "cy": 196,
+  "width": 161
+ },
+ {
+  "id": "fish_row_smokehouse",
+  "err": 19.4,
+  "cx": 1118,
+  "cy": 387,
+  "width": 136,
+  "uv": {
+   "u": 0.07,
+   "v": 0.93
+  }
+ },
+ {
+  "id": "fish_row_table",
+  "err": 25.4,
+  "cx": 558,
+  "cy": 494,
+  "width": 324,
+  "uv": {
+   "u": 0.87,
+   "v": 0.62
+  }
+ },
+ {
+  "id": "fish_row_cart",
+  "err": 22,
+  "cx": 852,
+  "cy": 499,
+  "width": 216,
+  "uv": {
+   "u": 0.52,
+   "v": 0.83
+  }
+ },
+ {
+  "id": "fish_row_mat",
+  "err": 18.2,
+  "cx": 721,
+  "cy": 637,
+  "width": 310,
+  "uv": {
+   "u": 0.99,
+   "v": 0.95
+  }
+ }
+]

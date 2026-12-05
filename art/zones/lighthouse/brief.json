@@ -11,19 +11,20 @@
     "geo": {
       "floor": {
         "back": [
-          702,
-          285
+          689,
+          324
         ],
         "left": [
-          197,
-          503
+          202,
+          542
         ],
         "right": [
-          1188,
-          505
+          1182,
+          542
         ]
       }
-    }
+    },
+    "saturation": 0.85
   },
   "furnitureLine": "Маяк понемногу оживает, как и его хозяин.",
   "enterLines": [
@@ -42,10 +43,10 @@
       "line": "Сто двенадцать ступенек. Пётр Ильич считает их каждое утро.",
       "prompt": "A narrow black wrought-iron spiral staircase, going up out of view.",
       "box": [
-        0,
-        0,
-        0,
-        0
+        606,
+        30,
+        748,
+        394
       ]
     },
     {
@@ -57,10 +58,10 @@
       "line": "В журнале каждый день за сорок лет. И почерк ни разу не дрогнул.",
       "prompt": "A sturdy old oak writing desk with an open logbook and an ink pen, one drawer.",
       "box": [
-        0,
-        0,
-        0,
-        0
+        434,
+        280,
+        646,
+        442
       ]
     },
     {
@@ -72,10 +73,10 @@
       "line": "Стрелка на «ясно». Пётр Ильич говорит, он не врёт с шестьдесят третьего.",
       "prompt": "A round brass barometer in a carved wooden case.",
       "box": [
-        0,
-        0,
-        0,
-        0
+        502,
+        132,
+        586,
+        258
       ],
       "hang": true
     },
@@ -88,10 +89,10 @@
       "line": "Чайник уже свистит. На маяке гостей без чая не отпускают.",
       "prompt": "A small cast-iron wood stove with an enamel kettle on top.",
       "box": [
-        0,
-        0,
-        0,
-        0
+        216,
+        262,
+        374,
+        574
       ]
     },
     {
@@ -103,10 +104,10 @@
       "line": "На одной карте карандашом отмечено кафе. Кто-то обвёл его дважды.",
       "prompt": "A tall wooden bookcase filled with rolled sea charts and old books.",
       "box": [
-        0,
-        0,
-        0,
-        0
+        742,
+        96,
+        930,
+        426
       ]
     },
     {
@@ -118,10 +119,10 @@
       "line": "Сундук тяжёлый, будто внутри не бумага, а целые годы.",
       "prompt": "A small wooden sea chest with brass corners and a closed lid.",
       "box": [
-        0,
-        0,
-        0,
-        0
+        880,
+        368,
+        1026,
+        502
       ]
     },
     {
@@ -133,10 +134,10 @@
       "line": "Пётр Ильич сел, качнулся и сказал: вот теперь дома.",
       "prompt": "A wooden rocking chair with a plaid wool cushion.",
       "box": [
-        0,
-        0,
-        0,
-        0
+        950,
+        364,
+        1154,
+        592
       ]
     },
     {
@@ -148,10 +149,10 @@
       "line": "На картине маяк, а у его подножия две крошечные фигурки.",
       "prompt": "A framed oil painting of a white lighthouse by the sea, simple wooden frame.",
       "box": [
-        0,
-        0,
-        0,
-        0
+        956,
+        190,
+        1090,
+        358
       ],
       "hang": true
     },
@@ -164,10 +165,10 @@
       "line": "Фонарь горит ровно. Как маяк, только поменьше.",
       "prompt": "A brass ship oil lantern on a wall bracket.",
       "box": [
-        0,
-        0,
-        0,
-        0
+        1102,
+        242,
+        1184,
+        374
       ],
       "hang": true
     },
@@ -180,10 +181,10 @@
       "line": "В трубу видно наше кафе! И Тома на крыльце.",
       "prompt": "A brass telescope on a wooden tripod.",
       "box": [
-        0,
-        0,
-        0,
-        0
+        388,
+        356,
+        522,
+        586
       ]
     },
     {
@@ -195,10 +196,10 @@
       "line": "Канат свёрнут ровно, по-морскому. Ося бы одобрил.",
       "prompt": "A neat coil of thick rope with a red and white buoy, on the floor.",
       "box": [
-        0,
-        0,
-        0,
-        0
+        298,
+        510,
+        430,
+        622
       ]
     },
     {
@@ -210,10 +211,10 @@
       "line": "После ста ступенек по коврику идёшь, как по траве.",
       "prompt": "A flat round braided rug in navy, cream and rust stripes, lying on the floor.",
       "box": [
-        0,
-        0,
-        0,
-        0
+        530,
+        548,
+        884,
+        718
       ],
       "flat": true
     }

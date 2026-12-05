@@ -1,0 +1,503 @@
+{
+  "id": "library",
+  "row": 15,
+  "name": "Библиотека",
+  "emoji": "📚",
+  "room": {
+    "bgColor": "#F1EEE4",
+    "bgEmoji": "📚",
+    "bgImage": "/rooms/library-bg.webp"
+  },
+  "furnitureLine": "В библиотеке снова тихо шуршат страницы.",
+  "enterLines": [
+    {
+      "npc": "lena",
+      "text": "Бабушка водила меня сюда летом. Здесь пахнет так же — бумагой и пылью."
+    }
+  ],
+  "furniture": [
+    {
+      "id": "library_bookcase",
+      "name": "Старый книжный шкаф",
+      "label": "Шкаф",
+      "emoji": "📕",
+      "description": "Книги в кожаных переплётах",
+      "line": "Некоторым книгам больше лет, чем этому дому.",
+      "cost": 1050,
+      "requiredLevel": 60,
+      "z": 9,
+      "x": 19.18,
+      "y": 47.73,
+      "size": 54.51
+    },
+    {
+      "id": "library_ladder",
+      "name": "Библиотечная лесенка",
+      "label": "Лесенка",
+      "emoji": "🪜",
+      "description": "До самой верхней полки",
+      "line": "С лесенки видно всю библиотеку. И паутину под потолком.",
+      "leansOn": "library_bookcase",
+      "cost": 740,
+      "requiredLevel": 58,
+      "z": 8,
+      "x": 21.73,
+      "y": 52.65,
+      "size": 33.08
+    },
+    {
+      "id": "library_desk",
+      "name": "Стол для чтения",
+      "label": "Стол",
+      "emoji": "📖",
+      "description": "С зелёной лампой",
+      "line": "Под зелёной лампой хочется читать до самого вечера.",
+      "cost": 1340,
+      "requiredLevel": 61,
+      "z": 7,
+      "x": 31.39,
+      "y": 50.76,
+      "size": 69.77
+    },
+    {
+      "id": "library_catalog",
+      "name": "Картотека",
+      "label": "Картотека",
+      "emoji": "🗃️",
+      "description": "На каждую книгу карточка",
+      "line": "В картотеке нашлась карточка с бабушкиной фамилией!",
+      "cost": 940,
+      "requiredLevel": 59,
+      "z": 4,
+      "x": 42.47,
+      "y": 43.18,
+      "size": 47.43
+    },
+    {
+      "id": "library_map",
+      "name": "Карта города",
+      "label": "Карта",
+      "emoji": "🗺️",
+      "description": "Наша улица там тоже есть",
+      "line": "На карте кафе отмечено крестиком. Кто-то очень его любил.",
+      "cost": 810,
+      "requiredLevel": 58,
+      "z": 0,
+      "x": 42.26,
+      "y": 27.46,
+      "size": 38.24
+    },
+    {
+      "id": "library_spines",
+      "name": "Шкаф с романами",
+      "label": "Романы",
+      "emoji": "📗",
+      "description": "Яркие корешки в ряд",
+      "line": "Вера уже набрала стопку. Говорит, на зиму.",
+      "cost": 1070,
+      "requiredLevel": 60,
+      "z": 5,
+      "x": 58.95,
+      "y": 38.92,
+      "size": 55.61
+    },
+    {
+      "id": "library_kids",
+      "name": "Детская полка",
+      "label": "Детское",
+      "emoji": "🧸",
+      "description": "Сказки с картинками",
+      "line": "Те самые книжки из клуба встали на свою полку.",
+      "cost": 840,
+      "requiredLevel": 58,
+      "z": 6,
+      "x": 68.11,
+      "y": 48.77,
+      "size": 49.43
+    },
+    {
+      "id": "library_armchair",
+      "name": "Кресло для чтения",
+      "label": "Кресло",
+      "emoji": "🛋️",
+      "description": "С пуфиком для ног",
+      "line": "Села на минутку — и прочла полкнижки.",
+      "cost": 1230,
+      "requiredLevel": 60,
+      "z": 10,
+      "x": 75.5,
+      "y": 54.64,
+      "size": 73.43
+    },
+    {
+      "id": "library_lamp",
+      "name": "Лампа над креслом",
+      "label": "Лампа",
+      "emoji": "💡",
+      "description": "Круг света для книги",
+      "line": "Теперь у кресла свой маленький круг света.",
+      "cost": 630,
+      "requiredLevel": 57,
+      "z": 1,
+      "x": 76.21,
+      "y": 38.26,
+      "size": 28.5
+    },
+    {
+      "id": "library_globe",
+      "name": "Глобус",
+      "label": "Глобус",
+      "emoji": "🌍",
+      "description": "Старый, с выцветшими морями",
+      "line": "Крутанула глобус — палец остановился на нашей гавани.",
+      "cost": 640,
+      "requiredLevel": 57,
+      "z": 3,
+      "x": 50.28,
+      "y": 44.32,
+      "size": 27.91
+    },
+    {
+      "id": "library_trolley",
+      "name": "Тележка с книгами",
+      "label": "Тележка",
+      "emoji": "🛒",
+      "description": "Вернули — расставим",
+      "line": "Соседи несут книги, взятые лет двадцать назад. Смешно!",
+      "cost": 910,
+      "requiredLevel": 59,
+      "z": 11,
+      "x": 64.13,
+      "y": 67.33,
+      "size": 47.83
+    },
+    {
+      "id": "library_rug",
+      "name": "Круглый ковёр",
+      "label": "Ковёр",
+      "emoji": "🟢",
+      "description": "Посидеть на полу с книжкой",
+      "line": "На ковре уже устроились двое ребят с одной книжкой.",
+      "flat": true,
+      "cost": 1710,
+      "requiredLevel": 61,
+      "z": 2,
+      "x": 46.45,
+      "y": 70.45,
+      "size": 110.05
+    }
+  ],
+  "chain": {
+    "id": "library_reading",
+    "name": "Книги",
+    "generator": {
+      "id": "gen_library",
+      "name": "Библиотечный штамп",
+      "emoji": "🖋️"
+    },
+    "items": [
+      {
+        "id": "lb1",
+        "name": "Закладка",
+        "emoji": "🔖",
+        "description": "Чтобы не потерять место"
+      },
+      {
+        "id": "lb2",
+        "name": "Тетрадь",
+        "emoji": "📓",
+        "description": "В клеточку, почти новая"
+      },
+      {
+        "id": "lb3",
+        "name": "Книжка",
+        "emoji": "📕",
+        "description": "Тонкая, в мягкой обложке"
+      },
+      {
+        "id": "lb4",
+        "name": "Стопка книг",
+        "emoji": "📚",
+        "description": "На выходные хватит"
+      },
+      {
+        "id": "lb5",
+        "name": "Сказки с картинками",
+        "emoji": "📖",
+        "description": "Открыта на любимой"
+      },
+      {
+        "id": "lb6",
+        "name": "Энциклопедия",
+        "emoji": "📘",
+        "description": "Толстая, про всё на свете"
+      },
+      {
+        "id": "lb7",
+        "name": "Старинный фолиант",
+        "emoji": "📜",
+        "description": "С золотым обрезом"
+      }
+    ]
+  },
+  "story": [
+    {
+      "id": "library_unlock",
+      "condition": {
+        "type": "zone_unlocked",
+        "zone": "library"
+      },
+      "npc": "lev",
+      "text": "Книжки в клубе? Их принесла твоя бабушка. Сказала, библиотеку закрыли, жалко выбрасывать.",
+      "choices": [
+        {
+          "label": "Вернём их сюда",
+          "nextBeatId": null
+        },
+        {
+          "label": "Чьи они?",
+          "nextBeatId": "library_unlock_b"
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "library_unlock_b",
+      "condition": {
+        "type": "zone_unlocked",
+        "zone": "library"
+      },
+      "npc": "lev",
+      "text": "Не знаю. Она только улыбнулась и сказала: «Одного очень любимого читателя».",
+      "choices": [
+        {
+          "label": "Загадочно",
+          "nextBeatId": null
+        },
+        {
+          "label": "Разберёмся",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true,
+      "chainOnly": true
+    },
+    {
+      "id": "library_books",
+      "condition": {
+        "type": "upgrade_bought",
+        "upgradeId": "library_kids"
+      },
+      "npc": "lena",
+      "text": "На форзаце: «Оля, 2 класс». Это мамин почерк. Мама тоже росла здесь, на этой улице.",
+      "choices": [
+        {
+          "label": "Покажу Вере",
+          "nextBeatId": null
+        },
+        {
+          "label": "Мама...",
+          "nextBeatId": "library_books_b"
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "library_books_b",
+      "condition": {
+        "type": "upgrade_bought",
+        "upgradeId": "library_kids"
+      },
+      "npc": "lena",
+      "text": "Мы давно не созванивались. Не ссорились, просто как-то отдалились. Даже не помню когда.",
+      "choices": [
+        {
+          "label": "Может, позвонить",
+          "nextBeatId": null
+        },
+        {
+          "label": "Потом подумаю",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true,
+      "chainOnly": true
+    },
+    {
+      "id": "library_done",
+      "condition": {
+        "type": "room_complete",
+        "zone": "library"
+      },
+      "npc": "tom",
+      "text": "Лена, бросай книжки, иди в сквер! Там фонтан расчищают, весь квартал собрался.",
+      "choices": [
+        {
+          "label": "Бегу!",
+          "nextBeatId": null
+        },
+        {
+          "label": "Что там?",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    }
+  ],
+  "art": [
+    {
+      "file": "/rooms/library-bg.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = composition reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nEmpty isometric room for a cozy cafe merge game. Match the reference image exactly in camera angle, wall height, floor diamond size and position, framing and the soft blurred backdrop around the room (reference = composition and style). Two back walls and the floor, open front, completely empty: no furniture, no props, no people. This room is a small old neighbourhood library: left wall of soft sage-green painted plaster above a low wooden wainscot, right wall of warm cream plaster, floor of wide light oak planks with a few soft worn patches, one tall window with a wooden frame and small panes on the left wall. Warm, quiet and cozy, not dirty, not dark.\n\nCanvas: 1408x768 px (11:6 landscape); if that exact size is unavailable, use the closest size with the same aspect ratio.",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "art/zones/library/room.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = room to furnish, keep it unchanged\nImage 2 = furniture style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nFurnish this exact empty isometric room. Keep the room itself identical to the reference: same walls, window, floor, skirting boards, camera angle, framing and blurred backdrop. Only add furniture, standing neatly and logically like in a carefully designed cozy room: every piece aligned to the floor and wall lines in the same isometric perspective as the room, backs flush against the walls, nothing floating, nothing crossing the skirting boards, no piece overlapping another, the middle of the floor left open. Furniture: along the left green wall, starting from the back corner: a tall wooden bookcase with old leather-bound books standing in the back corner, with a wooden library ladder leaning against it; then under the window a long wooden reading desk with a green banker's lamp; then a wooden card catalog cabinet with small brass-handled drawers, pushed against the green wall to the right of the window; above the card catalog on the green wall a framed old map of the town. Along the right cream wall, from the back corner: a tall wooden bookcase with colourful book spines pushed against the wall; a low wooden shelf with children's picture books against the wall; a soft green reading armchair with a footstool, its back to the cream wall, facing into the room; above the armchair on the cream wall a brass wall lamp with a green glass shade. On the floor slightly in front of the card catalog: an old globe on a wooden stand. Closer to the front, on the right: a wooden book trolley with returned books. Near the open front edge of the floor: a flat round rug in muted green and cream.\n\nCanvas: 1408x768 px (11:6 landscape); if that exact size is unavailable, use the closest size with the same aspect ratio.",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/library/library_bookcase.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/library/JOBS.json, задание library-library_bookcase",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/library/library_ladder.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/library/JOBS.json, задание library-library_ladder",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/library/library_desk.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/library/JOBS.json, задание library-library_desk",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/library/library_catalog.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/library/JOBS.json, задание library-library_catalog",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/library/library_map.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/library/JOBS.json, задание library-library_map",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/library/library_spines.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/library/JOBS.json, задание library-library_spines",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/library/library_kids.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/library/JOBS.json, задание library-library_kids",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/library/library_armchair.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/library/JOBS.json, задание library-library_armchair",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/library/library_lamp.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/library/JOBS.json, задание library-library_lamp",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/library/library_globe.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/library/JOBS.json, задание library-library_globe",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/library/library_trolley.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/library/JOBS.json, задание library-library_trolley",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/rooms/library/library_rug.webp",
+      "origin": "own",
+      "model": "codex",
+      "prompt": "см. art/zones/library/JOBS.json, задание library-library_rug",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/gen_library.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = icon style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA vintage wooden-handled library date stamp next to a small ink pad. Game item icon, one object, front three-quarter view, same style as the reference icon.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/lb1.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = icon style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA single fabric bookmark with a little tassel. Game item icon, one object, front three-quarter view, same style as the reference icon.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/lb2.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = icon style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA single school notebook with a plain cardboard cover. Game item icon, one object, front three-quarter view, same style as the reference icon.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/lb3.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = icon style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA single thin red paperback book. Game item icon, one object, front three-quarter view, same style as the reference icon.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/lb4.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = icon style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA small stack of three hardcover books in different colours. Game item icon, one object, front three-quarter view, same style as the reference icon.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/lb5.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = icon style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nAn open illustrated children's fairy tale book with colourful pictures. Game item icon, one object, front three-quarter view, same style as the reference icon.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/lb6.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = icon style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA thick blue encyclopedia volume with gold lettering on the spine. Game item icon, one object, front three-quarter view, same style as the reference icon.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/lb7.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = icon style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA large antique leather-bound book with gilded page edges and brass corner clasps. Game item icon, one object, front three-quarter view, same style as the reference icon.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    }
+  ]
+}

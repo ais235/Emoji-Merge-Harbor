@@ -1,0 +1,104 @@
+[
+ {
+  "id": "flowers_cooler",
+  "err": 26,
+  "cx": 266,
+  "cy": 385,
+  "width": 152,
+  "uv": {
+   "u": 1.01,
+   "v": 0.1
+  }
+ },
+ {
+  "id": "flowers_buckets",
+  "err": 18,
+  "cx": 429,
+  "cy": 423,
+  "width": 186,
+  "uv": {
+   "u": 0.86,
+   "v": 0.23
+  }
+ },
+ {
+  "id": "flowers_counter",
+  "err": 19,
+  "cx": 611,
+  "cy": 334,
+  "width": 198,
+  "uv": {
+   "u": 0.51,
+   "v": 0.24
+  }
+ },
+ {
+  "id": "flowers_board",
+  "err": 24.5,
+  "cx": 578,
+  "cy": 179,
+  "width": 103
+ },
+ {
+  "id": "flowers_shelf",
+  "err": 27.5,
+  "cx": 779,
+  "cy": 253,
+  "width": 170,
+  "uv": {
+   "u": 0.17,
+   "v": 0.44
+  }
+ },
+ {
+  "id": "flowers_table",
+  "err": 28.6,
+  "cx": 920,
+  "cy": 389,
+  "width": 201,
+  "uv": {
+   "u": 0.22,
+   "v": 0.75
+  }
+ },
+ {
+  "id": "flowers_planters",
+  "err": 25.2,
+  "cx": 979,
+  "cy": 242,
+  "width": 195
+ },
+ {
+  "id": "flowers_bicycle",
+  "err": 27.5,
+  "cx": 1073,
+  "cy": 439,
+  "width": 186,
+  "uv": {
+   "u": 0.13,
+   "v": 1
+  }
+ },
+ {
+  "id": "flowers_cart",
+  "err": 20.1,
+  "cx": 658,
+  "cy": 446,
+  "width": 163,
+  "uv": {
+   "u": 0.59,
+   "v": 0.52
+  }
+ },
+ {
+  "id": "flowers_rug",
+  "err": 13.6,
+  "cx": 666,
+  "cy": 631,
+  "width": 359,
+  "uv": {
+   "u": 0.97,
+   "v": 0.96
+  }
+ }
+]
