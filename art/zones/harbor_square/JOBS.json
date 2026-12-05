@@ -1,0 +1,131 @@
+[
+ {
+  "name": "harbor_square-bg",
+  "prompt": "Empty isometric room for a cozy cafe merge game. Match the reference image exactly in camera angle, wall height, floor diamond size and position, framing and the soft blurred backdrop around the room (reference = composition and style). Two back walls and the floor, open front, completely empty: no furniture, no props, no people. This place is a small cobbled harbour square: left wall is the facade of an old two-storey harbour house in warm coral plaster with one arched wooden door and shuttered windows, right wall is a low whitewashed stone parapet with the sea and boats behind it, floor of rounded grey and sandy cobblestones in a fan pattern. Sunny festive day, warm and friendly, not dirty, not dark.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\rooms\\kitchen-bg.webp=composition reference"
+  ],
+  "size": "1408x768",
+  "alpha": "none",
+  "fit": "cover"
+ },
+ {
+  "name": "harbor_square-room",
+  "prompt": "Furnish this exact empty isometric room. Keep the room itself identical to the reference: same walls, window, floor, skirting boards, camera angle, framing and blurred backdrop. Only add furniture, standing neatly and logically like in a carefully designed cozy room: every piece aligned to the floor and wall lines in the same isometric perspective as the room, backs flush against the walls, nothing floating, nothing crossing the skirting boards, no piece overlapping another, the middle of the floor left open. Furniture: along the left coral facade, starting from the back corner: a wooden bakery stand with baskets of bread and pies under a cream awning in the back corner; then a food stall with a big copper soup pot on a stand and stacked bowls against the facade; a wooden notice board with pinned papers and a small roof on the facade above the soup stall; a long string of warm glowing round bulbs strung along the facade above everything; a wooden flower cart with buckets of bright bouquets against the facade closer to the front. Along the right stone parapet, from the back corner: two small lemon trees in big terracotta pots in the back corner; a long wooden feast table with a white tablecloth, plates and jugs along the parapet; two simple wooden benches without backs against the parapet closer to the front; a small round cafe table with two chairs under a striped canvas umbrella next to the benches. Standing on the cobbles: a tall black cast-iron street lamppost with a glass lantern near the middle of the left side, and a vintage gramophone with a brass horn on a small wooden table near the right side, leaving the centre free for dancing. Near the open front edge of the floor: a flat large round woven outdoor rug in coral and cream.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\harbor_square\\gen\\harbor_square-bg.png=room to furnish, keep it unchanged",
+   "D:\\project\\Emoji-Merge-Harbor\\public\\rooms\\kitchen\\kitchen_corner.webp=furniture style reference"
+  ],
+  "size": "1408x768",
+  "alpha": "none",
+  "fit": "cover"
+ },
+ {
+  "name": "harbor_square-harbor_square_bakery",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A wooden bakery stand with baskets of bread and pies under a cream awning. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\harbor_square\\crops\\harbor_square_bakery.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "harbor_square-harbor_square_soup",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A food stall with a big copper soup pot on a stand and stacked bowls. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\harbor_square\\crops\\harbor_square_soup.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "harbor_square-harbor_square_board",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A wooden notice board with pinned papers and a small roof. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\harbor_square\\crops\\harbor_square_board.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "harbor_square-harbor_square_lights",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A long string of warm glowing round bulbs, hanging in swags. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\harbor_square\\crops\\harbor_square_lights.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "harbor_square-harbor_square_flowers",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A wooden flower cart with buckets of bright bouquets. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\harbor_square\\crops\\harbor_square_flowers.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "harbor_square-harbor_square_lemons",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: Two small lemon trees in big terracotta pots. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\harbor_square\\crops\\harbor_square_lemons.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "harbor_square-harbor_square_table",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A long wooden feast table with a white tablecloth, plates and jugs. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\harbor_square\\crops\\harbor_square_table.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "harbor_square-harbor_square_benches",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: Two simple wooden benches without backs. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\harbor_square\\crops\\harbor_square_benches.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "harbor_square-harbor_square_umbrella",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A small round cafe table with two chairs under a striped canvas umbrella. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\harbor_square\\crops\\harbor_square_umbrella.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "harbor_square-harbor_square_lamppost",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A tall black cast-iron street lamppost with a glass lantern. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\harbor_square\\crops\\harbor_square_lamppost.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "harbor_square-harbor_square_gramophone",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A vintage gramophone with a brass horn on a small wooden table. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\harbor_square\\crops\\harbor_square_gramophone.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "harbor_square-harbor_square_rug",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A flat large round woven outdoor rug in coral and cream, lying on the cobbles. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\harbor_square\\crops\\harbor_square_rug.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ }
+]

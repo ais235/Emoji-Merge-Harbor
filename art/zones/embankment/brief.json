@@ -1,0 +1,365 @@
+{
+  "id": "embankment",
+  "row": 18,
+  "name": "Набережная",
+  "emoji": "🌊",
+  "room": {
+    "bgColor": "#EAF1F4",
+    "bgEmoji": "🌊",
+    "prompt": "This is a corner of an old seaside promenade seen as an open corner: left wall is a low pale grey stone parapet topped with a black cast-iron railing, with a calm blue sea and sky visible above it, right wall is the facade of an old harbour warehouse in soft pale blue plaster with one round window with a white frame, the floor is warm weathered honey-coloured wooden boardwalk planks. Fresh, bright, warm and tidy, not dirty, not dark.",
+    "furnish": "Furniture: along the left stone parapet, starting from the back corner: a tall old cast-iron harbour lamp post with a lantern in the back corner; then a long wooden bench with a curved back facing the sea, its back to the parapet; on the railing above the bench a red and white ring lifebuoy with a rope; a brass coin-operated sightseeing telescope on a short iron stand against the parapet near the front. Along the right blue facade, from the back corner: two wooden barrels with a coil of rope on top in the back corner against the facade; an old fishing net hung on the wall with cork floats and starfish on the facade above the barrels; large clay pots with blue hydrangeas on the ground under the round window against the facade; next to the window on the facade a round wooden sign with a painted seagull on a wrought-iron bracket; a black iron mooring bollard with a thick rope wound around it near the front of the facade. Standing on their own, slightly in front of the bench and leaving the centre clear: a small striped lemonade cart with a canopy; an old rusty-red ship anchor standing upright on a small stone base. Near the open front edge of the floor: a flat long striped runner rug in navy and white lying on the boards.",
+    "geo": {
+      "floor": {
+        "back": [
+          692,
+          362
+        ],
+        "left": [
+          182,
+          505
+        ],
+        "right": [
+          1180,
+          522
+        ]
+      }
+    }
+  },
+  "furnitureLine": "Набережная снова пахнет морем, а не крапивой.",
+  "enterLines": [
+    {
+      "npc": "tom",
+      "text": "Крапива по колено. Ничего, к празднику тут будет как на открытке."
+    }
+  ],
+  "furniture": [
+    {
+      "id": "embankment_lamp",
+      "name": "Портовый фонарь",
+      "label": "Фонарь",
+      "emoji": "🏮",
+      "description": "Видно с самой воды",
+      "line": "Фонарь зажёгся, и лодки с моря его уже видят.",
+      "prompt": "A tall old cast-iron harbour lamp post with a lantern.",
+      "box": [
+        202,
+        80,
+        308,
+        422
+      ]
+    },
+    {
+      "id": "embankment_bench",
+      "name": "Скамейка у моря",
+      "label": "Скамейка",
+      "emoji": "🪑",
+      "description": "Смотрит прямо на волны",
+      "line": "Отсюда видно, как солнце садится в море.",
+      "prompt": "A long wooden bench with a curved back facing the sea.",
+      "box": [
+        310,
+        336,
+        550,
+        534
+      ]
+    },
+    {
+      "id": "embankment_lifebuoy",
+      "name": "Спасательный круг",
+      "label": "Круг",
+      "emoji": "🛟",
+      "description": "На всякий случай",
+      "line": "Круг на месте. Том говорит, так спокойнее.",
+      "prompt": "A red and white ring lifebuoy with a rope.",
+      "box": [
+        383,
+        234,
+        472,
+        342
+      ],
+      "hang": true
+    },
+    {
+      "id": "embankment_telescope",
+      "name": "Подзорная труба",
+      "label": "Труба",
+      "emoji": "🔭",
+      "description": "Монетка, и видно маяк",
+      "line": "В трубу видно маяк. Интересно, там кто-то живёт?",
+      "prompt": "A brass coin-operated sightseeing telescope on a short iron stand.",
+      "box": [
+        235,
+        402,
+        327,
+        550
+      ]
+    },
+    {
+      "id": "embankment_barrels",
+      "name": "Бочки с канатом",
+      "label": "Бочки",
+      "emoji": "🛢️",
+      "description": "Пахнут смолой и солью",
+      "line": "Бочки крепкие, ещё со старой пристани.",
+      "prompt": "Two wooden barrels with a coil of rope on top.",
+      "box": [
+        720,
+        250,
+        850,
+        394
+      ]
+    },
+    {
+      "id": "embankment_nets",
+      "name": "Рыбацкая сеть",
+      "label": "Сеть",
+      "emoji": "🕸️",
+      "description": "С поплавками и звездой",
+      "line": "В сети запуталась морская звезда. Пусть висит.",
+      "prompt": "An old fishing net hung on the wall with cork floats and starfish.",
+      "box": [
+        738,
+        98,
+        877,
+        282
+      ],
+      "hang": true
+    },
+    {
+      "id": "embankment_pots",
+      "name": "Горшки с гортензиями",
+      "label": "Гортензии",
+      "emoji": "💠",
+      "description": "Голубые, под цвет стены",
+      "line": "Нина привезла гортензии. Говорит, им тут понравится.",
+      "prompt": "Large clay pots with blue hydrangeas.",
+      "box": [
+        876,
+        324,
+        1055,
+        484
+      ]
+    },
+    {
+      "id": "embankment_sign",
+      "name": "Вывеска с чайкой",
+      "label": "Вывеска",
+      "emoji": "🪧",
+      "description": "Чайка на кованом кронштейне",
+      "line": "Чайку нарисовал Лев. Неожиданно, но красиво.",
+      "prompt": "A round wooden sign with a painted seagull on a wrought-iron bracket.",
+      "box": [
+        1026,
+        220,
+        1137,
+        357
+      ],
+      "hang": true
+    },
+    {
+      "id": "embankment_bollard",
+      "name": "Причальная тумба",
+      "label": "Тумба",
+      "emoji": "🪢",
+      "description": "Держит любой канат",
+      "line": "Тумба старая, а канат держит намертво.",
+      "prompt": "A black iron mooring bollard with a thick rope wound around it.",
+      "box": [
+        1028,
+        448,
+        1145,
+        564
+      ]
+    },
+    {
+      "id": "embankment_cart",
+      "name": "Тележка с лимонадом",
+      "label": "Лимонад",
+      "emoji": "🍋",
+      "description": "Холодный, с мятой",
+      "line": "Первый стакан лимонада — Тому, он заслужил.",
+      "prompt": "A small striped lemonade cart with a canopy.",
+      "box": [
+        513,
+        228,
+        672,
+        472
+      ]
+    },
+    {
+      "id": "embankment_anchor",
+      "name": "Старый якорь",
+      "label": "Якорь",
+      "emoji": "⚓",
+      "description": "Нашли прямо в зарослях",
+      "line": "Якорь нашёлся в крапиве. Кто его тут оставил?",
+      "prompt": "An old rusty-red ship anchor standing upright on a small stone base.",
+      "box": [
+        663,
+        276,
+        750,
+        434
+      ]
+    },
+    {
+      "id": "embankment_mat",
+      "name": "Полосатая дорожка",
+      "label": "Дорожка",
+      "emoji": "🟦",
+      "description": "Синяя с белым, как волна",
+      "line": "По дорожке так и тянет пройтись до воды.",
+      "prompt": "A flat long striped runner rug in navy and white lying on the boards.",
+      "box": [
+        378,
+        546,
+        764,
+        724
+      ],
+      "flat": true
+    }
+  ],
+  "story": [
+    {
+      "id": "embankment_unlock",
+      "condition": {
+        "type": "zone_unlocked",
+        "zone": "embankment"
+      },
+      "npc": "lena",
+      "text": "Набережная! Мама рассказывала, что в детстве собирала тут ракушки. Хорошо, что вспомнилось.",
+      "choices": [
+        {
+          "label": "Пойду искать",
+          "nextBeatId": "embankment_unlock_b"
+        },
+        {
+          "label": "Сначала крапива",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "embankment_unlock_b",
+      "condition": {
+        "type": "zone_unlocked",
+        "zone": "embankment"
+      },
+      "npc": "zoya",
+      "text": "Я притащу перчатки на всех. Почтальоны умеют таскать тяжёлое, не сомневайся.",
+      "choices": [
+        {
+          "label": "Спасибо, Зоя",
+          "nextBeatId": null
+        },
+        {
+          "label": "Тогда за дело",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true,
+      "chainOnly": true
+    },
+    {
+      "id": "embankment_lamp_scene",
+      "condition": {
+        "type": "upgrade_bought",
+        "upgradeId": "embankment_lamp"
+      },
+      "npc": "nina",
+      "text": "Под этим фонарём я продавала букеты гуляющим. Ландыши брали лучше всего.",
+      "choices": [
+        {
+          "label": "Продайте снова",
+          "nextBeatId": null
+        },
+        {
+          "label": "А что ещё?",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "embankment_done",
+      "condition": {
+        "type": "room_complete",
+        "zone": "embankment"
+      },
+      "npc": "lena",
+      "text": "Глянь на пристань: голубая лодка с белой полосой. Она же на снимке, за бабушкиной спиной!",
+      "choices": [
+        {
+          "label": "Идём туда",
+          "nextBeatId": null
+        },
+        {
+          "label": "Покажу Вере",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    }
+  ],
+  "chain": {
+    "id": "embankment_sea",
+    "name": "Морские находки",
+    "generator": {
+      "id": "gen_sea",
+      "name": "Сачок",
+      "emoji": "🥅",
+      "prompt": "A small fishing landing net with a long wooden handle and a round rim."
+    },
+    "items": [
+      {
+        "id": "sf1",
+        "name": "Ракушка",
+        "emoji": "🐚",
+        "description": "Шумит, если поднести к уху",
+        "prompt": "A small ribbed seashell in cream and pink."
+      },
+      {
+        "id": "sf2",
+        "name": "Морское стёклышко",
+        "emoji": "🔷",
+        "description": "Обкатано волнами до гладкости",
+        "prompt": "A smooth frosted piece of sea glass in soft turquoise."
+      },
+      {
+        "id": "sf3",
+        "name": "Морская звезда",
+        "emoji": "⭐",
+        "description": "Оранжевая, с пятью лучами",
+        "prompt": "A dried orange starfish with five arms."
+      },
+      {
+        "id": "sf4",
+        "name": "Рапана",
+        "emoji": "🌀",
+        "description": "Большая витая раковина",
+        "prompt": "A large spiral rapana sea snail shell with a glossy orange inside."
+      },
+      {
+        "id": "sf5",
+        "name": "Бутылка с запиской",
+        "emoji": "🍾",
+        "description": "Кто-то ждал ответа",
+        "prompt": "A green glass bottle with a cork and a rolled paper note inside."
+      },
+      {
+        "id": "sf6",
+        "name": "Старый компас",
+        "emoji": "🧭",
+        "description": "Стрелка всё ещё на север",
+        "prompt": "An old brass pocket compass with an open lid."
+      },
+      {
+        "id": "sf7",
+        "name": "Ларец с жемчугом",
+        "emoji": "🦪",
+        "description": "Настоящее морское сокровище",
+        "prompt": "A small open wooden treasure chest filled with shining pearls."
+      }
+    ]
+  }
+}

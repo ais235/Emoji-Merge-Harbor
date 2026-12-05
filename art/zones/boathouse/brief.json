@@ -1,0 +1,314 @@
+{
+  "id": "boathouse",
+  "row": 19,
+  "name": "Лодочная станция",
+  "emoji": "⛵",
+  "room": {
+    "bgColor": "#EDF2F5",
+    "bgEmoji": "⛵",
+    "prompt": "This room is the inside of an old seaside boathouse: left wall of horizontal weathered wooden planks painted soft faded blue with one wide wooden-framed window showing the sea, right wall of whitewashed vertical wooden boards, the floor of wide warm honey-brown wooden planks. Warm, cozy, tidy and friendly, not dirty, not dark.",
+    "furnish": "Furniture: along the left blue plank wall, starting from the back corner: a rack of wooden oars standing upright in the back corner; then a small wooden chart table with a nautical map and a brass compass against the wall to the left of the window; above the chart table on the wall a brass ship's wall lamp with a glass chimney; a wooden sea chest with rope handles on the floor under the window against the wall; to the right of the window on the wall a framed old black-and-white photograph of a boat at a pier. Along the right white wall, from the back corner: a small wooden rowing boat painted blue with a white stripe, resting on two wooden trestles along the wall, bow towards the back corner; above the boat on the white wall a wooden ship's steering wheel mounted on the wall; coils of thick rope and a few cork floats on a low shelf against the wall after the boat; a small black cast-iron pot-bellied stove with a kettle on top against the wall near the front. Standing on their own, slightly in front of the boat and leaving the centre clear: a weathered wooden captain's chair with a striped cushion; two paint buckets and brushes next to a small wooden stepladder. Near the open front edge of the floor: a flat round braided rope rug in natural beige.",
+    "geo": {
+      "floor": {
+        "back": [
+          700,
+          335
+        ],
+        "left": [
+          178,
+          505
+        ],
+        "right": [
+          1205,
+          500
+        ]
+      }
+    }
+  },
+  "furnitureLine": "На станции снова скрипят доски и пахнет краской.",
+  "enterLines": [
+    {
+      "npc": "lena",
+      "text": "Дверь открыта, а внутри кто-то насвистывает. Зайдём?"
+    }
+  ],
+  "furniture": [
+    {
+      "id": "boathouse_oars",
+      "name": "Стойка с вёслами",
+      "label": "Вёсла",
+      "emoji": "🚣",
+      "description": "Пара на каждую лодку",
+      "line": "Вёсла как новые. Ося сам их шкурил.",
+      "prompt": "A rack of wooden oars standing upright.",
+      "box": [
+        636,
+        90,
+        724,
+        344
+      ]
+    },
+    {
+      "id": "boathouse_table",
+      "name": "Штурманский столик",
+      "label": "Столик",
+      "emoji": "🗺️",
+      "description": "Карта бухты и компас",
+      "line": "На карте Ося отметил все мели. Почерком, как у бабушки.",
+      "prompt": "A small wooden chart table with a nautical map and a brass compass.",
+      "box": [
+        190,
+        338,
+        359,
+        527
+      ]
+    },
+    {
+      "id": "boathouse_lamp",
+      "name": "Корабельная лампа",
+      "label": "Лампа",
+      "emoji": "🪔",
+      "description": "Латунь и стекло",
+      "line": "Лампа горит ровно, как на настоящем судне.",
+      "prompt": "A brass ship's wall lamp with a glass chimney.",
+      "box": [
+        213,
+        233,
+        282,
+        337
+      ],
+      "hang": true
+    },
+    {
+      "id": "boathouse_chest",
+      "name": "Морской сундук",
+      "label": "Сундук",
+      "emoji": "🧳",
+      "description": "Ося хранит в нём тельняшки",
+      "line": "В сундуке тельняшки и пачка старых открыток.",
+      "prompt": "A wooden sea chest with rope handles.",
+      "box": [
+        373,
+        310,
+        570,
+        457
+      ]
+    },
+    {
+      "id": "boathouse_photo",
+      "name": "Снимок лодки",
+      "label": "Снимок",
+      "emoji": "🖼️",
+      "description": "Та самая пристань",
+      "line": "На снимке та же пристань и та же лодка.",
+      "prompt": "A framed old black-and-white photograph of a boat at a pier.",
+      "box": [
+        566,
+        146,
+        642,
+        242
+      ],
+      "hang": true
+    },
+    {
+      "id": "boathouse_boat",
+      "name": "Голубая лодка",
+      "label": "Лодка",
+      "emoji": "🛶",
+      "description": "Та самая, со снимка",
+      "line": "Лодка снова голубая, с белой полосой. Как на снимке.",
+      "prompt": "A small wooden rowing boat painted blue with a white stripe, resting on two wooden trestles.",
+      "box": [
+        735,
+        236,
+        1070,
+        472
+      ]
+    },
+    {
+      "id": "boathouse_wheel",
+      "name": "Штурвал",
+      "label": "Штурвал",
+      "emoji": "☸️",
+      "description": "С настоящего катера",
+      "line": "Штурвал Ося снял с катера, на котором ходил сорок лет.",
+      "prompt": "A wooden ship's steering wheel mounted on the wall.",
+      "box": [
+        783,
+        110,
+        904,
+        260
+      ],
+      "hang": true
+    },
+    {
+      "id": "boathouse_ropes",
+      "name": "Полка с канатами",
+      "label": "Канаты",
+      "emoji": "🪢",
+      "description": "Узлы на любой случай",
+      "line": "Ося обещал научить меня вязать морской узел.",
+      "prompt": "Coils of thick rope and a few cork floats on a wooden wall shelf.",
+      "box": [
+        926,
+        183,
+        1107,
+        305
+      ],
+      "hang": true
+    },
+    {
+      "id": "boathouse_stove",
+      "name": "Печка-буржуйка",
+      "label": "Печка",
+      "emoji": "🔥",
+      "description": "Греет и чайник, и руки",
+      "line": "Чайник на печке закипает быстрее, чем в кафе.",
+      "prompt": "A small black cast-iron pot-bellied stove with a kettle on top.",
+      "box": [
+        1060,
+        260,
+        1174,
+        530
+      ]
+    },
+    {
+      "id": "boathouse_chair",
+      "name": "Капитанский стул",
+      "label": "Стул",
+      "emoji": "🪑",
+      "description": "Сюда садится только Ося",
+      "line": "Ося сел и сказал: вот теперь я дома.",
+      "prompt": "A weathered wooden captain's chair with a striped cushion.",
+      "box": [
+        608,
+        343,
+        784,
+        560
+      ]
+    },
+    {
+      "id": "boathouse_paint",
+      "name": "Краска и стремянка",
+      "label": "Краска",
+      "emoji": "🎨",
+      "description": "Голубая, для бортов",
+      "line": "Голубая краска та же, что у Тома в мастерской.",
+      "prompt": "Two paint buckets and brushes next to a small wooden stepladder.",
+      "box": [
+        770,
+        408,
+        937,
+        582
+      ]
+    },
+    {
+      "id": "boathouse_rug",
+      "name": "Верёвочный коврик",
+      "label": "Коврик",
+      "emoji": "🟤",
+      "description": "Сплетён из старого каната",
+      "line": "Коврик Ося сплёл сам долгой зимой.",
+      "prompt": "A flat round braided rope rug in natural beige.",
+      "box": [
+        558,
+        576,
+        794,
+        690
+      ],
+      "flat": true
+    }
+  ],
+  "story": [
+    {
+      "id": "boathouse_unlock",
+      "condition": {
+        "type": "zone_unlocked",
+        "zone": "boathouse"
+      },
+      "npc": "lena",
+      "text": "Лодочная станция. На двери замок висит для вида, а внутри кто-то чинит лодку.",
+      "choices": [
+        {
+          "label": "Постучать",
+          "nextBeatId": "boathouse_unlock_b"
+        },
+        {
+          "label": "Позвать Тома",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "boathouse_unlock_b",
+      "condition": {
+        "type": "zone_unlocked",
+        "zone": "boathouse"
+      },
+      "npc": "osya",
+      "text": "Ося я. Капитан, хоть и в отставке. А ты, выходит, внучка нашей хозяйки?",
+      "choices": [
+        {
+          "label": "Да, это я",
+          "nextBeatId": null
+        },
+        {
+          "label": "Вы со снимка!",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true,
+      "chainOnly": true
+    },
+    {
+      "id": "boathouse_boat_scene",
+      "condition": {
+        "type": "upgrade_bought",
+        "upgradeId": "boathouse_boat"
+      },
+      "npc": "osya",
+      "text": "Лодку я красил под цвет ставен кафе. Твоя бабушка настояла, а я и не спорил.",
+      "choices": [
+        {
+          "label": "Узнаю бабушку",
+          "nextBeatId": null
+        },
+        {
+          "label": "Красиво вышло",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "boathouse_done",
+      "condition": {
+        "type": "room_complete",
+        "zone": "boathouse"
+      },
+      "npc": "osya",
+      "text": "Лодка на ходу! А на снимке, глянь, рядом со мной Тамара. Её уху ела вся пристань.",
+      "choices": [
+        {
+          "label": "Где её найти?",
+          "nextBeatId": null
+        },
+        {
+          "label": "Уху я хочу",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    }
+  ],
+  "npcs": [
+    {
+      "id": "osya",
+      "name": "Ося",
+      "color": "#2F6F8F",
+      "emoji": "⚓",
+      "look": "an elderly man around 75, short white beard, tanned weathered face with kind squinting eyes, navy and white striped sailor shirt under an open old navy pea coat, a faded captain's cap, a pipe sticking out of his breast pocket"
+    }
+  ]
+}

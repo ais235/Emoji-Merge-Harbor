@@ -1,0 +1,140 @@
+[
+ {
+  "name": "lighthouse_night-bg",
+  "prompt": "Empty isometric room for a cozy cafe merge game. Match the reference image exactly in camera angle, wall height, floor diamond size and position, framing and the soft blurred backdrop around the room (reference = composition and style). Two back walls and the floor, open front, completely empty: no furniture, no props, no people. This place is a stone terrace at the foot of a lighthouse on a warm summer evening: left wall is the curved base of the lighthouse tower in white and soft red painted stone with one arched wooden door, right wall is a low whitewashed stone parapet with a deep blue twilight sea and first stars behind it, floor of large smooth sandy stone slabs. Lit by many warm golden lights, cozy and festive, gentle blue dusk, not dirty, not dark.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\rooms\\kitchen-bg.webp=composition reference"
+  ],
+  "size": "1408x768",
+  "alpha": "none",
+  "fit": "cover"
+ },
+ {
+  "name": "lighthouse_night-room",
+  "prompt": "Furnish this exact empty isometric room. Keep the room itself identical to the reference: same walls, window, floor, skirting boards, camera angle, framing and blurred backdrop. Only add furniture, standing neatly and logically like in a carefully designed cozy room: every piece aligned to the floor and wall lines in the same isometric perspective as the room, backs flush against the walls, nothing floating, nothing crossing the skirting boards, no piece overlapping another, the middle of the floor left open. Furniture: along the left lighthouse wall, starting from the back corner: a tall brass candle lantern on a black iron pole in the back corner; then a round wreath of wildflowers and ribbons hanging on the arched door; a long wooden bench with colourful patchwork cushions against the lighthouse wall to the right of the door; a string of warm glowing fairy lights strung along the lighthouse wall above the bench; a polished brass samovar on a small wooden table with glass cups against the wall closer to the front. Along the right stone parapet, from the back corner: a small table with a tall three-tier cream cake topped with berries along the parapet; an old wooden sea chest with rope handles and a cushion on top next to it; a red accordion resting on a wooden stool against the parapet; a big wicker basket with folded wool blankets at the parapet closer to the front. Standing on the slabs: a vintage wooden camera on a tall tripod near the front right, pointed at the bench, and a cluster of glass jar lanterns with lit candles near the front left. Near the open front edge of the floor: a flat large patchwork picnic blanket.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\lighthouse_night\\gen\\lighthouse_night-bg.png=room to furnish, keep it unchanged",
+   "D:\\project\\Emoji-Merge-Harbor\\public\\rooms\\kitchen\\kitchen_corner.webp=furniture style reference"
+  ],
+  "size": "1408x768",
+  "alpha": "none",
+  "fit": "cover"
+ },
+ {
+  "name": "lighthouse_night-lighthouse_night_pole",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A tall brass candle lantern on a black iron pole. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\lighthouse_night\\crops\\lighthouse_night_pole.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "lighthouse_night-lighthouse_night_wreath",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A round wreath of wildflowers and ribbons. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\lighthouse_night\\crops\\lighthouse_night_wreath.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "lighthouse_night-lighthouse_night_bench",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A long wooden bench with colourful patchwork cushions. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\lighthouse_night\\crops\\lighthouse_night_bench.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "lighthouse_night-lighthouse_night_lights",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A string of warm glowing fairy lights, hanging in loose swags. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\lighthouse_night\\crops\\lighthouse_night_lights.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "lighthouse_night-lighthouse_night_samovar",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A polished brass samovar on a small wooden table with glass cups. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\lighthouse_night\\crops\\lighthouse_night_samovar.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "lighthouse_night-lighthouse_night_cake",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A small table with a tall three-tier cream cake topped with berries. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\lighthouse_night\\crops\\lighthouse_night_cake.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "lighthouse_night-lighthouse_night_seachest",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: An old wooden sea chest with rope handles and a cushion on top. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\lighthouse_night\\crops\\lighthouse_night_seachest.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "lighthouse_night-lighthouse_night_accordion",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A red accordion resting on a wooden stool. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\lighthouse_night\\crops\\lighthouse_night_accordion.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "lighthouse_night-lighthouse_night_basket",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A big wicker basket with folded wool blankets. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\lighthouse_night\\crops\\lighthouse_night_basket.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "lighthouse_night-lighthouse_night_camera",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A vintage wooden camera on a tall tripod. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\lighthouse_night\\crops\\lighthouse_night_camera.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "lighthouse_night-lighthouse_night_candles",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A cluster of glass jar lanterns with lit candles, standing on the stone floor. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\lighthouse_night\\crops\\lighthouse_night_candles.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "lighthouse_night-lighthouse_night_blanket",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A flat large patchwork picnic blanket, spread on the floor. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\lighthouse_night\\crops\\lighthouse_night_blanket.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "lighthouse_night-npc-mama",
+  "prompt": "Character portrait for a cozy cafe story game, same style, framing, line art and soft colours as the reference portrait: A gentle woman around fifty, Lena's mother, shoulder-length chestnut hair with a few grey strands tied back loosely, warm brown eyes, soft smile, cream linen blouse under a dusty-plum cardigan, small silver locket, carrying a worn travel bag strap over her shoulder. Waist-up, facing slightly to the left, friendly calm expression, plain background.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\avatars\\guest_warm.webp=portrait style and framing reference"
+  ],
+  "size": "1024x1536",
+  "alpha": "key"
+ }
+]

@@ -1,0 +1,33 @@
+{
+  "name": "harbor_square-bg",
+  "provider": "codex",
+  "status": "ok",
+  "started": "2026-12-05T06:03:24",
+  "model": "codex image_gen",
+  "size_requested": "1408x768",
+  "size_sent": "1408x768",
+  "quality": null,
+  "seed": null,
+  "prompt_source": "inline",
+  "refs": [
+    {
+      "path": "D:\\project\\Emoji-Merge-Harbor\\public\\rooms\\kitchen-bg.webp",
+      "label": "composition reference"
+    }
+  ],
+  "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = composition reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nEmpty isometric room for a cozy cafe merge game. Match the reference image exactly in camera angle, wall height, floor diamond size and position, framing and the soft blurred backdrop around the room (reference = composition and style). Two back walls and the floor, open front, completely empty: no furniture, no props, no people. This place is a small cobbled harbour square: left wall is the facade of an old two-storey harbour house in warm coral plaster with one arched wooden door and shuttered windows, right wall is a low whitewashed stone parapet with the sea and boats behind it, floor of rounded grey and sandy cobblestones in a fan pattern. Sunny festive day, warm and friendly, not dirty, not dark.\n\nCanvas: 1408x768 px (11:6 landscape); if that exact size is unavailable, use the closest size with the same aspect ratio.",
+  "raw": "art/raw\\harbor_square-bg.png",
+  "out": "art/gen\\harbor_square-bg.png",
+  "request_id": "01a24428-0c83-7ec0-a026-1cffb6335612",
+  "native_alpha_returned": false,
+  "size_raw": "1698x926",
+  "size_final": "1408x768",
+  "alpha": {
+    "requested": "none",
+    "plan": "none",
+    "method": "none",
+    "fit": "cover"
+  },
+  "warnings": [],
+  "seconds": 88.7
+}

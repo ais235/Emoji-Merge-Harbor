@@ -1,0 +1,327 @@
+{
+  "id": "harbor_square",
+  "row": 24,
+  "name": "Площадь гавани",
+  "emoji": "🎪",
+  "room": {
+    "bgColor": "#F7EEE6",
+    "bgEmoji": "🎪",
+    "prompt": "This place is a small cobbled harbour square: left wall is the facade of an old two-storey harbour house in warm coral plaster with one arched wooden door and shuttered windows, right wall is a low whitewashed stone parapet with the sea and boats behind it, floor of rounded grey and sandy cobblestones in a fan pattern. Sunny festive day, warm and friendly, not dirty, not dark.",
+    "furnish": "Furniture: along the left coral facade, starting from the back corner: a wooden bakery stand with baskets of bread and pies under a cream awning in the back corner; then a food stall with a big copper soup pot on a stand and stacked bowls against the facade; a wooden notice board with pinned papers and a small roof on the facade above the soup stall; a long string of warm glowing round bulbs strung along the facade above everything; a wooden flower cart with buckets of bright bouquets against the facade closer to the front. Along the right stone parapet, from the back corner: two small lemon trees in big terracotta pots in the back corner; a long wooden feast table with a white tablecloth, plates and jugs along the parapet; two simple wooden benches without backs against the parapet closer to the front; a small round cafe table with two chairs under a striped canvas umbrella next to the benches. Standing on the cobbles: a tall black cast-iron street lamppost with a glass lantern near the middle of the left side, and a vintage gramophone with a brass horn on a small wooden table near the right side, leaving the centre free for dancing. Near the open front edge of the floor: a flat large round woven outdoor rug in coral and cream.",
+    "geo": {
+      "floor": {
+        "back": [
+          690,
+          330
+        ],
+        "left": [
+          208,
+          510
+        ],
+        "right": [
+          1161,
+          519
+        ]
+      }
+    }
+  },
+  "furnitureLine": "Площадь шумит, как в лучшие годы.",
+  "enterLines": [
+    {
+      "npc": "lena",
+      "text": "Праздник! Пришла вся улица, и ещё полгорода в придачу."
+    },
+    {
+      "npc": "tom",
+      "text": "Говорят, из мэрии тоже кто-то пришёл. Смотрит."
+    }
+  ],
+  "furniture": [
+    {
+      "id": "harbor_square_bakery",
+      "name": "Прилавок Гриши",
+      "label": "Выпечка",
+      "emoji": "🥐",
+      "description": "Пироги по бабушкиному рецепту",
+      "line": "Гриша печёт по страницам из бабушкиной книжки. Очередь до фонтана.",
+      "prompt": "A wooden bakery stand with baskets of bread and pies under a cream awning.",
+      "box": [
+        440,
+        300,
+        588,
+        482
+      ]
+    },
+    {
+      "id": "harbor_square_soup",
+      "name": "Котёл Тамары",
+      "label": "Уха",
+      "emoji": "🍲",
+      "description": "Та самая уха из меню кафе",
+      "line": "Тамара разливает уху и строго следит, чтобы все брали добавку.",
+      "prompt": "A food stall with a big copper soup pot on a stand and stacked bowls.",
+      "box": [
+        582,
+        338,
+        686,
+        440
+      ]
+    },
+    {
+      "id": "harbor_square_board",
+      "name": "Доска объявлений",
+      "label": "Доска",
+      "emoji": "📋",
+      "description": "Новости квартала",
+      "line": "На доске свежая бумага с печатью мэрии. Все толпятся, читают.",
+      "prompt": "A wooden notice board with pinned papers and a small roof.",
+      "box": [
+        578,
+        254,
+        672,
+        352
+      ],
+      "hang": true
+    },
+    {
+      "id": "harbor_square_lights",
+      "name": "Гирлянда над площадью",
+      "label": "Гирлянда",
+      "emoji": "💡",
+      "description": "Зажжётся к вечеру",
+      "line": "Гирлянду протянули от окна до фонаря. Вечером будет как в сказке.",
+      "prompt": "A long string of warm glowing round bulbs, hanging in swags.",
+      "box": [
+        392,
+        204,
+        674,
+        304
+      ],
+      "hang": true
+    },
+    {
+      "id": "harbor_square_flowers",
+      "name": "Цветочная тележка Нины",
+      "label": "Цветы",
+      "emoji": "💐",
+      "description": "Букет каждому гостю",
+      "line": "Нина дарит каждому по цветку. Мэрии досталась ромашка.",
+      "prompt": "A wooden flower cart with buckets of bright bouquets.",
+      "box": [
+        262,
+        436,
+        404,
+        580
+      ]
+    },
+    {
+      "id": "harbor_square_lemons",
+      "name": "Лимонные деревья",
+      "label": "Деревца",
+      "emoji": "🍋",
+      "description": "Тень и запах юга",
+      "line": "Деревца привёз Ося. Говорит, в кадках они добрее.",
+      "prompt": "Two small lemon trees in big terracotta pots.",
+      "box": [
+        676,
+        278,
+        814,
+        420
+      ]
+    },
+    {
+      "id": "harbor_square_table",
+      "name": "Длинный стол",
+      "label": "Стол",
+      "emoji": "🍽️",
+      "description": "Всем хватит места",
+      "line": "За столом сидят все соседи разом. Такого не было лет тридцать.",
+      "prompt": "A long wooden feast table with a white tablecloth, plates and jugs.",
+      "box": [
+        786,
+        350,
+        1008,
+        474
+      ]
+    },
+    {
+      "id": "harbor_square_benches",
+      "name": "Скамейки",
+      "label": "Скамейки",
+      "emoji": "🪑",
+      "description": "Посидеть между танцами",
+      "line": "На скамейках не протолкнуться. Значит, праздник удался.",
+      "prompt": "Two simple wooden benches without backs.",
+      "box": [
+        770,
+        418,
+        918,
+        502
+      ]
+    },
+    {
+      "id": "harbor_square_umbrella",
+      "name": "Столик под зонтом",
+      "label": "Зонт",
+      "emoji": "⛱️",
+      "description": "Для тех, кто пьёт чай",
+      "line": "Под зонтом Вера и Зоя пьют чай и вспоминают всех поимённо.",
+      "prompt": "A small round cafe table with two chairs under a striped canvas umbrella.",
+      "box": [
+        1000,
+        356,
+        1168,
+        550
+      ]
+    },
+    {
+      "id": "harbor_square_lamppost",
+      "name": "Старый фонарь",
+      "label": "Фонарь",
+      "emoji": "🏮",
+      "description": "Сердце площади",
+      "line": "Фонарь почистили до блеска. Под ним и назначают встречи.",
+      "prompt": "A tall black cast-iron street lamppost with a glass lantern.",
+      "box": [
+        400,
+        316,
+        464,
+        604
+      ]
+    },
+    {
+      "id": "harbor_square_gramophone",
+      "name": "Граммофон Льва",
+      "label": "Граммофон",
+      "emoji": "🎵",
+      "description": "Музыка для танцев",
+      "line": "Лев завёл граммофон, и Том первым пошёл танцевать. Никто не ожидал.",
+      "prompt": "A vintage gramophone with a brass horn on a small wooden table.",
+      "box": [
+        894,
+        476,
+        984,
+        618
+      ]
+    },
+    {
+      "id": "harbor_square_rug",
+      "name": "Круг для танцев",
+      "label": "Танцпол",
+      "emoji": "🟠",
+      "description": "Здесь танцует вся улица",
+      "line": "Плясать начали ещё до музыки. Лев еле успел.",
+      "prompt": "A flat large round woven outdoor rug in coral and cream, lying on the cobbles.",
+      "box": [
+        564,
+        582,
+        832,
+        696
+      ],
+      "flat": true
+    }
+  ],
+  "story": [
+    {
+      "id": "harbor_square_unlock",
+      "condition": {
+        "type": "zone_unlocked",
+        "zone": "harbor_square"
+      },
+      "npc": "grisha",
+      "text": "Пироги разлетелись за час! Ничего, ещё напеку. Рецепт-то теперь снова при мне.",
+      "choices": [
+        {
+          "label": "Помочь вам?",
+          "nextBeatId": null
+        },
+        {
+          "label": "Оставьте один",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "harbor_square_mayor",
+      "condition": {
+        "type": "upgrade_bought",
+        "upgradeId": "harbor_square_board"
+      },
+      "npc": "tom",
+      "text": "Из мэрии сказали: квартал живой, продажу отменяют! Бумагу на доску повесили.",
+      "choices": [
+        {
+          "label": "Ура!",
+          "nextBeatId": "harbor_square_mayor_b"
+        },
+        {
+          "label": "Не верится!",
+          "nextBeatId": "harbor_square_mayor_b"
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "harbor_square_mayor_b",
+      "condition": {
+        "type": "upgrade_bought",
+        "upgradeId": "harbor_square_board"
+      },
+      "npc": "vera",
+      "text": "Вот видишь. Твоя бабушка говорила: кафе — это люди. А квартал — тем более.",
+      "choices": [
+        {
+          "label": "Мы их собрали",
+          "nextBeatId": null
+        },
+        {
+          "label": "Спасибо, Вера",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true,
+      "chainOnly": true
+    },
+    {
+      "id": "harbor_square_soup",
+      "condition": {
+        "type": "upgrade_bought",
+        "upgradeId": "harbor_square_soup"
+      },
+      "npc": "tamara",
+      "text": "Уху ели стоя, сидячих мест не хватило. Совсем как в лучшие годы кафе.",
+      "choices": [
+        {
+          "label": "Это успех",
+          "nextBeatId": null
+        },
+        {
+          "label": "Мне добавки",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "harbor_square_done",
+      "condition": {
+        "type": "room_complete",
+        "zone": "harbor_square"
+      },
+      "npc": "lena",
+      "text": "Темнеет. Все идут к маяку, Пётр Ильич обещал зажечь огонь. А мама написала: уже на пристани.",
+      "choices": [
+        {
+          "label": "Бегу встречать",
+          "nextBeatId": null
+        },
+        {
+          "label": "К маяку!",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    }
+  ]
+}

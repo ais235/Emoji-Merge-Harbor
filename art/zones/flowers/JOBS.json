@@ -1,0 +1,194 @@
+[
+ {
+  "name": "flowers-bg",
+  "prompt": "Empty isometric room for a cozy cafe merge game. Match the reference image exactly in camera angle, wall height, floor diamond size and position, framing and the soft blurred backdrop around the room (reference = composition and style). Two back walls and the floor, open front, completely empty: no furniture, no props, no people. This room is a small old flower shop on a quiet street: left wall of whitewashed brick with a soft cream tint, right wall of vertical wooden boards painted pale dusty pink, floor of warm terracotta tiles with a few soft worn patches, one tall wooden-framed shop window with small panes on the left wall. Warm, fresh and cozy, not dirty, not dark.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\rooms\\kitchen-bg.webp=composition reference"
+  ],
+  "size": "1408x768",
+  "alpha": "none",
+  "fit": "cover"
+ },
+ {
+  "name": "flowers-room",
+  "prompt": "Furnish this exact empty isometric room. Keep the room itself identical to the reference: same walls, window, floor, skirting boards, camera angle, framing and blurred backdrop. Only add furniture, standing neatly and logically like in a carefully designed cozy room: every piece aligned to the floor and wall lines in the same isometric perspective as the room, backs flush against the walls, nothing floating, nothing crossing the skirting boards, no piece overlapping another, the middle of the floor left open. Furniture: along the left brick wall, starting from the back corner: a vintage glass-door flower cooler cabinet with buckets of roses inside standing in the back corner; then under the window a low tiered wooden stand with zinc buckets of fresh flowers; then a wooden shop counter with a brass bell and a roll of kraft wrapping paper, pushed against the brick wall to the right of the window; above the counter on the brick wall a small chalkboard in a wooden frame with a hand-written price list. Along the right pink wall, from the back corner: a tall wooden shelf with potted plants in clay pots pushed against the wall; a wooden florist worktable with ribbons, scissors and twine, against the wall; above the worktable on the pink wall a wooden wall rack with macrame hanging planters and trailing ivy; a vintage cream bicycle with a wicker basket full of flowers leaning against the pink wall closer to the front. On the floor slightly in front of the counter: a small wooden flower cart on two wheels with bunches of flowers. Near the open front edge of the floor: a flat woven jute rug with a pale pink border.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\flowers\\gen\\flowers-bg.png=room to furnish, keep it unchanged",
+   "D:\\project\\Emoji-Merge-Harbor\\public\\rooms\\kitchen\\kitchen_corner.webp=furniture style reference"
+  ],
+  "size": "1408x768",
+  "alpha": "none",
+  "fit": "cover"
+ },
+ {
+  "name": "flowers-flowers_cooler",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A vintage glass-door flower cooler cabinet with buckets of roses inside, painted cream metal frame. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\flowers\\crops\\flowers_cooler.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "flowers-flowers_buckets",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A low tiered wooden stand with zinc buckets of fresh flowers: tulips, peonies and daisies. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\flowers\\crops\\flowers_buckets.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "flowers-flowers_counter",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A wooden shop counter with a brass bell and a roll of kraft wrapping paper on top. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\flowers\\crops\\flowers_counter.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "flowers-flowers_board",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A small chalkboard in a wooden frame with simple chalk drawings of flowers, no letters, no numbers. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\flowers\\crops\\flowers_board.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "flowers-flowers_shelf",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A tall wooden shelf with potted plants in clay pots: ferns, a small lemon tree, succulents. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\flowers\\crops\\flowers_shelf.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "flowers-flowers_table",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A wooden florist worktable with ribbons, scissors and twine, a half-made bouquet on top. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\flowers\\crops\\flowers_table.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "flowers-flowers_planters",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A wooden wall rack with macrame hanging planters and trailing ivy. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\flowers\\crops\\flowers_planters.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "flowers-flowers_bicycle",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A vintage cream bicycle with a wicker basket full of flowers. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\flowers\\crops\\flowers_bicycle.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "flowers-flowers_cart",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A small wooden flower cart on two wheels with bunches of flowers. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\flowers\\crops\\flowers_cart.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "flowers-flowers_rug",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A flat woven jute rug with a pale pink border lying on the floor. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\flowers\\crops\\flowers_rug.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "flowers-npc-nina",
+  "prompt": "Character portrait for a cozy cafe story game, same style, framing, line art and soft colours as the reference portrait: A kind woman about 70, silver hair in a loose bun, reading glasses on a beaded cord, green linen apron over a floral blouse, a sprig of lavender tucked in the apron pocket. Waist-up, facing slightly to the left, friendly calm expression, plain background.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\avatars\\guest_warm.webp=portrait style and framing reference"
+  ],
+  "size": "1024x1536",
+  "alpha": "key"
+ },
+ {
+  "name": "flowers-gen_flowers",
+  "prompt": "A pair of vintage garden pruning shears with worn wooden handles and a green twine loop. Game item icon, one object, front three-quarter view, same style as the reference icon.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\items\\hl5.webp=icon style reference"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "flowers-fw1",
+  "prompt": "A single white daisy with a yellow centre and a short green stem. Game item icon, one object, front three-quarter view, same style as the reference icon.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\items\\hl5.webp=icon style reference"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "flowers-fw2",
+  "prompt": "A single pink tulip on a green stem with two leaves. Game item icon, one object, front three-quarter view, same style as the reference icon.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\items\\hl5.webp=icon style reference"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "flowers-fw3",
+  "prompt": "A single red rose on a long stem with a drop of dew on a petal. Game item icon, one object, front three-quarter view, same style as the reference icon.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\items\\hl5.webp=icon style reference"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "flowers-fw4",
+  "prompt": "A small cream ceramic vase with a bunch of daisies. Game item icon, one object, front three-quarter view, same style as the reference icon.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\items\\hl5.webp=icon style reference"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "flowers-fw5",
+  "prompt": "A mixed bouquet of tulips and roses wrapped in kraft paper and tied with a pink ribbon. Game item icon, one object, front three-quarter view, same style as the reference icon.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\items\\hl5.webp=icon style reference"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "flowers-fw6",
+  "prompt": "A wicker basket overflowing with peonies, roses and greenery. Game item icon, one object, front three-quarter view, same style as the reference icon.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\items\\hl5.webp=icon style reference"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "flowers-fw7",
+  "prompt": "A lush round bridal bouquet of white peonies and blush roses with pearl pins and a satin ribbon. Game item icon, one object, front three-quarter view, same style as the reference icon.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\items\\hl5.webp=icon style reference"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ }
+]

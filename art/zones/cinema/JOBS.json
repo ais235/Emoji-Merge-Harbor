@@ -1,0 +1,131 @@
+[
+ {
+  "name": "cinema-bg",
+  "prompt": "Empty isometric room for a cozy cafe merge game. Match the reference image exactly in camera angle, wall height, floor diamond size and position, framing and the soft blurred backdrop around the room (reference = composition and style). Two back walls and the floor, open front, completely empty: no furniture, no props, no people. This place is a small open-air summer cinema by the harbour: left wall is a tall cream-plastered brick wall of an old house, right wall is a neat green hedge with a low white wooden fence in front of it, floor of warm honey-coloured wooden decking planks, one wooden door painted teal in the left wall near the front. Warm summer evening light, cozy and friendly, not dirty, not dark.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\rooms\\kitchen-bg.webp=composition reference"
+  ],
+  "size": "1408x768",
+  "alpha": "none",
+  "fit": "cover"
+ },
+ {
+  "name": "cinema-room",
+  "prompt": "Furnish this exact empty isometric room. Keep the room itself identical to the reference: same walls, window, floor, skirting boards, camera angle, framing and blurred backdrop. Only add furniture, standing neatly and logically like in a carefully designed cozy room: every piece aligned to the floor and wall lines in the same isometric perspective as the room, backs flush against the walls, nothing floating, nothing crossing the skirting boards, no piece overlapping another, the middle of the floor left open. Furniture: along the left cream brick wall, starting from the back corner: a small striped red and white wooden ticket booth with a little window in the back corner; then a large white cinema screen in a simple wooden frame hanging on the brick wall in the middle; a framed vintage movie poster with a couple dancing on the brick wall closer to the front, above a low wooden shelf with round metal film reel cans standing against the wall. Along the right hedge wall, from the back corner: a red vintage popcorn cart with a glass top and spoked wheels against the hedge; a long wooden park bench with curved iron armrests, its back to the hedge, facing into the room; a string of warm round glowing light bulbs strung along the top of the hedge above the bench; two striped canvas deck chairs in blue and cream side by side against the hedge closer to the front; a wicker basket filled with folded wool plaid blankets on the floor between the bench and the deck chairs. Standing on the deck facing the screen: a vintage film projector with two reels on a tall wooden stand and, slightly in front of the right hedge, a row of four wooden folding chairs joined together. Near the open front edge of the floor: a flat red and white checkered picnic blanket.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\cinema\\gen\\cinema-bg.png=room to furnish, keep it unchanged",
+   "D:\\project\\Emoji-Merge-Harbor\\public\\rooms\\kitchen\\kitchen_corner.webp=furniture style reference"
+  ],
+  "size": "1408x768",
+  "alpha": "none",
+  "fit": "cover"
+ },
+ {
+  "name": "cinema-cinema_booth",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A small striped red and white wooden ticket booth with a little window. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\cinema\\crops\\cinema_booth.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "cinema-cinema_screen",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A large white cinema screen in a simple wooden frame. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\cinema\\crops\\cinema_screen.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "cinema-cinema_poster",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A framed vintage movie poster with a couple dancing. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\cinema\\crops\\cinema_poster.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "cinema-cinema_shelf",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A low wooden shelf with round metal film reel cans. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\cinema\\crops\\cinema_shelf.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "cinema-cinema_cart",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A red vintage popcorn cart with a glass top and spoked wheels. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\cinema\\crops\\cinema_cart.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "cinema-cinema_bench",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A long wooden park bench with curved iron armrests. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\cinema\\crops\\cinema_bench.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "cinema-cinema_lamps",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A string of warm round glowing light bulbs, hanging in loose swags. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\cinema\\crops\\cinema_lamps.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "cinema-cinema_deckchairs",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: Two striped canvas deck chairs in blue and cream. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\cinema\\crops\\cinema_deckchairs.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "cinema-cinema_basket",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A wicker basket filled with folded wool plaid blankets. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\cinema\\crops\\cinema_basket.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "cinema-cinema_projector",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A vintage film projector with two reels on a tall wooden stand. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\cinema\\crops\\cinema_projector.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "cinema-cinema_chairs",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A row of four wooden folding chairs joined together. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\cinema\\crops\\cinema_chairs.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "cinema-cinema_blanket",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A flat red and white checkered picnic blanket, spread on the floor. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\cinema\\crops\\cinema_blanket.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ }
+]

@@ -1,0 +1,131 @@
+[
+ {
+  "name": "fountain-bg",
+  "prompt": "Empty isometric room for a cozy cafe merge game. Match the reference image exactly in camera angle, wall height, floor diamond size and position, framing and the soft blurred backdrop around the room (reference = composition and style). Two back walls and the floor, open front, completely empty: no furniture, no props, no people. This is a small cozy town square seen as an open corner: left wall is the facade of a low old house in warm cream plaster with one tall arched shop window with a wooden frame, right wall is a neatly trimmed green hedge with a low black wrought-iron fence in front of it, the floor is warm grey-beige cobblestone paving laid in soft arcs. Sunny, warm, tidy and friendly, not dirty, not dark.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\rooms\\kitchen-bg.webp=composition reference"
+  ],
+  "size": "1408x768",
+  "alpha": "none",
+  "fit": "cover"
+ },
+ {
+  "name": "fountain-room",
+  "prompt": "Furnish this exact empty isometric room. Keep the room itself identical to the reference: same walls, window, floor, skirting boards, camera angle, framing and blurred backdrop. Only add furniture, standing neatly and logically like in a carefully designed cozy room: every piece aligned to the floor and wall lines in the same isometric perspective as the room, backs flush against the walls, nothing floating, nothing crossing the skirting boards, no piece overlapping another, the middle of the floor left open. Furniture: along the left cream facade, starting from the back corner: a round stone fountain with a small tiered bowl and a gentle stream of water in the back corner where the facade meets the hedge; then a green wooden park bench with curved cast-iron legs, its back to the facade to the right of the window; above the bench on the facade a black wrought-iron wall lantern with a warm glowing glass lamp; a large square wooden planter box with blooming red geraniums on the ground under the window against the facade; a small wooden notice board on two posts with pinned paper notes against the facade near the front. Along the right hedge, from the back corner: a tall black cast-iron street lamp with a round glass lantern on top close to the hedge; a small striped ice cream cart with a canopy and two wheels parked along the hedge; a small painted wooden birdhouse with a tiny round entrance fixed on the iron fence above the cart; a young linden tree in a round stone planter against the hedge near the front. Standing on their own, slightly in front of the bench and leaving the centre clear: a small round metal bistro table with two folding chairs; a vintage cream bicycle with a wicker basket of flowers, standing on its kickstand. Near the open front edge of the floor: a chalk hopscotch drawing in pastel colours on the cobblestones.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\fountain\\gen\\fountain-bg.png=room to furnish, keep it unchanged",
+   "D:\\project\\Emoji-Merge-Harbor\\public\\rooms\\kitchen\\kitchen_corner.webp=furniture style reference"
+  ],
+  "size": "1408x768",
+  "alpha": "none",
+  "fit": "cover"
+ },
+ {
+  "name": "fountain-fountain_basin",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A round stone fountain with a small tiered bowl and a gentle stream of water. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\fountain\\crops\\fountain_basin.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "fountain-fountain_bench",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A green wooden park bench with curved cast-iron legs. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\fountain\\crops\\fountain_bench.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "fountain-fountain_lantern",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A black wrought-iron wall lantern with a warm glowing glass lamp. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\fountain\\crops\\fountain_lantern.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "fountain-fountain_planter",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A large square wooden planter box with blooming red geraniums. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\fountain\\crops\\fountain_planter.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "fountain-fountain_board",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A small wooden notice board on two posts with pinned paper notes. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\fountain\\crops\\fountain_board.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "fountain-fountain_lamp",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A tall black cast-iron street lamp with a round glass lantern on top. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\fountain\\crops\\fountain_lamp.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "fountain-fountain_cart",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A small striped ice cream cart with a canopy and two wheels. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\fountain\\crops\\fountain_cart.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "fountain-fountain_birdhouse",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A small painted wooden birdhouse with a tiny round entrance. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\fountain\\crops\\fountain_birdhouse.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "fountain-fountain_tree",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A young linden tree in a round stone planter. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\fountain\\crops\\fountain_tree.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "fountain-fountain_table",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A small round metal bistro table with two folding chairs. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\fountain\\crops\\fountain_table.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "fountain-fountain_bicycle",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A vintage cream bicycle with a wicker basket of flowers, standing on its kickstand. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\fountain\\crops\\fountain_bicycle.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "fountain-fountain_hopscotch",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A chalk hopscotch drawing in pastel colours on the cobblestones. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\fountain\\crops\\fountain_hopscotch.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ }
+]

@@ -1,0 +1,37 @@
+{
+  "name": "flowers-room",
+  "provider": "codex",
+  "status": "ok",
+  "started": "2026-12-05T06:14:11",
+  "model": "codex image_gen",
+  "size_requested": "1408x768",
+  "size_sent": "1408x768",
+  "quality": null,
+  "seed": null,
+  "prompt_source": "inline",
+  "refs": [
+    {
+      "path": "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\flowers\\gen\\flowers-bg.png",
+      "label": "room to furnish, keep it unchanged"
+    },
+    {
+      "path": "D:\\project\\Emoji-Merge-Harbor\\public\\rooms\\kitchen\\kitchen_corner.webp",
+      "label": "furniture style reference"
+    }
+  ],
+  "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = room to furnish, keep it unchanged\nImage 2 = furniture style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nFurnish this exact empty isometric room. Keep the room itself identical to the reference: same walls, window, floor, skirting boards, camera angle, framing and blurred backdrop. Only add furniture, standing neatly and logically like in a carefully designed cozy room: every piece aligned to the floor and wall lines in the same isometric perspective as the room, backs flush against the walls, nothing floating, nothing crossing the skirting boards, no piece overlapping another, the middle of the floor left open. Furniture: along the left brick wall, starting from the back corner: a vintage glass-door flower cooler cabinet with buckets of roses inside standing in the back corner; then under the window a low tiered wooden stand with zinc buckets of fresh flowers; then a wooden shop counter with a brass bell and a roll of kraft wrapping paper, pushed against the brick wall to the right of the window; above the counter on the brick wall a small chalkboard in a wooden frame with a hand-written price list. Along the right pink wall, from the back corner: a tall wooden shelf with potted plants in clay pots pushed against the wall; a wooden florist worktable with ribbons, scissors and twine, against the wall; above the worktable on the pink wall a wooden wall rack with macrame hanging planters and trailing ivy; a vintage cream bicycle with a wicker basket full of flowers leaning against the pink wall closer to the front. On the floor slightly in front of the counter: a small wooden flower cart on two wheels with bunches of flowers. Near the open front edge of the floor: a flat woven jute rug with a pale pink border.\n\nCanvas: 1408x768 px (11:6 landscape); if that exact size is unavailable, use the closest size with the same aspect ratio.",
+  "raw": "art/raw\\flowers-room.png",
+  "out": "art/gen\\flowers-room.png",
+  "request_id": "01a24431-ede9-7ca0-8110-3f1c8735dddc",
+  "native_alpha_returned": false,
+  "size_raw": "1697x927",
+  "size_final": "1408x768",
+  "alpha": {
+    "requested": "none",
+    "plan": "none",
+    "method": "none",
+    "fit": "cover"
+  },
+  "warnings": [],
+  "seconds": 182.8
+}

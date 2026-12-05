@@ -1,0 +1,203 @@
+[
+ {
+  "name": "post-bg",
+  "prompt": "Empty isometric room for a cozy cafe merge game. Match the reference image exactly in camera angle, wall height, floor diamond size and position, framing and the soft blurred backdrop around the room (reference = composition and style). Two back walls and the floor, open front, completely empty: no furniture, no props, no people. This room is a small old neighbourhood post office: left wall with soft light-blue painted plaster above a wooden wainscot of warm oak panels, right wall of pale cream-yellow painted plaster, floor of black and cream checkerboard tiles with a few soft worn patches, one arched window with a wooden frame on the left wall. Warm, tidy and friendly, not dirty, not dark.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\rooms\\kitchen-bg.webp=composition reference"
+  ],
+  "size": "1408x768",
+  "alpha": "none",
+  "fit": "cover"
+ },
+ {
+  "name": "post-room",
+  "prompt": "Furnish this exact empty isometric room. Keep the room itself identical to the reference: same walls, window, floor, skirting boards, camera angle, framing and blurred backdrop. Only add furniture, standing neatly and logically like in a carefully designed cozy room: every piece aligned to the floor and wall lines in the same isometric perspective as the room, backs flush against the walls, nothing floating, nothing crossing the skirting boards, no piece overlapping another, the middle of the floor left open. Furniture: along the left blue wall, starting from the back corner: a tall wooden pigeonhole sorting cabinet with letters and envelopes standing in the back corner; then under the window a long wooden waiting bench with a cushion; then a wooden post office counter with a brass parcel scale on top, pushed against the blue wall to the right of the window; above the counter on the blue wall a round station wall clock with a white face. Along the right cream wall, from the back corner: a stack of brown paper parcels tied with string on a wooden pallet in the back corner; a slanted wooden writing desk with an inkwell and a pen against the wall; above the writing desk on the cream wall a framed collection of postage stamps; a tall potted fern in a blue ceramic pot against the cream wall closer to the front. On the floor slightly in front of the counter: a wooden postal trolley with a canvas mail sack. Closer to the front, on the left: a red vintage pillar mailbox. Near the open front edge of the floor: a flat rectangular wool rug in navy blue with a cream border.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\post\\gen\\post-bg.png=room to furnish, keep it unchanged",
+   "D:\\project\\Emoji-Merge-Harbor\\public\\rooms\\kitchen\\kitchen_corner.webp=furniture style reference"
+  ],
+  "size": "1408x768",
+  "alpha": "none",
+  "fit": "cover"
+ },
+ {
+  "name": "post-post_sorter",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A tall wooden pigeonhole sorting cabinet with letters and envelopes in the cells. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\post\\crops\\post_sorter.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "post-post_bench",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A long wooden waiting bench with a striped cushion. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\post\\crops\\post_bench.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "post-post_counter",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A wooden post office counter with a brass parcel scale on top. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\post\\crops\\post_counter.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "post-post_clock",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A round station wall clock with a white face, black numerals and a dark metal rim. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\post\\crops\\post_clock.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "post-post_parcels",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A stack of brown paper parcels tied with string on a wooden pallet. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\post\\crops\\post_parcels.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "post-post_desk",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A slanted wooden writing desk with an inkwell and a pen. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\post\\crops\\post_desk.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "post-post_stamps",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A framed collection of postage stamps in neat rows under glass. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\post\\crops\\post_stamps.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "post-post_fern",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A tall potted fern in a blue ceramic pot. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\post\\crops\\post_fern.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "post-post_trolley",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A wooden postal trolley with a canvas mail sack full of letters. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\post\\crops\\post_trolley.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "post-post_mailbox",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A red vintage pillar mailbox with a letter slot and a small crown-shaped top. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\post\\crops\\post_mailbox.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "post-post_rug",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A flat rectangular wool rug in navy blue with a cream border lying on the floor. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\post\\crops\\post_rug.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "post-npc-zoya",
+  "prompt": "Character portrait for a cozy cafe story game, same style, framing, line art and soft colours as the reference portrait: A lively woman about 65, short curly grey hair, rosy cheeks, bright eyes, navy blue postal jacket with brass buttons, a leather mail bag strap over her shoulder, a bright red scarf. Waist-up, facing slightly to the left, friendly calm expression, plain background.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\avatars\\guest_warm.webp=portrait style and framing reference"
+  ],
+  "size": "1024x1536",
+  "alpha": "key"
+ },
+ {
+  "name": "post-gen_post",
+  "prompt": "A worn brown leather postal satchel with a long strap and a brass buckle, letters peeking out. Game item icon, one object, front three-quarter view, same style as the reference icon.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\items\\hl5.webp=icon style reference"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "post-pt1",
+  "prompt": "A single postage stamp with perforated edges and a little lighthouse picture. Game item icon, one object, front three-quarter view, same style as the reference icon.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\items\\hl5.webp=icon style reference"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "post-pt2",
+  "prompt": "A single picture postcard with a sea view and a stamp in the corner. Game item icon, one object, front three-quarter view, same style as the reference icon.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\items\\hl5.webp=icon style reference"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "post-pt3",
+  "prompt": "A cream paper envelope with a hand-written address and a red wax seal. Game item icon, one object, front three-quarter view, same style as the reference icon.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\items\\hl5.webp=icon style reference"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "post-pt4",
+  "prompt": "A small bundle of letters tied with twine. Game item icon, one object, front three-quarter view, same style as the reference icon.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\items\\hl5.webp=icon style reference"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "post-pt5",
+  "prompt": "A small parcel wrapped in brown kraft paper with stamps and string. Game item icon, one object, front three-quarter view, same style as the reference icon.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\items\\hl5.webp=icon style reference"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "post-pt6",
+  "prompt": "A brown paper parcel tied with a red ribbon bow and a paper tag. Game item icon, one object, front three-quarter view, same style as the reference icon.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\items\\hl5.webp=icon style reference"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "post-pt7",
+  "prompt": "A small vintage travel trunk with brass corners, overflowing with letters and wrapped gifts. Game item icon, one object, front three-quarter view, same style as the reference icon.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\items\\hl5.webp=icon style reference"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ }
+]

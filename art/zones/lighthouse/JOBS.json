@@ -1,0 +1,104 @@
+[
+ {
+  "name": "lighthouse-bg",
+  "prompt": "Empty isometric room for a cozy cafe merge game. Match the reference image exactly in camera angle, wall height, floor diamond size and position, framing and the soft blurred backdrop around the room (reference = composition and style). Two back walls and the floor, open front, completely empty: no furniture, no props, no people. This room is the ground-floor room of an old seaside lighthouse where the keeper lives: left wall of thick whitewashed stone with soft uneven plaster, right wall of painted pale sea-blue wooden panelling, floor of worn warm terracotta tiles, one round porthole window with a brass frame on the left wall. Warm, tidy and friendly, sunlight from the window, not dirty, not dark.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\rooms\\kitchen-bg.webp=composition reference"
+  ],
+  "size": "1408x768",
+  "alpha": "none",
+  "fit": "cover"
+ },
+ {
+  "name": "lighthouse-room",
+  "prompt": "Furnish this exact empty isometric room. Keep the room itself identical to the reference: same walls, window, floor, skirting boards, camera angle, framing and blurred backdrop. Only add furniture, standing neatly and logically like in a carefully designed cozy room: every piece aligned to the floor and wall lines in the same isometric perspective as the room, backs flush against the walls, nothing floating, nothing crossing the skirting boards, no piece overlapping another, the middle of the floor left open. Furniture: along the left stone wall, starting from the back corner: a narrow black wrought-iron spiral staircase rising in the back corner; then a sturdy old oak writing desk with an open logbook and an ink pen, pushed against the stone wall to the right of the porthole window; above the desk on the stone wall a round brass barometer in a carved wooden case; a small cast-iron wood stove with an enamel kettle on top against the wall near the front. Along the right blue panelled wall, from the back corner: a tall wooden bookcase filled with rolled sea charts and old books pushed against the wall; a small wooden sea chest with brass corners and a closed lid on the floor next to it; a wooden rocking chair with a plaid wool cushion, its back to the blue wall, facing into the room; above the rocking chair on the blue wall a framed oil painting of a white lighthouse by the sea; a brass ship oil lantern on a wall bracket mounted on the blue wall closer to the front. Standing on the floor slightly in front of the desk: a brass telescope on a wooden tripod. In the front corner by the stove: a neat coil of thick rope with a red and white buoy. Near the open front edge of the floor: a flat round braided rug in navy, cream and rust stripes.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\lighthouse\\gen\\lighthouse-bg.png=room to furnish, keep it unchanged",
+   "D:\\project\\Emoji-Merge-Harbor\\public\\rooms\\kitchen\\kitchen_corner.webp=furniture style reference"
+  ],
+  "size": "1408x768",
+  "alpha": "none",
+  "fit": "cover"
+ },
+ {
+  "name": "lighthouse-npc-keeper",
+  "prompt": "Character portrait for a cozy cafe story game, same style, framing, line art and soft colours as the reference portrait: A kind lighthouse keeper in his mid-seventies, short white beard and bushy eyebrows, weathered face with laugh lines, dark green knitted fisherman sweater, navy cap with a small brass badge, round wire glasses on a cord. Waist-up, facing slightly to the left, friendly calm expression, plain background.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\avatars\\guest_warm.webp=portrait style and framing reference"
+  ],
+  "size": "1024x1536",
+  "alpha": "key"
+ },
+ {
+  "name": "lighthouse-gen_lights",
+  "prompt": "A small vintage cardboard matchbox, half open, with a few wooden matches inside. Game item icon, one object, front three-quarter view, same style as the reference icon.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\items\\hl5.webp=icon style reference"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "lighthouse-lt1",
+  "prompt": "A single burning wooden match with a small flame. Game item icon, one object, front three-quarter view, same style as the reference icon.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\items\\hl5.webp=icon style reference"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "lighthouse-lt2",
+  "prompt": "A lit white wax candle in a simple brass holder. Game item icon, one object, front three-quarter view, same style as the reference icon.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\items\\hl5.webp=icon style reference"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "lighthouse-lt3",
+  "prompt": "A small lit clay oil lamp with a warm flame. Game item icon, one object, front three-quarter view, same style as the reference icon.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\items\\hl5.webp=icon style reference"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "lighthouse-lt4",
+  "prompt": "A glowing round red paper lantern with a tassel. Game item icon, one object, front three-quarter view, same style as the reference icon.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\items\\hl5.webp=icon style reference"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "lighthouse-lt5",
+  "prompt": "A vintage metal pocket flashlight casting a beam of light. Game item icon, one object, front three-quarter view, same style as the reference icon.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\items\\hl5.webp=icon style reference"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "lighthouse-lt6",
+  "prompt": "A short string of warm glowing round light bulbs. Game item icon, one object, front three-quarter view, same style as the reference icon.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\items\\hl5.webp=icon style reference"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "lighthouse-lt7",
+  "prompt": "A large glowing glass Fresnel lighthouse lens with brass rings. Game item icon, one object, front three-quarter view, same style as the reference icon.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\items\\hl5.webp=icon style reference"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ }
+]

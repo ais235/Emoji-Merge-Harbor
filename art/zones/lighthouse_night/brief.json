@@ -1,0 +1,333 @@
+{
+  "id": "lighthouse_night",
+  "row": 25,
+  "name": "Маяк ночью",
+  "emoji": "🌙",
+  "room": {
+    "bgColor": "#E9ECF3",
+    "bgEmoji": "🌙",
+    "prompt": "This place is a stone terrace at the foot of a lighthouse on a warm summer evening: left wall is the curved base of the lighthouse tower in white and soft red painted stone with one arched wooden door, right wall is a low whitewashed stone parapet with a deep blue twilight sea and first stars behind it, floor of large smooth sandy stone slabs. Lit by many warm golden lights, cozy and festive, gentle blue dusk, not dirty, not dark.",
+    "furnish": "Furniture: along the left lighthouse wall, starting from the back corner: a tall brass candle lantern on a black iron pole in the back corner; then a round wreath of wildflowers and ribbons hanging on the arched door; a long wooden bench with colourful patchwork cushions against the lighthouse wall to the right of the door; a string of warm glowing fairy lights strung along the lighthouse wall above the bench; a polished brass samovar on a small wooden table with glass cups against the wall closer to the front. Along the right stone parapet, from the back corner: a small table with a tall three-tier cream cake topped with berries along the parapet; an old wooden sea chest with rope handles and a cushion on top next to it; a red accordion resting on a wooden stool against the parapet; a big wicker basket with folded wool blankets at the parapet closer to the front. Standing on the slabs: a vintage wooden camera on a tall tripod near the front right, pointed at the bench, and a cluster of glass jar lanterns with lit candles near the front left. Near the open front edge of the floor: a flat large patchwork picnic blanket.",
+    "geo": {
+      "floor": {
+        "back": [
+          712,
+          295
+        ],
+        "left": [
+          195,
+          488
+        ],
+        "right": [
+          1189,
+          484
+        ]
+      }
+    }
+  },
+  "furnitureLine": "Под маяком становится всё теплее.",
+  "enterLines": [
+    {
+      "npc": "lena",
+      "text": "Огонь маяка зажёгся. А вон, у пристани, кто-то машет. Мама?"
+    }
+  ],
+  "furniture": [
+    {
+      "id": "lighthouse_night_pole",
+      "name": "Фонарь на шесте",
+      "label": "Фонарь",
+      "emoji": "🏮",
+      "description": "Освещает тропинку к маяку",
+      "line": "Фонарь на шесте видно с пристани. По нему мама и найдёт дорогу.",
+      "prompt": "A tall brass candle lantern on a black iron pole.",
+      "box": [
+        210,
+        212,
+        272,
+        498
+      ]
+    },
+    {
+      "id": "lighthouse_night_wreath",
+      "name": "Венок на двери",
+      "label": "Венок",
+      "emoji": "💐",
+      "description": "Нина сплела из полевых цветов",
+      "line": "Нина сплела венок из всего, что цвело у гавани. Дверь маяка как праздничная.",
+      "prompt": "A round wreath of wildflowers and ribbons.",
+      "box": [
+        354,
+        194,
+        446,
+        292
+      ],
+      "hang": true
+    },
+    {
+      "id": "lighthouse_night_bench",
+      "name": "Скамья с подушками",
+      "label": "Скамья",
+      "emoji": "🛋️",
+      "description": "Места хватит всем со снимка",
+      "line": "На скамье поместились все. Пришлось потесниться, но никто не против.",
+      "prompt": "A long wooden bench with colourful patchwork cushions.",
+      "box": [
+        482,
+        208,
+        724,
+        372
+      ]
+    },
+    {
+      "id": "lighthouse_night_lights",
+      "name": "Огоньки на маяке",
+      "label": "Огоньки",
+      "emoji": "✨",
+      "description": "Маяк в праздничном свете",
+      "line": "Огоньки бегут вверх по стене маяка, прямо к большому огню.",
+      "prompt": "A string of warm glowing fairy lights, hanging in loose swags.",
+      "box": [
+        492,
+        116,
+        692,
+        200
+      ],
+      "hang": true
+    },
+    {
+      "id": "lighthouse_night_samovar",
+      "name": "Самовар",
+      "label": "Самовар",
+      "emoji": "🫖",
+      "description": "Чай до самого утра",
+      "line": "Пётр Ильич раздувает самовар. Говорит, чай на маяке особенный.",
+      "prompt": "A polished brass samovar on a small wooden table with glass cups.",
+      "box": [
+        234,
+        314,
+        402,
+        522
+      ]
+    },
+    {
+      "id": "lighthouse_night_cake",
+      "name": "Праздничный торт",
+      "label": "Торт",
+      "emoji": "🎂",
+      "description": "Гриша пёк всю ночь",
+      "line": "Гриша испёк торт в три яруса. На верхнем глазурью: «Снова вместе».",
+      "prompt": "A small table with a tall three-tier cream cake topped with berries.",
+      "box": [
+        718,
+        166,
+        834,
+        340
+      ]
+    },
+    {
+      "id": "lighthouse_night_seachest",
+      "name": "Сундук Оси",
+      "label": "Сундук",
+      "emoji": "🧳",
+      "description": "И скамья, и стол, и память",
+      "line": "На Осином сундуке теперь сидят двое и спорят, чья лодка быстрее.",
+      "prompt": "An old wooden sea chest with rope handles and a cushion on top.",
+      "box": [
+        818,
+        260,
+        972,
+        404
+      ]
+    },
+    {
+      "id": "lighthouse_night_accordion",
+      "name": "Аккордеон Льва",
+      "label": "Аккордеон",
+      "emoji": "🪗",
+      "description": "Песня, которую знают все",
+      "line": "Лев заиграл, и первой запела Зоя. Потом все остальные.",
+      "prompt": "A red accordion resting on a wooden stool.",
+      "box": [
+        978,
+        290,
+        1074,
+        452
+      ]
+    },
+    {
+      "id": "lighthouse_night_basket",
+      "name": "Корзина с пледами",
+      "label": "Пледы",
+      "emoji": "🧺",
+      "description": "Ночью с моря свежо",
+      "line": "Пледы раздала Тамара. Сказала: простудитесь, лечить буду ухой.",
+      "prompt": "A big wicker basket with folded wool blankets.",
+      "box": [
+        1054,
+        350,
+        1186,
+        490
+      ]
+    },
+    {
+      "id": "lighthouse_night_camera",
+      "name": "Фотоаппарат",
+      "label": "Снимок",
+      "emoji": "📷",
+      "description": "Для нового снимка",
+      "line": "Фотоаппарат на месте. Осталось собрать всех в кадр.",
+      "prompt": "A vintage wooden camera on a tall tripod.",
+      "box": [
+        860,
+        402,
+        982,
+        626
+      ]
+    },
+    {
+      "id": "lighthouse_night_candles",
+      "name": "Свечи в банках",
+      "label": "Свечи",
+      "emoji": "🕯️",
+      "description": "Тёплые огоньки у ног",
+      "line": "Свечи в банках мигают, будто тоже радуются.",
+      "prompt": "A cluster of glass jar lanterns with lit candles, standing on the stone floor.",
+      "box": [
+        368,
+        490,
+        492,
+        604
+      ]
+    },
+    {
+      "id": "lighthouse_night_blanket",
+      "name": "Лоскутный плед",
+      "label": "Плед",
+      "emoji": "🟪",
+      "description": "Для тех, кто сидит на земле",
+      "line": "На пледе устроились те, кому не хватило скамьи. Им веселее всех.",
+      "prompt": "A flat large patchwork picnic blanket, spread on the floor.",
+      "box": [
+        452,
+        526,
+        868,
+        724
+      ],
+      "flat": true
+    }
+  ],
+  "story": [
+    {
+      "id": "lighthouse_night_unlock",
+      "condition": {
+        "type": "zone_unlocked",
+        "zone": "lighthouse_night"
+      },
+      "npc": "mama",
+      "text": "Здравствуй, Лена. Я всё боялась, что не узнаю улицу. А узнала с первого шага.",
+      "choices": [
+        {
+          "label": "Мама!",
+          "nextBeatId": "lighthouse_night_unlock_b"
+        },
+        {
+          "label": "Ты приехала",
+          "nextBeatId": "lighthouse_night_unlock_b"
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "lighthouse_night_unlock_b",
+      "condition": {
+        "type": "zone_unlocked",
+        "zone": "lighthouse_night"
+      },
+      "npc": "lena",
+      "text": "Мам, у меня для тебя бабушкины письма. Она писала тебе все эти годы. Просто не отправляла.",
+      "choices": [
+        {
+          "label": "Прочтём вместе",
+          "nextBeatId": null
+        },
+        {
+          "label": "Потом, не спеши",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true,
+      "chainOnly": true
+    },
+    {
+      "id": "lighthouse_night_photo",
+      "condition": {
+        "type": "upgrade_bought",
+        "upgradeId": "lighthouse_night_camera"
+      },
+      "npc": "lena",
+      "text": "Все со снимка тут: Вера, Нина, Гриша, Зоя, Лев, Ося, Тамара. И мы с мамой. Снимаемся!",
+      "choices": [
+        {
+          "label": "Сыр!",
+          "nextBeatId": null
+        },
+        {
+          "label": "Все в кадр!",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "lighthouse_night_done",
+      "condition": {
+        "type": "room_complete",
+        "zone": "lighthouse_night"
+      },
+      "npc": "mama",
+      "text": "Повесим новый снимок у двери кафе, рядом со старым? Я бы, пожалуй, осталась на лето.",
+      "choices": [
+        {
+          "label": "Оставайся",
+          "nextBeatId": "lighthouse_night_done_b"
+        },
+        {
+          "label": "Хоть навсегда",
+          "nextBeatId": "lighthouse_night_done_b"
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "lighthouse_night_done_b",
+      "condition": {
+        "type": "room_complete",
+        "zone": "lighthouse_night"
+      },
+      "npc": "tom",
+      "text": "А утром кафе откроется как обычно. Гости придут к завтраку, так что не засиживаемся!",
+      "choices": [
+        {
+          "label": "До утра!",
+          "nextBeatId": null
+        },
+        {
+          "label": "Ещё по чаю",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true,
+      "chainOnly": true
+    }
+  ],
+  "npcs": [
+    {
+      "id": "mama",
+      "name": "Ольга",
+      "color": "#9E6B8E",
+      "emoji": "👩",
+      "look": "A gentle woman around fifty, Lena's mother, shoulder-length chestnut hair with a few grey strands tied back loosely, warm brown eyes, soft smile, cream linen blouse under a dusty-plum cardigan, small silver locket, carrying a worn travel bag strap over her shoulder."
+    }
+  ]
+}

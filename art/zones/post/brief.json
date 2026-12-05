@@ -1,0 +1,379 @@
+{
+  "id": "post",
+  "row": 13,
+  "name": "Почта",
+  "emoji": "✉️",
+  "room": {
+    "bgColor": "#EEF2F4",
+    "bgEmoji": "✉️",
+    "prompt": "This room is a small old neighbourhood post office: left wall with soft light-blue painted plaster above a wooden wainscot of warm oak panels, right wall of pale cream-yellow painted plaster, floor of black and cream checkerboard tiles with a few soft worn patches, one arched window with a wooden frame on the left wall. Warm, tidy and friendly, not dirty, not dark.",
+    "furnish": "Furniture: along the left blue wall, starting from the back corner: a tall wooden pigeonhole sorting cabinet with letters and envelopes standing in the back corner; then under the window a long wooden waiting bench with a cushion; then a wooden post office counter with a brass parcel scale on top, pushed against the blue wall to the right of the window; above the counter on the blue wall a round station wall clock with a white face. Along the right cream wall, from the back corner: a stack of brown paper parcels tied with string on a wooden pallet in the back corner; a slanted wooden writing desk with an inkwell and a pen against the wall; above the writing desk on the cream wall a framed collection of postage stamps; a tall potted fern in a blue ceramic pot against the cream wall closer to the front. On the floor slightly in front of the counter: a wooden postal trolley with a canvas mail sack. Closer to the front, on the left: a red vintage pillar mailbox. Near the open front edge of the floor: a flat rectangular wool rug in navy blue with a cream border.",
+    "geo": {
+      "floor": {
+        "back": [
+          700,
+          320
+        ],
+        "left": [
+          198,
+          510
+        ],
+        "right": [
+          1191,
+          513
+        ]
+      }
+    }
+  },
+  "furnitureLine": "На почте снова шуршат конверты.",
+  "enterLines": [
+    {
+      "npc": "lena",
+      "text": "Квитанция отсюда. Может, кто-то помнит, что было с тем письмом?"
+    }
+  ],
+  "furniture": [
+    {
+      "id": "post_sorter",
+      "name": "Шкаф для писем",
+      "label": "Шкаф",
+      "emoji": "🗄️",
+      "description": "Каждой улице своя ячейка",
+      "line": "В ячейках ещё лежат открытки, которые никто не забрал.",
+      "prompt": "A tall wooden pigeonhole sorting cabinet with letters and envelopes in the cells.",
+      "box": [
+        190,
+        226,
+        340,
+        530
+      ]
+    },
+    {
+      "id": "post_bench",
+      "name": "Скамья для ожидания",
+      "label": "Скамья",
+      "emoji": "🪑",
+      "description": "Посидеть, пока ищут посылку",
+      "line": "На скамье уже сидят две соседки и обсуждают новости.",
+      "prompt": "A long wooden waiting bench with a striped cushion.",
+      "box": [
+        334,
+        334,
+        544,
+        486
+      ]
+    },
+    {
+      "id": "post_counter",
+      "name": "Почтовая стойка",
+      "label": "Стойка",
+      "emoji": "⚖️",
+      "description": "С весами для посылок",
+      "line": "Весы показывают точно до грамма. Зоя проверила на булочке.",
+      "prompt": "A wooden post office counter with a brass parcel scale on top.",
+      "box": [
+        510,
+        256,
+        740,
+        422
+      ]
+    },
+    {
+      "id": "post_clock",
+      "name": "Часы над стойкой",
+      "label": "Часы",
+      "emoji": "🕰️",
+      "description": "Почта открыта с девяти",
+      "line": "Часы идут, и Зоя опять приходит ровно к девяти.",
+      "prompt": "A round station wall clock with a white face, black numerals and a dark metal rim.",
+      "box": [
+        538,
+        100,
+        636,
+        220
+      ],
+      "hang": true
+    },
+    {
+      "id": "post_parcels",
+      "name": "Гора посылок",
+      "label": "Посылки",
+      "emoji": "📦",
+      "description": "Кому-то их очень ждут",
+      "line": "Одна посылка подписана на кафе! Зоя хитро молчит.",
+      "prompt": "A stack of brown paper parcels tied with string on a wooden pallet.",
+      "box": [
+        732,
+        274,
+        896,
+        434
+      ]
+    },
+    {
+      "id": "post_desk",
+      "name": "Конторка для писем",
+      "label": "Конторка",
+      "emoji": "🖋️",
+      "description": "Написать пару строк от руки",
+      "line": "Я написала открытку Вере. Просто так, на память.",
+      "prompt": "A slanted wooden writing desk with an inkwell and a pen.",
+      "box": [
+        884,
+        310,
+        1050,
+        502
+      ]
+    },
+    {
+      "id": "post_stamps",
+      "name": "Коллекция марок",
+      "label": "Марки",
+      "emoji": "🖼️",
+      "description": "Марки со всего света",
+      "line": "Тут есть марка с маяком нашей гавани. Красивая.",
+      "prompt": "A framed collection of postage stamps in neat rows under glass.",
+      "box": [
+        922,
+        164,
+        1100,
+        346
+      ],
+      "hang": true
+    },
+    {
+      "id": "post_fern",
+      "name": "Папоротник",
+      "label": "Папоротник",
+      "emoji": "🌿",
+      "description": "Подарок из цветочной лавки",
+      "line": "Нина принесла папоротник и велела поливать по средам.",
+      "prompt": "A tall potted fern in a blue ceramic pot.",
+      "box": [
+        1044,
+        326,
+        1198,
+        526
+      ]
+    },
+    {
+      "id": "post_trolley",
+      "name": "Почтовая тележка",
+      "label": "Тележка",
+      "emoji": "🛒",
+      "description": "Возит письма по кварталу",
+      "line": "Тележка скрипит, но Зоя говорит, это для солидности.",
+      "prompt": "A wooden postal trolley with a canvas mail sack full of letters.",
+      "box": [
+        566,
+        344,
+        726,
+        510
+      ]
+    },
+    {
+      "id": "post_mailbox",
+      "name": "Почтовый ящик",
+      "label": "Ящик",
+      "emoji": "📮",
+      "description": "Красный, как раньше",
+      "line": "Первое письмо в ящике — от Тома. Кому — не говорит.",
+      "prompt": "A red vintage pillar mailbox with a letter slot and a small crown-shaped top.",
+      "box": [
+        302,
+        458,
+        404,
+        666
+      ]
+    },
+    {
+      "id": "post_rug",
+      "name": "Ковёр у стойки",
+      "label": "Ковёр",
+      "emoji": "🟦",
+      "description": "Тише шаги, теплее ногам",
+      "line": "С ковром на почте стало тише и уютнее.",
+      "prompt": "A flat rectangular wool rug in navy blue with a cream border lying on the floor.",
+      "box": [
+        550,
+        536,
+        984,
+        724
+      ],
+      "flat": true
+    }
+  ],
+  "story": [
+    {
+      "id": "post_unlock",
+      "condition": {
+        "type": "zone_unlocked",
+        "zone": "post"
+      },
+      "npc": "zoya",
+      "text": "Почту закрыли, а ключ я так и не сдала! Заходите, только под ноги смотрите.",
+      "choices": [
+        {
+          "label": "Наведём порядок",
+          "nextBeatId": null
+        },
+        {
+          "label": "Вы почтальон?",
+          "nextBeatId": "post_unlock_b"
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "post_unlock_b",
+      "condition": {
+        "type": "zone_unlocked",
+        "zone": "post"
+      },
+      "npc": "zoya",
+      "text": "Тридцать лет с сумкой по этим улицам. Каждый дом знаю. И кто кому пишет — тоже.",
+      "choices": [
+        {
+          "label": "Вот это память",
+          "nextBeatId": null
+        },
+        {
+          "label": "Мне нужна помощь",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true,
+      "chainOnly": true
+    },
+    {
+      "id": "post_letter",
+      "condition": {
+        "type": "upgrade_bought",
+        "upgradeId": "post_counter"
+      },
+      "npc": "zoya",
+      "text": "Эту квитанцию я помню. Письмо Вере твоя бабушка сдала, а через час пришла и забрала.",
+      "choices": [
+        {
+          "label": "Почему?",
+          "nextBeatId": "post_letter_b"
+        },
+        {
+          "label": "Не может быть",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "post_letter_b",
+      "condition": {
+        "type": "upgrade_bought",
+        "upgradeId": "post_counter"
+      },
+      "npc": "zoya",
+      "text": "Сказала: «А вдруг не ответит? Лучше уж не знать». Испугалась она, вот и всё.",
+      "choices": [
+        {
+          "label": "Расскажу Вере",
+          "nextBeatId": null
+        },
+        {
+          "label": "Как жаль",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true,
+      "chainOnly": true
+    },
+    {
+      "id": "post_done",
+      "condition": {
+        "type": "room_complete",
+        "zone": "post"
+      },
+      "npc": "zoya",
+      "text": "Почта работает! А граммофон в вашем кафе — Льва. Он со снимка, живёт над старым клубом.",
+      "choices": [
+        {
+          "label": "Зайдём к нему",
+          "nextBeatId": null
+        },
+        {
+          "label": "Тот граммофон?",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    }
+  ],
+  "npcs": [
+    {
+      "id": "zoya",
+      "name": "Зоя",
+      "color": "#4F7FA8",
+      "emoji": "✉️",
+      "look": "A lively woman about 65, short curly grey hair, rosy cheeks, bright eyes, navy blue postal jacket with brass buttons, a leather mail bag strap over her shoulder, a bright red scarf."
+    }
+  ],
+  "chain": {
+    "id": "post_letters",
+    "name": "Письма и посылки",
+    "generator": {
+      "id": "gen_post",
+      "name": "Почтовая сумка",
+      "emoji": "👜",
+      "prompt": "A worn brown leather postal satchel with a long strap and a brass buckle, letters peeking out."
+    },
+    "items": [
+      {
+        "id": "pt1",
+        "name": "Марка",
+        "emoji": "🏷️",
+        "description": "Крошечная, с зубчиками",
+        "prompt": "A single postage stamp with perforated edges and a little lighthouse picture."
+      },
+      {
+        "id": "pt2",
+        "name": "Открытка",
+        "emoji": "💌",
+        "description": "Привет с моря",
+        "prompt": "A single picture postcard with a sea view and a stamp in the corner."
+      },
+      {
+        "id": "pt3",
+        "name": "Конверт",
+        "emoji": "✉️",
+        "description": "Подписан от руки",
+        "prompt": "A cream paper envelope with a hand-written address and a red wax seal."
+      },
+      {
+        "id": "pt4",
+        "name": "Пачка писем",
+        "emoji": "📨",
+        "description": "Перевязана бечёвкой",
+        "prompt": "A small bundle of letters tied with twine."
+      },
+      {
+        "id": "pt5",
+        "name": "Бандероль",
+        "emoji": "📦",
+        "description": "В крафте и с марками",
+        "prompt": "A small parcel wrapped in brown kraft paper with stamps and string."
+      },
+      {
+        "id": "pt6",
+        "name": "Посылка с бантом",
+        "emoji": "🎁",
+        "description": "Подарок издалека",
+        "prompt": "A brown paper parcel tied with a red ribbon bow and a paper tag."
+      },
+      {
+        "id": "pt7",
+        "name": "Дорожный сундучок",
+        "emoji": "🧳",
+        "description": "Полон писем и подарков",
+        "prompt": "A small vintage travel trunk with brass corners, overflowing with letters and wrapped gifts."
+      }
+    ]
+  }
+}

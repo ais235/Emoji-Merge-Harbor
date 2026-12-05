@@ -1,0 +1,385 @@
+{
+  "id": "pier",
+  "row": 23,
+  "name": "Пирс",
+  "emoji": "⚓",
+  "room": {
+    "bgColor": "#EDF3F6",
+    "bgEmoji": "⚓",
+    "prompt": "This place is the end of an old wooden harbour pier: left wall is the side of a small boat shed of horizontal wooden boards painted faded sky blue, right wall is a white wooden pier railing with thick rope, with calm sea and sky behind it, floor of weathered pale wooden planks, one wide wooden door with a small round window in the left shed wall. Sunny, fresh and friendly, not dirty, not dark.",
+    "furnish": "Furniture: along the left blue shed wall, starting from the back corner: a stack of three wooden fruit crates in the back corner; then a small wooden lemonade stall with a striped yellow awning and glass jugs against the shed wall; a string of colourful triangular fabric bunting flags strung along the top of the shed wall above the stall; a polished brass ship bell on a wall bracket on the shed wall closer to the front; an old oak barrel with iron hoops on the floor under the bell. Along the right white railing, from the back corner: a draped old fishing net with cork floats draped over the railing; two long wooden planter boxes with red geraniums along the railing below the nets; a weathered wooden bench with a backrest, its back to the railing, facing into the pier; a red and white life ring with a rope hanging on the railing above the bench. Standing on the planks: a black iron mooring bollard with a thick rope looped around it near the right railing at the front, and a painted wooden welcome sign on a wooden easel slightly in front of the stall. Near the open front edge of the floor: a flat long woven jute runner mat.",
+    "geo": {
+      "floor": {
+        "back": [
+          701,
+          296
+        ],
+        "left": [
+          195,
+          501
+        ],
+        "right": [
+          1195,
+          506
+        ]
+      }
+    }
+  },
+  "furnitureLine": "Пирс понемногу наряжается к празднику.",
+  "enterLines": [
+    {
+      "npc": "tom",
+      "text": "Праздник устроим тут. С пирса видна вся гавань, а гавани видно нас."
+    }
+  ],
+  "furniture": [
+    {
+      "id": "pier_crates",
+      "name": "Ящики с припасами",
+      "label": "Ящики",
+      "emoji": "📦",
+      "description": "Всё нужное для праздника",
+      "line": "В ящиках флажки, лампочки и банка Гришиного варенья. На всякий случай.",
+      "prompt": "A stack of three wooden fruit crates.",
+      "box": [
+        622,
+        180,
+        712,
+        358
+      ]
+    },
+    {
+      "id": "pier_stall",
+      "name": "Лимонадный прилавок",
+      "label": "Лимонад",
+      "emoji": "🍋",
+      "description": "Холодный лимонад для гостей",
+      "line": "Лимонад по бабушкиному рецепту. Первый стакан выпил Ося, второй тоже.",
+      "prompt": "A small wooden lemonade stall with a striped yellow awning and glass jugs.",
+      "box": [
+        440,
+        150,
+        638,
+        420
+      ]
+    },
+    {
+      "id": "pier_bunting",
+      "name": "Флажки",
+      "label": "Флажки",
+      "emoji": "🎏",
+      "description": "Цветная гирлянда над пирсом",
+      "line": "Флажки шьёт Нина. Ни один не повторяется.",
+      "prompt": "A string of colourful triangular fabric bunting flags.",
+      "box": [
+        404,
+        45,
+        700,
+        172
+      ],
+      "hang": true
+    },
+    {
+      "id": "pier_bell",
+      "name": "Рында",
+      "label": "Рында",
+      "emoji": "🔔",
+      "description": "Зовёт гостей на праздник",
+      "line": "Ося ударил в рынду, и с набережной помахали в ответ.",
+      "prompt": "A polished brass ship bell on a wall bracket.",
+      "box": [
+        206,
+        236,
+        284,
+        372
+      ],
+      "hang": true
+    },
+    {
+      "id": "pier_barrel",
+      "name": "Бочка",
+      "label": "Бочка",
+      "emoji": "🛢️",
+      "description": "И стол, и место для корзин",
+      "line": "На бочке можно поставить кружку, корзину или кота. Кот согласен.",
+      "prompt": "An old oak barrel with iron hoops.",
+      "box": [
+        202,
+        374,
+        310,
+        526
+      ]
+    },
+    {
+      "id": "pier_nets",
+      "name": "Рыболовные сети",
+      "label": "Сети",
+      "emoji": "🕸️",
+      "description": "Сушатся на солнце",
+      "line": "Сети сушатся на перилах. Пахнет морем и немного ухой.",
+      "prompt": "A draped old fishing net with cork floats.",
+      "box": [
+        736,
+        174,
+        884,
+        286
+      ]
+    },
+    {
+      "id": "pier_flowers",
+      "name": "Ящики с цветами",
+      "label": "Цветы",
+      "emoji": "🌸",
+      "description": "Пирс в цвету",
+      "line": "Нина принесла герань. Говорит, ветер ей нипочём.",
+      "prompt": "Two long wooden planter boxes with red geraniums.",
+      "box": [
+        720,
+        264,
+        972,
+        418
+      ]
+    },
+    {
+      "id": "pier_bench",
+      "name": "Скамья у перил",
+      "label": "Скамья",
+      "emoji": "🪑",
+      "description": "Смотреть, как приходят лодки",
+      "line": "Отсюда видно каждую лодку. И каждого, кто идёт к кафе.",
+      "prompt": "A weathered wooden bench with a backrest.",
+      "box": [
+        924,
+        322,
+        1142,
+        504
+      ]
+    },
+    {
+      "id": "pier_ring",
+      "name": "Спасательный круг",
+      "label": "Круг",
+      "emoji": "🛟",
+      "description": "На всякий случай",
+      "line": "Круг повесили для порядка. Ося говорит, лучше пусть висит без дела.",
+      "prompt": "A red and white life ring with a rope.",
+      "box": [
+        1058,
+        248,
+        1148,
+        364
+      ],
+      "hang": true
+    },
+    {
+      "id": "pier_bollard",
+      "name": "Швартовая тумба",
+      "label": "Тумба",
+      "emoji": "⚓",
+      "description": "Лодку Оси встретит первой",
+      "line": "К тумбе швартуют Осину лодку. Узел он завязал с закрытыми глазами.",
+      "prompt": "A black iron mooring bollard with a thick rope looped around it.",
+      "box": [
+        1080,
+        456,
+        1180,
+        556
+      ]
+    },
+    {
+      "id": "pier_sign",
+      "name": "Праздничная вывеска",
+      "label": "Вывеска",
+      "emoji": "🪧",
+      "description": "Добро пожаловать!",
+      "line": "Буквы рисовали все вместе. Вышло криво, зато от души.",
+      "prompt": "A painted wooden welcome sign on a wooden easel, decorated with ribbons.",
+      "box": [
+        354,
+        336,
+        490,
+        500
+      ]
+    },
+    {
+      "id": "pier_mat",
+      "name": "Джутовая дорожка",
+      "label": "Дорожка",
+      "emoji": "🟫",
+      "description": "Ведёт гостей к лимонаду",
+      "line": "Дорожка ведёт прямо к лимонаду. Гости не заблудятся.",
+      "prompt": "A flat long woven jute runner mat, lying on the planks.",
+      "box": [
+        284,
+        500,
+        782,
+        720
+      ],
+      "flat": true
+    }
+  ],
+  "story": [
+    {
+      "id": "pier_unlock",
+      "condition": {
+        "type": "zone_unlocked",
+        "zone": "pier"
+      },
+      "npc": "tom",
+      "text": "До праздника неделя. Вся улица в деле: Нина шьёт флажки, Гриша печёт, Лев репетирует.",
+      "choices": [
+        {
+          "label": "А я украшу пирс",
+          "nextBeatId": null
+        },
+        {
+          "label": "Успеем?",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "pier_bollard",
+      "condition": {
+        "type": "upgrade_bought",
+        "upgradeId": "pier_bollard"
+      },
+      "npc": "osya",
+      "text": "Швартовку проверил. Моя лодка встанет вот здесь, вся во флажках. Как в тот день на снимке.",
+      "choices": [
+        {
+          "label": "Будет красиво",
+          "nextBeatId": null
+        },
+        {
+          "label": "Покатаете нас?",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "pier_letter",
+      "condition": {
+        "type": "upgrade_bought",
+        "upgradeId": "pier_sign"
+      },
+      "npc": "zoya",
+      "text": "Тебе письмо! Сама донесла, по старой памяти. Смотри, обратный адрес от мамы.",
+      "choices": [
+        {
+          "label": "Открою!",
+          "nextBeatId": "pier_letter_b"
+        },
+        {
+          "label": "Руки дрожат",
+          "nextBeatId": "pier_letter_b"
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "pier_letter_b",
+      "condition": {
+        "type": "upgrade_bought",
+        "upgradeId": "pier_sign"
+      },
+      "npc": "lena",
+      "text": "Всего три слова: «Я приеду. Мама». Перечитала раз двадцать и всё равно не верю.",
+      "choices": [
+        {
+          "label": "Она приедет!",
+          "nextBeatId": null
+        },
+        {
+          "label": "Надо всё успеть",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true,
+      "chainOnly": true
+    },
+    {
+      "id": "pier_done",
+      "condition": {
+        "type": "room_complete",
+        "zone": "pier"
+      },
+      "npc": "lena",
+      "text": "Пирс готов. Осталась площадь гавани. Там и встретим гостей. И маму.",
+      "choices": [
+        {
+          "label": "Вперёд!",
+          "nextBeatId": null
+        },
+        {
+          "label": "Позову Тома",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    }
+  ],
+  "chain": {
+    "id": "pier_festive",
+    "name": "Праздничное",
+    "generator": {
+      "id": "gen_festive",
+      "name": "Праздничный сундук",
+      "emoji": "🎁",
+      "prompt": "A small painted wooden chest with an open lid, ribbons and confetti spilling out."
+    },
+    "items": [
+      {
+        "id": "fs1",
+        "name": "Ленточка",
+        "emoji": "🎀",
+        "description": "Для банта на двери",
+        "prompt": "A single curled pink satin ribbon tied in a bow."
+      },
+      {
+        "id": "fs2",
+        "name": "Флажок",
+        "emoji": "🚩",
+        "description": "Машет на ветру",
+        "prompt": "A small triangular red fabric flag on a wooden stick."
+      },
+      {
+        "id": "fs3",
+        "name": "Воздушный шарик",
+        "emoji": "🎈",
+        "description": "Рвётся в небо",
+        "prompt": "A shiny red balloon on a curly string."
+      },
+      {
+        "id": "fs4",
+        "name": "Гирлянда флажков",
+        "emoji": "🎏",
+        "description": "Цветная, как лето",
+        "prompt": "A short string of colourful triangular bunting flags."
+      },
+      {
+        "id": "fs5",
+        "name": "Бумажный фонарь",
+        "emoji": "🏮",
+        "description": "Светится к вечеру",
+        "prompt": "A glowing round paper lantern with a gold tassel."
+      },
+      {
+        "id": "fs6",
+        "name": "Хлопушка",
+        "emoji": "🎉",
+        "description": "Конфетти во все стороны",
+        "prompt": "A party popper bursting with colourful confetti and streamers."
+      },
+      {
+        "id": "fs7",
+        "name": "Фейерверк",
+        "emoji": "🎆",
+        "description": "Главное украшение вечера",
+        "prompt": "A bright colourful firework burst with golden sparkles."
+      }
+    ]
+  }
+}

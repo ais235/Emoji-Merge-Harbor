@@ -1,0 +1,203 @@
+[
+ {
+  "name": "embankment-bg",
+  "prompt": "Empty isometric room for a cozy cafe merge game. Match the reference image exactly in camera angle, wall height, floor diamond size and position, framing and the soft blurred backdrop around the room (reference = composition and style). Two back walls and the floor, open front, completely empty: no furniture, no props, no people. This is a corner of an old seaside promenade seen as an open corner: left wall is a low pale grey stone parapet topped with a black cast-iron railing, with a calm blue sea and sky visible above it, right wall is the facade of an old harbour warehouse in soft pale blue plaster with one round window with a white frame, the floor is warm weathered honey-coloured wooden boardwalk planks. Fresh, bright, warm and tidy, not dirty, not dark.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\rooms\\kitchen-bg.webp=composition reference"
+  ],
+  "size": "1408x768",
+  "alpha": "none",
+  "fit": "cover"
+ },
+ {
+  "name": "embankment-room",
+  "prompt": "Furnish this exact empty isometric room. Keep the room itself identical to the reference: same walls, window, floor, skirting boards, camera angle, framing and blurred backdrop. Only add furniture, standing neatly and logically like in a carefully designed cozy room: every piece aligned to the floor and wall lines in the same isometric perspective as the room, backs flush against the walls, nothing floating, nothing crossing the skirting boards, no piece overlapping another, the middle of the floor left open. Furniture: along the left stone parapet, starting from the back corner: a tall old cast-iron harbour lamp post with a lantern in the back corner; then a long wooden bench with a curved back facing the sea, its back to the parapet; on the railing above the bench a red and white ring lifebuoy with a rope; a brass coin-operated sightseeing telescope on a short iron stand against the parapet near the front. Along the right blue facade, from the back corner: two wooden barrels with a coil of rope on top in the back corner against the facade; an old fishing net hung on the wall with cork floats and starfish on the facade above the barrels; large clay pots with blue hydrangeas on the ground under the round window against the facade; next to the window on the facade a round wooden sign with a painted seagull on a wrought-iron bracket; a black iron mooring bollard with a thick rope wound around it near the front of the facade. Standing on their own, slightly in front of the bench and leaving the centre clear: a small striped lemonade cart with a canopy; an old rusty-red ship anchor standing upright on a small stone base. Near the open front edge of the floor: a flat long striped runner rug in navy and white lying on the boards.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\embankment\\gen\\embankment-bg.png=room to furnish, keep it unchanged",
+   "D:\\project\\Emoji-Merge-Harbor\\public\\rooms\\kitchen\\kitchen_corner.webp=furniture style reference"
+  ],
+  "size": "1408x768",
+  "alpha": "none",
+  "fit": "cover"
+ },
+ {
+  "name": "embankment-embankment_lamp",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A tall old cast-iron harbour lamp post with a lantern. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\embankment\\crops\\embankment_lamp.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "embankment-embankment_bench",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A long wooden bench with a curved back facing the sea. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\embankment\\crops\\embankment_bench.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "embankment-embankment_lifebuoy",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A red and white ring lifebuoy with a rope. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\embankment\\crops\\embankment_lifebuoy.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "embankment-embankment_telescope",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A brass coin-operated sightseeing telescope on a short iron stand. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\embankment\\crops\\embankment_telescope.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "embankment-embankment_barrels",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: Two wooden barrels with a coil of rope on top. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\embankment\\crops\\embankment_barrels.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "embankment-embankment_nets",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: An old fishing net hung on the wall with cork floats and starfish. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\embankment\\crops\\embankment_nets.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "embankment-embankment_pots",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: Large clay pots with blue hydrangeas. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\embankment\\crops\\embankment_pots.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "embankment-embankment_sign",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A round wooden sign with a painted seagull on a wrought-iron bracket. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\embankment\\crops\\embankment_sign.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "embankment-embankment_bollard",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A black iron mooring bollard with a thick rope wound around it. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\embankment\\crops\\embankment_bollard.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "embankment-embankment_cart",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A small striped lemonade cart with a canopy. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\embankment\\crops\\embankment_cart.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "embankment-embankment_anchor",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: An old rusty-red ship anchor standing upright on a small stone base. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\embankment\\crops\\embankment_anchor.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "embankment-embankment_mat",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A flat long striped runner rug in navy and white lying on the boards. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\embankment\\crops\\embankment_mat.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "embankment-gen_sea",
+  "prompt": "A small fishing landing net with a long wooden handle and a round rim. Game item icon, one object, front three-quarter view, same style as the reference icon.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\items\\hl5.webp=icon style reference"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "embankment-sf1",
+  "prompt": "A small ribbed seashell in cream and pink. Game item icon, one object, front three-quarter view, same style as the reference icon.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\items\\hl5.webp=icon style reference"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "embankment-sf2",
+  "prompt": "A smooth frosted piece of sea glass in soft turquoise. Game item icon, one object, front three-quarter view, same style as the reference icon.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\items\\hl5.webp=icon style reference"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "embankment-sf3",
+  "prompt": "A dried orange starfish with five arms. Game item icon, one object, front three-quarter view, same style as the reference icon.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\items\\hl5.webp=icon style reference"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "embankment-sf4",
+  "prompt": "A large spiral rapana sea snail shell with a glossy orange inside. Game item icon, one object, front three-quarter view, same style as the reference icon.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\items\\hl5.webp=icon style reference"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "embankment-sf5",
+  "prompt": "A green glass bottle with a cork and a rolled paper note inside. Game item icon, one object, front three-quarter view, same style as the reference icon.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\items\\hl5.webp=icon style reference"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "embankment-sf6",
+  "prompt": "An old brass pocket compass with an open lid. Game item icon, one object, front three-quarter view, same style as the reference icon.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\items\\hl5.webp=icon style reference"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "embankment-sf7",
+  "prompt": "A small open wooden treasure chest filled with shining pearls. Game item icon, one object, front three-quarter view, same style as the reference icon.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\items\\hl5.webp=icon style reference"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ }
+]

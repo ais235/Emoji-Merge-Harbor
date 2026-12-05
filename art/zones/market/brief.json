@@ -1,0 +1,304 @@
+{
+  "id": "market",
+  "row": 17,
+  "name": "Рынок",
+  "emoji": "🧺",
+  "room": {
+    "bgColor": "#F7EEDF",
+    "bgEmoji": "🧺",
+    "prompt": "This is a corner of a small old street market seen as an open corner: left wall is the facade of an old market hall in warm butter-yellow plaster with one wide arched wooden doorway, right wall is a low weathered wooden fence painted soft sky blue, the floor is worn warm sandy stone slabs. Sunny, lively, warm and tidy, not dirty, not dark.",
+    "furnish": "Furniture: along the left yellow facade, starting from the back corner: a wooden market stall with a striped awning and crates of apples and pears in the back corner, its back to the facade; a vintage cast-iron market scale with brass weights standing on a wooden barrel next to it against the facade; above them on the facade a hand-painted wooden shop sign with a painted carrot and apple, no letters; to the right of the doorway a small wooden table with jars of honey and a checkered cloth against the facade; above the honey table on the facade a round vintage station-style wall clock with a cream face. Along the right blue fence, from the back corner: a wooden market stall with a green awning and baskets of vegetables with its back to the fence; above it on the fence a string of colourful triangular bunting flags; a small dairy cart with metal milk cans and a wooden wheel against the fence; a stack of wooden crates with pumpkins and cabbages against the fence near the front. Standing on their own, slightly in front of the stalls and leaving the centre clear: a wooden hand cart with large spoked wheels loaded with watermelons; a low wooden platform stage with a little railing and a stool for a musician. Near the open front edge of the floor: a flat woven jute mat in natural and red stripes lying on the ground.",
+    "geo": {
+      "floor": {
+        "back": [
+          705,
+          300
+        ],
+        "left": [
+          172,
+          497
+        ],
+        "right": [
+          1205,
+          502
+        ]
+      }
+    }
+  },
+  "furnitureLine": "На рынке снова торгуются и смеются.",
+  "enterLines": [
+    {
+      "npc": "lena",
+      "text": "Бабушка ходила сюда по субботам. Говорила, без рынка улица не улица."
+    }
+  ],
+  "furniture": [
+    {
+      "id": "market_fruit",
+      "name": "Фруктовый прилавок",
+      "label": "Фрукты",
+      "emoji": "🍎",
+      "description": "Яблоки из ближних садов",
+      "line": "Яблоки как те, что бабушка пекла в шарлотку.",
+      "prompt": "A wooden market stall with a striped awning and crates of apples and pears.",
+      "box": [
+        193,
+        273,
+        352,
+        494
+      ]
+    },
+    {
+      "id": "market_scales",
+      "name": "Рыночные весы",
+      "label": "Весы",
+      "emoji": "⚖️",
+      "description": "Гири начищены до блеска",
+      "line": "Весы честные — Зоя проверила на своей сумке.",
+      "prompt": "A vintage cast-iron market scale with brass weights standing on a wooden barrel.",
+      "box": [
+        181,
+        370,
+        259,
+        512
+      ]
+    },
+    {
+      "id": "market_sign",
+      "name": "Расписная вывеска",
+      "label": "Вывеска",
+      "emoji": "🪧",
+      "description": "Морковка и яблоко на доске",
+      "line": "Вывеску расписал Том. Морковка вышла как живая.",
+      "prompt": "A hand-painted wooden shop sign with a painted carrot and apple, no letters.",
+      "box": [
+        196,
+        210,
+        307,
+        297
+      ],
+      "hang": true
+    },
+    {
+      "id": "market_honey",
+      "name": "Столик с мёдом",
+      "label": "Мёд",
+      "emoji": "🍯",
+      "description": "Липовый, гречишный, цветочный",
+      "line": "Гриша уже выпросил банку липового для пирогов.",
+      "prompt": "A small wooden table with jars of honey and a checkered cloth.",
+      "box": [
+        566,
+        232,
+        690,
+        377
+      ]
+    },
+    {
+      "id": "market_clock",
+      "name": "Часы над входом",
+      "label": "Часы",
+      "emoji": "🕰️",
+      "description": "Пошли с первого завода",
+      "line": "Часы пошли! Теперь никто не опоздает к открытию.",
+      "prompt": "A round vintage station-style wall clock with a cream face.",
+      "box": [
+        573,
+        93,
+        664,
+        200
+      ],
+      "hang": true
+    },
+    {
+      "id": "market_veg",
+      "name": "Овощной прилавок",
+      "label": "Овощи",
+      "emoji": "🥕",
+      "description": "Морковь прямо с грядки",
+      "line": "Корзинки полны. Тамара бы оценила такую морковь.",
+      "prompt": "A wooden market stall with a green awning and baskets of vegetables.",
+      "box": [
+        708,
+        203,
+        880,
+        412
+      ]
+    },
+    {
+      "id": "market_garland",
+      "name": "Флажки",
+      "label": "Флажки",
+      "emoji": "🎏",
+      "description": "Как к празднику",
+      "line": "С флажками рынок сразу будто в выходной.",
+      "prompt": "A string of colourful triangular bunting flags.",
+      "box": [
+        738,
+        158,
+        1187,
+        347
+      ],
+      "hang": true
+    },
+    {
+      "id": "market_milk",
+      "name": "Молочная тележка",
+      "label": "Молоко",
+      "emoji": "🥛",
+      "description": "Бидоны с утренним молоком",
+      "line": "Молоко к кофе теперь берём прямо здесь.",
+      "prompt": "A small dairy cart with metal milk cans and a wooden wheel.",
+      "box": [
+        850,
+        298,
+        982,
+        444
+      ]
+    },
+    {
+      "id": "market_crates",
+      "name": "Ящики с урожаем",
+      "label": "Урожай",
+      "emoji": "🎃",
+      "description": "Тыквы и кочаны горкой",
+      "line": "Такую тыкву одной не унести. Позовём Тома.",
+      "prompt": "A stack of wooden crates with pumpkins and cabbages.",
+      "box": [
+        983,
+        368,
+        1162,
+        517
+      ]
+    },
+    {
+      "id": "market_cart",
+      "name": "Тачка с арбузами",
+      "label": "Арбузы",
+      "emoji": "🍉",
+      "description": "Каждый звенит, если постучать",
+      "line": "Нина стучит по каждому арбузу. Говорит, так надо.",
+      "prompt": "A wooden hand cart with large spoked wheels loaded with watermelons.",
+      "box": [
+        286,
+        460,
+        502,
+        594
+      ]
+    },
+    {
+      "id": "market_stage",
+      "name": "Маленькая сцена",
+      "label": "Сцена",
+      "emoji": "🎤",
+      "description": "Для музыки в базарный день",
+      "line": "Сцена готова. Осталось уговорить Льва сыграть.",
+      "prompt": "A low wooden platform stage with a little railing and a stool for a musician.",
+      "box": [
+        798,
+        448,
+        1042,
+        627
+      ]
+    },
+    {
+      "id": "market_mat",
+      "name": "Плетёная дорожка",
+      "label": "Дорожка",
+      "emoji": "🟫",
+      "description": "Чтобы не скользить",
+      "line": "По дорожке и с полными корзинами идти легко.",
+      "prompt": "A flat woven jute mat in natural and red stripes lying on the ground.",
+      "box": [
+        528,
+        588,
+        789,
+        717
+      ],
+      "flat": true
+    }
+  ],
+  "story": [
+    {
+      "id": "market_unlock",
+      "condition": {
+        "type": "zone_unlocked",
+        "zone": "market"
+      },
+      "npc": "lena",
+      "text": "Мэрия думает, что квартал пустой. Покажем, что он живой: устроим праздник улицы!",
+      "choices": [
+        {
+          "label": "Отличная мысль",
+          "nextBeatId": "market_unlock_b"
+        },
+        {
+          "label": "А успеем?",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "market_unlock_b",
+      "condition": {
+        "type": "zone_unlocked",
+        "zone": "market"
+      },
+      "npc": "grisha",
+      "text": "Праздник без пирогов не бывает. Я напеку на всю улицу, только скажите когда.",
+      "choices": [
+        {
+          "label": "Договорились",
+          "nextBeatId": null
+        },
+        {
+          "label": "Гриша, вы чудо",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true,
+      "chainOnly": true
+    },
+    {
+      "id": "market_stage_scene",
+      "condition": {
+        "type": "upgrade_bought",
+        "upgradeId": "market_stage"
+      },
+      "npc": "lev",
+      "text": "Сцена есть, значит, будет и музыка. Соберу ребят, как в старые времена.",
+      "choices": [
+        {
+          "label": "Ждём вас",
+          "nextBeatId": null
+        },
+        {
+          "label": "А кто ребята?",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "market_done",
+      "condition": {
+        "type": "room_complete",
+        "zone": "market"
+      },
+      "npc": "vera",
+      "text": "Праздник надо делать у гавани. Там раньше гуляла вся улица. Только набережная заросла.",
+      "choices": [
+        {
+          "label": "Расчистим",
+          "nextBeatId": null
+        },
+        {
+          "label": "Идём смотреть",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    }
+  ]
+}

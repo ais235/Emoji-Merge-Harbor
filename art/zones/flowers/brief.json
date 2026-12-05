@@ -1,0 +1,363 @@
+{
+  "id": "flowers",
+  "row": 11,
+  "name": "Цветочная лавка",
+  "emoji": "💐",
+  "room": {
+    "bgColor": "#F7EEEA",
+    "bgEmoji": "💐",
+    "prompt": "This room is a small old flower shop on a quiet street: left wall of whitewashed brick with a soft cream tint, right wall of vertical wooden boards painted pale dusty pink, floor of warm terracotta tiles with a few soft worn patches, one tall wooden-framed shop window with small panes on the left wall. Warm, fresh and cozy, not dirty, not dark.",
+    "furnish": "Furniture: along the left brick wall, starting from the back corner: a vintage glass-door flower cooler cabinet with buckets of roses inside standing in the back corner; then under the window a low tiered wooden stand with zinc buckets of fresh flowers; then a wooden shop counter with a brass bell and a roll of kraft wrapping paper, pushed against the brick wall to the right of the window; above the counter on the brick wall a small chalkboard in a wooden frame with a hand-written price list. Along the right pink wall, from the back corner: a tall wooden shelf with potted plants in clay pots pushed against the wall; a wooden florist worktable with ribbons, scissors and twine, against the wall; above the worktable on the pink wall a wooden wall rack with macrame hanging planters and trailing ivy; a vintage cream bicycle with a wicker basket full of flowers leaning against the pink wall closer to the front. On the floor slightly in front of the counter: a small wooden flower cart on two wheels with bunches of flowers. Near the open front edge of the floor: a flat woven jute rug with a pale pink border.",
+    "geo": {
+      "floor": {
+        "back": [
+          700,
+          282
+        ],
+        "left": [
+          202,
+          494
+        ],
+        "right": [
+          1188,
+          499
+        ]
+      }
+    }
+  },
+  "furnitureLine": "В лавке пахнет мокрыми стеблями и розами.",
+  "enterLines": [
+    {
+      "npc": "lena",
+      "text": "Лавка прямо напротив кафе. Из окна видно нашу дверь!"
+    }
+  ],
+  "furniture": [
+    {
+      "id": "flowers_cooler",
+      "name": "Цветочная витрина",
+      "label": "Витрина",
+      "emoji": "🌹",
+      "description": "Розы стоят свежими неделю",
+      "line": "За стеклом розы как будто только что срезали.",
+      "prompt": "A vintage glass-door flower cooler cabinet with buckets of roses inside, painted cream metal frame.",
+      "box": [
+        186,
+        248,
+        344,
+        522
+      ]
+    },
+    {
+      "id": "flowers_buckets",
+      "name": "Вёдра с цветами",
+      "label": "Вёдра",
+      "emoji": "🪣",
+      "description": "Тюльпаны, пионы, ромашки",
+      "line": "Прохожие замедляют шаг у окна. Работает!",
+      "prompt": "A low tiered wooden stand with zinc buckets of fresh flowers: tulips, peonies and daisies.",
+      "box": [
+        338,
+        324,
+        524,
+        522
+      ]
+    },
+    {
+      "id": "flowers_counter",
+      "name": "Прилавок",
+      "label": "Прилавок",
+      "emoji": "🛎️",
+      "description": "С колокольчиком для гостей",
+      "line": "Динь! Первый покупатель уже звонит в колокольчик.",
+      "prompt": "A wooden shop counter with a brass bell and a roll of kraft wrapping paper on top.",
+      "box": [
+        508,
+        228,
+        712,
+        404
+      ]
+    },
+    {
+      "id": "flowers_board",
+      "name": "Меловая доска",
+      "label": "Доска",
+      "emoji": "🖍️",
+      "description": "Цены и цветок дня",
+      "line": "Вера написала: «Цветок дня — тот, что вам нравится».",
+      "prompt": "A small chalkboard in a wooden frame with simple chalk drawings of flowers, no letters, no numbers.",
+      "box": [
+        522,
+        100,
+        636,
+        260
+      ],
+      "hang": true
+    },
+    {
+      "id": "flowers_shelf",
+      "name": "Полка с горшками",
+      "label": "Горшки",
+      "emoji": "🪴",
+      "description": "Зелень, которая живёт годами",
+      "line": "Каждому горшку Нина дала имя. Я пока запомнила три.",
+      "prompt": "A tall wooden shelf with potted plants in clay pots: ferns, a small lemon tree, succulents.",
+      "box": [
+        704,
+        90,
+        864,
+        412
+      ]
+    },
+    {
+      "id": "flowers_table",
+      "name": "Стол флориста",
+      "label": "Стол",
+      "emoji": "✂️",
+      "description": "Здесь рождаются букеты",
+      "line": "Ленты, ножницы, шпагат — всё под рукой у Нины.",
+      "prompt": "A wooden florist worktable with ribbons, scissors and twine, a half-made bouquet on top.",
+      "box": [
+        812,
+        286,
+        1026,
+        496
+      ]
+    },
+    {
+      "id": "flowers_planters",
+      "name": "Подвесные кашпо",
+      "label": "Кашпо",
+      "emoji": "🌿",
+      "description": "Плющ спускается до самого стола",
+      "line": "Плющ скоро доберётся до потолка. Нина только рада.",
+      "prompt": "A wooden wall rack with macrame hanging planters and trailing ivy.",
+      "box": [
+        880,
+        144,
+        1082,
+        342
+      ],
+      "hang": true
+    },
+    {
+      "id": "flowers_bicycle",
+      "name": "Велосипед с корзиной",
+      "label": "Велосипед",
+      "emoji": "🚲",
+      "description": "Доставка по всему кварталу",
+      "line": "Звонок у велосипеда тот же, что и тридцать лет назад.",
+      "prompt": "A vintage cream bicycle with a wicker basket full of flowers.",
+      "box": [
+        978,
+        342,
+        1170,
+        538
+      ]
+    },
+    {
+      "id": "flowers_cart",
+      "name": "Цветочная тележка",
+      "label": "Тележка",
+      "emoji": "🌻",
+      "description": "Утром её выкатят на улицу",
+      "line": "Утром выкатим тележку к кафе, пусть улица цветёт.",
+      "prompt": "A small wooden flower cart on two wheels with bunches of flowers.",
+      "box": [
+        572,
+        368,
+        742,
+        526
+      ]
+    },
+    {
+      "id": "flowers_rug",
+      "name": "Коврик у двери",
+      "label": "Коврик",
+      "emoji": "🟫",
+      "description": "Чтобы лепестки не разлетались",
+      "line": "Лепестки теперь остаются на коврике, а не в кафе.",
+      "prompt": "A flat woven jute rug with a pale pink border lying on the floor.",
+      "box": [
+        466,
+        538,
+        848,
+        716
+      ],
+      "flat": true
+    }
+  ],
+  "story": [
+    {
+      "id": "flowers_unlock",
+      "condition": {
+        "type": "zone_unlocked",
+        "zone": "flowers"
+      },
+      "npc": "vera",
+      "text": "Я решила: остаюсь. Открою цветочную лавку прямо напротив кафе. Поможешь мне?",
+      "choices": [
+        {
+          "label": "Конечно!",
+          "nextBeatId": null
+        },
+        {
+          "label": "А кто с цветами?",
+          "nextBeatId": "flowers_unlock_b"
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "flowers_unlock_b",
+      "condition": {
+        "type": "zone_unlocked",
+        "zone": "flowers"
+      },
+      "npc": "vera",
+      "text": "Нина, та, что на снимке с букетом. Живёт через две улицы, я ей уже позвонила.",
+      "choices": [
+        {
+          "label": "Ждём её",
+          "nextBeatId": null
+        },
+        {
+          "label": "Вот это новость",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true,
+      "chainOnly": true
+    },
+    {
+      "id": "flowers_nina",
+      "condition": {
+        "type": "upgrade_bought",
+        "upgradeId": "flowers_table"
+      },
+      "npc": "nina",
+      "text": "Стол флориста! Я за таким тридцать лет вязала букеты. Руки сами всё вспоминают.",
+      "choices": [
+        {
+          "label": "Научите меня?",
+          "nextBeatId": null
+        },
+        {
+          "label": "Он ваш",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "flowers_bicycle_memory",
+      "condition": {
+        "type": "upgrade_bought",
+        "upgradeId": "flowers_bicycle"
+      },
+      "npc": "nina",
+      "text": "На таком я каждое утро возила букеты в кафе. Твоя бабушка ставила их на каждый стол.",
+      "choices": [
+        {
+          "label": "Давайте снова",
+          "nextBeatId": null
+        },
+        {
+          "label": "Как в кафе",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "flowers_done",
+      "condition": {
+        "type": "room_complete",
+        "zone": "flowers"
+      },
+      "npc": "nina",
+      "text": "Лавка открыта! А хлеб для кафе пёк Гриша. Его пекарня на углу так и стоит.",
+      "choices": [
+        {
+          "label": "Сходим к нему",
+          "nextBeatId": null
+        },
+        {
+          "label": "Он ещё там?",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    }
+  ],
+  "npcs": [
+    {
+      "id": "nina",
+      "name": "Нина",
+      "color": "#B4677A",
+      "emoji": "💐",
+      "look": "A kind woman about 70, silver hair in a loose bun, reading glasses on a beaded cord, green linen apron over a floral blouse, a sprig of lavender tucked in the apron pocket."
+    }
+  ],
+  "chain": {
+    "id": "flowers_bouquets",
+    "name": "Букеты",
+    "generator": {
+      "id": "gen_flowers",
+      "name": "Садовые ножницы",
+      "emoji": "✂️",
+      "prompt": "A pair of vintage garden pruning shears with worn wooden handles and a green twine loop."
+    },
+    "items": [
+      {
+        "id": "fw1",
+        "name": "Ромашка",
+        "emoji": "🌼",
+        "description": "Простая и солнечная",
+        "prompt": "A single white daisy with a yellow centre and a short green stem."
+      },
+      {
+        "id": "fw2",
+        "name": "Тюльпан",
+        "emoji": "🌷",
+        "description": "Первый весенний цветок",
+        "prompt": "A single pink tulip on a green stem with two leaves."
+      },
+      {
+        "id": "fw3",
+        "name": "Роза",
+        "emoji": "🌹",
+        "description": "Алая, с капелькой росы",
+        "prompt": "A single red rose on a long stem with a drop of dew on a petal."
+      },
+      {
+        "id": "fw4",
+        "name": "Ваза с ромашками",
+        "emoji": "🏺",
+        "description": "Для столика у окна",
+        "prompt": "A small cream ceramic vase with a bunch of daisies."
+      },
+      {
+        "id": "fw5",
+        "name": "Букет в крафте",
+        "emoji": "🎀",
+        "description": "Перевязан лентой",
+        "prompt": "A mixed bouquet of tulips and roses wrapped in kraft paper and tied with a pink ribbon."
+      },
+      {
+        "id": "fw6",
+        "name": "Корзина цветов",
+        "emoji": "🧺",
+        "description": "Хватит на весь зал",
+        "prompt": "A wicker basket overflowing with peonies, roses and greenery."
+      },
+      {
+        "id": "fw7",
+        "name": "Свадебный букет",
+        "emoji": "💐",
+        "description": "Пионы, розы и жемчуг",
+        "prompt": "A lush round bridal bouquet of white peonies and blush roses with pearl pins and a satin ribbon."
+      }
+    ]
+  }
+}

@@ -1,0 +1,385 @@
+{
+  "id": "library",
+  "row": 15,
+  "name": "Библиотека",
+  "emoji": "📚",
+  "room": {
+    "bgColor": "#F1EEE4",
+    "bgEmoji": "📚",
+    "prompt": "This room is a small old neighbourhood library: left wall of soft sage-green painted plaster above a low wooden wainscot, right wall of warm cream plaster, floor of wide light oak planks with a few soft worn patches, one tall window with a wooden frame and small panes on the left wall. Warm, quiet and cozy, not dirty, not dark.",
+    "furnish": "Furniture: along the left green wall, starting from the back corner: a tall wooden bookcase with old leather-bound books standing in the back corner, with a wooden library ladder leaning against it; then under the window a long wooden reading desk with a green banker's lamp; then a wooden card catalog cabinet with small brass-handled drawers, pushed against the green wall to the right of the window; above the card catalog on the green wall a framed old map of the town. Along the right cream wall, from the back corner: a tall wooden bookcase with colourful book spines pushed against the wall; a low wooden shelf with children's picture books against the wall; a soft green reading armchair with a footstool, its back to the cream wall, facing into the room; above the armchair on the cream wall a brass wall lamp with a green glass shade. On the floor slightly in front of the card catalog: an old globe on a wooden stand. Closer to the front, on the right: a wooden book trolley with returned books. Near the open front edge of the floor: a flat round rug in muted green and cream.",
+    "geo": {
+      "floor": {
+        "back": [
+          700,
+          325
+        ],
+        "left": [
+          198,
+          510
+        ],
+        "right": [
+          1190,
+          512
+        ]
+      }
+    }
+  },
+  "furnitureLine": "В библиотеке снова тихо шуршат страницы.",
+  "enterLines": [
+    {
+      "npc": "lena",
+      "text": "Бабушка водила меня сюда летом. Здесь пахнет так же — бумагой и пылью."
+    }
+  ],
+  "furniture": [
+    {
+      "id": "library_bookcase",
+      "name": "Старый книжный шкаф",
+      "label": "Шкаф",
+      "emoji": "📕",
+      "description": "Книги в кожаных переплётах",
+      "line": "Некоторым книгам больше лет, чем этому дому.",
+      "prompt": "A tall wooden bookcase with old leather-bound books.",
+      "box": [
+        188,
+        194,
+        352,
+        522
+      ]
+    },
+    {
+      "id": "library_ladder",
+      "name": "Библиотечная лесенка",
+      "label": "Лесенка",
+      "emoji": "🪜",
+      "description": "До самой верхней полки",
+      "line": "С лесенки видно всю библиотеку. И паутину под потолком.",
+      "prompt": "A wooden library ladder with flat rungs, leaning upright.",
+      "box": [
+        250,
+        280,
+        358,
+        526
+      ]
+    },
+    {
+      "id": "library_desk",
+      "name": "Стол для чтения",
+      "label": "Стол",
+      "emoji": "📖",
+      "description": "С зелёной лампой",
+      "line": "Под зелёной лампой хочется читать до самого вечера.",
+      "prompt": "A long wooden reading desk with a green banker's lamp on top.",
+      "box": [
+        340,
+        300,
+        564,
+        486
+      ]
+    },
+    {
+      "id": "library_catalog",
+      "name": "Картотека",
+      "label": "Картотека",
+      "emoji": "🗃️",
+      "description": "На каждую книгу карточка",
+      "line": "В картотеке нашлась карточка с бабушкиной фамилией!",
+      "prompt": "A wooden card catalog cabinet with small brass-handled drawers.",
+      "box": [
+        518,
+        204,
+        670,
+        412
+      ]
+    },
+    {
+      "id": "library_map",
+      "name": "Карта города",
+      "label": "Карта",
+      "emoji": "🗺️",
+      "description": "Наша улица там тоже есть",
+      "line": "На карте кафе отмечено крестиком. Кто-то очень его любил.",
+      "prompt": "A framed old map of the town with a harbour and a lighthouse.",
+      "box": [
+        520,
+        78,
+        654,
+        222
+      ],
+      "hang": true
+    },
+    {
+      "id": "library_spines",
+      "name": "Шкаф с романами",
+      "label": "Романы",
+      "emoji": "📗",
+      "description": "Яркие корешки в ряд",
+      "line": "Вера уже набрала стопку. Говорит, на зиму.",
+      "prompt": "A tall wooden bookcase with colourful book spines.",
+      "box": [
+        746,
+        106,
+        916,
+        428
+      ]
+    },
+    {
+      "id": "library_kids",
+      "name": "Детская полка",
+      "label": "Детское",
+      "emoji": "🧸",
+      "description": "Сказки с картинками",
+      "line": "Те самые книжки из клуба встали на свою полку.",
+      "prompt": "A low wooden shelf with children's picture books.",
+      "box": [
+        886,
+        284,
+        1030,
+        448
+      ]
+    },
+    {
+      "id": "library_armchair",
+      "name": "Кресло для чтения",
+      "label": "Кресло",
+      "emoji": "🛋️",
+      "description": "С пуфиком для ног",
+      "line": "Села на минутку — и прочла полкнижки.",
+      "prompt": "A soft green reading armchair with a footstool.",
+      "box": [
+        952,
+        328,
+        1174,
+        532
+      ]
+    },
+    {
+      "id": "library_lamp",
+      "name": "Лампа над креслом",
+      "label": "Лампа",
+      "emoji": "💡",
+      "description": "Круг света для книги",
+      "line": "Теперь у кресла свой маленький круг света.",
+      "prompt": "A brass wall lamp with a green glass shade.",
+      "box": [
+        1026,
+        218,
+        1116,
+        300
+      ],
+      "hang": true
+    },
+    {
+      "id": "library_globe",
+      "name": "Глобус",
+      "label": "Глобус",
+      "emoji": "🌍",
+      "description": "Старый, с выцветшими морями",
+      "line": "Крутанула глобус — палец остановился на нашей гавани.",
+      "prompt": "An old globe on a wooden stand with faded colours.",
+      "box": [
+        662,
+        252,
+        754,
+        394
+      ]
+    },
+    {
+      "id": "library_trolley",
+      "name": "Тележка с книгами",
+      "label": "Тележка",
+      "emoji": "🛒",
+      "description": "Вернули — расставим",
+      "line": "Соседи несут книги, взятые лет двадцать назад. Смешно!",
+      "prompt": "A wooden book trolley with returned books.",
+      "box": [
+        832,
+        490,
+        976,
+        644
+      ]
+    },
+    {
+      "id": "library_rug",
+      "name": "Круглый ковёр",
+      "label": "Ковёр",
+      "emoji": "🟢",
+      "description": "Посидеть на полу с книжкой",
+      "line": "На ковре уже устроились двое ребят с одной книжкой.",
+      "prompt": "A flat round rug in muted green and cream lying on the floor.",
+      "box": [
+        484,
+        522,
+        820,
+        678
+      ],
+      "flat": true
+    }
+  ],
+  "story": [
+    {
+      "id": "library_unlock",
+      "condition": {
+        "type": "zone_unlocked",
+        "zone": "library"
+      },
+      "npc": "lev",
+      "text": "Книжки в клубе? Их принесла твоя бабушка. Сказала, библиотеку закрыли, жалко выбрасывать.",
+      "choices": [
+        {
+          "label": "Вернём их сюда",
+          "nextBeatId": null
+        },
+        {
+          "label": "Чьи они?",
+          "nextBeatId": "library_unlock_b"
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "library_unlock_b",
+      "condition": {
+        "type": "zone_unlocked",
+        "zone": "library"
+      },
+      "npc": "lev",
+      "text": "Не знаю. Она только улыбнулась и сказала: «Одного очень любимого читателя».",
+      "choices": [
+        {
+          "label": "Загадочно",
+          "nextBeatId": null
+        },
+        {
+          "label": "Разберёмся",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true,
+      "chainOnly": true
+    },
+    {
+      "id": "library_books",
+      "condition": {
+        "type": "upgrade_bought",
+        "upgradeId": "library_kids"
+      },
+      "npc": "lena",
+      "text": "На форзаце: «Оля, 2 класс». Это мамин почерк. Мама тоже росла здесь, на этой улице.",
+      "choices": [
+        {
+          "label": "Покажу Вере",
+          "nextBeatId": null
+        },
+        {
+          "label": "Мама...",
+          "nextBeatId": "library_books_b"
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "library_books_b",
+      "condition": {
+        "type": "upgrade_bought",
+        "upgradeId": "library_kids"
+      },
+      "npc": "lena",
+      "text": "Мы давно не созванивались. Не ссорились, просто как-то отдалились. Даже не помню когда.",
+      "choices": [
+        {
+          "label": "Может, позвонить",
+          "nextBeatId": null
+        },
+        {
+          "label": "Потом подумаю",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true,
+      "chainOnly": true
+    },
+    {
+      "id": "library_done",
+      "condition": {
+        "type": "room_complete",
+        "zone": "library"
+      },
+      "npc": "tom",
+      "text": "Лена, бросай книжки, иди в сквер! Там фонтан расчищают, весь квартал собрался.",
+      "choices": [
+        {
+          "label": "Бегу!",
+          "nextBeatId": null
+        },
+        {
+          "label": "Что там?",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    }
+  ],
+  "chain": {
+    "id": "library_reading",
+    "name": "Книги",
+    "generator": {
+      "id": "gen_library",
+      "name": "Библиотечный штамп",
+      "emoji": "🖋️",
+      "prompt": "A vintage wooden-handled library date stamp next to a small ink pad."
+    },
+    "items": [
+      {
+        "id": "lb1",
+        "name": "Закладка",
+        "emoji": "🔖",
+        "description": "Чтобы не потерять место",
+        "prompt": "A single fabric bookmark with a little tassel."
+      },
+      {
+        "id": "lb2",
+        "name": "Тетрадь",
+        "emoji": "📓",
+        "description": "В клеточку, почти новая",
+        "prompt": "A single school notebook with a plain cardboard cover."
+      },
+      {
+        "id": "lb3",
+        "name": "Книжка",
+        "emoji": "📕",
+        "description": "Тонкая, в мягкой обложке",
+        "prompt": "A single thin red paperback book."
+      },
+      {
+        "id": "lb4",
+        "name": "Стопка книг",
+        "emoji": "📚",
+        "description": "На выходные хватит",
+        "prompt": "A small stack of three hardcover books in different colours."
+      },
+      {
+        "id": "lb5",
+        "name": "Сказки с картинками",
+        "emoji": "📖",
+        "description": "Открыта на любимой",
+        "prompt": "An open illustrated children's fairy tale book with colourful pictures."
+      },
+      {
+        "id": "lb6",
+        "name": "Энциклопедия",
+        "emoji": "📘",
+        "description": "Толстая, про всё на свете",
+        "prompt": "A thick blue encyclopedia volume with gold lettering on the spine."
+      },
+      {
+        "id": "lb7",
+        "name": "Старинный фолиант",
+        "emoji": "📜",
+        "description": "С золотым обрезом",
+        "prompt": "A large antique leather-bound book with gilded page edges and brass corner clasps."
+      }
+    ]
+  }
+}

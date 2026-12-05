@@ -1,0 +1,203 @@
+[
+ {
+  "name": "pier-bg",
+  "prompt": "Empty isometric room for a cozy cafe merge game. Match the reference image exactly in camera angle, wall height, floor diamond size and position, framing and the soft blurred backdrop around the room (reference = composition and style). Two back walls and the floor, open front, completely empty: no furniture, no props, no people. This place is the end of an old wooden harbour pier: left wall is the side of a small boat shed of horizontal wooden boards painted faded sky blue, right wall is a white wooden pier railing with thick rope, with calm sea and sky behind it, floor of weathered pale wooden planks, one wide wooden door with a small round window in the left shed wall. Sunny, fresh and friendly, not dirty, not dark.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\rooms\\kitchen-bg.webp=composition reference"
+  ],
+  "size": "1408x768",
+  "alpha": "none",
+  "fit": "cover"
+ },
+ {
+  "name": "pier-room",
+  "prompt": "Furnish this exact empty isometric room. Keep the room itself identical to the reference: same walls, window, floor, skirting boards, camera angle, framing and blurred backdrop. Only add furniture, standing neatly and logically like in a carefully designed cozy room: every piece aligned to the floor and wall lines in the same isometric perspective as the room, backs flush against the walls, nothing floating, nothing crossing the skirting boards, no piece overlapping another, the middle of the floor left open. Furniture: along the left blue shed wall, starting from the back corner: a stack of three wooden fruit crates in the back corner; then a small wooden lemonade stall with a striped yellow awning and glass jugs against the shed wall; a string of colourful triangular fabric bunting flags strung along the top of the shed wall above the stall; a polished brass ship bell on a wall bracket on the shed wall closer to the front; an old oak barrel with iron hoops on the floor under the bell. Along the right white railing, from the back corner: a draped old fishing net with cork floats draped over the railing; two long wooden planter boxes with red geraniums along the railing below the nets; a weathered wooden bench with a backrest, its back to the railing, facing into the pier; a red and white life ring with a rope hanging on the railing above the bench. Standing on the planks: a black iron mooring bollard with a thick rope looped around it near the right railing at the front, and a painted wooden welcome sign on a wooden easel slightly in front of the stall. Near the open front edge of the floor: a flat long woven jute runner mat.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\pier\\gen\\pier-bg.png=room to furnish, keep it unchanged",
+   "D:\\project\\Emoji-Merge-Harbor\\public\\rooms\\kitchen\\kitchen_corner.webp=furniture style reference"
+  ],
+  "size": "1408x768",
+  "alpha": "none",
+  "fit": "cover"
+ },
+ {
+  "name": "pier-pier_crates",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A stack of three wooden fruit crates. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\pier\\crops\\pier_crates.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "pier-pier_stall",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A small wooden lemonade stall with a striped yellow awning and glass jugs. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\pier\\crops\\pier_stall.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "pier-pier_bunting",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A string of colourful triangular fabric bunting flags. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\pier\\crops\\pier_bunting.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "pier-pier_bell",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A polished brass ship bell on a wall bracket. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\pier\\crops\\pier_bell.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "pier-pier_barrel",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: An old oak barrel with iron hoops. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\pier\\crops\\pier_barrel.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "pier-pier_nets",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A draped old fishing net with cork floats. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\pier\\crops\\pier_nets.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "pier-pier_flowers",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: Two long wooden planter boxes with red geraniums. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\pier\\crops\\pier_flowers.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "pier-pier_bench",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A weathered wooden bench with a backrest. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\pier\\crops\\pier_bench.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "pier-pier_ring",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A red and white life ring with a rope. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\pier\\crops\\pier_ring.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "pier-pier_bollard",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A black iron mooring bollard with a thick rope looped around it. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\pier\\crops\\pier_bollard.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "pier-pier_sign",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A painted wooden welcome sign on a wooden easel, decorated with ribbons. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\pier\\crops\\pier_sign.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "pier-pier_mat",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A flat long woven jute runner mat, lying on the planks. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\pier\\crops\\pier_mat.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "pier-gen_festive",
+  "prompt": "A small painted wooden chest with an open lid, ribbons and confetti spilling out. Game item icon, one object, front three-quarter view, same style as the reference icon.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\items\\hl5.webp=icon style reference"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "pier-fs1",
+  "prompt": "A single curled pink satin ribbon tied in a bow. Game item icon, one object, front three-quarter view, same style as the reference icon.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\items\\hl5.webp=icon style reference"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "pier-fs2",
+  "prompt": "A small triangular red fabric flag on a wooden stick. Game item icon, one object, front three-quarter view, same style as the reference icon.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\items\\hl5.webp=icon style reference"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "pier-fs3",
+  "prompt": "A shiny red balloon on a curly string. Game item icon, one object, front three-quarter view, same style as the reference icon.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\items\\hl5.webp=icon style reference"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "pier-fs4",
+  "prompt": "A short string of colourful triangular bunting flags. Game item icon, one object, front three-quarter view, same style as the reference icon.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\items\\hl5.webp=icon style reference"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "pier-fs5",
+  "prompt": "A glowing round paper lantern with a gold tassel. Game item icon, one object, front three-quarter view, same style as the reference icon.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\items\\hl5.webp=icon style reference"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "pier-fs6",
+  "prompt": "A party popper bursting with colourful confetti and streamers. Game item icon, one object, front three-quarter view, same style as the reference icon.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\items\\hl5.webp=icon style reference"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "pier-fs7",
+  "prompt": "A bright colourful firework burst with golden sparkles. Game item icon, one object, front three-quarter view, same style as the reference icon.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\items\\hl5.webp=icon style reference"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ }
+]

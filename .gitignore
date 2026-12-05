@@ -20,5 +20,6 @@ art/zones/*/rejected/**/*.png
 art/zones/*/crops/
 art/zones/*/crops.png
 art/zones/*/boxes.png
+art/zones/*/corners.png
 art/zones/*/critic.png
 art/zones/*/preview.png

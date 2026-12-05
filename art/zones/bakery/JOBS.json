@@ -1,0 +1,203 @@
+[
+ {
+  "name": "bakery-bg",
+  "prompt": "Empty isometric room for a cozy cafe merge game. Match the reference image exactly in camera angle, wall height, floor diamond size and position, framing and the soft blurred backdrop around the room (reference = composition and style). Two back walls and the floor, open front, completely empty: no furniture, no props, no people. This room is a small old neighbourhood bakery: left wall of warm cream plaster with a soft honey tint, right wall of pale red-orange brick, floor of worn wide honey-coloured wooden planks, one square window with a wooden frame and a little striped awning outside on the left wall. Warm, golden and cozy, not dirty, not dark.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\rooms\\kitchen-bg.webp=composition reference"
+  ],
+  "size": "1408x768",
+  "alpha": "none",
+  "fit": "cover"
+ },
+ {
+  "name": "bakery-room",
+  "prompt": "Furnish this exact empty isometric room. Keep the room itself identical to the reference: same walls, window, floor, skirting boards, camera angle, framing and blurred backdrop. Only add furniture, standing neatly and logically like in a carefully designed cozy room: every piece aligned to the floor and wall lines in the same isometric perspective as the room, backs flush against the walls, nothing floating, nothing crossing the skirting boards, no piece overlapping another, the middle of the floor left open. Furniture: along the left cream wall, starting from the back corner: a tall wooden rack with bread loaves and baguettes on slatted shelves standing in the back corner; then under the window three burlap flour sacks on a low wooden pallet; then a glass display counter with pastries and pies, pushed against the cream wall to the right of the window; above the display counter on the cream wall a wooden wall shelf with glass jars of honey and spices. Along the right brick wall, from the back corner: a large brick bread oven with an arched cast-iron door built into the back corner; next to it on the brick wall a wall rack with long wooden bread peels; a vintage cream enamel dough mixer on a low wooden stand against the brick wall; above the mixer on the brick wall a round vintage wall clock with a wooden rim. On the floor slightly in front of the oven: a wooden kneading table with a ball of dough, a rolling pin and a dusting of flour. Closer to the front, on the right: a small round bistro table with two wooden chairs. Near the open front edge of the floor: a flat striped cotton runner rug in cream and wheat yellow.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\bakery\\gen\\bakery-bg.png=room to furnish, keep it unchanged",
+   "D:\\project\\Emoji-Merge-Harbor\\public\\rooms\\kitchen\\kitchen_corner.webp=furniture style reference"
+  ],
+  "size": "1408x768",
+  "alpha": "none",
+  "fit": "cover"
+ },
+ {
+  "name": "bakery-bakery_rack",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A tall wooden rack with bread loaves and baguettes on slatted shelves. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\bakery\\crops\\bakery_rack.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "bakery-bakery_flour",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: Three burlap flour sacks on a low wooden pallet, one sack open with a metal scoop. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\bakery\\crops\\bakery_flour.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "bakery-bakery_display",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A glass display counter with pastries and pies. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\bakery\\crops\\bakery_display.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "bakery-bakery_jars",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A wooden wall shelf with glass jars of honey and spices. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\bakery\\crops\\bakery_jars.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "bakery-bakery_oven",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A large brick bread oven with an arched cast-iron door. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\bakery\\crops\\bakery_oven.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "bakery-bakery_peels",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A wall rack with long wooden bread peels hanging side by side. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\bakery\\crops\\bakery_peels.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "bakery-bakery_mixer",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A vintage cream enamel dough mixer on a low wooden stand. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\bakery\\crops\\bakery_mixer.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "bakery-bakery_clock",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A round vintage wall clock with a wooden rim. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\bakery\\crops\\bakery_clock.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "bakery-bakery_table",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A wooden kneading table with a ball of dough, a rolling pin and a dusting of flour. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\bakery\\crops\\bakery_table.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "bakery-bakery_bistro",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A small round bistro table with two wooden chairs. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\bakery\\crops\\bakery_bistro.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "bakery-bakery_rug",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A flat striped cotton runner rug in cream and wheat yellow lying on the floor. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\bakery\\crops\\bakery_rug.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "bakery-npc-grisha",
+  "prompt": "Character portrait for a cozy cafe story game, same style, framing, line art and soft colours as the reference portrait: A plump good-natured man about 70, round rosy face, bushy white moustache, white baker's cap, rolled-up sleeves of a striped shirt, flour-dusted white apron. Waist-up, facing slightly to the left, friendly calm expression, plain background.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\avatars\\guest_warm.webp=portrait style and framing reference"
+  ],
+  "size": "1024x1536",
+  "alpha": "key"
+ },
+ {
+  "name": "bakery-gen_bakery",
+  "prompt": "A small burlap sack of flour tied with string, a little flour spilling from the top. Game item icon, one object, front three-quarter view, same style as the reference icon.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\items\\hl5.webp=icon style reference"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "bakery-bk1",
+  "prompt": "A small wooden scoop full of white flour. Game item icon, one object, front three-quarter view, same style as the reference icon.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\items\\hl5.webp=icon style reference"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "bakery-bk2",
+  "prompt": "A round ball of soft pale dough on a floured wooden board. Game item icon, one object, front three-quarter view, same style as the reference icon.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\items\\hl5.webp=icon style reference"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "bakery-bk3",
+  "prompt": "A single round golden bun sprinkled with poppy seeds. Game item icon, one object, front three-quarter view, same style as the reference icon.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\items\\hl5.webp=icon style reference"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "bakery-bk4",
+  "prompt": "A long crusty golden bread loaf with diagonal cuts. Game item icon, one object, front three-quarter view, same style as the reference icon.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\items\\hl5.webp=icon style reference"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "bakery-bk5",
+  "prompt": "A single flaky golden butter croissant. Game item icon, one object, front three-quarter view, same style as the reference icon.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\items\\hl5.webp=icon style reference"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "bakery-bk6",
+  "prompt": "A round apple pie with a lattice crust and a slice cut out. Game item icon, one object, front three-quarter view, same style as the reference icon.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\items\\hl5.webp=icon style reference"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "bakery-bk7",
+  "prompt": "A three-tier cream celebration cake decorated with fresh berries and little sugar flowers. Game item icon, one object, front three-quarter view, same style as the reference icon.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\items\\hl5.webp=icon style reference"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ }
+]

@@ -1,0 +1,37 @@
+{
+  "name": "cinema-room",
+  "provider": "codex",
+  "status": "ok",
+  "started": "2026-12-05T06:08:30",
+  "model": "codex image_gen",
+  "size_requested": "1408x768",
+  "size_sent": "1408x768",
+  "quality": null,
+  "seed": null,
+  "prompt_source": "inline",
+  "refs": [
+    {
+      "path": "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\cinema\\gen\\cinema-bg.png",
+      "label": "room to furnish, keep it unchanged"
+    },
+    {
+      "path": "D:\\project\\Emoji-Merge-Harbor\\public\\rooms\\kitchen\\kitchen_corner.webp",
+      "label": "furniture style reference"
+    }
+  ],
+  "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = room to furnish, keep it unchanged\nImage 2 = furniture style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nFurnish this exact empty isometric room. Keep the room itself identical to the reference: same walls, window, floor, skirting boards, camera angle, framing and blurred backdrop. Only add furniture, standing neatly and logically like in a carefully designed cozy room: every piece aligned to the floor and wall lines in the same isometric perspective as the room, backs flush against the walls, nothing floating, nothing crossing the skirting boards, no piece overlapping another, the middle of the floor left open. Furniture: along the left cream brick wall, starting from the back corner: a small striped red and white wooden ticket booth with a little window in the back corner; then a large white cinema screen in a simple wooden frame hanging on the brick wall in the middle; a framed vintage movie poster with a couple dancing on the brick wall closer to the front, above a low wooden shelf with round metal film reel cans standing against the wall. Along the right hedge wall, from the back corner: a red vintage popcorn cart with a glass top and spoked wheels against the hedge; a long wooden park bench with curved iron armrests, its back to the hedge, facing into the room; a string of warm round glowing light bulbs strung along the top of the hedge above the bench; two striped canvas deck chairs in blue and cream side by side against the hedge closer to the front; a wicker basket filled with folded wool plaid blankets on the floor between the bench and the deck chairs. Standing on the deck facing the screen: a vintage film projector with two reels on a tall wooden stand and, slightly in front of the right hedge, a row of four wooden folding chairs joined together. Near the open front edge of the floor: a flat red and white checkered picnic blanket.\n\nCanvas: 1408x768 px (11:6 landscape); if that exact size is unavailable, use the closest size with the same aspect ratio.",
+  "raw": "art/raw\\cinema-room.png",
+  "out": "art/gen\\cinema-room.png",
+  "request_id": "01a2442c-b691-7302-9422-c27ebb2fa729",
+  "native_alpha_returned": false,
+  "size_raw": "1698x926",
+  "size_final": "1408x768",
+  "alpha": {
+    "requested": "none",
+    "plan": "none",
+    "method": "none",
+    "fit": "cover"
+  },
+  "warnings": [],
+  "seconds": 122.2
+}

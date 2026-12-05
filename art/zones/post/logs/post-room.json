@@ -1,0 +1,37 @@
+{
+  "name": "post-room",
+  "provider": "codex",
+  "status": "ok",
+  "started": "2026-12-05T06:14:11",
+  "model": "codex image_gen",
+  "size_requested": "1408x768",
+  "size_sent": "1408x768",
+  "quality": null,
+  "seed": null,
+  "prompt_source": "inline",
+  "refs": [
+    {
+      "path": "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\post\\gen\\post-bg.png",
+      "label": "room to furnish, keep it unchanged"
+    },
+    {
+      "path": "D:\\project\\Emoji-Merge-Harbor\\public\\rooms\\kitchen\\kitchen_corner.webp",
+      "label": "furniture style reference"
+    }
+  ],
+  "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = room to furnish, keep it unchanged\nImage 2 = furniture style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nFurnish this exact empty isometric room. Keep the room itself identical to the reference: same walls, window, floor, skirting boards, camera angle, framing and blurred backdrop. Only add furniture, standing neatly and logically like in a carefully designed cozy room: every piece aligned to the floor and wall lines in the same isometric perspective as the room, backs flush against the walls, nothing floating, nothing crossing the skirting boards, no piece overlapping another, the middle of the floor left open. Furniture: along the left blue wall, starting from the back corner: a tall wooden pigeonhole sorting cabinet with letters and envelopes standing in the back corner; then under the window a long wooden waiting bench with a cushion; then a wooden post office counter with a brass parcel scale on top, pushed against the blue wall to the right of the window; above the counter on the blue wall a round station wall clock with a white face. Along the right cream wall, from the back corner: a stack of brown paper parcels tied with string on a wooden pallet in the back corner; a slanted wooden writing desk with an inkwell and a pen against the wall; above the writing desk on the cream wall a framed collection of postage stamps; a tall potted fern in a blue ceramic pot against the cream wall closer to the front. On the floor slightly in front of the counter: a wooden postal trolley with a canvas mail sack. Closer to the front, on the left: a red vintage pillar mailbox. Near the open front edge of the floor: a flat rectangular wool rug in navy blue with a cream border.\n\nCanvas: 1408x768 px (11:6 landscape); if that exact size is unavailable, use the closest size with the same aspect ratio.",
+  "raw": "art/raw\\post-room.png",
+  "out": "art/gen\\post-room.png",
+  "request_id": "01a24431-edf9-7661-b125-66bd2bb0e7bd",
+  "native_alpha_returned": false,
+  "size_raw": "1698x926",
+  "size_final": "1408x768",
+  "alpha": {
+    "requested": "none",
+    "plan": "none",
+    "method": "none",
+    "fit": "cover"
+  },
+  "warnings": [],
+  "seconds": 191.6
+}

@@ -1,0 +1,37 @@
+{
+  "name": "pier-room",
+  "provider": "codex",
+  "status": "ok",
+  "started": "2026-12-05T06:08:30",
+  "model": "codex image_gen",
+  "size_requested": "1408x768",
+  "size_sent": "1408x768",
+  "quality": null,
+  "seed": null,
+  "prompt_source": "inline",
+  "refs": [
+    {
+      "path": "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\pier\\gen\\pier-bg.png",
+      "label": "room to furnish, keep it unchanged"
+    },
+    {
+      "path": "D:\\project\\Emoji-Merge-Harbor\\public\\rooms\\kitchen\\kitchen_corner.webp",
+      "label": "furniture style reference"
+    }
+  ],
+  "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = room to furnish, keep it unchanged\nImage 2 = furniture style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nFurnish this exact empty isometric room. Keep the room itself identical to the reference: same walls, window, floor, skirting boards, camera angle, framing and blurred backdrop. Only add furniture, standing neatly and logically like in a carefully designed cozy room: every piece aligned to the floor and wall lines in the same isometric perspective as the room, backs flush against the walls, nothing floating, nothing crossing the skirting boards, no piece overlapping another, the middle of the floor left open. Furniture: along the left blue shed wall, starting from the back corner: a stack of three wooden fruit crates in the back corner; then a small wooden lemonade stall with a striped yellow awning and glass jugs against the shed wall; a string of colourful triangular fabric bunting flags strung along the top of the shed wall above the stall; a polished brass ship bell on a wall bracket on the shed wall closer to the front; an old oak barrel with iron hoops on the floor under the bell. Along the right white railing, from the back corner: a draped old fishing net with cork floats draped over the railing; two long wooden planter boxes with red geraniums along the railing below the nets; a weathered wooden bench with a backrest, its back to the railing, facing into the pier; a red and white life ring with a rope hanging on the railing above the bench. Standing on the planks: a black iron mooring bollard with a thick rope looped around it near the right railing at the front, and a painted wooden welcome sign on a wooden easel slightly in front of the stall. Near the open front edge of the floor: a flat long woven jute runner mat.\n\nCanvas: 1408x768 px (11:6 landscape); if that exact size is unavailable, use the closest size with the same aspect ratio.",
+  "raw": "art/raw\\pier-room.png",
+  "out": "art/gen\\pier-room.png",
+  "request_id": "01a2442c-b696-75e1-8a35-13a007751c58",
+  "native_alpha_returned": false,
+  "size_raw": "1698x926",
+  "size_final": "1408x768",
+  "alpha": {
+    "requested": "none",
+    "plan": "none",
+    "method": "none",
+    "fit": "cover"
+  },
+  "warnings": [],
+  "seconds": 127.3
+}

@@ -1,0 +1,384 @@
+{
+  "id": "bakery",
+  "row": 12,
+  "name": "Пекарня",
+  "emoji": "🥖",
+  "room": {
+    "bgColor": "#F8EFE2",
+    "bgEmoji": "🥖",
+    "prompt": "This room is a small old neighbourhood bakery: left wall of warm cream plaster with a soft honey tint, right wall of pale red-orange brick, floor of worn wide honey-coloured wooden planks, one square window with a wooden frame and a little striped awning outside on the left wall. Warm, golden and cozy, not dirty, not dark.",
+    "furnish": "Furniture: along the left cream wall, starting from the back corner: a tall wooden rack with bread loaves and baguettes on slatted shelves standing in the back corner; then under the window three burlap flour sacks on a low wooden pallet; then a glass display counter with pastries and pies, pushed against the cream wall to the right of the window; above the display counter on the cream wall a wooden wall shelf with glass jars of honey and spices. Along the right brick wall, from the back corner: a large brick bread oven with an arched cast-iron door built into the back corner; next to it on the brick wall a wall rack with long wooden bread peels; a vintage cream enamel dough mixer on a low wooden stand against the brick wall; above the mixer on the brick wall a round vintage wall clock with a wooden rim. On the floor slightly in front of the oven: a wooden kneading table with a ball of dough, a rolling pin and a dusting of flour. Closer to the front, on the right: a small round bistro table with two wooden chairs. Near the open front edge of the floor: a flat striped cotton runner rug in cream and wheat yellow.",
+    "geo": {
+      "floor": {
+        "back": [
+          700,
+          284
+        ],
+        "left": [
+          202,
+          504
+        ],
+        "right": [
+          1188,
+          505
+        ]
+      }
+    }
+  },
+  "furnitureLine": "Пахнет корочкой — значит, дело идёт.",
+  "enterLines": [
+    {
+      "npc": "lena",
+      "text": "Пекарня на углу! Бабушка каждое утро присылала меня сюда за хлебом."
+    },
+    {
+      "npc": "tom",
+      "text": "Печь тут знатная. Если трубу прочистить — ещё сто лет простоит."
+    }
+  ],
+  "furniture": [
+    {
+      "id": "bakery_rack",
+      "name": "Хлебный стеллаж",
+      "label": "Стеллаж",
+      "emoji": "🍞",
+      "description": "Батоны, багеты, караваи",
+      "line": "Полки ломятся от хлеба. Гриша сияет.",
+      "prompt": "A tall wooden rack with bread loaves and baguettes on slatted shelves.",
+      "box": [
+        552,
+        106,
+        732,
+        398
+      ]
+    },
+    {
+      "id": "bakery_flour",
+      "name": "Мешки с мукой",
+      "label": "Мука",
+      "emoji": "🌾",
+      "description": "Запас на целую неделю",
+      "line": "Мука везде, даже у Тома на усах.",
+      "prompt": "Three burlap flour sacks on a low wooden pallet, one sack open with a metal scoop.",
+      "box": [
+        408,
+        310,
+        590,
+        464
+      ]
+    },
+    {
+      "id": "bakery_display",
+      "name": "Витрина с выпечкой",
+      "label": "Витрина",
+      "emoji": "🥐",
+      "description": "Всё, что вышло из печи",
+      "line": "Круассаны за стеклом исчезают быстрее, чем остывают.",
+      "prompt": "A glass display counter with pastries and pies.",
+      "box": [
+        188,
+        310,
+        420,
+        534
+      ]
+    },
+    {
+      "id": "bakery_jars",
+      "name": "Полка с банками",
+      "label": "Банки",
+      "emoji": "🍯",
+      "description": "Мёд, корица, мак",
+      "line": "Гриша говорит, корица у него та же, что брала бабушка.",
+      "prompt": "A wooden wall shelf with glass jars of honey and spices.",
+      "box": [
+        200,
+        220,
+        368,
+        338
+      ],
+      "hang": true
+    },
+    {
+      "id": "bakery_oven",
+      "name": "Хлебная печь",
+      "label": "Печь",
+      "emoji": "🔥",
+      "description": "Сердце пекарни",
+      "line": "Печь гудит, как раньше. На улице уже принюхиваются.",
+      "prompt": "A large brick bread oven with an arched cast-iron door.",
+      "box": [
+        746,
+        106,
+        952,
+        422
+      ]
+    },
+    {
+      "id": "bakery_peels",
+      "name": "Хлебные лопаты",
+      "label": "Лопаты",
+      "emoji": "🥄",
+      "description": "Длинные, отполированные руками",
+      "line": "Ручки у лопат гладкие — столько лет хлеб сажали.",
+      "prompt": "A wall rack with long wooden bread peels hanging side by side.",
+      "box": [
+        944,
+        190,
+        1050,
+        370
+      ],
+      "hang": true
+    },
+    {
+      "id": "bakery_mixer",
+      "name": "Тестомес",
+      "label": "Тестомес",
+      "emoji": "🥣",
+      "description": "Старый, но месит на совесть",
+      "line": "Тестомес урчит, а Гриша ему подпевает.",
+      "prompt": "A vintage cream enamel dough mixer on a low wooden stand.",
+      "box": [
+        1008,
+        312,
+        1160,
+        514
+      ]
+    },
+    {
+      "id": "bakery_clock",
+      "name": "Настенные часы",
+      "label": "Часы",
+      "emoji": "🕰️",
+      "description": "Встают в пекарне раньше всех",
+      "line": "Часы снова идут. Ровно шесть — время первого хлеба.",
+      "prompt": "A round vintage wall clock with a wooden rim.",
+      "box": [
+        1068,
+        214,
+        1150,
+        300
+      ],
+      "hang": true
+    },
+    {
+      "id": "bakery_table",
+      "name": "Стол для теста",
+      "label": "Стол",
+      "emoji": "🫓",
+      "description": "Тут тесто отдыхает и растёт",
+      "line": "Гриша дал мне скалку. Получилось кривовато, но моё!",
+      "prompt": "A wooden kneading table with a ball of dough, a rolling pin and a dusting of flour.",
+      "box": [
+        662,
+        348,
+        922,
+        532
+      ]
+    },
+    {
+      "id": "bakery_bistro",
+      "name": "Столик для чая",
+      "label": "Столик",
+      "emoji": "☕",
+      "description": "Булочка с чаем — прямо тут",
+      "line": "Соседи уже заняли столик и не спешат уходить.",
+      "prompt": "A small round bistro table with two wooden chairs.",
+      "box": [
+        746,
+        486,
+        1040,
+        670
+      ]
+    },
+    {
+      "id": "bakery_rug",
+      "name": "Дорожка у входа",
+      "label": "Дорожка",
+      "emoji": "🟨",
+      "description": "Мука остаётся у порога",
+      "line": "Теперь мучные следы не тянутся до самого кафе.",
+      "prompt": "A flat striped cotton runner rug in cream and wheat yellow lying on the floor.",
+      "box": [
+        320,
+        516,
+        800,
+        736
+      ],
+      "flat": true
+    }
+  ],
+  "story": [
+    {
+      "id": "bakery_unlock",
+      "condition": {
+        "type": "zone_unlocked",
+        "zone": "bakery"
+      },
+      "npc": "grisha",
+      "text": "Ты внучка хозяйки кафе? Проходи! Печь давно остыла, но я её ещё растоплю.",
+      "choices": [
+        {
+          "label": "Поможем!",
+          "nextBeatId": null
+        },
+        {
+          "label": "Вы Гриша?",
+          "nextBeatId": "bakery_unlock_b"
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "bakery_unlock_b",
+      "condition": {
+        "type": "zone_unlocked",
+        "zone": "bakery"
+      },
+      "npc": "grisha",
+      "text": "Он самый. Каждое утро в шесть носил твоей бабушке горячий хлеб. Она платила пирогами.",
+      "choices": [
+        {
+          "label": "Похоже на неё",
+          "nextBeatId": null
+        },
+        {
+          "label": "Честный обмен",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true,
+      "chainOnly": true
+    },
+    {
+      "id": "bakery_pages",
+      "condition": {
+        "type": "upgrade_bought",
+        "upgradeId": "bakery_oven"
+      },
+      "npc": "grisha",
+      "text": "Печь горит! И я вспомнил: у меня же страницы из её книжки рецептов. Дала переписать.",
+      "choices": [
+        {
+          "label": "Покажите!",
+          "nextBeatId": "bakery_pages_b"
+        },
+        {
+          "label": "Вот это да",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "bakery_pages_b",
+      "condition": {
+        "type": "upgrade_bought",
+        "upgradeId": "bakery_oven"
+      },
+      "npc": "lena",
+      "text": "Бабушкин почерк! Тут тот самый пирог, которого не хватало в книжке. Страницы нашлись.",
+      "choices": [
+        {
+          "label": "Испечём его",
+          "nextBeatId": null
+        },
+        {
+          "label": "Спасибо, Гриша",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true,
+      "chainOnly": true
+    },
+    {
+      "id": "bakery_done",
+      "condition": {
+        "type": "room_complete",
+        "zone": "bakery"
+      },
+      "npc": "lena",
+      "text": "Между страницами почтовая квитанция. Та самая неделя, когда бабушка писала Вере.",
+      "choices": [
+        {
+          "label": "Спросим на почте",
+          "nextBeatId": null
+        },
+        {
+          "label": "Покажу Вере",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    }
+  ],
+  "npcs": [
+    {
+      "id": "grisha",
+      "name": "Гриша",
+      "color": "#B8864A",
+      "emoji": "🥖",
+      "look": "A plump good-natured man about 70, round rosy face, bushy white moustache, white baker's cap, rolled-up sleeves of a striped shirt, flour-dusted white apron."
+    }
+  ],
+  "chain": {
+    "id": "bakery_pastry",
+    "name": "Выпечка",
+    "generator": {
+      "id": "gen_bakery",
+      "name": "Мешок муки",
+      "emoji": "🌾",
+      "prompt": "A small burlap sack of flour tied with string, a little flour spilling from the top."
+    },
+    "items": [
+      {
+        "id": "bk1",
+        "name": "Горсть муки",
+        "emoji": "🥄",
+        "description": "С этого всё начинается",
+        "prompt": "A small wooden scoop full of white flour."
+      },
+      {
+        "id": "bk2",
+        "name": "Тесто",
+        "emoji": "🫓",
+        "description": "Мягкое и тёплое",
+        "prompt": "A round ball of soft pale dough on a floured wooden board."
+      },
+      {
+        "id": "bk3",
+        "name": "Булочка",
+        "emoji": "🥯",
+        "description": "С маком сверху",
+        "prompt": "A single round golden bun sprinkled with poppy seeds."
+      },
+      {
+        "id": "bk4",
+        "name": "Батон",
+        "emoji": "🥖",
+        "description": "Хрустит на всю кухню",
+        "prompt": "A long crusty golden bread loaf with diagonal cuts."
+      },
+      {
+        "id": "bk5",
+        "name": "Круассан",
+        "emoji": "🥐",
+        "description": "Слоёный, на сливочном",
+        "prompt": "A single flaky golden butter croissant."
+      },
+      {
+        "id": "bk6",
+        "name": "Яблочный пирог",
+        "emoji": "🥧",
+        "description": "По бабушкиному рецепту",
+        "prompt": "A round apple pie with a lattice crust and a slice cut out."
+      },
+      {
+        "id": "bk7",
+        "name": "Праздничный торт",
+        "emoji": "🎂",
+        "description": "Три яруса и ягоды",
+        "prompt": "A three-tier cream celebration cake decorated with fresh berries and little sugar flowers."
+      }
+    ]
+  }
+}

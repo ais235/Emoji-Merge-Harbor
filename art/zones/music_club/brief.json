@@ -1,0 +1,321 @@
+{
+  "id": "music_club",
+  "row": 14,
+  "name": "Музыкальный клуб",
+  "emoji": "🎷",
+  "room": {
+    "bgColor": "#F3ECF2",
+    "bgEmoji": "🎷",
+    "prompt": "This room is a small old neighbourhood music club: left wall of warm dark-honey wooden panels, right wall of plaster painted soft plum-rose with a faint vintage pattern, floor of polished warm walnut parquet in a herringbone pattern, one tall window with a wooden frame and heavy cream curtains on the left wall. Warm, intimate and cozy, softly lit, not dirty, not dark.",
+    "furnish": "Furniture: along the left wooden wall, starting from the back corner: an old upright piano in dark walnut with a stool standing in the back corner; then under the window a low wooden bookcase filled with old worn children's books; then a small wooden bar counter with two tall stools, pushed against the wooden wall to the right of the window; above the bar counter on the wooden wall a group of framed vintage concert posters. Along the right plum wall, from the back corner: a tall wooden shelf full of vinyl records pushed against the wall; a double bass on a wooden stand against the wall; a deep burgundy velvet sofa with two cushions, its back to the plum wall, facing into the room; above the sofa on the plum wall a pair of brass wall sconces with cream glass shades. On the floor slightly in front of the piano: a low round wooden stage platform with a vintage microphone stand. Closer to the front, on the right: a small round café table with two chairs and a candle. Near the open front edge of the floor: a flat oval rug in deep red and gold patterns.",
+    "geo": {
+      "floor": {
+        "back": [
+          700,
+          322
+        ],
+        "left": [
+          195,
+          509
+        ],
+        "right": [
+          1191,
+          512
+        ]
+      }
+    }
+  },
+  "furnitureLine": "В клубе снова кто-то тихонько напевает.",
+  "enterLines": [
+    {
+      "npc": "tom",
+      "text": "Клуб! По субботам тут играли так, что в кафе через дорогу было слышно."
+    },
+    {
+      "npc": "lena",
+      "text": "Пыльно, но акустика какая! Даже шаги звучат."
+    }
+  ],
+  "furniture": [
+    {
+      "id": "music_club_piano",
+      "name": "Пианино",
+      "label": "Пианино",
+      "emoji": "🎹",
+      "description": "Настроено заново",
+      "line": "Лев пробежал по клавишам и улыбнулся. Звучит!",
+      "prompt": "An old upright piano in dark walnut with a stool.",
+      "box": [
+        194,
+        310,
+        386,
+        548
+      ]
+    },
+    {
+      "id": "music_club_books",
+      "name": "Полка с книжками",
+      "label": "Книжки",
+      "emoji": "📚",
+      "description": "Откуда тут детские книги?",
+      "line": "Сказки, азбука, раскраска. Странные книжки для клуба.",
+      "prompt": "A low wooden bookcase filled with old worn children's books.",
+      "box": [
+        368,
+        352,
+        532,
+        458
+      ]
+    },
+    {
+      "id": "music_club_bar",
+      "name": "Барная стойка",
+      "label": "Стойка",
+      "emoji": "🍹",
+      "description": "Лимонад для музыкантов",
+      "line": "За стойкой Том. Говорит, всегда мечтал наливать лимонад.",
+      "prompt": "A small wooden bar counter with two tall stools.",
+      "box": [
+        510,
+        234,
+        714,
+        434
+      ]
+    },
+    {
+      "id": "music_club_posters",
+      "name": "Афиши концертов",
+      "label": "Афиши",
+      "emoji": "🖼️",
+      "description": "Лев на каждой второй",
+      "line": "На афише молодой Лев с саксофоном. Кудрявый!",
+      "prompt": "A group of framed vintage concert posters with jazz musicians.",
+      "box": [
+        526,
+        84,
+        682,
+        252
+      ],
+      "hang": true
+    },
+    {
+      "id": "music_club_records",
+      "name": "Полка с пластинками",
+      "label": "Пластинки",
+      "emoji": "💿",
+      "description": "Джаз, вальсы, романсы",
+      "line": "Лев знает каждую пластинку по царапинам на конверте.",
+      "prompt": "A tall wooden shelf full of vinyl records in faded sleeves.",
+      "box": [
+        710,
+        110,
+        852,
+        412
+      ]
+    },
+    {
+      "id": "music_club_bass",
+      "name": "Контрабас",
+      "label": "Контрабас",
+      "emoji": "🎻",
+      "description": "Выше Тома ростом",
+      "line": "Том попробовал сыграть. Контрабас обиделся и загудел.",
+      "prompt": "A double bass on a wooden stand.",
+      "box": [
+        822,
+        184,
+        908,
+        440
+      ]
+    },
+    {
+      "id": "music_club_sofa",
+      "name": "Бархатный диван",
+      "label": "Диван",
+      "emoji": "🛋️",
+      "description": "Слушать музыку лёжа",
+      "line": "С дивана видно и сцену, и окно. Лучшее место.",
+      "prompt": "A deep burgundy velvet sofa with two cushions.",
+      "box": [
+        892,
+        324,
+        1182,
+        530
+      ]
+    },
+    {
+      "id": "music_club_sconces",
+      "name": "Настенные бра",
+      "label": "Бра",
+      "emoji": "💡",
+      "description": "Мягкий свет для вечеров",
+      "line": "Свет стал тёплым, как в старом кино.",
+      "prompt": "A pair of brass wall sconces with cream glass shades.",
+      "box": [
+        962,
+        222,
+        1132,
+        328
+      ],
+      "hang": true
+    },
+    {
+      "id": "music_club_stage",
+      "name": "Сцена",
+      "label": "Сцена",
+      "emoji": "🎤",
+      "description": "Маленькая, но настоящая",
+      "line": "Сцена готова. Осталось уговорить Льва на неё подняться.",
+      "prompt": "A low round wooden stage platform with a vintage microphone stand.",
+      "box": [
+        350,
+        444,
+        500,
+        610
+      ]
+    },
+    {
+      "id": "music_club_table",
+      "name": "Столик со свечой",
+      "label": "Столик",
+      "emoji": "🕯️",
+      "description": "На двоих, у самой сцены",
+      "line": "Вера заняла столик первой. Сказала — по старой памяти.",
+      "prompt": "A small round café table with two chairs and a candle.",
+      "box": [
+        800,
+        452,
+        1018,
+        618
+      ]
+    },
+    {
+      "id": "music_club_rug",
+      "name": "Ковёр для танцев",
+      "label": "Ковёр",
+      "emoji": "🟥",
+      "description": "Тут кружились пары",
+      "line": "Ковёр помнит, как здесь танцевали. Скоро вспомнит снова.",
+      "prompt": "A flat oval rug in deep red and gold patterns lying on the floor.",
+      "box": [
+        502,
+        578,
+        824,
+        692
+      ],
+      "flat": true
+    }
+  ],
+  "story": [
+    {
+      "id": "music_club_unlock",
+      "condition": {
+        "type": "zone_unlocked",
+        "zone": "music_club"
+      },
+      "npc": "lev",
+      "text": "Это мой клуб. Был когда-то. За пианино я не садился лет двадцать.",
+      "choices": [
+        {
+          "label": "Пора вспомнить",
+          "nextBeatId": null
+        },
+        {
+          "label": "Почему?",
+          "nextBeatId": "music_club_unlock_b"
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "music_club_unlock_b",
+      "condition": {
+        "type": "zone_unlocked",
+        "zone": "music_club"
+      },
+      "npc": "lev",
+      "text": "Кафе закрылось, клуб опустел. Граммофон я отдал твоей бабушке — пусть хоть там играет.",
+      "choices": [
+        {
+          "label": "Он играет",
+          "nextBeatId": null
+        },
+        {
+          "label": "Вернём музыку",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true,
+      "chainOnly": true
+    },
+    {
+      "id": "music_club_piano_tuned",
+      "condition": {
+        "type": "upgrade_bought",
+        "upgradeId": "music_club_piano"
+      },
+      "npc": "lev",
+      "text": "Настроено! Сыграю ту, под которую твоя бабушка с Верой танцевали. Только не смейся.",
+      "choices": [
+        {
+          "label": "Играйте!",
+          "nextBeatId": null
+        },
+        {
+          "label": "Позову Веру",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "music_club_vera",
+      "condition": {
+        "type": "upgrade_bought",
+        "upgradeId": "music_club_stage"
+      },
+      "npc": "vera",
+      "text": "Лев на сцене, как в тот вечер. Я думала, никогда больше этого не услышу.",
+      "choices": [
+        {
+          "label": "Потанцуем?",
+          "nextBeatId": null
+        },
+        {
+          "label": "Слушайте",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "music_club_done",
+      "condition": {
+        "type": "room_complete",
+        "zone": "music_club"
+      },
+      "npc": "lena",
+      "text": "Клуб снова звучит! А на полке у окна детские книжки, зачитанные до дыр. Откуда они тут?",
+      "choices": [
+        {
+          "label": "Спросим Льва",
+          "nextBeatId": null
+        },
+        {
+          "label": "Посмотрю ближе",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    }
+  ],
+  "npcs": [
+    {
+      "id": "lev",
+      "name": "Лев",
+      "color": "#6B5B95",
+      "emoji": "🎷",
+      "look": "A tall lean man about 70, wavy silver hair a little too long, neat grey beard, dark burgundy waistcoat over a white shirt with rolled sleeves, a loosened bow tie, long musician's fingers."
+    }
+  ]
+}

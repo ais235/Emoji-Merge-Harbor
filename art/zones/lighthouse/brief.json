@@ -1,0 +1,395 @@
+{
+  "id": "lighthouse",
+  "row": 21,
+  "name": "Маяк",
+  "emoji": "🗼",
+  "room": {
+    "bgColor": "#EEF2F0",
+    "bgEmoji": "🗼",
+    "prompt": "This room is the ground-floor room of an old seaside lighthouse where the keeper lives: left wall of thick whitewashed stone with soft uneven plaster, right wall of painted pale sea-blue wooden panelling, floor of worn warm terracotta tiles, one round porthole window with a brass frame on the left wall. Warm, tidy and friendly, sunlight from the window, not dirty, not dark.",
+    "furnish": "Furniture: along the left stone wall, starting from the back corner: a narrow black wrought-iron spiral staircase rising in the back corner; then a sturdy old oak writing desk with an open logbook and an ink pen, pushed against the stone wall to the right of the porthole window; above the desk on the stone wall a round brass barometer in a carved wooden case; a small cast-iron wood stove with an enamel kettle on top against the wall near the front. Along the right blue panelled wall, from the back corner: a tall wooden bookcase filled with rolled sea charts and old books pushed against the wall; a small wooden sea chest with brass corners and a closed lid on the floor next to it; a wooden rocking chair with a plaid wool cushion, its back to the blue wall, facing into the room; above the rocking chair on the blue wall a framed oil painting of a white lighthouse by the sea; a brass ship oil lantern on a wall bracket mounted on the blue wall closer to the front. Standing on the floor slightly in front of the desk: a brass telescope on a wooden tripod. In the front corner by the stove: a neat coil of thick rope with a red and white buoy. Near the open front edge of the floor: a flat round braided rug in navy, cream and rust stripes.",
+    "geo": {
+      "floor": {
+        "back": [
+          702,
+          285
+        ],
+        "left": [
+          197,
+          503
+        ],
+        "right": [
+          1188,
+          505
+        ]
+      }
+    }
+  },
+  "furnitureLine": "Маяк понемногу оживает, как и его хозяин.",
+  "enterLines": [
+    {
+      "npc": "lena",
+      "text": "Тамара сказала, смотритель что-то хранил для бабушки. Постучим?"
+    }
+  ],
+  "furniture": [
+    {
+      "id": "lighthouse_stairs",
+      "name": "Винтовая лестница",
+      "label": "Лестница",
+      "emoji": "🪜",
+      "description": "Наверх, к самому огню",
+      "line": "Сто двенадцать ступенек. Пётр Ильич считает их каждое утро.",
+      "prompt": "A narrow black wrought-iron spiral staircase, going up out of view.",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "lighthouse_desk",
+      "name": "Стол смотрителя",
+      "label": "Стол",
+      "emoji": "📒",
+      "description": "Вахтенный журнал на месте",
+      "line": "В журнале каждый день за сорок лет. И почерк ни разу не дрогнул.",
+      "prompt": "A sturdy old oak writing desk with an open logbook and an ink pen, one drawer.",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "lighthouse_barometer",
+      "name": "Барометр",
+      "label": "Барометр",
+      "emoji": "🌡️",
+      "description": "Обещает ясную погоду",
+      "line": "Стрелка на «ясно». Пётр Ильич говорит, он не врёт с шестьдесят третьего.",
+      "prompt": "A round brass barometer in a carved wooden case.",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "hang": true
+    },
+    {
+      "id": "lighthouse_stove",
+      "name": "Печка с чайником",
+      "label": "Печка",
+      "emoji": "🫖",
+      "description": "Чай для смотрителя и гостей",
+      "line": "Чайник уже свистит. На маяке гостей без чая не отпускают.",
+      "prompt": "A small cast-iron wood stove with an enamel kettle on top.",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "lighthouse_bookcase",
+      "name": "Шкаф с картами",
+      "label": "Карты",
+      "emoji": "🗺️",
+      "description": "Морские карты всей гавани",
+      "line": "На одной карте карандашом отмечено кафе. Кто-то обвёл его дважды.",
+      "prompt": "A tall wooden bookcase filled with rolled sea charts and old books.",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "lighthouse_chest",
+      "name": "Сундук с письмами",
+      "label": "Сундук",
+      "emoji": "📦",
+      "description": "Его открывали только для неё",
+      "line": "Сундук тяжёлый, будто внутри не бумага, а целые годы.",
+      "prompt": "A small wooden sea chest with brass corners and a closed lid.",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "lighthouse_rocker",
+      "name": "Кресло-качалка",
+      "label": "Качалка",
+      "emoji": "🪑",
+      "description": "Скрипит, как старый друг",
+      "line": "Пётр Ильич сел, качнулся и сказал: вот теперь дома.",
+      "prompt": "A wooden rocking chair with a plaid wool cushion.",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "lighthouse_picture",
+      "name": "Картина с маяком",
+      "label": "Картина",
+      "emoji": "🖼️",
+      "description": "Маяк в ясный день",
+      "line": "На картине маяк, а у его подножия две крошечные фигурки.",
+      "prompt": "A framed oil painting of a white lighthouse by the sea, simple wooden frame.",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "hang": true
+    },
+    {
+      "id": "lighthouse_lantern",
+      "name": "Морской фонарь",
+      "label": "Фонарь",
+      "emoji": "🏮",
+      "description": "Светит даже в шторм",
+      "line": "Фонарь горит ровно. Как маяк, только поменьше.",
+      "prompt": "A brass ship oil lantern on a wall bracket.",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "hang": true
+    },
+    {
+      "id": "lighthouse_telescope",
+      "name": "Подзорная труба",
+      "label": "Труба",
+      "emoji": "🔭",
+      "description": "Видно весь квартал",
+      "line": "В трубу видно наше кафе! И Тома на крыльце.",
+      "prompt": "A brass telescope on a wooden tripod.",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "lighthouse_rope",
+      "name": "Канат и буй",
+      "label": "Буй",
+      "emoji": "🛟",
+      "description": "Морской порядок у двери",
+      "line": "Канат свёрнут ровно, по-морскому. Ося бы одобрил.",
+      "prompt": "A neat coil of thick rope with a red and white buoy, on the floor.",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "lighthouse_rug",
+      "name": "Плетёный коврик",
+      "label": "Коврик",
+      "emoji": "🟦",
+      "description": "Мягко ногам после ступенек",
+      "line": "После ста ступенек по коврику идёшь, как по траве.",
+      "prompt": "A flat round braided rug in navy, cream and rust stripes, lying on the floor.",
+      "box": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "flat": true
+    }
+  ],
+  "story": [
+    {
+      "id": "lighthouse_unlock",
+      "condition": {
+        "type": "zone_unlocked",
+        "zone": "lighthouse"
+      },
+      "npc": "keeper",
+      "text": "Значит, ты внучка. Я Пётр Ильич. Тридцать лет храню кое-что для твоей бабушки. Дождался.",
+      "choices": [
+        {
+          "label": "Что храните?",
+          "nextBeatId": "lighthouse_unlock_b"
+        },
+        {
+          "label": "Здравствуйте",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "lighthouse_unlock_b",
+      "condition": {
+        "type": "zone_unlocked",
+        "zone": "lighthouse"
+      },
+      "npc": "keeper",
+      "text": "Она приносила письма и просила спрятать. Говорила: отправлю, когда наберусь смелости.",
+      "choices": [
+        {
+          "label": "Покажете?",
+          "nextBeatId": null
+        },
+        {
+          "label": "Какие письма?",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true,
+      "chainOnly": true
+    },
+    {
+      "id": "lighthouse_chest",
+      "condition": {
+        "type": "upgrade_bought",
+        "upgradeId": "lighthouse_chest"
+      },
+      "npc": "lena",
+      "text": "Это письма маме. Десятки. На каждом адрес и марка, и ни одно так и не ушло.",
+      "choices": [
+        {
+          "label": "Почему?",
+          "nextBeatId": "lighthouse_chest_b"
+        },
+        {
+          "label": "Прочту одно",
+          "nextBeatId": "lighthouse_chest_b"
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "lighthouse_chest_b",
+      "condition": {
+        "type": "upgrade_bought",
+        "upgradeId": "lighthouse_chest"
+      },
+      "npc": "vera",
+      "text": "Она и с мамой твоей ждала, кто напишет первой. Как со мной. Упрямые мы были.",
+      "choices": [
+        {
+          "label": "Я не буду ждать",
+          "nextBeatId": null
+        },
+        {
+          "label": "Как жаль",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true,
+      "chainOnly": true
+    },
+    {
+      "id": "lighthouse_done",
+      "condition": {
+        "type": "room_complete",
+        "zone": "lighthouse"
+      },
+      "npc": "keeper",
+      "text": "Маяк снова светит. А у гавани летом крутили кино. Экран до сих пор стоит, только зарос.",
+      "choices": [
+        {
+          "label": "Посмотрим!",
+          "nextBeatId": null
+        },
+        {
+          "label": "Кино у моря?",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    }
+  ],
+  "npcs": [
+    {
+      "id": "keeper",
+      "name": "Пётр Ильич",
+      "color": "#5E7A5A",
+      "emoji": "🧓",
+      "look": "A kind lighthouse keeper in his mid-seventies, short white beard and bushy eyebrows, weathered face with laugh lines, dark green knitted fisherman sweater, navy cap with a small brass badge, round wire glasses on a cord."
+    }
+  ],
+  "chain": {
+    "id": "lighthouse_lights",
+    "name": "Огни",
+    "generator": {
+      "id": "gen_lights",
+      "name": "Коробок спичек",
+      "emoji": "🔥",
+      "prompt": "A small vintage cardboard matchbox, half open, with a few wooden matches inside."
+    },
+    "items": [
+      {
+        "id": "lt1",
+        "name": "Спичка",
+        "emoji": "🔥",
+        "description": "Маленький огонёк",
+        "prompt": "A single burning wooden match with a small flame."
+      },
+      {
+        "id": "lt2",
+        "name": "Свеча",
+        "emoji": "🕯️",
+        "description": "Тёплый свет на столе",
+        "prompt": "A lit white wax candle in a simple brass holder."
+      },
+      {
+        "id": "lt3",
+        "name": "Масляная лампа",
+        "emoji": "🪔",
+        "description": "Как у первых смотрителей",
+        "prompt": "A small lit clay oil lamp with a warm flame."
+      },
+      {
+        "id": "lt4",
+        "name": "Бумажный фонарик",
+        "emoji": "🏮",
+        "description": "Для праздничного вечера",
+        "prompt": "A glowing round red paper lantern with a tassel."
+      },
+      {
+        "id": "lt5",
+        "name": "Карманный фонарь",
+        "emoji": "🔦",
+        "description": "Луч в любую темноту",
+        "prompt": "A vintage metal pocket flashlight casting a beam of light."
+      },
+      {
+        "id": "lt6",
+        "name": "Гирлянда огней",
+        "emoji": "💡",
+        "description": "Светится вся улица",
+        "prompt": "A short string of warm glowing round light bulbs."
+      },
+      {
+        "id": "lt7",
+        "name": "Линза маяка",
+        "emoji": "💎",
+        "description": "Огонь видно за много миль",
+        "prompt": "A large glowing glass Fresnel lighthouse lens with brass rings."
+      }
+    ]
+  }
+}

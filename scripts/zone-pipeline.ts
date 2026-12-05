@@ -465,6 +465,24 @@ async function boxes(id: string) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${lines.join("")}</svg>`;
   await sharp(genOut(id, `${id}-room`)).resize(W, H, { fit: "cover" }).composite([{ input: Buffer.from(svg) }]).png().toFile(path.join(zoneDir(id), "boxes.png"));
   console.log(`${id}: лист с сеткой → art/zones/${id}/boxes.png`);
+  // Углы пола фона крупно (×3) с сеткой через 10 px — замерить `room.geo`: задний, левый, правый.
+  const crops = [[600, 220], [130, 440], [1100, 440]] as const;
+  const tiles = [];
+  const bgFull = await sharp(genOut(id, `${id}-bg`)).resize(W, H, { fit: "cover" }).png().toBuffer();
+  for (const [i, [l, t]] of crops.entries()) {
+    const g: string[] = [];
+    for (let k = 0; k <= 200; k += 10) {
+      const major = (l + k) % 50 === 0, majorY = (t + k) % 50 === 0;
+      g.push(`<line x1="${k * 3}" y1="0" x2="${k * 3}" y2="360" stroke="${major ? "#f0f" : "#0ff"}" stroke-opacity="${major ? 0.8 : 0.35}"/>`);
+      if (k <= 120) g.push(`<line x1="0" y1="${k * 3}" x2="600" y2="${k * 3}" stroke="${majorY ? "#f0f" : "#0ff"}" stroke-opacity="${majorY ? 0.8 : 0.35}"/>`);
+      if (major) g.push(`<text x="${k * 3 + 2}" y="12" font-size="12" font-family="Arial" fill="#f0f">${l + k}</text>`);
+      if (majorY && k <= 120) g.push(`<text x="2" y="${k * 3 - 2}" font-size="12" font-family="Arial" fill="#f0f">${t + k}</text>`);
+    }
+    const img = await sharp(bgFull).extract({ left: l, top: t, width: 200, height: 120 }).resize(600, 360).png().toBuffer();
+    tiles.push({ input: await sharp(img).composite([{ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360">${g.join("")}</svg>`) }]).png().toBuffer(), left: i * 606, top: 0 });
+  }
+  await sharp({ create: { width: 3 * 606, height: 360, channels: 3, background: "#fff" } }).composite(tiles).png().toFile(path.join(zoneDir(id), "corners.png"));
+  console.log(`${id}: углы пола → art/zones/${id}/corners.png`);
 }
 
 /** Контактный лист вырезок по рамкам — проверить глазом, что каждая рамка взяла свой предмет целиком. */

@@ -1,0 +1,313 @@
+{
+  "id": "fish_row",
+  "row": 20,
+  "name": "Рыбный ряд",
+  "emoji": "🐟",
+  "room": {
+    "bgColor": "#EEF5F2",
+    "bgEmoji": "🐟",
+    "prompt": "This is a corner of an old harbour fish row seen as an open corner: left wall is a row of small shop fronts of painted wooden boards in faded turquoise with one wide shop window with a white frame, right wall is an old harbour wall of light warm sandstone blocks, the floor is clean light grey stone slabs. Fresh, bright, warm and tidy, not dirty, not dark.",
+    "furnish": "Furniture: along the left turquoise shop fronts, starting from the back corner: a long wooden fish counter with crushed ice and silver fish in the back corner, its back to the wall; a white enamel shop scale with a round dial on a small stand next to the counter; above the counter on the wall a wooden shop sign shaped like a fish, painted turquoise; wicker baskets with fresh fish and lemons on the ground under the window against the wall; to the right of the window on the wall a green enamel pendant lamp hanging from a wall bracket. Along the right sandstone wall, from the back corner: a stack of blue wooden fish crates in the back corner; a big copper pot of fish soup on a small two-burner camping stove on a wooden table against the wall; above it on the sandstone wall a wooden wall shelf with jars of spices and dried herbs; a small wooden smokehouse cabinet with a little chimney against the wall near the front. Standing on their own, slightly in front of the counter and leaving the centre clear: a long wooden picnic table with two benches; a small fishmonger's cart with an ice box and big wheels. Near the open front edge of the floor: a flat woven mat in turquoise and white stripes lying on the floor.",
+    "geo": {
+      "floor": {
+        "back": [
+          700,
+          330
+        ],
+        "left": [
+          178,
+          505
+        ],
+        "right": [
+          1205,
+          505
+        ]
+      }
+    }
+  },
+  "furnitureLine": "В рыбном ряду снова зазывают покупателей.",
+  "enterLines": [
+    {
+      "npc": "tom",
+      "text": "Рыбный ряд! Раньше тут с утра пахло дымком и укропом."
+    }
+  ],
+  "furniture": [
+    {
+      "id": "fish_row_counter",
+      "name": "Рыбный прилавок",
+      "label": "Прилавок",
+      "emoji": "🐟",
+      "description": "Свежий улов на льду",
+      "line": "Утренний улов уже на льду. Ося принёс первым.",
+      "prompt": "A long wooden fish counter with crushed ice and silver fish.",
+      "box": [
+        370,
+        262,
+        695,
+        467
+      ]
+    },
+    {
+      "id": "fish_row_scales",
+      "name": "Эмалевые весы",
+      "label": "Весы",
+      "emoji": "⚖️",
+      "description": "Белые, с круглой шкалой",
+      "line": "Весы показывают точно. Тамара проверяет каждое утро.",
+      "prompt": "A white enamel shop scale with a round dial.",
+      "box": [
+        655,
+        180,
+        728,
+        262
+      ]
+    },
+    {
+      "id": "fish_row_sign",
+      "name": "Вывеска-рыба",
+      "label": "Вывеска",
+      "emoji": "🪧",
+      "description": "Бирюзовая, как ставни",
+      "line": "Деревянная рыба над прилавком — видно издалека.",
+      "prompt": "A wooden shop sign shaped like a fish, painted turquoise.",
+      "box": [
+        553,
+        88,
+        692,
+        200
+      ],
+      "hang": true
+    },
+    {
+      "id": "fish_row_baskets",
+      "name": "Корзины с уловом",
+      "label": "Корзины",
+      "emoji": "🧺",
+      "description": "Рыба и лимоны",
+      "line": "Лимоны к рыбе — это Тамара так придумала.",
+      "prompt": "Wicker baskets with fresh fish and lemons.",
+      "box": [
+        218,
+        388,
+        388,
+        518
+      ]
+    },
+    {
+      "id": "fish_row_lamp",
+      "name": "Зелёная лампа",
+      "label": "Лампа",
+      "emoji": "💡",
+      "description": "На кованом кронштейне",
+      "line": "Под лампой и вечером видно, что почём.",
+      "prompt": "A green enamel pendant lamp hanging from a wall bracket.",
+      "box": [
+        226,
+        232,
+        302,
+        302
+      ],
+      "hang": true
+    },
+    {
+      "id": "fish_row_crates",
+      "name": "Голубые ящики",
+      "label": "Ящики",
+      "emoji": "📦",
+      "description": "Для улова и для сидения",
+      "line": "Ящики пригодились: на них сидят и ждут уху.",
+      "prompt": "A stack of blue wooden fish crates.",
+      "box": [
+        740,
+        212,
+        840,
+        376
+      ]
+    },
+    {
+      "id": "fish_row_stove",
+      "name": "Котёл с ухой",
+      "label": "Уха",
+      "emoji": "🍲",
+      "description": "По рецепту из меню кафе",
+      "line": "Уха как в бабушкином меню. Пахнет на весь ряд!",
+      "prompt": "A big copper pot of fish soup on a small two-burner camping stove on a wooden table.",
+      "box": [
+        815,
+        245,
+        1042,
+        467
+      ]
+    },
+    {
+      "id": "fish_row_shelf",
+      "name": "Полка со специями",
+      "label": "Специи",
+      "emoji": "🌿",
+      "description": "Лавровый лист и укроп",
+      "line": "Банки подписаны рукой Тамары. Строго, по алфавиту.",
+      "prompt": "A wooden wall shelf with jars of spices and dried herbs.",
+      "box": [
+        833,
+        135,
+        998,
+        255
+      ],
+      "hang": true
+    },
+    {
+      "id": "fish_row_smokehouse",
+      "name": "Коптильня",
+      "label": "Коптильня",
+      "emoji": "🔥",
+      "description": "Дымок на всю гавань",
+      "line": "Дымок из коптильни долетает до самого маяка.",
+      "prompt": "A small wooden smokehouse cabinet with a little chimney.",
+      "box": [
+        1050,
+        265,
+        1188,
+        523
+      ]
+    },
+    {
+      "id": "fish_row_table",
+      "name": "Длинный стол",
+      "label": "Стол",
+      "emoji": "🍽️",
+      "description": "Места хватит всем",
+      "line": "За этим столом поместится вся компания со снимка.",
+      "prompt": "A long wooden picnic table with two benches.",
+      "box": [
+        376,
+        382,
+        730,
+        622
+      ]
+    },
+    {
+      "id": "fish_row_cart",
+      "name": "Тележка рыбника",
+      "label": "Тележка",
+      "emoji": "🛒",
+      "description": "С ящиком для льда",
+      "line": "На тележке Ося возит улов прямо от пристани.",
+      "prompt": "A small fishmonger's cart with an ice box and big wheels.",
+      "box": [
+        743,
+        412,
+        968,
+        578
+      ]
+    },
+    {
+      "id": "fish_row_mat",
+      "name": "Бирюзовая дорожка",
+      "label": "Дорожка",
+      "emoji": "🟩",
+      "description": "В полоску, как тельняшка",
+      "line": "Ося сказал: дорожка в полоску — это по-нашему.",
+      "prompt": "A flat woven mat in turquoise and white stripes lying on the floor.",
+      "box": [
+        568,
+        562,
+        882,
+        712
+      ],
+      "flat": true
+    }
+  ],
+  "story": [
+    {
+      "id": "fish_row_unlock",
+      "condition": {
+        "type": "zone_unlocked",
+        "zone": "fish_row"
+      },
+      "npc": "osya",
+      "text": "Тамара здесь, никуда не делась. Только ряд закрыла, когда кафе опустело.",
+      "choices": [
+        {
+          "label": "Пойдём к ней",
+          "nextBeatId": "fish_row_unlock_b"
+        },
+        {
+          "label": "Откроем ряд",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "fish_row_unlock_b",
+      "condition": {
+        "type": "zone_unlocked",
+        "zone": "fish_row"
+      },
+      "npc": "tamara",
+      "text": "Кто тут по моему ряду ходит? Ой... Ты же вылитая хозяйка. Иди сюда, обниму.",
+      "choices": [
+        {
+          "label": "Здравствуйте!",
+          "nextBeatId": null
+        },
+        {
+          "label": "Вы Тамара?",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true,
+      "chainOnly": true
+    },
+    {
+      "id": "fish_row_soup",
+      "condition": {
+        "type": "upgrade_bought",
+        "upgradeId": "fish_row_stove"
+      },
+      "npc": "tamara",
+      "text": "Уха по бабушкиному рецепту. То есть по моему! Мы с ней год спорили про лавровый лист.",
+      "choices": [
+        {
+          "label": "Кто победил?",
+          "nextBeatId": null
+        },
+        {
+          "label": "Налейте тарелку",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "fish_row_done",
+      "condition": {
+        "type": "room_complete",
+        "zone": "fish_row"
+      },
+      "npc": "tamara",
+      "text": "Ряд живой! Слушай, Пётр Ильич с маяка что-то хранил для твоей бабушки. Сходи к нему.",
+      "choices": [
+        {
+          "label": "Схожу сегодня",
+          "nextBeatId": null
+        },
+        {
+          "label": "Что хранил?",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    }
+  ],
+  "npcs": [
+    {
+      "id": "tamara",
+      "name": "Тамара",
+      "color": "#A8573B",
+      "emoji": "🍲",
+      "look": "an elderly woman around 70, stout and cheerful, silver hair in a bun under a red polka-dot kerchief, rosy cheeks, white apron over a floral dress with rolled-up sleeves, holding a wooden ladle"
+    }
+  ]
+}

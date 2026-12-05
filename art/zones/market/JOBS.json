@@ -1,0 +1,131 @@
+[
+ {
+  "name": "market-bg",
+  "prompt": "Empty isometric room for a cozy cafe merge game. Match the reference image exactly in camera angle, wall height, floor diamond size and position, framing and the soft blurred backdrop around the room (reference = composition and style). Two back walls and the floor, open front, completely empty: no furniture, no props, no people. This is a corner of a small old street market seen as an open corner: left wall is the facade of an old market hall in warm butter-yellow plaster with one wide arched wooden doorway, right wall is a low weathered wooden fence painted soft sky blue, the floor is worn warm sandy stone slabs. Sunny, lively, warm and tidy, not dirty, not dark.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\public\\rooms\\kitchen-bg.webp=composition reference"
+  ],
+  "size": "1408x768",
+  "alpha": "none",
+  "fit": "cover"
+ },
+ {
+  "name": "market-room",
+  "prompt": "Furnish this exact empty isometric room. Keep the room itself identical to the reference: same walls, window, floor, skirting boards, camera angle, framing and blurred backdrop. Only add furniture, standing neatly and logically like in a carefully designed cozy room: every piece aligned to the floor and wall lines in the same isometric perspective as the room, backs flush against the walls, nothing floating, nothing crossing the skirting boards, no piece overlapping another, the middle of the floor left open. Furniture: along the left yellow facade, starting from the back corner: a wooden market stall with a striped awning and crates of apples and pears in the back corner, its back to the facade; a vintage cast-iron market scale with brass weights standing on a wooden barrel next to it against the facade; above them on the facade a hand-painted wooden shop sign with a painted carrot and apple, no letters; to the right of the doorway a small wooden table with jars of honey and a checkered cloth against the facade; above the honey table on the facade a round vintage station-style wall clock with a cream face. Along the right blue fence, from the back corner: a wooden market stall with a green awning and baskets of vegetables with its back to the fence; above it on the fence a string of colourful triangular bunting flags; a small dairy cart with metal milk cans and a wooden wheel against the fence; a stack of wooden crates with pumpkins and cabbages against the fence near the front. Standing on their own, slightly in front of the stalls and leaving the centre clear: a wooden hand cart with large spoked wheels loaded with watermelons; a low wooden platform stage with a little railing and a stool for a musician. Near the open front edge of the floor: a flat woven jute mat in natural and red stripes lying on the ground.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\market\\gen\\market-bg.png=room to furnish, keep it unchanged",
+   "D:\\project\\Emoji-Merge-Harbor\\public\\rooms\\kitchen\\kitchen_corner.webp=furniture style reference"
+  ],
+  "size": "1408x768",
+  "alpha": "none",
+  "fit": "cover"
+ },
+ {
+  "name": "market-market_fruit",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A wooden market stall with a striped awning and crates of apples and pears. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\market\\crops\\market_fruit.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "market-market_scales",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A vintage cast-iron market scale with brass weights standing on a wooden barrel. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\market\\crops\\market_scales.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "market-market_sign",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A hand-painted wooden shop sign with a painted carrot and apple, no letters. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\market\\crops\\market_sign.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "market-market_honey",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A small wooden table with jars of honey and a checkered cloth. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\market\\crops\\market_honey.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "market-market_clock",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A round vintage station-style wall clock with a cream face. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\market\\crops\\market_clock.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "market-market_veg",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A wooden market stall with a green awning and baskets of vegetables. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\market\\crops\\market_veg.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "market-market_garland",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A string of colourful triangular bunting flags. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\market\\crops\\market_garland.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "market-market_milk",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A small dairy cart with metal milk cans and a wooden wheel. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\market\\crops\\market_milk.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "market-market_crates",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A stack of wooden crates with pumpkins and cabbages. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\market\\crops\\market_crates.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "market-market_cart",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A wooden hand cart with large spoked wheels loaded with watermelons. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\market\\crops\\market_cart.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "market-market_stage",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A low wooden platform stage with a little railing and a stool for a musician. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\market\\crops\\market_stage.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ },
+ {
+  "name": "market-market_mat",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A flat woven jute mat in natural and red stripes lying on the ground. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\market\\crops\\market_mat.png=the object to draw, keep its exact shape and angle"
+  ],
+  "size": "1024x1024",
+  "alpha": "key"
+ }
+]
