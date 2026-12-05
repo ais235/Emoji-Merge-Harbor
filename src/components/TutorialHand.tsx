@@ -47,9 +47,27 @@ function visibleAt(el: Element): Pt | null {
   return p;
 }
 
+/**
+ * Когда игрок сам крутил список или тянул пальцем. Рука подкручивает к цели только после паузы:
+ * раньше она делала это каждый кадр, и список мебели в обучении нельзя было прокрутить вниз —
+ * он прыгал обратно к «Купить» (отзыв игрока, 06.12.2026).
+ */
+let lastUserScroll = -Infinity;
+const USER_SCROLL_PAUSE_MS = 4000;
+if (typeof window !== "undefined") {
+  const mark = () => { lastUserScroll = performance.now(); };
+  for (const ev of ["wheel", "touchmove", "keydown"]) window.addEventListener(ev, mark, { passive: true, capture: true });
+  // Перетаскивание полосы прокрутки мышью: колеса и касания нет, а список едет.
+  window.addEventListener("pointerdown", (e) => {
+    const t = e.target as Element | null;
+    if (t && t.scrollHeight > t.clientHeight && e.offsetX > t.clientWidth) mark();
+  }, { capture: true });
+}
+
 /** Цель внутри прокручиваемого поля и уехала за его край — подкрутить к ней. */
 function bringIntoView(el: Element | null) {
   if (!el) return;
+  if (performance.now() - lastUserScroll < USER_SCROLL_PAUSE_MS) return;
   let a = el.parentElement;
   while (a && a !== document.body) {
     const cs = getComputedStyle(a);

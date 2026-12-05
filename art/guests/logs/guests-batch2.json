@@ -1,0 +1,50 @@
+{
+  "name": "guests-batch2",
+  "provider": "codex",
+  "status": "ok",
+  "started": "2026-12-06T00:41:05",
+  "model": "codex image_gen",
+  "size_requested": "1536x1024",
+  "size_sent": "1536x1024",
+  "quality": null,
+  "seed": null,
+  "prompt_source": "inline",
+  "refs": [
+    {
+      "path": "public/avatars/customer_mechanic.webp",
+      "label": "style reference only: drawing style, outline and shading; do not copy this face"
+    }
+  ],
+  "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = style reference only: drawing style, outline and shading; do not copy this face\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA grid of 3 columns by 2 rows of character portraits for a cozy mobile cafe game, same painted anime-like style as the reference: soft cel shading, warm thin brown outline, friendly smile, looking at the viewer. Each cell: one person, a bust from the waist up, centred in its cell with wide empty background around, the head in the upper half of the cell, the held object close to the chest so it is visible right under the face. Every person must look clearly different from the others: different face shape, age, skin tone, hair colour and hairstyle exactly as described. No numbers, labels, grid lines, frames or background scenery. cell 1 (row 1, column 1): a bald man in his forties with a neat dark beard and medium brown skin, navy suit, red tie, holding a leather briefcase up at chest height. cell 2 (row 1, column 2): an old man with a big bushy white beard and red nose, straw hat, plaid shirt and denim overalls, holding a basket of carrots at chest height. cell 3 (row 1, column 3): a strong young woman with a long blonde braid over her shoulder, red fire helmet, red-and-yellow firefighter jacket, holding a fire hose nozzle at chest height. cell 4 (row 2, column 1): a big burly man with a bushy ginger beard and a blue bandana, oil smudge on his nose, grey overalls, holding a large wrench at chest height. cell 5 (row 2, column 2): a man in his fifties with dark skin and short grey hair and a grey moustache, white captain shirt with gold stripes, holding a captain hat at chest height. cell 6 (row 2, column 3): a young South Asian woman with dark hair in a low bun, navy police cap and uniform with a silver badge, holding a whistle at chest height.\n\nCanvas: 1536x1024 px (3:2 landscape); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+  "raw": "art/raw\\guests-batch2.png",
+  "out": "art/gen\\guests-batch2.png",
+  "request_id": "01a24827-514f-79f3-ba77-4ec4e952d445",
+  "native_alpha_returned": false,
+  "size_raw": "1536x1024",
+  "size_final": "1536x1024",
+  "alpha": {
+    "requested": "key",
+    "plan": "key",
+    "validation": {
+      "ok": false,
+      "kind": "opaque",
+      "has_alpha_channel": false,
+      "clear_frac": 0.0
+    },
+    "method": "key",
+    "key": {
+      "key_requested": "#FF00FF",
+      "border_match": 0.956,
+      "key_used": "#FA03FA",
+      "thresholds": [
+        0.035,
+        0.145
+      ],
+      "transparent_frac": 0.4818,
+      "partial_frac": 0.0098
+    },
+    "fit": "none"
+  },
+  "warnings": [],
+  "seconds": 98.6
+}

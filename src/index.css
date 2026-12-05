@@ -1595,3 +1595,124 @@ body {
     padding-inline: 2px;
   }
 }
+
+/* ── Магазин комнаты: карточки с картинкой в две колонки ── */
+.room-shop__pic {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88px;
+  border-radius: calc(var(--ds-radius-card) - 4px);
+  background: var(--c-peach);
+}
+.room-shop__pic img {
+  max-width: 88%;
+  max-height: 80px;
+  object-fit: contain;
+  -webkit-user-drag: none;
+}
+.room-shop__pic--locked img { filter: grayscale(0.7) opacity(0.55); }
+.room-shop__lock {
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--c-browndark);
+  background: rgba(255, 250, 242, 0.92);
+}
+@media (min-width: 900px) {
+  .room-shop__pic { height: 110px; }
+  .room-shop__pic img { max-height: 100px; }
+}
+
+/* ── Задания: итог дня, карточки с кольцом прогресса, монеты при «Забрать» (06.12.2026) ── */
+.quest-day {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 12px; border-radius: var(--ds-radius-card);
+  background: linear-gradient(180deg, #fff6e2, var(--c-peach)); border: 1px solid var(--c-peach2);
+}
+.quest-day__stars { display: flex; gap: 6px; margin-bottom: 4px; }
+.quest-day__star { width: 34px; height: 34px; color: var(--c-peach2); fill: var(--c-cream); transition: transform 300ms; }
+.quest-day__star--on { color: var(--c-golddark); fill: var(--c-gold); animation: quest-star-pop 500ms ease-out; }
+@keyframes quest-star-pop { 0% { transform: scale(0.4); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
+
+.quest-card {
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+  border-radius: var(--ds-radius-card); background: var(--c-cream); border: 1px solid var(--c-peach2);
+  transition: box-shadow 300ms, border-color 300ms, background 300ms;
+}
+.quest-card--weekly { background: linear-gradient(135deg, #fff8e6, #f6ecd0); border-color: var(--c-gold); }
+.quest-card--ready { border-color: var(--c-green); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-green) 25%, transparent); }
+.quest-card--claimed { background: color-mix(in srgb, var(--c-green) 9%, var(--c-cream)); border-color: color-mix(in srgb, var(--c-green) 45%, var(--c-peach2)); }
+.quest-badge { position: relative; width: 56px; height: 56px; flex-shrink: 0; }
+.quest-badge svg { position: absolute; inset: 0; }
+.quest-badge__icon {
+  position: absolute; inset: 9px; border-radius: 999px; display: flex; align-items: center; justify-content: center;
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.12);
+}
+.quest-card--claimed .quest-badge__icon, .quest-card--ready .quest-badge__icon { background: var(--c-green) !important; }
+.quest-bar { position: relative; height: 18px; border-radius: 999px; background: var(--c-peach); overflow: hidden; border: 1px solid var(--c-peach2); }
+.quest-bar__fill { position: absolute; inset: 0 auto 0 0; border-radius: 999px; background: linear-gradient(180deg, #f7c96b, var(--c-golddark)); transition: width 500ms ease-out; }
+.quest-card--claimed .quest-bar__fill, .quest-card--ready .quest-bar__fill { background: linear-gradient(180deg, #8fd18c, var(--c-green)); }
+.quest-bar__label { position: relative; display: block; text-align: center; font-size: 11px; line-height: 16px; font-weight: 700; color: var(--c-browndark); font-variant-numeric: tabular-nums; }
+.quest-claim {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  min-width: 72px; min-height: 44px; padding: 0 10px; border-radius: 12px; border: 1px solid var(--c-peach2);
+  font: inherit; font-size: 14px; font-weight: 800; color: var(--c-golddark); background: var(--c-peach);
+}
+.quest-claim:disabled { opacity: 0.75; cursor: default; }
+.quest-claim--ready {
+  color: #fff; border-color: transparent; background: linear-gradient(180deg, #7cc979, var(--c-greendark));
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--c-greendark) 70%, #000); cursor: pointer;
+  animation: quest-claim-pulse 1.4s ease-in-out infinite;
+}
+.quest-claim--ready:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--c-greendark); }
+@keyframes quest-claim-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+.quest-stamp {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; border-radius: 12px;
+  font-size: 13px; font-weight: 800; color: var(--c-greendark); border: 2px dashed var(--c-green);
+  transform: rotate(-6deg); animation: quest-stamp-in 350ms ease-out;
+}
+@keyframes quest-stamp-in { from { transform: rotate(-6deg) scale(1.6); opacity: 0; } to { transform: rotate(-6deg) scale(1); opacity: 1; } }
+.coin-burst { position: absolute; left: 50%; top: 50%; pointer-events: none; z-index: 5; }
+.coin-burst__coin {
+  position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; color: var(--c-golddark); fill: var(--c-gold);
+  animation: coin-fly 800ms var(--d) ease-out forwards; opacity: 0;
+}
+@keyframes coin-fly {
+  0% { opacity: 1; transform: rotate(var(--a)) translateY(0) rotate(calc(-1 * var(--a))); }
+  100% { opacity: 0; transform: rotate(var(--a)) translateY(-70px) rotate(calc(-1 * var(--a))) scale(0.7); }
+}
+.coin-burst__text {
+  position: absolute; left: 50%; top: -14px; transform: translateX(-50%); white-space: nowrap;
+  font-size: 18px; font-weight: 900; color: var(--c-golddark); text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 1px 0 #fff;
+  animation: coin-text 1s ease-out forwards;
+}
+@keyframes coin-text { from { opacity: 1; margin-top: 0; } to { opacity: 0; margin-top: -40px; } }
+
+.login-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.login-day {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0;
+  border-radius: 10px; background: var(--c-peach); border: 1px solid var(--c-peach2); color: var(--c-golddark);
+}
+.login-day__n { font-size: 11px; font-weight: 700; color: var(--c-muted); white-space: nowrap; }
+.login-day__c { font-size: 11px; font-weight: 800; color: var(--c-browndark); }
+.login-day--past { background: color-mix(in srgb, var(--c-green) 18%, var(--c-cream)); border-color: var(--c-green); color: var(--c-greendark); }
+.login-day--now { background: #fff3d6; border: 2px solid var(--c-golddark); animation: quest-claim-pulse 1.6s ease-in-out infinite; }
+.login-day--big { background: linear-gradient(180deg, #fff1c9, #f3d98f); }
+@media (prefers-reduced-motion: reduce) {
+  .quest-claim--ready, .login-day--now, .quest-day__star--on { animation: none; }
+}
+
+/* Поднос заказа и кнопка «Отдать» одной высоты: предмет 44 px + отступы 8 + рамка 3. */
+.order-tray-body { min-height: 55px; }
+@media (min-width: 900px) {
+  .quest-bar__label, .login-day__n, .login-day__c, .room-shop__lock { font-size: 12px; }
+}

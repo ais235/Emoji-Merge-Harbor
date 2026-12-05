@@ -86,7 +86,6 @@ import {
 import { playSfx } from "./utils/playSfx";
 import CoinFlyBurst, { type CoinFlyBurstSpec } from "./components/CoinFlyBurst";
 import { pickEmptyCellForGeneratorSpawn } from "./utils/grid";
-import { formatChargeWait, generatorCharges, spendGeneratorCharge } from "./utils/generatorCharges";
 import { checkBuyStorageSlot, sellCell, storageOf, storeCell, takeFromStorage } from "./storage";
 import { checkGeneratorUpgrade, generatorLevelOf, rollGeneratorTier, upgradedGeneratorCell } from "./generators";
 import { hasEffectiveMoves } from "./utils/availableMoves";
@@ -1105,8 +1104,7 @@ export default function App() {
       }
 
       // Обмен переносит клетки целиком. Раньше обе пересобирались по id предмета, и
-      // перетащенный генератор приезжал с полными зарядами (бесплатная перезарядка), а
-      // теперь терял бы и купленный уровень.
+      // перетащенный генератор терял бы купленный уровень.
       const newGrid = state.grid.map((c) => ({ ...c }));
       const cellA = newGrid[from];
       const cellB = newGrid[to];
@@ -1189,17 +1187,6 @@ export default function App() {
       return true;
     }
 
-    // Заряды кончились — генератор молчит до восстановления, но игра не встаёт:
-    // рядом другие генераторы, а слияния зарядов не стоят.
-    const tapNow = Date.now();
-    const { charges: chargesLeft, nextInMs } = generatorCharges(cell, tapNow);
-    if (chargesLeft <= 0) {
-      setCellShakePair([index, index]);
-      window.setTimeout(() => setCellShakePair(null), 300);
-      showToast(`Генератор отдыхает. Следующий заряд через ${formatChargeWait(nextInMs)}`);
-      return true;
-    }
-
     const spawnIdx = pickEmptyCellForGeneratorSpawn(state.grid, index, GRID_WIDTH, GRID_HEIGHT);
     if (spawnIdx === null) {
       setCellShakePair([index, index]);
@@ -1229,7 +1216,6 @@ export default function App() {
     // это был бы лишний тап на каждый предмет; а так пузырь сам по себе —
     // обещание, что внутри не рядовая единица.
     newGrid[spawnIdx] = { ...withSyncedItemMeta(itemGridCell(spawnItemId)), bubbled: lucky };
-    newGrid[index] = spendGeneratorCharge(cell, tapNow);
     const bulk = registerCollectiblesBulk(progState, [spawnItemId]);
     playSfx("generator_tap", 0.42);
 
@@ -1260,7 +1246,7 @@ export default function App() {
     return true;
   };
 
-  /** Улучшение генератора за монеты: уровень +1, заряды нового уровня сразу полные. */
+  /** Улучшение генератора за монеты: уровень +1. */
   const handleUpgradeGenerator = (index: number) => {
     if (!state || !progState) return;
     const cell = state.grid[index];

@@ -4,7 +4,7 @@
  */
 
 import { useEffect, useState } from "react";
-import { Coins, Home, Zap, Package, Sparkles, Sofa } from "lucide-react";
+import { Check, Coins, Home, Star, Zap, Package, Sparkles, Sofa } from "lucide-react";
 import { DAILY_REWARDS } from "../components/DailyBonusModal";
 import {
   DAILY_QUESTS,
@@ -32,13 +32,82 @@ export interface DailyScreenProps {
   onClaimWeekly: () => void;
 }
 
-/** Иконка задания: рисованная, без эмодзи. */
-function QuestIcon({ id }: { id: string }) {
-  const cls = "h-5 w-5 shrink-0";
-  if (id === "dq_orders") return <Package className={cls} style={{ color: "var(--c-brown)" }} aria-hidden />;
-  if (id === "dq_merges") return <Sparkles className={cls} style={{ color: "var(--c-golddark)" }} aria-hidden />;
-  if (id === "dq_coins") return <Coins className={cls} style={{ color: "var(--c-golddark)" }} aria-hidden />;
-  return <Sofa className={cls} style={{ color: "var(--c-rosedark)" }} aria-hidden />;
+/** Цвет и иконка задания: у каждого свой круг, чтобы список не был серым текстом. */
+const QUEST_LOOK: Record<string, { Icon: typeof Package; color: string; tint: string }> = {
+  dq_orders: { Icon: Package, color: "var(--c-bluedark)", tint: "var(--c-blue)" },
+  dq_merges: { Icon: Sparkles, color: "var(--c-rosedark)", tint: "var(--c-rose)" },
+  dq_coins: { Icon: Coins, color: "var(--c-golddark)", tint: "var(--c-gold)" },
+  wq_upgrades: { Icon: Sofa, color: "var(--c-greendark)", tint: "var(--c-green)" },
+};
+
+/** Круг с иконкой и кольцом прогресса вокруг. */
+function QuestBadge({ id, pct, done }: { id: string; pct: number; done: boolean }) {
+  const look = QUEST_LOOK[id] ?? QUEST_LOOK.wq_upgrades!;
+  const R = 24, C = 2 * Math.PI * R;
+  return (
+    <div className="quest-badge" aria-hidden>
+      <svg viewBox="0 0 56 56" width="56" height="56">
+        <circle cx="28" cy="28" r={R} fill="none" stroke="var(--c-peach2)" strokeWidth="5" />
+        <circle
+          cx="28" cy="28" r={R} fill="none" stroke={done ? "var(--c-green)" : look.color} strokeWidth="5"
+          strokeLinecap="round" strokeDasharray={C} strokeDashoffset={C * (1 - pct / 100)}
+          transform="rotate(-90 28 28)" style={{ transition: "stroke-dashoffset 500ms ease-out" }}
+        />
+      </svg>
+      <span className="quest-badge__icon" style={{ background: look.tint }}>
+        {done ? <Check className="h-5 w-5" strokeWidth={3} style={{ color: "#fff" }} /> : <look.Icon className="h-5 w-5" style={{ color: "#fff" }} />}
+      </span>
+    </div>
+  );
+}
+
+/** Монеты, разлетающиеся от кнопки «Забрать», и «+N». */
+function CoinBurst({ amount }: { amount: number }) {
+  return (
+    <span className="coin-burst" aria-hidden>
+      {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+        <Coins key={i} className="coin-burst__coin" style={{ ["--a" as string]: `${-80 + i * 27}deg`, ["--d" as string]: `${i * 25}ms` }} />
+      ))}
+      <span className="coin-burst__text">+{amount}</span>
+    </span>
+  );
+}
+
+function QuestCard({
+  id, text, prog, goal, reward, claimed, onClaim, weekly,
+}: { id: string; text: string; prog: number; goal: number; reward: number; claimed: boolean; onClaim: () => void; weekly?: boolean }) {
+  const done = prog >= goal;
+  const pct = Math.min(100, (prog / goal) * 100);
+  const [burst, setBurst] = useState(0);
+  return (
+    <div className={`quest-card${done && !claimed ? " quest-card--ready" : ""}${claimed ? " quest-card--claimed" : ""}${weekly ? " quest-card--weekly" : ""}`}>
+      <QuestBadge id={id} pct={claimed ? 100 : pct} done={done} />
+      <div className="min-w-0 flex-1">
+        <div className="text-[14px] font-bold leading-tight" style={{ color: "var(--c-browndark)" }}>{text}</div>
+        <div className="quest-bar mt-1.5">
+          <div className="quest-bar__fill" style={{ width: `${claimed ? 100 : pct}%` }} />
+          <span className="quest-bar__label">{Math.min(prog, goal)} / {goal}</span>
+        </div>
+      </div>
+      <div className="relative shrink-0">
+        {claimed ? (
+          <span className="quest-stamp">Готово</span>
+        ) : (
+          <button
+            type="button"
+            disabled={!done}
+            onClick={() => { setBurst(Date.now()); onClaim(); }}
+            className={`quest-claim${done ? " quest-claim--ready" : ""}`}
+            aria-label={done ? `Забрать ${reward} монет` : `Награда ${reward} монет`}
+          >
+            <Coins className="h-4 w-4 shrink-0" aria-hidden />
+            <span className="tabular-nums">{reward}</span>
+          </button>
+        )}
+        {burst ? <CoinBurst key={burst} amount={reward} /> : null}
+      </div>
+    </div>
+  );
 }
 
 export default function DailyScreen({
@@ -66,6 +135,8 @@ export default function DailyScreen({
     !lastTs || Number.isNaN(lastTs) || nowTick - lastTs > 20 * 60 * 60 * 1000;
   const nextClaimAt = lastTs && !Number.isNaN(lastTs) ? lastTs + 20 * 60 * 60 * 1000 : 0;
   const countdownMs = Math.max(0, nextClaimAt - nowTick);
+  const claimedCount = DAILY_QUESTS.filter((t) => quests.claimed.includes(t.id)).length;
+  const readyCount = DAILY_QUESTS.filter((t) => !quests.claimed.includes(t.id) && quests.progress[t.id as keyof typeof quests.progress] >= t.goal).length;
 
 
   return (
@@ -82,31 +153,64 @@ export default function DailyScreen({
       </header>
 
       <div className="no-scrollbar scroll-touch-y min-h-0 flex-1 space-y-4 overflow-y-auto p-3">
+        {/* Итог дня: три звезды по забранным заданиям — видно, что сегодня уже сделано. */}
+        <section className="quest-day">
+          <div className="quest-day__stars" aria-hidden>
+            {DAILY_QUESTS.map((t, i) => (
+              <Star key={t.id} className={`quest-day__star${i < claimedCount ? " quest-day__star--on" : ""}`} strokeWidth={1.8} />
+            ))}
+          </div>
+          <div className="text-[15px] font-bold" style={{ color: "var(--c-browndark)" }}>
+            {claimedCount === DAILY_QUESTS.length ? "Все задания дня выполнены!" : `Задания дня: ${claimedCount} из ${DAILY_QUESTS.length}`}
+          </div>
+          <div className="text-[12px] font-medium" style={{ color: "var(--c-brown)" }}>
+            {claimedCount === DAILY_QUESTS.length ? "Новые — завтра" : readyCount > 0 ? "Награда ждёт — забери монеты" : "Играй — и звёзды загорятся"}
+          </div>
+        </section>
+
+        <section>
+          <h2 className="mb-2 px-1 text-[12px] font-bold" style={{ color: "var(--c-brown)" }}>Ежедневные задания</h2>
+          <div className="space-y-2.5">
+            {DAILY_QUESTS.map((task) => (
+              <QuestCard
+                key={task.id}
+                id={task.id}
+                text={task.text}
+                prog={quests.progress[task.id as keyof typeof quests.progress]}
+                goal={task.goal}
+                reward={task.reward}
+                claimed={quests.claimed.includes(task.id)}
+                onClaim={() => onClaimDailyQuest(task.id)}
+              />
+            ))}
+          </div>
+        </section>
+
+        <section>
+          <h2 className="mb-2 px-1 text-[12px] font-bold" style={{ color: "var(--c-brown)" }}>Цель недели</h2>
+          <QuestCard
+            id={WEEKLY_QUEST.id}
+            text={WEEKLY_QUEST.text}
+            prog={quests.weeklyProgress}
+            goal={WEEKLY_QUEST.goal}
+            reward={WEEKLY_QUEST.reward}
+            claimed={quests.weeklyClaimed}
+            onClaim={onClaimWeekly}
+            weekly
+          />
+        </section>
+
         <section className="ds-card">
-          <h2 className="mb-3 text-[11px] font-medium" style={{ color: "var(--c-muted)" }}>
-            Ежедневный вход
-          </h2>
-          <div className="mb-4 flex flex-wrap justify-center gap-2">
+          <h2 className="mb-3 text-[12px] font-bold" style={{ color: "var(--c-brown)" }}>Ежедневный вход</h2>
+          <div className="login-days mb-3">
             {[1, 2, 3, 4, 5, 6, 7].map((i) => {
-              const past = i < safeStreak;
-              const current = i === safeStreak;
+              const past = i < safeStreak || (i === safeStreak && !eligible);
+              const current = i === safeStreak && eligible;
               return (
-                <div
-                  key={i}
-                  className="flex h-9 w-9 items-center justify-center rounded-full text-[11px] font-medium"
-                  style={
-                    past
-                      ? { background: "var(--c-green)", color: "#fff" }
-                      : current
-                        ? { background: "var(--c-rosedark)", color: "#fff" }
-                        : {
-                            background: "var(--c-peach)",
-                            border: "1px solid var(--c-peach2)",
-                            color: "var(--c-muted)",
-                          }
-                  }
-                >
-                  {i}
+                <div key={i} className={`login-day${past ? " login-day--past" : ""}${current ? " login-day--now" : ""}${i === 7 ? " login-day--big" : ""}`}>
+                  <span className="login-day__n">{i === 7 ? "7 ★" : `День ${i}`}</span>
+                  {past ? <Check className="h-5 w-5" strokeWidth={3} aria-label="получено" /> : <Coins className="h-5 w-5" aria-hidden />}
+                  <span className="login-day__c tabular-nums">{DAILY_REWARDS[i]!.coins}</span>
                 </div>
               );
             })}
@@ -114,7 +218,7 @@ export default function DailyScreen({
           {eligible ? (
             <>
               <p className="mb-2 flex items-center justify-center gap-1.5 text-center text-[12px] font-medium" style={{ color: "var(--c-browndark)" }}>
-                Награда:
+                Сегодня:
                 <Coins className="h-3.5 w-3.5 shrink-0" style={{ color: "var(--c-golddark)" }} aria-hidden />
                 {rewardToday.coins}
                 <span>·</span>
@@ -130,134 +234,6 @@ export default function DailyScreen({
               Следующий бонус через {formatCountdown(countdownMs)}
             </p>
           )}
-        </section>
-
-        <section>
-          <h2 className="mb-2 px-1 text-[11px] font-medium" style={{ color: "var(--c-muted)" }}>
-            Ежедневные задания
-          </h2>
-          <div className="space-y-3">
-            {DAILY_QUESTS.map((task) => {
-              const prog = quests.progress[task.id as keyof typeof quests.progress];
-              const done = prog >= task.goal;
-              const claimed = quests.claimed.includes(task.id);
-              const pct = Math.min(100, (prog / task.goal) * 100);
-
-              return (
-                <div key={task.id} className="ds-card">
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="flex min-w-0 items-start gap-2">
-                      <span className="text-xl" aria-hidden>
-                        <QuestIcon id={task.id} />
-                      </span>
-                      <div>
-                        <div className="text-[13px] font-medium" style={{ color: "var(--c-browndark)" }}>
-                          {task.text}
-                        </div>
-                        <div className="inline-flex items-center gap-1 text-[11px] font-medium" style={{ color: "var(--c-brown)" }}>
-                          Награда:
-                          <Coins className="h-3.5 w-3.5 shrink-0" style={{ color: "var(--c-golddark)" }} aria-hidden />
-                          {task.reward}
-                        </div>
-                      </div>
-                    </div>
-                    <div className="shrink-0 text-[11px] font-medium tabular-nums" style={{ color: "var(--c-brown)" }}>
-                      {Math.min(prog, task.goal)} / {task.goal}
-                    </div>
-                  </div>
-                  <div className="ds-progress mt-2 w-full">
-                    <div className="ds-progress__fill ds-progress__fill--blue" style={{ width: `${pct}%` }} />
-                  </div>
-                  <div className="mt-2 flex justify-end">
-                    {claimed ? (
-                      <span
-                        className="rounded-[var(--ds-radius-btn)] border px-3 py-2 text-[11px] font-medium"
-                        style={{
-                          background: "var(--c-peach)",
-                          borderColor: "var(--c-peach2)",
-                          color: "var(--c-muted)",
-                        }}
-                      >
-                        Получено ✓
-                      </span>
-                    ) : (
-                      <button
-                        type="button"
-                        disabled={!done}
-                        onClick={() => onClaimDailyQuest(task.id)}
-                        className={done ? "ds-btn-green" : "ds-btn-secondary ds-btn-disabled min-h-[36px] text-[11px]"}
-                      >
-                        Забрать
-                      </button>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-
-        <section>
-          <h2 className="mb-2 px-1 text-[11px] font-medium" style={{ color: "var(--c-muted)" }}>
-            Еженедельная цель
-          </h2>
-          <div className="ds-card">
-            <div className="flex items-start justify-between gap-2">
-              <div className="flex items-start gap-2">
-                <span className="text-xl" aria-hidden>
-                  <QuestIcon id={WEEKLY_QUEST.id} />
-                </span>
-                <div>
-                  <div className="text-[13px] font-medium" style={{ color: "var(--c-browndark)" }}>
-                    {WEEKLY_QUEST.text}
-                  </div>
-                  <div className="inline-flex items-center gap-1 text-[11px] font-medium" style={{ color: "var(--c-brown)" }}>
-                    Награда:
-                    <Coins className="h-3.5 w-3.5 shrink-0" style={{ color: "var(--c-golddark)" }} aria-hidden />
-                    {WEEKLY_QUEST.reward}
-                  </div>
-                </div>
-              </div>
-              <div className="text-[11px] font-medium tabular-nums" style={{ color: "var(--c-brown)" }}>
-                {Math.min(quests.weeklyProgress, WEEKLY_QUEST.goal)} / {WEEKLY_QUEST.goal}
-              </div>
-            </div>
-            <div className="ds-progress mt-2 w-full">
-              <div
-                className="ds-progress__fill ds-progress__fill--gold"
-                style={{
-                  width: `${Math.min(100, (quests.weeklyProgress / WEEKLY_QUEST.goal) * 100)}%`,
-                }}
-              />
-            </div>
-            <div className="mt-2 flex justify-end">
-              {quests.weeklyClaimed ? (
-                <span
-                  className="rounded-[var(--ds-radius-btn)] border px-3 py-2 text-[11px] font-medium"
-                  style={{
-                    background: "var(--c-peach)",
-                    borderColor: "var(--c-peach2)",
-                    color: "var(--c-muted)",
-                  }}
-                >
-                  Получено ✓
-                </span>
-              ) : (
-                <button
-                  type="button"
-                  disabled={quests.weeklyProgress < WEEKLY_QUEST.goal}
-                  onClick={onClaimWeekly}
-                  className={
-                    quests.weeklyProgress >= WEEKLY_QUEST.goal
-                      ? "ds-btn-green"
-                      : "ds-btn-secondary ds-btn-disabled min-h-[36px] text-[11px]"
-                  }
-                >
-                  Забрать
-                </button>
-              )}
-            </div>
-          </div>
         </section>
       </div>
 

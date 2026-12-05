@@ -109,12 +109,14 @@ export function OrderCard({
           шире своей карточки на любом окне (79 px против 44–99), и на 568×260 уезжала за левый
           край экрана. В поток её добавить нельзя: 44 px высоты сверху карточки отняли бы их
           у поля. Поднос, когда всё собрано, уже ничего не сообщает — показывать надо «отдай».
+          Высота у кнопки и подноса одна (.order-tray-body): кнопка в 44 px была на 11 px ниже
+          подноса, и карточка с «Отдать» становилась короче соседних (отзыв 06.12.2026).
         */}
         {allMet ? (
           <button
             type="button"
             data-tut="deliver"
-            className="order-deliver flex w-full min-h-11 items-center justify-center self-stretch rounded-md border-none font-extrabold text-white outline-none"
+            className="order-deliver order-tray-body flex w-full items-center justify-center self-stretch rounded-md border-none font-extrabold text-white outline-none"
             style={{ background: "#4CAF50", boxShadow: "0 3px 0 #2E7D32", cursor: "pointer" }}
             onClick={(e) => onDeliver(order.id, order.instanceId, e.currentTarget.getBoundingClientRect())}
           >
@@ -122,7 +124,7 @@ export function OrderCard({
           </button>
         ) : (
         <div
-          className="flex w-full min-h-0 items-center justify-center gap-1 rounded-md border-[1.5px] px-0.5 py-1"
+          className="order-tray-body flex w-full items-center justify-center gap-1 rounded-md border-[1.5px] px-0.5 py-1"
           style={{
             background: "#f0e0c0",
             borderColor: "#c4a870",

@@ -5,7 +5,8 @@
 
 import { useCallback, useLayoutEffect, useState } from "react";
 import { adsAvailable } from "../services/AbstractAdService";
-import { Home, Coins } from "lucide-react";
+import { Home, Coins, Lock } from "lucide-react";
+import { publicAssetUrl } from "../utils/assetUrl";
 import RoomCanvas from "../components/RoomCanvas";
 import RoomLayoutEditorPanel from "../components/RoomLayoutEditorPanel";
 import { HUB_ZONES, UPGRADES } from "../progressionData";
@@ -50,13 +51,17 @@ export default function RoomScreen({
 }: RoomScreenProps) {
   const pid = progressZoneId(activeZone);
   const inZone = UPGRADES.filter((u) => u.zone === pid);
-  const availableHere = inZone.filter((u) => !progState.purchasedUpgrades.includes(u.id));
+  // Сначала то, что уже по уровню, дальше по уровню и цене: так в начале списка — что можно купить.
+  const availableHere = inZone
+    .filter((u) => !progState.purchasedUpgrades.includes(u.id))
+    .sort((a, b) => a.requiredLevel - b.requiredLevel || a.cost - b.cost);
   const purchasedHere = inZone
     .filter((u) => progState.purchasedUpgrades.includes(u.id))
     .sort((a, b) => a.requiredLevel - b.requiredLevel || a.name.localeCompare(b.name));
 
   const roomVisual = getRoomVisual(activeZone);
   const layers = roomVisual?.layers ?? [];
+  const imageOf = new Map(layers.filter((l) => l.imageSrc).map((l) => [l.upgradeId, l.imageSrc!]));
   const placedCount = layers.filter((l) => progState.purchasedUpgrades.includes(l.upgradeId)).length;
   const totalLayers = layers.length;
 
@@ -238,38 +243,51 @@ export default function RoomScreen({
               Все улучшения этой зоны уже куплены.
             </p>
           ) : (
-            <ul className="space-y-2">
+            // Две колонки с картинкой предмета: списком без картинок игрок не видел, что покупает (06.12.2026).
+            <ul className="room-shop grid grid-cols-2 gap-2">
               {availableHere.map((u) => {
                 const isUnlocked = progState.level >= u.requiredLevel;
                 const canAfford = progState.coins >= u.cost;
                 const zoneUnlocked = u.zone === "meta" || progState.unlockedZones.includes(u.zone);
                 const canBuy = isUnlocked && canAfford && zoneUnlocked;
+                const img = imageOf.get(u.id);
 
                 return (
-                  <li key={u.id} className="ds-card p-4">
-                    <div className="mb-2 text-[15px] font-bold" style={{ color: "var(--c-browndark)" }}>
+                  <li key={u.id} className="ds-card room-shop__card flex flex-col p-2">
+                    <div className={`room-shop__pic${isUnlocked ? "" : " room-shop__pic--locked"}`}>
+                      {img ? <img src={publicAssetUrl(img)} alt="" loading="lazy" draggable={false} /> : null}
+                      {!isUnlocked ? (
+                        <span className="room-shop__lock">
+                          <Lock className="h-3.5 w-3.5" aria-hidden /> Ур. {u.requiredLevel}
+                        </span>
+                      ) : null}
+                    </div>
+                    <div className="mt-1.5 text-[13px] font-bold leading-tight" style={{ color: "var(--c-browndark)" }}>
                       {u.name}
                     </div>
-                    <p className="mb-3 text-[13px] font-medium leading-relaxed" style={{ color: "var(--c-brown)" }}>
+                    <p className="mt-0.5 text-[11px] font-medium leading-snug" style={{ color: "var(--c-brown)" }}>
                       {u.description}
                     </p>
-                    <div className="mb-3 flex items-center gap-1.5 text-[14px] font-bold">
-                      <Coins className="h-4 w-4 shrink-0" style={{ color: "var(--c-golddark)" }} aria-hidden />
-                      <span style={{ color: "var(--c-golddark)" }}>{u.cost}</span>
+                    <div className="mt-auto pt-1.5">
+                      <button
+                        type="button"
+                        disabled={!canBuy}
+                        data-tut={canBuy ? "buy" : undefined}
+                        onClick={() => onPurchaseUpgrade(u.id)}
+                        className={`flex h-11 w-full items-center justify-center gap-1 px-1 text-[13px] font-bold ${canBuy ? "ds-btn-primary" : "ds-btn-secondary ds-btn-disabled"}`}
+                      >
+                        {!zoneUnlocked ? (
+                          "Комната закрыта"
+                        ) : !isUnlocked ? (
+                          `Нужен ур. ${u.requiredLevel}`
+                        ) : (
+                          <>
+                            <Coins className="h-4 w-4 shrink-0" style={{ color: canBuy ? "#fff6dc" : "var(--c-golddark)" }} aria-hidden />
+                            <span className="tabular-nums">{u.cost}</span>
+                          </>
+                        )}
+                      </button>
                     </div>
-                    <button
-                      type="button"
-                      disabled={!canBuy}
-                      data-tut={canBuy ? "buy" : undefined}
-                      onClick={() => onPurchaseUpgrade(u.id)}
-                      className={`w-full py-3.5 text-[13px] font-bold ${canBuy ? "ds-btn-primary h-12" : "ds-btn-secondary ds-btn-disabled h-12"}`}
-                    >
-                      {!zoneUnlocked
-                        ? `Нужна зона: ${u.zone}`
-                        : !isUnlocked
-                          ? `Нужен ур. ${u.requiredLevel}`
-                          : "Купить"}
-                    </button>
                   </li>
                 );
               })}

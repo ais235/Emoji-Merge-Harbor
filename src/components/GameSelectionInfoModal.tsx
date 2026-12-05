@@ -94,7 +94,7 @@ function tierRangeText(level: number): string {
 }
 
 /**
- * Строка генератора: уровень, что выдаёт, заряды и кнопка улучшения. Кнопка не прячется,
+ * Строка генератора: уровень, что выдаёт, и кнопка улучшения. Кнопка не прячется,
  * когда улучшать нельзя: подпись говорит, чего не хватает — монет или уровня игрока.
  */
 function GeneratorUpgradeRow({
@@ -111,7 +111,6 @@ function GeneratorUpgradeRow({
   const def = cell.item ? ALL_ITEMS[cell.item] : null;
   if (!def || !itemIsGenerator(def)) return null;
   const level = generatorLevelOf(cell);
-  const stats = generatorLevelStats(level);
   const check = checkGeneratorUpgrade(level, generatorChainLength(cell), progState.level, progState.coins);
   const label =
     check.ok === true
@@ -133,7 +132,7 @@ function GeneratorUpgradeRow({
             {def.name} · ур. {level}
           </p>
           <p className="text-[12px] text-[var(--c-brown)]">
-            Выдаёт: {tierRangeText(level)} · зарядов {stats.maxCharges}
+            Выдаёт: {tierRangeText(level)}
           </p>
         </div>
       </div>
@@ -221,7 +220,7 @@ export default function GameSelectionInfoModal({
         </p>
         <p className="text-[11px] text-[var(--c-brown)]">
           Генератор: нажми — появится предмет (−1 <Zap className="inline h-[1em] w-[1em] align-[-0.15em]" style={{ color: "var(--c-bluedark)" }} aria-label="энергия" /> к общей
-          энергии). Улучшенный выдаёт ступени повыше и копит больше зарядов.
+          энергии). Улучшенный выдаёт ступени повыше.
         </p>
         {storageUnlocked(progState.level) ? (
           <p className="text-[11px] text-[var(--c-brown)]">

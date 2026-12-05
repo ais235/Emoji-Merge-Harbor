@@ -42,41 +42,6 @@ await tap('[data-tut="play"]');
 await tap('[data-action="play"]');
 await shot("02-pole-obuchenie");
 
-// 3. Генератор потрачен наполовину — видно полоску.
-const gen = await p.evaluate((k) => {
-  const s = JSON.parse(localStorage.getItem(k) ?? "null");
-  return s ? s.gameState.grid.findIndex((c) => c.cellType === "generator" && c.item) : -1;
-}, KEY);
-if (gen >= 0) {
-  for (let i = 0; i < 7; i += 1) {
-    await p.locator(`[data-grid-cell-index="${gen}"]`).click();
-    await p.waitForTimeout(220);
-  }
-  await shot("03-poloska-zaryadov");
-}
-
-// 4. Пустой генератор: что видит игрок, когда заряды кончились.
-if (gen >= 0) {
-  await p.evaluate(([k, i]) => {
-    const s = JSON.parse(localStorage.getItem(k));
-    s.gameState.grid[i].charges = 0;
-    s.gameState.grid[i].chargesAt = Date.now();
-    localStorage.setItem(k, JSON.stringify(s));
-  }, [KEY, gen]);
-  await p.reload();
-  await p.waitForTimeout(1600);
-  // После перезагрузки игра возвращается в меню — на поле нужно зайти снова.
-  await tap('[data-tut="play"]');
-  await tap('[data-action="play"]');
-  const cell = p.locator(`[data-grid-cell-index="${gen}"]`);
-  if (await cell.count()) {
-    await cell.click();
-    await shot("04-generator-pust");
-  } else {
-    console.log("  пропуск 04: поле не открылось после перезагрузки");
-  }
-}
-
 // 5. Настройки: титры и версия.
 await tap('[data-action="settings"]');
 await shot("05-nastroyki");

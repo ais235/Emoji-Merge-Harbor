@@ -202,58 +202,29 @@ for (const [w, h] of LOW) {
   await p.close();
 }
 
-// ── Заряды генератора ────────────────────────────────────────────────────────
-// Правило «проверка смотрит только туда, куда её послали»: заряды считаются
-// лениво из метки времени в сохранении, и арифметику покрывает smoke. Здесь
-// проверяется другое — что живая игра эти заряды действительно тратит,
-// показывает их игроку и останавливает тап, когда они кончились.
+// ── Генератор не отдыхает ────────────────────────────────────────────────────
+// Заряды убраны 06.12.2026: игрок с полной энергией упирался в «генератор отдыхает»
+// и уходил. Проверка: 30 тапов подряд по одному генератору — каждый выдаёт предмет
+// или тратит энергию, пока есть место; ни одного «отдыхает».
 {
   const p = await openField(W, H);
   const gen = await generatorIndex(p);
-  if (gen < 0) check(false, 'заряды: генератора нет');
+  if (gen < 0) check(false, 'генератор: его нет на поле');
   else {
-    // Полоска показывает долю, точное число — в подсказке; читаем и то и другое.
-    const bar = () => p.evaluate((i) => {
-      const el = document.querySelector(`[data-grid-cell-index="${i}"] span[title]`);
-      const fill = el?.firstElementChild;
-      return el ? { title: el.getAttribute('title'), width: fill ? fill.style.width : null } : null;
-    }, gen);
-    const before = await bar();
-    check(before?.title === 'Зарядов: 15 из 15', `заряды видны игроку до тапа (подсказка «${before?.title}»)`);
-    check(before?.width === '100%', `полоска полная до тапа (${before?.width})`);
-
-    await p.locator(`[data-grid-cell-index="${gen}"]`).click();
-    await p.waitForTimeout(320);
-    const after = await bar();
-    check(after?.title === 'Зарядов: 14 из 15', `тап тратит заряд (подсказка «${after?.title}»)`);
-    check(after?.width === '93%', `полоска убывает (${after?.width})`);
-
-    const stored = await p.evaluate(
-      ([k, i]) => JSON.parse(localStorage.getItem(k)).gameState.grid[i].charges,
-      [KEY, gen]
-    );
-    check(stored === 14, `остаток зарядов попадает в сохранение (${stored})`);
-  }
-  await p.close();
-}
-
-{
-  // Пустой генератор молчит: предметов не прибавляется, энергия цела.
-  const p = await openField(W, H);
-  const gen = await generatorIndex(p);
-  if (gen >= 0) {
-    await patch(p, `s.gameState.grid[${gen}].charges = 0; s.gameState.grid[${gen}].chargesAt = Date.now();`);
-    const was = await items(p), wasE = await energy(p);
-    await p.locator(`[data-grid-cell-index="${gen}"]`).click();
-    await p.waitForTimeout(420);
-    check((await items(p)) === was, 'пустой генератор не выдаёт предмет');
-    check((await energy(p)) === wasE, 'пустой генератор не тратит энергию');
-    const toldWhy = await p.evaluate(() =>
-      [...document.querySelectorAll('[data-toast], [role="status"]')].some((el) =>
-        /отдыхает|заряд/i.test(el.textContent ?? '')
-      )
-    );
-    check(toldWhy, 'игроку сказано, почему генератор молчит');
+    await patch(p, `s.gameState.energy = 100; s.gameState.grid[${gen}].charges = 0; s.gameState.grid[${gen}].chargesAt = Date.now();`);
+    const wasE = await energy(p);
+    let rested = false;
+    for (let k = 0; k < 30; k += 1) {
+      await p.locator(`[data-grid-cell-index="${gen}"]`).click();
+      await p.waitForTimeout(60);
+      rested ||= await p.evaluate(() =>
+        [...document.querySelectorAll('[data-toast], [role="status"]')].some((el) => /отдыхает|заряд/i.test(el.textContent ?? ''))
+      );
+    }
+    await p.waitForTimeout(300);
+    const spent = wasE - (await energy(p));
+    check(!rested, 'генератор ни разу не «отдыхает» при полной энергии');
+    check(spent >= 10, `30 тапов тратят энергию, а не упираются в паузу (потрачено ${spent})`);
   }
   await p.close();
 }
@@ -300,44 +271,6 @@ for (const [w, h] of LOW) {
       );
       check(popped, 'тап лопает пузырь');
     }
-  }
-  await p.close();
-}
-
-// ── Бейдж зарядов не закрывает картинку генератора ───────────────────────────
-// Проверка раскладки этот случай не поймает: бейдж `pointer-events-none`, а
-// `elementFromPoint` такие элементы не видит — то есть чем надёжнее он закрывает
-// картинку, тем увереннее проходит ту проверку. Поэтому меряем геометрией.
-// Абсолютная подпись поверх картинки — всегда мина: ей нужно поле, в которое
-// не заходит ничего другого.
-for (const [w, h] of [[320, 430], [568, 260], [390, 760]]) {
-  const p = await openField(w, h);
-  const gen = await generatorIndex(p);
-  if (gen < 0) { check(false, `${w}×${h}: генератора нет`); await p.close(); continue; }
-  const r = await p.evaluate((i) => {
-    const cell = document.querySelector(`[data-grid-cell-index="${i}"]`);
-    if (!cell) return { err: 'клетки нет в DOM' };
-    const badge = cell.querySelector('span[title]');
-    const icon = cell.querySelector('img, svg');
-    if (!badge || !icon) return { err: !badge ? 'бейджа нет' : 'картинки нет' };
-    const a = badge.getBoundingClientRect(), c = icon.getBoundingClientRect(), cr = cell.getBoundingClientRect();
-    const ox = Math.max(0, Math.min(a.right, c.right) - Math.max(a.left, c.left));
-    const oy = Math.max(0, Math.min(a.bottom, c.bottom) - Math.max(a.top, c.top));
-    return {
-      cell: `${Math.round(cr.width)}×${Math.round(cr.height)}`,
-      overlap: Math.round(ox * oy),
-      iconArea: Math.round(c.width * c.height),
-      inside: a.right <= cr.right + 0.5 && a.bottom <= cr.bottom + 0.5,
-    };
-  }, gen);
-  if (r.err) check(false, `${w}×${h}: бейдж зарядов — ${r.err}`);
-  else {
-    const share = r.iconArea ? Math.round((r.overlap / r.iconArea) * 100) : 100;
-    const limit = Number(process.env.MAX_BADGE_OVERLAP ?? 12);
-    check(
-      share <= limit && r.inside,
-      `${w}×${h}: бейдж зарядов закрывает ${share}% картинки (порог ${limit}%), в клетке: ${r.inside}; клетка ${r.cell}`
-    );
   }
   await p.close();
 }

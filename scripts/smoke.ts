@@ -60,16 +60,7 @@ import {
   takeFromStorage,
 } from "../src/storage";
 import { itemGridCell } from "../src/utils/gridCells";
-import {
-  BOX_BONUS_LOOT_COINS,
-  GENERATOR_CHARGE_REGEN_MS,
-  GENERATOR_MAX_CHARGES,
-} from "../src/gameBalance";
-import {
-  formatChargeWait,
-  generatorCharges,
-  spendGeneratorCharge,
-} from "../src/utils/generatorCharges";
+import { BOX_BONUS_LOOT_COINS } from "../src/gameBalance";
 import { generatorGridCell } from "../src/utils/gridCells";
 
 const W = 9;
@@ -411,66 +402,6 @@ ok("каждый звук в sounds.ts начинается с проверки 
   assert.ok(names.length >= 5, `нашлось всего ${names.length} звуков — проверка отстала от файла`);
 });
 
-// --- Заряды генератора -------------------------------------------------------
-// Заряды считаются лениво от метки времени, без таймера, поэтому арифметика
-// здесь — единственное, что отделяет «генератор отдыхает» от «генератор сломан».
-
-ok("старое сохранение без зарядов читается как полный генератор", () => {
-  const cell = generatorGridCell(ZONE_TO_GENERATOR_ID.hall);
-  delete (cell as { charges?: number }).charges;
-  delete (cell as { chargesAt?: number }).chargesAt;
-  const st = generatorCharges(cell, 1_000_000);
-  assert.equal(st.charges, GENERATOR_MAX_CHARGES, "обновление встретило бы игрока пустыми генераторами");
-  assert.equal(st.nextInMs, 0);
-});
-
-ok("трата снимает по одному заряду и доходит до нуля", () => {
-  const t0 = 1_000_000;
-  let cell = generatorGridCell(ZONE_TO_GENERATOR_ID.hall);
-  for (let i = 0; i < GENERATOR_MAX_CHARGES; i += 1) {
-    assert.equal(generatorCharges(cell, t0).charges, GENERATOR_MAX_CHARGES - i, `тап ${i + 1}`);
-    cell = spendGeneratorCharge(cell, t0);
-  }
-  assert.equal(generatorCharges(cell, t0).charges, 0, "после всех тапов должен быть ноль");
-  const same = spendGeneratorCharge(cell, t0);
-  assert.equal(generatorCharges(same, t0).charges, 0, "пустой генератор не уходит в минус");
-});
-
-ok("заряды набегают со временем и упираются в потолок", () => {
-  const t0 = 1_000_000;
-  let cell = generatorGridCell(ZONE_TO_GENERATOR_ID.kitchen);
-  for (let i = 0; i < GENERATOR_MAX_CHARGES; i += 1) cell = spendGeneratorCharge(cell, t0);
-  assert.equal(generatorCharges(cell, t0 + GENERATOR_CHARGE_REGEN_MS - 1).charges, 0);
-  assert.equal(generatorCharges(cell, t0 + GENERATOR_CHARGE_REGEN_MS).charges, 1);
-  assert.equal(generatorCharges(cell, t0 + 3 * GENERATOR_CHARGE_REGEN_MS).charges, 3);
-  const far = generatorCharges(cell, t0 + 10_000 * GENERATOR_CHARGE_REGEN_MS);
-  assert.equal(far.charges, GENERATOR_MAX_CHARGES, "выше потолка заряды не копятся");
-  assert.equal(far.nextInMs, 0, "у полного генератора нет ожидания");
-});
-
-// Если бы трата сдвигала точку отсчёта на `now`, недотикавший остаток сгорал бы
-// при каждом тапе, и генератор восстанавливался бы тем медленнее, чем чаще по
-// нему жмут. Проверяем именно это: частые тапы не крадут время.
-ok("частые тапы не сбрасывают недотикавший заряд", () => {
-  const t0 = 1_000_000;
-  let cell = generatorGridCell(ZONE_TO_GENERATOR_ID.bedroom);
-  for (let i = 0; i < GENERATOR_MAX_CHARGES; i += 1) cell = spendGeneratorCharge(cell, t0);
-
-  // Полтора интервала спустя: набежал один заряд, половина второго — в запасе.
-  const t1 = t0 + Math.round(1.5 * GENERATOR_CHARGE_REGEN_MS);
-  assert.equal(generatorCharges(cell, t1).charges, 1);
-  cell = spendGeneratorCharge(cell, t1);
-  assert.equal(generatorCharges(cell, t1).charges, 0);
-
-  // Ещё половина интервала — и второй заряд обязан прийти, а не начаться заново.
-  const t2 = t0 + 2 * GENERATOR_CHARGE_REGEN_MS;
-  assert.equal(
-    generatorCharges(cell, t2).charges,
-    1,
-    "трата сожгла недотикавший остаток — генератор восстанавливается медленнее при частых тапах"
-  );
-});
-
 ok("паутина «неизвестный предмет» раскрывается, когда генератор её цепочки уже на поле", () => {
   const { grid } = buildInitialGrid(9, 12, "hall");
   const free = grid.map((c, i) => (c.cellType === "empty" ? i : -1)).filter((i) => i >= 0);
@@ -509,12 +440,6 @@ ok("заказ на две штуки после загрузки просит �
   const o = normalizeOneOrder({ id: "o1", requirements: [{ itemId: "hl3", count: 2 }, { itemId: "hl2", count: 1 }], rewardCoins: 90, rewardXp: 20 });
   assert.ok(o, "заказ не разобрался");
   assert.deepEqual(o!.requirements.map((r) => r.count), [2, 1]);
-});
-
-ok("ожидание показывается человеку, а не в миллисекундах", () => {
-  assert.equal(formatChargeWait(0), "0 с");
-  assert.equal(formatChargeWait(12_000), "12 с");
-  assert.equal(formatChargeWait(95_000), "1:35");
 });
 
 ok("новая цепочка без строки в таблице наград даёт награду за полный сбор", () => {
@@ -583,22 +508,15 @@ ok("улучшение генератора: с 9-го уровня игрока
   assert.equal(checkGeneratorUpgrade(2, 7, 17, 99999).ok, true);
   const top = maxGeneratorLevelForChain(7);
   assert.equal(checkGeneratorUpgrade(top, 7, 200, 1e9).ok, false, "выше потолка цепочки нельзя");
-  // Улучшение доливает заряды нового уровня.
   const { grid } = buildInitialGrid(9, 12, "hall");
-  const gen = { ...grid.find((x) => x.cellType === "generator")!, charges: 0, chargesAt: 0 };
-  const up = upgradedGeneratorCell(gen, 1000);
-  const ch = generatorCharges(up, 1000);
-  assert.equal(up.genLevel, 2);
-  assert.equal(ch.charges, ch.max);
-  assert.ok(ch.max > generatorCharges(gen, 0).max, "у второго уровня зарядов больше");
+  const gen = grid.find((x) => x.cellType === "generator")!;
+  assert.equal(upgradedGeneratorCell(gen).genLevel, 2);
 });
 
-ok("перетащенный генератор сохраняет уровень и потраченные заряды", () => {
+ok("перетащенный генератор сохраняет уровень", () => {
   const { grid } = buildInitialGrid(9, 12, "hall");
-  const gen = { ...grid.find((x) => x.cellType === "generator")!, genLevel: 4, charges: 1, chargesAt: 5 };
-  const moved = movedGridCell(gen);
-  assert.equal(moved.genLevel, 4);
-  assert.equal(moved.charges, 1, "обмен перезарядил генератор");
+  const gen = { ...grid.find((x) => x.cellType === "generator")!, genLevel: 4 };
+  assert.equal(movedGridCell(gen).genLevel, 4);
 });
 
 ok("стартовая цепочка без зашитых id: ступень за краем прижимается к концу", () => {

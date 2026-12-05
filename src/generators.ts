@@ -14,8 +14,6 @@
  */
 
 import {
-  GENERATOR_CHARGE_REGEN_MS,
-  GENERATOR_MAX_CHARGES,
   GENERATOR_TIER2_CHANCE,
   GENERATOR_TIER3_CHANCE,
 } from "./gameBalance";
@@ -44,8 +42,6 @@ export interface GeneratorLevelStats {
   upChance: number;
   /** Шанс удачи: сразу на две ступени выше базовой. */
   luckyChance: number;
-  maxCharges: number;
-  regenMs: number;
 }
 
 export function generatorLevelStats(level: number): GeneratorLevelStats {
@@ -61,8 +57,6 @@ export function generatorLevelStats(level: number): GeneratorLevelStats {
     // на половинной — каждая вторая выдача на ступень выше.
     upChance: frac > 0 ? frac : GENERATOR_TIER2_CHANCE,
     luckyChance: GENERATOR_TIER3_CHANCE,
-    maxCharges: GENERATOR_MAX_CHARGES + 2 * (L - 1),
-    regenMs: Math.max(12_000, GENERATOR_CHARGE_REGEN_MS - 1000 * (L - 1)),
   };
 }
 
@@ -149,8 +143,8 @@ export function anyGeneratorUpgradeReady(grid: GridCell[], playerLevel: number, 
   );
 }
 
-/** Клетка после улучшения: уровень +1 и полные заряды нового уровня — награда за покупку. */
-export function upgradedGeneratorCell(cell: GridCell, now: number = Date.now()): GridCell {
+/** Клетка после улучшения: уровень +1. */
+export function upgradedGeneratorCell(cell: GridCell): GridCell {
   const next = Math.min(GENERATOR_MAX_LEVEL, generatorLevelOf(cell) + 1);
-  return { ...cell, genLevel: next, charges: generatorLevelStats(next).maxCharges, chargesAt: now };
+  return { ...cell, genLevel: next };
 }

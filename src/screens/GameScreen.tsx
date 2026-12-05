@@ -34,7 +34,6 @@ import MergeBurstParticles from "../components/MergeBurstParticles";
 import { OrderCard } from "../components/OrderCard";
 import { ItemIcon } from "../components/ItemIcon";
 import { ENERGY_AD_REWARD, ENERGY_REGEN_INTERVAL_MS } from "../gameBalance";
-import { formatChargeWait, generatorCharges } from "../utils/generatorCharges";
 import { anyGeneratorUpgradeReady, generatorLevelOf } from "../generators";
 import StorageModal from "../components/StorageModal";
 import { storageOf, storageUnlocked } from "../storage";
@@ -642,12 +641,8 @@ function GameScreenContent({
               const isGeneratorChest = isBox && cell.boxIsGenerator;
               const canDragFrom = cellAllowsGridDragSource(cell);
               const isGen = Boolean(item && itemIsGenerator(item));
-              // Заряды считаются лениво от метки времени в клетке; таймера нет,
-              // поэтому число обновляется при любой перерисовке поля.
-              const genCharge = isGen ? generatorCharges(cell) : null;
-              const genEmpty = genCharge != null && genCharge.charges <= 0;
               const genLevel = isGen ? generatorLevelOf(cell) : 0;
-              const genBlocked = isGen && (state.energy <= 0 || genEmpty);
+              const genBlocked = isGen && state.energy <= 0;
               const isBubbled = Boolean(cell.bubbled);
               const resPickupDef = item && itemIsResourcePickup(item) ? item : null;
               const isResPickup = resPickupDef != null;
@@ -733,35 +728,6 @@ function GameScreenContent({
                       aria-hidden
                     >
                       бесплатно
-                    </span>
-                  ) : null}
-                  {/*
-                    Заряды генератора — полоской по нижнему краю, а не числом
-                    поверх картинки. Число читаемым кеглем занимает коробку
-                    около 15 px, а клетка на узком экране — 30: замер показал,
-                    что бейдж закрывал от 42 до 70 процентов картинки. Проверка
-                    раскладки этого не видела, потому что он `pointer-events-none`,
-                    а `elementFromPoint` такие элементы пропускает. Полоска в
-                    4 px стоит там, куда картинка не заходит, а точное число и
-                    время до заряда живут в подсказке.
-                  */}
-                  {isGen && genCharge ? (
-                    <span
-                      className="pointer-events-none absolute inset-x-0.5 bottom-0.5 z-10 h-1 overflow-hidden rounded-full"
-                      style={{ background: "rgba(92, 61, 34, 0.22)" }}
-                      title={
-                        genCharge.charges > 0
-                          ? `Зарядов: ${genCharge.charges} из ${genCharge.max}`
-                          : `Генератор отдыхает. Следующий заряд через ${formatChargeWait(genCharge.nextInMs)}`
-                      }
-                    >
-                      <span
-                        className="block h-full rounded-full transition-[width] duration-300"
-                        style={{
-                          width: `${Math.round((genCharge.charges / genCharge.max) * 100)}%`,
-                          background: genCharge.charges > 0 ? "var(--c-golddark)" : "transparent",
-                        }}
-                      />
                     </span>
                   ) : null}
                   {/*
