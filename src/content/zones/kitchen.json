@@ -173,12 +173,79 @@
         "name": "Горячее в кастрюле",
         "emoji": "🍲",
         "description": "Суп готов."
+      },
+      {
+        "id": "kt8",
+        "name": "Миска салата",
+        "emoji": "🥗",
+        "description": "Свежий, с зеленью"
+      },
+      {
+        "id": "kt9",
+        "name": "Яичница",
+        "emoji": "🍳",
+        "description": "На сковороде"
+      },
+      {
+        "id": "kt10",
+        "name": "Пирог",
+        "emoji": "🥧",
+        "description": "Румяный, из печи"
+      },
+      {
+        "id": "kt11",
+        "name": "Жареная курица",
+        "emoji": "🍗",
+        "description": "С корочкой"
+      },
+      {
+        "id": "kt12",
+        "name": "Супница",
+        "emoji": "🍲",
+        "description": "На всю семью"
       }
     ]
   },
-  "art": {
-    "origin": "own",
-    "note": "Сгенерировано до введения пакетов: промпты в docs/icon-prompts.md, art/style_bible.txt и art/rooms-src/prompts/JOBS*.json, описание в docs/art-licenses.md",
-    "date": "2026-12-04"
-  }
+  "art": [
+    {
+      "origin": "own",
+      "note": "Сгенерировано до введения пакетов: промпты в docs/icon-prompts.md, art/style_bible.txt и art/rooms-src/prompts/JOBS*.json, описание в docs/art-licenses.md",
+      "date": "2026-12-04"
+    },
+    {
+      "file": "/items/kt8.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "A bowl of green salad with tomato slices. (лист цепочки art/chains/logs/kitchen_meal.json)",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/kt9.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "A black frying pan with two fried eggs. (лист цепочки art/chains/logs/kitchen_meal.json)",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/kt10.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "A golden round pie with a lattice top. (лист цепочки art/chains/logs/kitchen_meal.json)",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/kt11.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "A roasted chicken on a plate. (лист цепочки art/chains/logs/kitchen_meal.json)",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/kt12.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "A big white porcelain soup tureen with a lid and a ladle. (лист цепочки art/chains/logs/kt12-single.json; перерисована одна, на листе цепочки вышла второй жареной птицей)",
+      "date": "2026-12-05"
+    }
+  ]
 }

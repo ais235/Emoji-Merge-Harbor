@@ -175,12 +175,79 @@
         "name": "Бабл-ти",
         "emoji": "🧋",
         "description": "Коронный напиток зала."
+      },
+      {
+        "id": "hl8",
+        "name": "Сахарница",
+        "emoji": "🍯",
+        "description": "С крышечкой"
+      },
+      {
+        "id": "hl9",
+        "name": "Капкейк",
+        "emoji": "🧁",
+        "description": "С кремом и вишней"
+      },
+      {
+        "id": "hl10",
+        "name": "Самовар",
+        "emoji": "🫖",
+        "description": "Медный, блестит"
+      },
+      {
+        "id": "hl11",
+        "name": "Торт на блюде",
+        "emoji": "🎂",
+        "description": "С ягодами"
+      },
+      {
+        "id": "hl12",
+        "name": "Золотой чайник",
+        "emoji": "🏆",
+        "description": "Бабушкина гордость"
       }
     ]
   },
-  "art": {
-    "origin": "own",
-    "note": "Сгенерировано до введения пакетов: промпты в docs/icon-prompts.md, art/style_bible.txt и art/rooms-src/prompts/JOBS*.json, описание в docs/art-licenses.md",
-    "date": "2026-12-04"
-  }
+  "art": [
+    {
+      "origin": "own",
+      "note": "Сгенерировано до введения пакетов: промпты в docs/icon-prompts.md, art/style_bible.txt и art/rooms-src/prompts/JOBS*.json, описание в docs/art-licenses.md",
+      "date": "2026-12-04"
+    },
+    {
+      "file": "/items/hl8.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "A round white sugar bowl with a lid. (лист цепочки art/chains/logs/hall_tea.json)",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/hl9.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "A cupcake with pink cream and a cherry. (лист цепочки art/chains/logs/hall_tea.json)",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/hl10.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "A shiny copper samovar. (лист цепочки art/chains/logs/hall_tea.json)",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/hl11.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "A round cake with berries on a cake stand. (лист цепочки art/chains/logs/hall_tea.json)",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/hl12.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "A golden teapot with a rose painted on it. (лист цепочки art/chains/logs/hall_tea.json)",
+      "date": "2026-12-05"
+    }
+  ]
 }

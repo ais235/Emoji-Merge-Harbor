@@ -67,7 +67,8 @@ type Brief = {
     id: string;
     name: string;
     generator: { id: string; name: string; emoji: string; prompt: string };
-    items: { id: string; name: string; emoji: string; description?: string; prompt: string }[];
+    /** `art: "chains"` — ступень нарисована листом цепочки (`scripts/chain-extend.mts`), конвейер её не трогает. */
+    items: { id: string; name: string; emoji: string; description?: string; prompt: string; art?: "chains" }[];
   };
   story?: unknown[];
   /** Новые персонажи: `look` — как выглядит, по-английски, для портрета. */
@@ -211,7 +212,7 @@ async function jobs(id: string) {
     });
   }
   if (b.chain) {
-    for (const it of [b.chain.generator, ...b.chain.items]) {
+    for (const it of [b.chain.generator, ...b.chain.items.filter((x) => !x.art)]) {
       list.push({
         name: `${id}-${it.id}`,
         prompt: `${it.prompt} Game item icon, one object, front three-quarter view, same style as the reference icon.`,
@@ -306,7 +307,7 @@ async function cut(id: string) {
       .toFile(path.join(ROOT, `public/avatars/${c.id}_neutral.webp`));
   }
   if (b.chain) {
-    for (const it of [b.chain.generator, ...b.chain.items]) {
+    for (const it of [b.chain.generator, ...b.chain.items.filter((x) => !x.art)]) {
       const trimmed = await sharp(genOut(id, `${id}-${it.id}`)).trim({ threshold: 1 }).toBuffer();
       await sharp(trimmed)
         .resize(176, 176, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } })
@@ -439,13 +440,19 @@ async function pack(id: string) {
   const npcs = (b.npcs ?? []).map(({ look: _l, ...c }) => (void _l, c));
   for (const c of npcs) art.push(origin(id, `${id}-npc-${c.id}`, `/avatars/${c.id}_neutral.webp`));
   if (b.chain) {
-    const strip = <T extends { prompt: string }>(x: T) => {
-      const { prompt: _p, ...r } = x;
-      void _p;
+    const strip = <T extends { prompt: string; art?: string }>(x: T) => {
+      const { prompt: _p, art: _a, ...r } = x;
+      void _p, void _a;
       return r;
     };
     chain = { id: b.chain.id, name: b.chain.name, generator: strip(b.chain.generator), items: b.chain.items.map(strip) };
-    for (const it of [b.chain.generator, ...b.chain.items]) art.push(origin(id, `${id}-${it.id}`, `/items/${it.id}.webp`));
+    const chainLog = path.join(ROOT, "art/chains/logs", `${b.chain.id}.json`);
+    for (const it of [b.chain.generator, ...b.chain.items]) {
+      if (!("art" in it) || !it.art) { art.push(origin(id, `${id}-${it.id}`, `/items/${it.id}.webp`)); continue; }
+      // Как пишет `chain-extend.mts apply`: журнал листа цепочки и промпт ступени.
+      const log = JSON.parse(fs.readFileSync(chainLog, "utf8"));
+      art.push({ file: `/items/${it.id}.webp`, origin: "own", model: `${log.provider} / ${log.model}`, prompt: `${it.prompt} (лист цепочки art/chains/logs/${b.chain.id}.json)`, date: String(log.started).slice(0, 10) });
+    }
   }
   const out: ZonePack = {
     id: b.id,

@@ -1,0 +1,50 @@
+{
+  "name": "bathroom_fresh",
+  "provider": "codex",
+  "status": "ok",
+  "started": "2026-12-05T21:24:04",
+  "model": "codex image_gen",
+  "size_requested": "1536x1024",
+  "size_sent": "1536x1024",
+  "quality": null,
+  "seed": null,
+  "prompt_source": "inline",
+  "refs": [
+    {
+      "path": "art\\chains\\gen\\bathroom_fresh-ref.png",
+      "label": "chain tiers 1-7, icon style to match"
+    }
+  ],
+  "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = chain tiers 1-7, icon style to match\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nThe reference is a merge-game item chain, tiers 1 to 7 from left to right: \u041a\u0430\u043f\u043b\u044f \u0432\u043e\u0434\u044b, \u0413\u0443\u0431\u043a\u0430, \u041c\u044b\u043b\u043e, \u041f\u0443\u0437\u044b\u0440\u044c\u043a\u0438, \u041b\u043e\u0441\u044c\u043e\u043d \u0438\u043b\u0438 \u0448\u0430\u043c\u043f\u0443\u043d\u044c, \u0417\u0443\u0431\u043d\u0430\u044f \u0449\u0451\u0442\u043a\u0430, \u0412\u0430\u043d\u043d\u0430. Continue the chain with the next 5 tiers. Draw them as a grid of 3 columns by 2 rows: one object per cell, alone and centred in its cell, game item icon, front three-quarter view, exactly the same icon style, outline, shading and palette as the reference items. Each icon must be as simple as the reference items: ONE single object with a big bold clear silhouette, a few large shapes, clean flat colours, almost no small details, no scenery, no furniture, no table settings, no groups of objects, readable at 34 pixels on a phone screen. Keep wide empty background between cells; no object may cross into a neighbouring cell. The last cell stays empty. No numbers, labels, text or grid lines. cell 1 (row 1, column 1) = tier 8: A rolled fluffy blue towel. cell 2 (row 1, column 2) = tier 9: A yellow rubber duck. cell 3 (row 1, column 3) = tier 10: A lavender candle in a glass jar. cell 4 (row 2, column 1) = tier 11: A round hand mirror with a golden frame. cell 5 (row 2, column 2) = tier 12: A pink fluffy bathrobe on a hanger.\n\nCanvas: 1536x1024 px (3:2 landscape); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+  "raw": "art/raw\\bathroom_fresh.png",
+  "out": "art/gen\\bathroom_fresh.png",
+  "request_id": "01a24772-f310-78c1-a9e3-cbc5aae6a585",
+  "native_alpha_returned": false,
+  "size_raw": "1536x1024",
+  "size_final": "1536x1024",
+  "alpha": {
+    "requested": "key",
+    "plan": "key",
+    "validation": {
+      "ok": false,
+      "kind": "opaque",
+      "has_alpha_channel": false,
+      "clear_frac": 0.0
+    },
+    "method": "key",
+    "key": {
+      "key_requested": "#FF00FF",
+      "border_match": 1.0,
+      "key_used": "#FC03FA",
+      "thresholds": [
+        0.035,
+        0.145
+      ],
+      "transparent_frac": 0.7959,
+      "partial_frac": 0.0045
+    },
+    "fit": "none"
+  },
+  "warnings": [],
+  "seconds": 77.0
+}

@@ -1,0 +1,50 @@
+{
+  "name": "library_reading",
+  "provider": "codex",
+  "status": "ok",
+  "started": "2026-12-05T21:28:00",
+  "model": "codex image_gen",
+  "size_requested": "1536x1024",
+  "size_sent": "1536x1024",
+  "quality": null,
+  "seed": null,
+  "prompt_source": "inline",
+  "refs": [
+    {
+      "path": "art\\chains\\gen\\library_reading-ref.png",
+      "label": "chain tiers 1-7, icon style to match"
+    }
+  ],
+  "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = chain tiers 1-7, icon style to match\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nThe reference is a merge-game item chain, tiers 1 to 7 from left to right: \u0417\u0430\u043a\u043b\u0430\u0434\u043a\u0430, \u0422\u0435\u0442\u0440\u0430\u0434\u044c, \u041a\u043d\u0438\u0436\u043a\u0430, \u0421\u0442\u043e\u043f\u043a\u0430 \u043a\u043d\u0438\u0433, \u0421\u043a\u0430\u0437\u043a\u0438 \u0441 \u043a\u0430\u0440\u0442\u0438\u043d\u043a\u0430\u043c\u0438, \u042d\u043d\u0446\u0438\u043a\u043b\u043e\u043f\u0435\u0434\u0438\u044f, \u0421\u0442\u0430\u0440\u0438\u043d\u043d\u044b\u0439 \u0444\u043e\u043b\u0438\u0430\u043d\u0442. Continue the chain with the next 5 tiers. Draw them as a grid of 3 columns by 2 rows: one object per cell, alone and centred in its cell, game item icon, front three-quarter view, exactly the same icon style, outline, shading and palette as the reference items. Each icon must be as simple as the reference items: ONE single object with a big bold clear silhouette, a few large shapes, clean flat colours, almost no small details, no scenery, no furniture, no table settings, no groups of objects, readable at 34 pixels on a phone screen. Keep wide empty background between cells; no object may cross into a neighbouring cell. The last cell stays empty. No numbers, labels, text or grid lines. cell 1 (row 1, column 1) = tier 8: Round reading glasses. cell 2 (row 1, column 2) = tier 9: A green desk lamp. cell 3 (row 1, column 3) = tier 10: A big red book with a golden star on the cover. cell 4 (row 2, column 1) = tier 11: A brown owl sitting on a book. cell 5 (row 2, column 2) = tier 12: An open book with glowing pages.\n\nCanvas: 1536x1024 px (3:2 landscape); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+  "raw": "art/raw\\library_reading.png",
+  "out": "art/gen\\library_reading.png",
+  "request_id": "01a24776-8aee-7e61-aded-c46ab63840b2",
+  "native_alpha_returned": false,
+  "size_raw": "1536x1024",
+  "size_final": "1536x1024",
+  "alpha": {
+    "requested": "key",
+    "plan": "key",
+    "validation": {
+      "ok": false,
+      "kind": "opaque",
+      "has_alpha_channel": false,
+      "clear_frac": 0.0
+    },
+    "method": "key",
+    "key": {
+      "key_requested": "#FF00FF",
+      "border_match": 1.0,
+      "key_used": "#FC04FA",
+      "thresholds": [
+        0.035,
+        0.145
+      ],
+      "transparent_frac": 0.7598,
+      "partial_frac": 0.0057
+    },
+    "fit": "none"
+  },
+  "warnings": [],
+  "seconds": 79.9
+}

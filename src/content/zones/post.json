@@ -222,6 +222,36 @@
         "name": "Дорожный сундучок",
         "emoji": "🧳",
         "description": "Полон писем и подарков"
+      },
+      {
+        "id": "pt8",
+        "name": "Почтовый рожок",
+        "emoji": "📯",
+        "description": "Трубит: письмо!"
+      },
+      {
+        "id": "pt9",
+        "name": "Почтовый ящик",
+        "emoji": "📮",
+        "description": "Синий"
+      },
+      {
+        "id": "pt10",
+        "name": "Сумка почтальона",
+        "emoji": "👜",
+        "description": "Полная писем"
+      },
+      {
+        "id": "pt11",
+        "name": "Почтовый голубь",
+        "emoji": "🕊️",
+        "description": "С письмом"
+      },
+      {
+        "id": "pt12",
+        "name": "Воздушный шар",
+        "emoji": "🎈",
+        "description": "Везёт почту"
       }
     ]
   },
@@ -490,6 +520,41 @@
       "origin": "own",
       "model": "codex / codex image_gen",
       "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = icon style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA small vintage travel trunk with brass corners, overflowing with letters and wrapped gifts. Game item icon, one object, front three-quarter view, same style as the reference icon.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/pt8.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "A golden post horn. (лист цепочки art/chains/logs/post_letters.json)",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/pt9.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "A blue mailbox on a post. (лист цепочки art/chains/logs/post_letters.json)",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/pt10.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "A brown leather mail bag with letters. (лист цепочки art/chains/logs/post_letters.json)",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/pt11.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "A white dove holding a letter. (лист цепочки art/chains/logs/post_letters.json)",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/pt12.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "A hot air balloon with a basket. (лист цепочки art/chains/logs/post_letters.json)",
       "date": "2026-12-05"
     }
   ]

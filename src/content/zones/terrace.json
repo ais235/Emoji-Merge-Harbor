@@ -186,12 +186,79 @@
         "id": "tr7",
         "name": "Подсолнух",
         "emoji": "🌻"
+      },
+      {
+        "id": "tr8",
+        "name": "Кактус",
+        "emoji": "🌵",
+        "description": "В горшочке"
+      },
+      {
+        "id": "tr9",
+        "name": "Лимонное деревце",
+        "emoji": "🍋",
+        "description": "С лимонами"
+      },
+      {
+        "id": "tr10",
+        "name": "Лаванда",
+        "emoji": "💜",
+        "description": "В горшке"
+      },
+      {
+        "id": "tr11",
+        "name": "Пальма в кадке",
+        "emoji": "🌴",
+        "description": "Как на юге"
+      },
+      {
+        "id": "tr12",
+        "name": "Цветущее дерево",
+        "emoji": "🌸",
+        "description": "Розовая шапка"
       }
     ]
   },
-  "art": {
-    "origin": "own",
-    "note": "Сгенерировано до введения пакетов: промпты в docs/icon-prompts.md, art/style_bible.txt и art/rooms-src/prompts/JOBS*.json, описание в docs/art-licenses.md",
-    "date": "2026-12-04"
-  }
+  "art": [
+    {
+      "origin": "own",
+      "note": "Сгенерировано до введения пакетов: промпты в docs/icon-prompts.md, art/style_bible.txt и art/rooms-src/prompts/JOBS*.json, описание в docs/art-licenses.md",
+      "date": "2026-12-04"
+    },
+    {
+      "file": "/items/tr8.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "A round cactus with a pink flower in a pot. (лист цепочки art/chains/logs/terrace_plants.json)",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/tr9.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "A small lemon tree with three lemons in a pot. (лист цепочки art/chains/logs/terrace_plants.json)",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/tr10.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "A pot of purple lavender. (лист цепочки art/chains/logs/terrace_plants.json)",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/tr11.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "A small palm tree in a wooden tub. (лист цепочки art/chains/logs/terrace_plants.json)",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/tr12.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "A small tree with a round pink blossom crown in a pot. (лист цепочки art/chains/logs/terrace_plants.json)",
+      "date": "2026-12-05"
+    }
+  ]
 }

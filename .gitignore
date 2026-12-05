@@ -23,3 +23,6 @@ art/zones/*/boxes.png
 art/zones/*/corners.png
 art/zones/*/critic.png
 art/zones/*/preview.png
+art/chains/gen/
+art/chains/rejected-v1/
+art/chains/sheet*.png

@@ -1,0 +1,594 @@
+{
+ "hall_tea": [
+  [
+   "hl8",
+   "Сахарница",
+   "🍯",
+   "С крышечкой",
+   "A round white sugar bowl with a lid."
+  ],
+  [
+   "hl9",
+   "Капкейк",
+   "🧁",
+   "С кремом и вишней",
+   "A cupcake with pink cream and a cherry."
+  ],
+  [
+   "hl10",
+   "Самовар",
+   "🫖",
+   "Медный, блестит",
+   "A shiny copper samovar."
+  ],
+  [
+   "hl11",
+   "Торт на блюде",
+   "🎂",
+   "С ягодами",
+   "A round cake with berries on a cake stand."
+  ],
+  [
+   "hl12",
+   "Золотой чайник",
+   "🏆",
+   "Бабушкина гордость",
+   "A golden teapot with a rose painted on it."
+  ]
+ ],
+ "kitchen_meal": [
+  [
+   "kt8",
+   "Миска салата",
+   "🥗",
+   "Свежий, с зеленью",
+   "A bowl of green salad with tomato slices."
+  ],
+  [
+   "kt9",
+   "Яичница",
+   "🍳",
+   "На сковороде",
+   "A black frying pan with two fried eggs."
+  ],
+  [
+   "kt10",
+   "Пирог",
+   "🥧",
+   "Румяный, из печи",
+   "A golden round pie with a lattice top."
+  ],
+  [
+   "kt11",
+   "Жареная курица",
+   "🍗",
+   "С корочкой",
+   "A roasted chicken on a plate."
+  ],
+  [
+   "kt12",
+   "Супница",
+   "🍲",
+   "На всю семью",
+   "A big white porcelain soup tureen with a lid and a ladle."
+  ]
+ ],
+ "bedroom_cozy": [
+  [
+   "bd8",
+   "Клубок шерсти",
+   "🧶",
+   "Со спицами",
+   "A red ball of yarn with two knitting needles."
+  ],
+  [
+   "bd9",
+   "Подушка",
+   "🛌",
+   "Мягкая, в цветочек",
+   "A soft square pillow with a flower pattern."
+  ],
+  [
+   "bd10",
+   "Музыкальная шкатулка",
+   "🎶",
+   "С ключиком",
+   "A small closed wooden music box with a winding key."
+  ],
+  [
+   "bd11",
+   "Ночник-луна",
+   "🌙",
+   "Светит мягко",
+   "A crescent moon night lamp glowing yellow."
+  ],
+  [
+   "bd12",
+   "Кровать",
+   "🛏️",
+   "С пухлым одеялом",
+   "A cozy wooden bed with a puffy pink blanket."
+  ]
+ ],
+ "bathroom_fresh": [
+  [
+   "bt8",
+   "Полотенце",
+   "🧺",
+   "Свёрнутое рулоном",
+   "A rolled fluffy blue towel."
+  ],
+  [
+   "bt9",
+   "Резиновая уточка",
+   "🦆",
+   "Пищит",
+   "A yellow rubber duck."
+  ],
+  [
+   "bt10",
+   "Свеча в баночке",
+   "🕯️",
+   "Пахнет лавандой",
+   "A lavender candle in a glass jar."
+  ],
+  [
+   "bt11",
+   "Зеркальце",
+   "🪞",
+   "Ручное, в оправе",
+   "A round hand mirror with a golden frame."
+  ],
+  [
+   "bt12",
+   "Банный халат",
+   "👘",
+   "Розовый, на вешалке",
+   "A pink fluffy bathrobe on a hanger."
+  ]
+ ],
+ "terrace_plants": [
+  [
+   "tr8",
+   "Кактус",
+   "🌵",
+   "В горшочке",
+   "A round cactus with a pink flower in a pot."
+  ],
+  [
+   "tr9",
+   "Лимонное деревце",
+   "🍋",
+   "С лимонами",
+   "A small lemon tree with three lemons in a pot."
+  ],
+  [
+   "tr10",
+   "Лаванда",
+   "💜",
+   "В горшке",
+   "A pot of purple lavender."
+  ],
+  [
+   "tr11",
+   "Пальма в кадке",
+   "🌴",
+   "Как на юге",
+   "A small palm tree in a wooden tub."
+  ],
+  [
+   "tr12",
+   "Цветущее дерево",
+   "🌸",
+   "Розовая шапка",
+   "A small tree with a round pink blossom crown in a pot."
+  ]
+ ],
+ "office_work": [
+  [
+   "of8",
+   "Перо",
+   "🪶",
+   "Для писем",
+   "A white feather quill in an ink pot."
+  ],
+  [
+   "of9",
+   "Сургучная печать",
+   "🔴",
+   "С вензелем",
+   "A red wax seal stamp."
+  ],
+  [
+   "of10",
+   "Пишущая машинка",
+   "⌨️",
+   "Стучит по-старому",
+   "A chunky green vintage typewriter."
+  ],
+  [
+   "of11",
+   "Глобус",
+   "🌍",
+   "На подставке",
+   "A desk globe on a wooden stand."
+  ],
+  [
+   "of12",
+   "Портфель",
+   "💼",
+   "Кожаный, с замком",
+   "A brown leather briefcase with a golden clasp."
+  ]
+ ],
+ "lounge_drinks": [
+  [
+   "ln8",
+   "Кувшин лимонада",
+   "🍋",
+   "С мятой",
+   "A glass jug of yellow lemonade with a lemon slice."
+  ],
+  [
+   "ln9",
+   "Шейкер",
+   "🍸",
+   "Для коктейлей",
+   "A silver cocktail shaker."
+  ],
+  [
+   "ln10",
+   "Чаша пунша",
+   "🥣",
+   "С фруктами",
+   "A glass punch bowl with red punch and orange slices."
+  ],
+  [
+   "ln11",
+   "Шампанское во льду",
+   "🍾",
+   "В ведёрке",
+   "A champagne bottle in an ice bucket."
+  ],
+  [
+   "ln12",
+   "Золотой кубок",
+   "🏆",
+   "Для лучшего бармена",
+   "A big golden trophy cup."
+  ]
+ ],
+ "secret_mystic": [
+  [
+   "sc8",
+   "Хрустальный шар",
+   "🔮",
+   "Видно будущее",
+   "A purple glowing crystal ball on a stand."
+  ],
+  [
+   "sc9",
+   "Луна",
+   "🌙",
+   "Улыбается",
+   "A golden crescent moon."
+  ],
+  [
+   "sc10",
+   "Телескоп",
+   "🔭",
+   "Медный",
+   "A brass telescope on a tripod."
+  ],
+  [
+   "sc11",
+   "Планета с кольцом",
+   "🪐",
+   "Как Сатурн",
+   "A ringed planet, orange with a pale ring."
+  ],
+  [
+   "sc12",
+   "Солнце",
+   "☀️",
+   "Золотое",
+   "A big golden sun with rays."
+  ]
+ ],
+ "garden_harvest": [
+  [
+   "gn8",
+   "Тыква",
+   "🎃",
+   "Круглая, оранжевая",
+   "A round orange pumpkin."
+  ],
+  [
+   "gn9",
+   "Арбуз",
+   "🍉",
+   "Сладкий",
+   "A whole striped watermelon with one slice cut."
+  ],
+  [
+   "gn10",
+   "Банка варенья",
+   "🫙",
+   "На зиму",
+   "A jar of red jam with a checkered cloth lid."
+  ],
+  [
+   "gn11",
+   "Корзина овощей",
+   "🧺",
+   "Прямо с грядки",
+   "A wicker basket with a cabbage, carrots and a tomato."
+  ],
+  [
+   "gn12",
+   "Тачка урожая",
+   "🛒",
+   "Еле довезли",
+   "A wooden wheelbarrow with a big pumpkin and a cabbage."
+  ]
+ ],
+ "flowers_bouquets": [
+  [
+   "fw8",
+   "Пион",
+   "🌸",
+   "Пышный, розовый",
+   "A big pink peony flower."
+  ],
+  [
+   "fw9",
+   "Венок",
+   "💮",
+   "На дверь",
+   "A round green wreath with red flowers and a bow."
+  ],
+  [
+   "fw10",
+   "Ведро тюльпанов",
+   "🪣",
+   "С рынка",
+   "A zinc bucket of red and yellow tulips."
+  ],
+  [
+   "fw11",
+   "Цветы в коробке",
+   "🎁",
+   "Шляпная коробка",
+   "A round pink hat box filled with roses."
+  ],
+  [
+   "fw12",
+   "Цветочная корона",
+   "👑",
+   "Для праздника",
+   "A crown made of flowers."
+  ]
+ ],
+ "bakery_pastry": [
+  [
+   "bk8",
+   "Пончик",
+   "🍩",
+   "В глазури",
+   "A donut with pink icing and sprinkles."
+  ],
+  [
+   "bk9",
+   "Эклер",
+   "🍫",
+   "В шоколаде",
+   "A chocolate eclair."
+  ],
+  [
+   "bk10",
+   "Каравай",
+   "🍞",
+   "С узором",
+   "A round golden festive bread loaf."
+  ],
+  [
+   "bk11",
+   "Крендель",
+   "🥨",
+   "С солью",
+   "A big golden pretzel."
+  ],
+  [
+   "bk12",
+   "Пряничный домик",
+   "🏠",
+   "С глазурью",
+   "A gingerbread house with white icing."
+  ]
+ ],
+ "post_letters": [
+  [
+   "pt8",
+   "Почтовый рожок",
+   "📯",
+   "Трубит: письмо!",
+   "A golden post horn."
+  ],
+  [
+   "pt9",
+   "Почтовый ящик",
+   "📮",
+   "Синий",
+   "A blue mailbox on a post."
+  ],
+  [
+   "pt10",
+   "Сумка почтальона",
+   "👜",
+   "Полная писем",
+   "A brown leather mail bag with letters."
+  ],
+  [
+   "pt11",
+   "Почтовый голубь",
+   "🕊️",
+   "С письмом",
+   "A white dove holding a letter."
+  ],
+  [
+   "pt12",
+   "Воздушный шар",
+   "🎈",
+   "Везёт почту",
+   "A hot air balloon with a basket."
+  ]
+ ],
+ "library_reading": [
+  [
+   "lb8",
+   "Очки",
+   "👓",
+   "Для чтения",
+   "Round reading glasses."
+  ],
+  [
+   "lb9",
+   "Лампа",
+   "💡",
+   "С зелёным абажуром",
+   "A green desk lamp."
+  ],
+  [
+   "lb10",
+   "Книга сказок",
+   "📕",
+   "Со звездой",
+   "A big red book with a golden star on the cover."
+  ],
+  [
+   "lb11",
+   "Сова",
+   "🦉",
+   "Хранитель книг",
+   "A brown owl sitting on a book."
+  ],
+  [
+   "lb12",
+   "Волшебная книга",
+   "📖",
+   "Страницы светятся",
+   "An open book with glowing pages."
+  ]
+ ],
+ "embankment_sea": [
+  [
+   "sf8",
+   "Якорь",
+   "⚓",
+   "С канатом",
+   "An iron anchor with a rope."
+  ],
+  [
+   "sf9",
+   "Подзорная труба",
+   "🔭",
+   "Капитанская",
+   "A brass spyglass."
+  ],
+  [
+   "sf10",
+   "Корабль в бутылке",
+   "🍾",
+   "Парусник",
+   "A little sailing ship inside a glass bottle."
+  ],
+  [
+   "sf11",
+   "Штурвал",
+   "☸️",
+   "Деревянный",
+   "A wooden ship wheel."
+  ],
+  [
+   "sf12",
+   "Парусник",
+   "⛵",
+   "С белыми парусами",
+   "A small sailing ship with white sails."
+  ]
+ ],
+ "lighthouse_lights": [
+  [
+   "lt8",
+   "Фонарь «летучая мышь»",
+   "🏮",
+   "Не гаснет на ветру",
+   "A red hurricane lantern glowing."
+  ],
+  [
+   "lt9",
+   "Уличный фонарь",
+   "💡",
+   "Кованый",
+   "A black street lamp post glowing."
+  ],
+  [
+   "lt10",
+   "Канделябр",
+   "🕯️",
+   "На три свечи",
+   "A golden candelabra with three lit candles."
+  ],
+  [
+   "lt11",
+   "Прожектор",
+   "🔦",
+   "Светит далеко",
+   "A big round brass searchlight shining."
+  ],
+  [
+   "lt12",
+   "Маяк",
+   "🗼",
+   "Огонь наверху",
+   "A red and white striped lighthouse with a glowing top."
+  ]
+ ],
+ "pier_festive": [
+  [
+   "fs8",
+   "Связка шаров",
+   "🎈",
+   "Три цвета",
+   "Three balloons, red, yellow and blue, tied together."
+  ],
+  [
+   "fs9",
+   "Сахарная вата",
+   "🍭",
+   "Розовое облако",
+   "Pink cotton candy on a stick."
+  ],
+  [
+   "fs10",
+   "Мороженое",
+   "🍨",
+   "Три шарика",
+   "An ice cream cone with three scoops."
+  ],
+  [
+   "fs11",
+   "Карусельная лошадка",
+   "🎠",
+   "С ярмарки",
+   "A white carousel horse on a golden pole."
+  ],
+  [
+   "fs12",
+   "Колесо обозрения",
+   "🎡",
+   "Над гаванью",
+   "A ferris wheel with colourful cabins."
+  ]
+ ]
+}

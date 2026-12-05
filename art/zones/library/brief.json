@@ -381,6 +381,46 @@
         "emoji": "📜",
         "description": "С золотым обрезом",
         "prompt": "A large antique leather-bound book with gilded page edges and brass corner clasps."
+      },
+      {
+        "id": "lb8",
+        "name": "Очки",
+        "emoji": "👓",
+        "description": "Для чтения",
+        "prompt": "Round reading glasses.",
+        "art": "chains"
+      },
+      {
+        "id": "lb9",
+        "name": "Лампа",
+        "emoji": "💡",
+        "description": "С зелёным абажуром",
+        "prompt": "A green desk lamp.",
+        "art": "chains"
+      },
+      {
+        "id": "lb10",
+        "name": "Книга сказок",
+        "emoji": "📕",
+        "description": "Со звездой",
+        "prompt": "A big red book with a golden star on the cover.",
+        "art": "chains"
+      },
+      {
+        "id": "lb11",
+        "name": "Сова",
+        "emoji": "🦉",
+        "description": "Хранитель книг",
+        "prompt": "A brown owl sitting on a book.",
+        "art": "chains"
+      },
+      {
+        "id": "lb12",
+        "name": "Волшебная книга",
+        "emoji": "📖",
+        "description": "Страницы светятся",
+        "prompt": "An open book with glowing pages.",
+        "art": "chains"
       }
     ]
   }

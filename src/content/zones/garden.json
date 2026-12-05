@@ -173,12 +173,79 @@
         "id": "gn7",
         "name": "Батат",
         "emoji": "🍠"
+      },
+      {
+        "id": "gn8",
+        "name": "Тыква",
+        "emoji": "🎃",
+        "description": "Круглая, оранжевая"
+      },
+      {
+        "id": "gn9",
+        "name": "Арбуз",
+        "emoji": "🍉",
+        "description": "Сладкий"
+      },
+      {
+        "id": "gn10",
+        "name": "Банка варенья",
+        "emoji": "🫙",
+        "description": "На зиму"
+      },
+      {
+        "id": "gn11",
+        "name": "Корзина овощей",
+        "emoji": "🧺",
+        "description": "Прямо с грядки"
+      },
+      {
+        "id": "gn12",
+        "name": "Тачка урожая",
+        "emoji": "🛒",
+        "description": "Еле довезли"
       }
     ]
   },
-  "art": {
-    "origin": "own",
-    "note": "Сгенерировано до введения пакетов: промпты в docs/icon-prompts.md, art/style_bible.txt и art/rooms-src/prompts/JOBS*.json, описание в docs/art-licenses.md",
-    "date": "2026-12-04"
-  }
+  "art": [
+    {
+      "origin": "own",
+      "note": "Сгенерировано до введения пакетов: промпты в docs/icon-prompts.md, art/style_bible.txt и art/rooms-src/prompts/JOBS*.json, описание в docs/art-licenses.md",
+      "date": "2026-12-04"
+    },
+    {
+      "file": "/items/gn8.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "A round orange pumpkin. (лист цепочки art/chains/logs/garden_harvest.json)",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/gn9.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "A whole striped watermelon with one slice cut. (лист цепочки art/chains/logs/garden_harvest.json)",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/gn10.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "A jar of red jam with a checkered cloth lid. (лист цепочки art/chains/logs/garden_harvest.json)",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/gn11.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "A wicker basket with a cabbage, carrots and a tomato. (лист цепочки art/chains/logs/garden_harvest.json)",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/gn12.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "A wooden wheelbarrow with a big pumpkin and a cabbage. (лист цепочки art/chains/logs/garden_harvest.json)",
+      "date": "2026-12-05"
+    }
+  ]
 }

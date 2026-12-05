@@ -18,6 +18,7 @@
  *
  *   npx tsx scripts/career.ts          — таблица по комнатам
  *   npx tsx scripts/career.ts --days   — по дням (прогон 0): заказы, уровень, что нового
+ *   npx tsx scripts/career.ts --epo    — цена заказа и энергия за день по зонам против таблицы (прогон 0)
  *   npx tsx scripts/career.ts --check  — код 1, если темп рвётся (для npm run check)
  */
 import { HUB_ZONES, UPGRADES } from "../src/progressionData";
@@ -35,14 +36,15 @@ import { checkGeneratorUpgrade, generatorLevelStats } from "../src/generators";
 import { playerTierOrderChainSliceCount } from "../src/utils/sessionGridProgress";
 import { checkBuyStorageSlot, STORAGE_START_SLOTS } from "../src/storage";
 import { GENERATOR_RESOURCE_DROP_CHANCE, progressZoneId, type ProgressionState } from "../src/types";
-import { CAFE_ZONES, MAX_DAYS_PER_ZONE, TABLE_ROWS } from "../src/progressionTable";
-import { ZONE_TO_GENERATOR_ID } from "../src/roomMergeCatalog";
+import { CAFE_ZONES, ENERGY_PER_DAY, MAX_DAYS_PER_ZONE, TABLE_ROWS } from "../src/progressionTable";
+import { ROOM_MERGE_CHAINS, ZONE_TO_GENERATOR_ID } from "../src/roomMergeCatalog";
 
 const RUNS = Number(process.env.RUNS ?? 20);
 const SESSIONS_PER_DAY = Number(process.env.SESSIONS_PER_DAY ?? 3);
 const MAX_DAYS = 120;
 /** Длина цепочки в игре сейчас (предметов, которые сливаются). */
-const CHAIN_LEN = 7;
+// Длина цепочки — как в игре (самая короткая из цепочек пакетов), а не число в боте: раньше здесь стояло 7.
+const CHAIN_LEN = Number(process.env.CHAIN_LEN ?? Math.min(...Object.values(ROOM_MERGE_CHAINS).map((c) => c.items.length)));
 let seed = 1;
 const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
 Math.random = rnd;
@@ -66,6 +68,8 @@ const finishDay: number[] = [], metaDoneDay: number[] = [], finishLevel: number[
 const emptyDays: number[][] = [];
 const idleCoinsPeak: number[] = [];
 const dayLog: string[] = [];
+const epo: { e: number; u: number; n: number }[] = [];
+const dayE: number[] = [], dayZ: number[] = [];
 let metaLeft0: string[] = [];
 
 for (let run = 0; run < RUNS; run++) {
@@ -107,10 +111,18 @@ for (let run = 0; run < RUNS; run++) {
             const u = 2 ** (L - 1);
             const taps = u / tapYieldAt(g);
             energy += count * taps * (1 - b.free_spawn_chance) / (1 - GENERATOR_RESOURCE_DROP_CHANCE);
-            secs += count * (taps * TAP_S + (u - 1) * MERGE_S);
+            // Слияний на предмет — на одно меньше, чем выдано кусков: генератор высокого уровня выдаёт
+            // сразу высокие ступени, собирать с первой не нужно (было (u − 1), и бот «играл» часами).
+            secs += count * (taps * TAP_S + Math.max(0, taps - 1) * MERGE_S);
             units += count;
           }
           pending = { complexity, units, slots: nSlots };
+          if (run === 0) {
+            // --epo: цена заказа и энергия за день по зонам — сверка с таблицей (energyPerOrder, energyPerDay).
+            const zi = zoneOrders0.size - 1, x = (epo[zi] ??= { e: 0, u: 0, n: 0 });
+            x.e += energy; x.u += units; x.n++;
+            dayE[day] = (dayE[day] ?? 0) + energy; dayZ[day] = zi;
+          }
           owed = energy; owedSecs = secs;
         }
         // Платим энергией; восстановление во время игры — по времени действий.
@@ -239,6 +251,14 @@ if (!Number.isFinite(md)) fails.push("магазин не выкуплен к ф
 else if (md < fin * 0.66) fails.push(`магазин выкуплен на ${md}-й день из ${f1(fin)} — раньше последней трети`);
 if (emptyMed > 0) fails.push(`пустых дней: ${emptyMed}`);
 
+if (process.argv.includes("--epo"))
+  for (const [i, x] of epo.entries()) {
+    if (!x) continue;
+    const days = dayE.flatMap((e, d) => (e && dayZ[d] === i ? [e] : []));
+    const perDay = days.length ? days.reduce((a, b) => a + b, 0) / days.length : NaN;
+    const r = TABLE_ROWS[i]!;
+    console.log(`зона ${i + 1}: энергия/заказ ${(x.e / x.n).toFixed(1)} (табл. ${r.energyPerOrder.toFixed(1)}), энергия/день ${Math.round(perDay)} (табл. ${ENERGY_PER_DAY}), предметов ${(x.u / x.n).toFixed(2)}`);
+  }
 if (process.argv.includes("--days")) {
   console.log("\nПо дням (прогон 0):");
   for (const l of dayLog) console.log(l);

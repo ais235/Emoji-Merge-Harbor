@@ -375,6 +375,46 @@
         "emoji": "🧳",
         "description": "Полон писем и подарков",
         "prompt": "A small vintage travel trunk with brass corners, overflowing with letters and wrapped gifts."
+      },
+      {
+        "id": "pt8",
+        "name": "Почтовый рожок",
+        "emoji": "📯",
+        "description": "Трубит: письмо!",
+        "prompt": "A golden post horn.",
+        "art": "chains"
+      },
+      {
+        "id": "pt9",
+        "name": "Почтовый ящик",
+        "emoji": "📮",
+        "description": "Синий",
+        "prompt": "A blue mailbox on a post.",
+        "art": "chains"
+      },
+      {
+        "id": "pt10",
+        "name": "Сумка почтальона",
+        "emoji": "👜",
+        "description": "Полная писем",
+        "prompt": "A brown leather mail bag with letters.",
+        "art": "chains"
+      },
+      {
+        "id": "pt11",
+        "name": "Почтовый голубь",
+        "emoji": "🕊️",
+        "description": "С письмом",
+        "prompt": "A white dove holding a letter.",
+        "art": "chains"
+      },
+      {
+        "id": "pt12",
+        "name": "Воздушный шар",
+        "emoji": "🎈",
+        "description": "Везёт почту",
+        "prompt": "A hot air balloon with a basket.",
+        "art": "chains"
       }
     ]
   }

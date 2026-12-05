@@ -381,6 +381,46 @@
         "emoji": "🎂",
         "description": "Три яруса и ягоды",
         "prompt": "A three-tier cream celebration cake decorated with fresh berries and little sugar flowers."
+      },
+      {
+        "id": "bk8",
+        "name": "Пончик",
+        "emoji": "🍩",
+        "description": "В глазури",
+        "prompt": "A donut with pink icing and sprinkles.",
+        "art": "chains"
+      },
+      {
+        "id": "bk9",
+        "name": "Эклер",
+        "emoji": "🍫",
+        "description": "В шоколаде",
+        "prompt": "A chocolate eclair.",
+        "art": "chains"
+      },
+      {
+        "id": "bk10",
+        "name": "Каравай",
+        "emoji": "🍞",
+        "description": "С узором",
+        "prompt": "A round golden festive bread loaf.",
+        "art": "chains"
+      },
+      {
+        "id": "bk11",
+        "name": "Крендель",
+        "emoji": "🥨",
+        "description": "С солью",
+        "prompt": "A big golden pretzel.",
+        "art": "chains"
+      },
+      {
+        "id": "bk12",
+        "name": "Пряничный домик",
+        "emoji": "🏠",
+        "description": "С глазурью",
+        "prompt": "A gingerbread house with white icing.",
+        "art": "chains"
       }
     ]
   }

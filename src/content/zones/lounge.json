@@ -172,12 +172,79 @@
         "id": "ln7",
         "name": "Чокающиеся бокалы",
         "emoji": "🥂"
+      },
+      {
+        "id": "ln8",
+        "name": "Кувшин лимонада",
+        "emoji": "🍋",
+        "description": "С мятой"
+      },
+      {
+        "id": "ln9",
+        "name": "Шейкер",
+        "emoji": "🍸",
+        "description": "Для коктейлей"
+      },
+      {
+        "id": "ln10",
+        "name": "Чаша пунша",
+        "emoji": "🥣",
+        "description": "С фруктами"
+      },
+      {
+        "id": "ln11",
+        "name": "Шампанское во льду",
+        "emoji": "🍾",
+        "description": "В ведёрке"
+      },
+      {
+        "id": "ln12",
+        "name": "Золотой кубок",
+        "emoji": "🏆",
+        "description": "Для лучшего бармена"
       }
     ]
   },
-  "art": {
-    "origin": "own",
-    "note": "Сгенерировано до введения пакетов: промпты в docs/icon-prompts.md, art/style_bible.txt и art/rooms-src/prompts/JOBS*.json, описание в docs/art-licenses.md",
-    "date": "2026-12-04"
-  }
+  "art": [
+    {
+      "origin": "own",
+      "note": "Сгенерировано до введения пакетов: промпты в docs/icon-prompts.md, art/style_bible.txt и art/rooms-src/prompts/JOBS*.json, описание в docs/art-licenses.md",
+      "date": "2026-12-04"
+    },
+    {
+      "file": "/items/ln8.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "A glass jug of yellow lemonade with a lemon slice. (лист цепочки art/chains/logs/lounge_drinks.json)",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/ln9.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "A silver cocktail shaker. (лист цепочки art/chains/logs/lounge_drinks.json)",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/ln10.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "A glass punch bowl with red punch and orange slices. (лист цепочки art/chains/logs/lounge_drinks.json)",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/ln11.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "A champagne bottle in an ice bucket. (лист цепочки art/chains/logs/lounge_drinks.json)",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/ln12.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "A big golden trophy cup. (лист цепочки art/chains/logs/lounge_drinks.json)",
+      "date": "2026-12-05"
+    }
+  ]
 }

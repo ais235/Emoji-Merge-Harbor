@@ -358,6 +358,46 @@
         "emoji": "💐",
         "description": "Пионы, розы и жемчуг",
         "prompt": "A lush round bridal bouquet of white peonies and blush roses with pearl pins and a satin ribbon."
+      },
+      {
+        "id": "fw8",
+        "name": "Пион",
+        "emoji": "🌸",
+        "description": "Пышный, розовый",
+        "prompt": "A big pink peony flower.",
+        "art": "chains"
+      },
+      {
+        "id": "fw9",
+        "name": "Венок",
+        "emoji": "💮",
+        "description": "На дверь",
+        "prompt": "A round green wreath with red flowers and a bow.",
+        "art": "chains"
+      },
+      {
+        "id": "fw10",
+        "name": "Ведро тюльпанов",
+        "emoji": "🪣",
+        "description": "С рынка",
+        "prompt": "A zinc bucket of red and yellow tulips.",
+        "art": "chains"
+      },
+      {
+        "id": "fw11",
+        "name": "Цветы в коробке",
+        "emoji": "🎁",
+        "description": "Шляпная коробка",
+        "prompt": "A round pink hat box filled with roses.",
+        "art": "chains"
+      },
+      {
+        "id": "fw12",
+        "name": "Цветочная корона",
+        "emoji": "👑",
+        "description": "Для праздника",
+        "prompt": "A crown made of flowers.",
+        "art": "chains"
       }
     ]
   }

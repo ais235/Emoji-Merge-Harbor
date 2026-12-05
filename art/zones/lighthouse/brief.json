@@ -390,6 +390,46 @@
         "emoji": "💎",
         "description": "Огонь видно за много миль",
         "prompt": "A large glowing glass Fresnel lighthouse lens with brass rings."
+      },
+      {
+        "id": "lt8",
+        "name": "Фонарь «летучая мышь»",
+        "emoji": "🏮",
+        "description": "Не гаснет на ветру",
+        "prompt": "A red hurricane lantern glowing.",
+        "art": "chains"
+      },
+      {
+        "id": "lt9",
+        "name": "Уличный фонарь",
+        "emoji": "💡",
+        "description": "Кованый",
+        "prompt": "A black street lamp post glowing.",
+        "art": "chains"
+      },
+      {
+        "id": "lt10",
+        "name": "Канделябр",
+        "emoji": "🕯️",
+        "description": "На три свечи",
+        "prompt": "A golden candelabra with three lit candles.",
+        "art": "chains"
+      },
+      {
+        "id": "lt11",
+        "name": "Прожектор",
+        "emoji": "🔦",
+        "description": "Светит далеко",
+        "prompt": "A big round brass searchlight shining.",
+        "art": "chains"
+      },
+      {
+        "id": "lt12",
+        "name": "Маяк",
+        "emoji": "🗼",
+        "description": "Огонь наверху",
+        "prompt": "A red and white striped lighthouse with a glowing top.",
+        "art": "chains"
       }
     ]
   }

@@ -10,6 +10,7 @@ import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import sharp from "sharp";
+import { sliceSheet } from "./lib/sheet-slice.mts";
 
 const args = process.argv.slice(2);
 const SLICE_ONLY = args.includes("--slice");
@@ -58,59 +59,13 @@ for (const [g, items] of groups.entries()) {
 }
 
 
-/**
- * Режет лист пачки на предметы. Не по клеткам: генератор не всегда держит рисунок в своей клетке
- * (велосипед вылезал в соседнюю на 40 px). Каждый связный кусок рисунка отдаётся клетке, где лежит
- * его середина, и берётся целиком; полупрозрачная кайма — в 2 px вокруг своих кусков.
- */
 async function slice(name: string, items: { id: string }[]) {
-  const { data } = await sharp(path.join(outDir, `${name}.png`)).ensureAlpha().resize(W, H, { fit: "fill" }).raw().toBuffer({ resolveWithObject: true });
-  const N = W * H, label = new Int32Array(N).fill(-1), comps: { area: number; sx: number; sy: number }[] = [];
-  const stack = new Int32Array(N);
-  for (let p = 0; p < N; p++) {
-    if (label[p] !== -1 || data[p * 4 + 3] <= 40) continue;
-    const c = comps.length, comp = { area: 0, sx: 0, sy: 0 };
-    let top = 0; stack[top++] = p; label[p] = c;
-    while (top) {
-      const q = stack[--top], x = q % W, y = (q - x) / W;
-      comp.area++; comp.sx += x; comp.sy += y;
-      for (const n of [x > 0 ? q - 1 : -1, x < W - 1 ? q + 1 : -1, y > 0 ? q - W : -1, y < H - 1 ? q + W : -1])
-        if (n >= 0 && label[n] === -1 && data[n * 4 + 3] > 40) { label[n] = c; stack[top++] = n; }
-    }
-    comps.push(comp);
-  }
-  // Кусок → клетка по середине; крошки (< 30 px) — в мусор.
-  const owner = comps.map((c) => {
-    if (c.area < 30) return -1;
-    const i = Math.min(ROWS - 1, Math.floor(c.sy / c.area / CELL)) * COLS + Math.min(COLS - 1, Math.floor(c.sx / c.area / CELL));
-    return i < items.length ? i : -1;
-  });
+  const pieces = await sliceSheet(path.join(outDir, `${name}.png`), COLS, ROWS, CELL, items.length);
   for (const [i, f] of items.entries()) {
-    const keep = new Uint8Array(N);
-    let x0 = W, y0 = H, x1 = -1, y1 = -1;
-    for (let p = 0; p < N; p++) if (label[p] >= 0 && owner[label[p]] === i) keep[p] = 1;
-    const out = Buffer.alloc(N * 4);
-    for (let y = 0; y < H; y++)
-      for (let x = 0; x < W; x++) {
-        let near = 0;
-        for (let dy = -2; dy <= 2 && !near; dy++)
-          for (let dx = -2; dx <= 2 && !near; dx++) {
-            const xx = x + dx, yy = y + dy;
-            if (xx >= 0 && yy >= 0 && xx < W && yy < H && keep[yy * W + xx]) near = 1;
-          }
-        const p = y * W + x;
-        if (!near || (label[p] >= 0 && owner[label[p]] !== i)) continue;
-        data.copy(out, p * 4, p * 4, p * 4 + 4);
-        if (data[p * 4 + 3] > 0) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
-      }
-    if (x1 < 0) { console.log(`${f.id}: ПУСТО — перерисовать поштучно`); continue; }
-    const bx = (i % COLS) * CELL, by = Math.floor(i / COLS) * CELL;
-    const spill = x0 < bx || y0 < by || x1 >= bx + CELL || y1 >= by + CELL;
-    await sharp(out, { raw: { width: W, height: H, channels: 4 } })
-      .extract({ left: x0, top: y0, width: x1 - x0 + 1, height: y1 - y0 + 1 })
-      .png()
-      .toFile(path.join(outDir, `${id}-${f.id}.png`));
-    console.log(`${f.id}: ok ${x1 - x0 + 1}×${y1 - y0 + 1}${spill ? " (вылез из клетки, взят целиком)" : ""}`);
+    const pc = pieces[i];
+    if (!pc) { console.log(`${f.id}: ПУСТО — перерисовать поштучно`); continue; }
+    fs.writeFileSync(path.join(outDir, `${id}-${f.id}.png`), pc.png);
+    console.log(`${f.id}: ok ${pc.w}×${pc.h}${pc.spill ? " (вылез из клетки, взят целиком)" : ""}`);
   }
 }
 

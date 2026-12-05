@@ -208,6 +208,36 @@
         "name": "Свадебный букет",
         "emoji": "💐",
         "description": "Пионы, розы и жемчуг"
+      },
+      {
+        "id": "fw8",
+        "name": "Пион",
+        "emoji": "🌸",
+        "description": "Пышный, розовый"
+      },
+      {
+        "id": "fw9",
+        "name": "Венок",
+        "emoji": "💮",
+        "description": "На дверь"
+      },
+      {
+        "id": "fw10",
+        "name": "Ведро тюльпанов",
+        "emoji": "🪣",
+        "description": "С рынка"
+      },
+      {
+        "id": "fw11",
+        "name": "Цветы в коробке",
+        "emoji": "🎁",
+        "description": "Шляпная коробка"
+      },
+      {
+        "id": "fw12",
+        "name": "Цветочная корона",
+        "emoji": "👑",
+        "description": "Для праздника"
       }
     ]
   },
@@ -468,6 +498,41 @@
       "origin": "own",
       "model": "codex / codex image_gen",
       "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = icon style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA lush round bridal bouquet of white peonies and blush roses with pearl pins and a satin ribbon. Game item icon, one object, front three-quarter view, same style as the reference icon.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/fw8.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "A big pink peony flower. (лист цепочки art/chains/logs/flowers_bouquets.json)",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/fw9.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "A round green wreath with red flowers and a bow. (лист цепочки art/chains/logs/flowers_bouquets.json)",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/fw10.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "A zinc bucket of red and yellow tulips. (лист цепочки art/chains/logs/flowers_bouquets.json)",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/fw11.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "A round pink hat box filled with roses. (лист цепочки art/chains/logs/flowers_bouquets.json)",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/fw12.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "A crown made of flowers. (лист цепочки art/chains/logs/flowers_bouquets.json)",
       "date": "2026-12-05"
     }
   ]

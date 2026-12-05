@@ -215,12 +215,79 @@
         "id": "bt7",
         "name": "Ванна",
         "emoji": "🛁"
+      },
+      {
+        "id": "bt8",
+        "name": "Полотенце",
+        "emoji": "🧺",
+        "description": "Свёрнутое рулоном"
+      },
+      {
+        "id": "bt9",
+        "name": "Резиновая уточка",
+        "emoji": "🦆",
+        "description": "Пищит"
+      },
+      {
+        "id": "bt10",
+        "name": "Свеча в баночке",
+        "emoji": "🕯️",
+        "description": "Пахнет лавандой"
+      },
+      {
+        "id": "bt11",
+        "name": "Зеркальце",
+        "emoji": "🪞",
+        "description": "Ручное, в оправе"
+      },
+      {
+        "id": "bt12",
+        "name": "Банный халат",
+        "emoji": "👘",
+        "description": "Розовый, на вешалке"
       }
     ]
   },
-  "art": {
-    "origin": "own",
-    "note": "Сгенерировано до введения пакетов: промпты в docs/icon-prompts.md, art/style_bible.txt и art/rooms-src/prompts/JOBS*.json, описание в docs/art-licenses.md",
-    "date": "2026-12-04"
-  }
+  "art": [
+    {
+      "origin": "own",
+      "note": "Сгенерировано до введения пакетов: промпты в docs/icon-prompts.md, art/style_bible.txt и art/rooms-src/prompts/JOBS*.json, описание в docs/art-licenses.md",
+      "date": "2026-12-04"
+    },
+    {
+      "file": "/items/bt8.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "A rolled fluffy blue towel. (лист цепочки art/chains/logs/bathroom_fresh.json)",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/bt9.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "A yellow rubber duck. (лист цепочки art/chains/logs/bathroom_fresh.json)",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/bt10.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "A lavender candle in a glass jar. (лист цепочки art/chains/logs/bathroom_fresh.json)",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/bt11.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "A round hand mirror with a golden frame. (лист цепочки art/chains/logs/bathroom_fresh.json)",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/bt12.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "A pink fluffy bathrobe on a hanger. (лист цепочки art/chains/logs/bathroom_fresh.json)",
+      "date": "2026-12-05"
+    }
+  ]
 }

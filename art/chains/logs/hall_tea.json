@@ -1,0 +1,50 @@
+{
+  "name": "hall_tea",
+  "provider": "codex",
+  "status": "ok",
+  "started": "2026-12-05T21:22:11",
+  "model": "codex image_gen",
+  "size_requested": "1536x1024",
+  "size_sent": "1536x1024",
+  "quality": null,
+  "seed": null,
+  "prompt_source": "inline",
+  "refs": [
+    {
+      "path": "art\\chains\\gen\\hall_tea-ref.png",
+      "label": "chain tiers 1-7, icon style to match"
+    }
+  ],
+  "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = chain tiers 1-7, icon style to match\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nThe reference is a merge-game item chain, tiers 1 to 7 from left to right: \u0427\u0430\u0439\u043d\u0438\u043a, \u041b\u043e\u0436\u043a\u0430, \u0412\u0438\u043b\u043a\u0430 \u0438 \u043d\u043e\u0436, \u0422\u0430\u0440\u0435\u043b\u043a\u0430 \u0441 \u043f\u0440\u0438\u0431\u043e\u0440\u0430\u043c\u0438, \u0427\u0430\u0448\u043a\u0430 \u0447\u0430\u044f, \u041d\u0430\u043b\u0438\u0432\u0430\u043d\u0438\u0435 \u043d\u0430\u043f\u0438\u0442\u043a\u0430, \u0411\u0430\u0431\u043b-\u0442\u0438. Continue the chain with the next 5 tiers. Draw them as a grid of 3 columns by 2 rows: one object per cell, alone and centred in its cell, game item icon, front three-quarter view, exactly the same icon style, outline, shading and palette as the reference items. Each icon must be as simple as the reference items: ONE single object with a big bold clear silhouette, a few large shapes, clean flat colours, almost no small details, no scenery, no furniture, no table settings, no groups of objects, readable at 34 pixels on a phone screen. Keep wide empty background between cells; no object may cross into a neighbouring cell. The last cell stays empty. No numbers, labels, text or grid lines. cell 1 (row 1, column 1) = tier 8: A round white sugar bowl with a lid. cell 2 (row 1, column 2) = tier 9: A cupcake with pink cream and a cherry. cell 3 (row 1, column 3) = tier 10: A shiny copper samovar. cell 4 (row 2, column 1) = tier 11: A round cake with berries on a cake stand. cell 5 (row 2, column 2) = tier 12: A golden teapot with a rose painted on it.\n\nCanvas: 1536x1024 px (3:2 landscape); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+  "raw": "art/raw\\hall_tea.png",
+  "out": "art/gen\\hall_tea.png",
+  "request_id": "01a24771-3aa0-7470-b6b9-3373e21c869c",
+  "native_alpha_returned": false,
+  "size_raw": "1536x1024",
+  "size_final": "1536x1024",
+  "alpha": {
+    "requested": "key",
+    "plan": "key",
+    "validation": {
+      "ok": false,
+      "kind": "opaque",
+      "has_alpha_channel": false,
+      "clear_frac": 0.0
+    },
+    "method": "key",
+    "key": {
+      "key_requested": "#FF00FF",
+      "border_match": 1.0,
+      "key_used": "#FC04FA",
+      "thresholds": [
+        0.035,
+        0.145
+      ],
+      "transparent_frac": 0.7427,
+      "partial_frac": 0.0061
+    },
+    "fit": "none"
+  },
+  "warnings": [],
+  "seconds": 72.2
+}

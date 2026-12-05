@@ -215,12 +215,79 @@
         "id": "of7",
         "name": "Папка с документами",
         "emoji": "📂"
+      },
+      {
+        "id": "of8",
+        "name": "Перо",
+        "emoji": "🪶",
+        "description": "Для писем"
+      },
+      {
+        "id": "of9",
+        "name": "Сургучная печать",
+        "emoji": "🔴",
+        "description": "С вензелем"
+      },
+      {
+        "id": "of10",
+        "name": "Пишущая машинка",
+        "emoji": "⌨️",
+        "description": "Стучит по-старому"
+      },
+      {
+        "id": "of11",
+        "name": "Глобус",
+        "emoji": "🌍",
+        "description": "На подставке"
+      },
+      {
+        "id": "of12",
+        "name": "Портфель",
+        "emoji": "💼",
+        "description": "Кожаный, с замком"
       }
     ]
   },
-  "art": {
-    "origin": "own",
-    "note": "Сгенерировано до введения пакетов: промпты в docs/icon-prompts.md, art/style_bible.txt и art/rooms-src/prompts/JOBS*.json, описание в docs/art-licenses.md",
-    "date": "2026-12-04"
-  }
+  "art": [
+    {
+      "origin": "own",
+      "note": "Сгенерировано до введения пакетов: промпты в docs/icon-prompts.md, art/style_bible.txt и art/rooms-src/prompts/JOBS*.json, описание в docs/art-licenses.md",
+      "date": "2026-12-04"
+    },
+    {
+      "file": "/items/of8.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "A white feather quill in an ink pot. (лист цепочки art/chains/logs/office_work.json)",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/of9.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "A red wax seal stamp. (лист цепочки art/chains/logs/office_work.json)",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/of10.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "A chunky green vintage typewriter. (лист цепочки art/chains/logs/office_work.json)",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/of11.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "A desk globe on a wooden stand. (лист цепочки art/chains/logs/office_work.json)",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/of12.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "A brown leather briefcase with a golden clasp. (лист цепочки art/chains/logs/office_work.json)",
+      "date": "2026-12-05"
+    }
+  ]
 }

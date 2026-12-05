@@ -362,6 +362,46 @@
         "emoji": "🦪",
         "description": "Настоящее морское сокровище",
         "prompt": "A small open wooden treasure chest filled with shining pearls."
+      },
+      {
+        "id": "sf8",
+        "name": "Якорь",
+        "emoji": "⚓",
+        "description": "С канатом",
+        "prompt": "An iron anchor with a rope.",
+        "art": "chains"
+      },
+      {
+        "id": "sf9",
+        "name": "Подзорная труба",
+        "emoji": "🔭",
+        "description": "Капитанская",
+        "prompt": "A brass spyglass.",
+        "art": "chains"
+      },
+      {
+        "id": "sf10",
+        "name": "Корабль в бутылке",
+        "emoji": "🍾",
+        "description": "Парусник",
+        "prompt": "A little sailing ship inside a glass bottle.",
+        "art": "chains"
+      },
+      {
+        "id": "sf11",
+        "name": "Штурвал",
+        "emoji": "☸️",
+        "description": "Деревянный",
+        "prompt": "A wooden ship wheel.",
+        "art": "chains"
+      },
+      {
+        "id": "sf12",
+        "name": "Парусник",
+        "emoji": "⛵",
+        "description": "С белыми парусами",
+        "prompt": "A small sailing ship with white sails.",
+        "art": "chains"
       }
     ]
   }

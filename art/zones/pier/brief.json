@@ -383,6 +383,46 @@
         "emoji": "🎆",
         "description": "Главное украшение вечера",
         "prompt": "A bright colourful firework burst with golden sparkles."
+      },
+      {
+        "id": "fs8",
+        "name": "Связка шаров",
+        "emoji": "🎈",
+        "description": "Три цвета",
+        "prompt": "Three balloons, red, yellow and blue, tied together.",
+        "art": "chains"
+      },
+      {
+        "id": "fs9",
+        "name": "Сахарная вата",
+        "emoji": "🍭",
+        "description": "Розовое облако",
+        "prompt": "Pink cotton candy on a stick.",
+        "art": "chains"
+      },
+      {
+        "id": "fs10",
+        "name": "Мороженое",
+        "emoji": "🍨",
+        "description": "Три шарика",
+        "prompt": "An ice cream cone with three scoops.",
+        "art": "chains"
+      },
+      {
+        "id": "fs11",
+        "name": "Карусельная лошадка",
+        "emoji": "🎠",
+        "description": "С ярмарки",
+        "prompt": "A white carousel horse on a golden pole.",
+        "art": "chains"
+      },
+      {
+        "id": "fs12",
+        "name": "Колесо обозрения",
+        "emoji": "🎡",
+        "description": "Над гаванью",
+        "prompt": "A ferris wheel with colourful cabins.",
+        "art": "chains"
       }
     ]
   }

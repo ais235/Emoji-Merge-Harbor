@@ -173,12 +173,79 @@
         "id": "bd7",
         "name": "Свеча в подсвечнике",
         "emoji": "🕯️"
+      },
+      {
+        "id": "bd8",
+        "name": "Клубок шерсти",
+        "emoji": "🧶",
+        "description": "Со спицами"
+      },
+      {
+        "id": "bd9",
+        "name": "Подушка",
+        "emoji": "🛌",
+        "description": "Мягкая, в цветочек"
+      },
+      {
+        "id": "bd10",
+        "name": "Музыкальная шкатулка",
+        "emoji": "🎶",
+        "description": "С ключиком"
+      },
+      {
+        "id": "bd11",
+        "name": "Ночник-луна",
+        "emoji": "🌙",
+        "description": "Светит мягко"
+      },
+      {
+        "id": "bd12",
+        "name": "Кровать",
+        "emoji": "🛏️",
+        "description": "С пухлым одеялом"
       }
     ]
   },
-  "art": {
-    "origin": "own",
-    "note": "Сгенерировано до введения пакетов: промпты в docs/icon-prompts.md, art/style_bible.txt и art/rooms-src/prompts/JOBS*.json, описание в docs/art-licenses.md",
-    "date": "2026-12-04"
-  }
+  "art": [
+    {
+      "origin": "own",
+      "note": "Сгенерировано до введения пакетов: промпты в docs/icon-prompts.md, art/style_bible.txt и art/rooms-src/prompts/JOBS*.json, описание в docs/art-licenses.md",
+      "date": "2026-12-04"
+    },
+    {
+      "file": "/items/bd8.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "A red ball of yarn with two knitting needles. (лист цепочки art/chains/logs/bedroom_cozy.json)",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/bd9.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "A soft square pillow with a flower pattern. (лист цепочки art/chains/logs/bedroom_cozy.json)",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/bd10.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "A small closed wooden music box with a winding key. (лист цепочки art/chains/logs/bedroom_cozy.json)",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/bd11.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "A crescent moon night lamp glowing yellow. (лист цепочки art/chains/logs/bedroom_cozy.json)",
+      "date": "2026-12-05"
+    },
+    {
+      "file": "/items/bd12.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "A cozy wooden bed with a puffy pink blanket. (лист цепочки art/chains/logs/bedroom_cozy.json)",
+      "date": "2026-12-05"
+    }
+  ]
 }
