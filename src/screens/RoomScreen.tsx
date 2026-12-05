@@ -5,7 +5,7 @@
 
 import { useCallback, useLayoutEffect, useState } from "react";
 import { adsAvailable } from "../services/AbstractAdService";
-import { Home, Coins, Lock } from "lucide-react";
+import { Home, Coins, Lock, PartyPopper, ArrowRight, Play } from "lucide-react";
 import { publicAssetUrl } from "../utils/assetUrl";
 import RoomCanvas from "../components/RoomCanvas";
 import RoomLayoutEditorPanel from "../components/RoomLayoutEditorPanel";
@@ -37,6 +37,10 @@ export interface RoomScreenProps {
   adCoinsReward: number;
   adCoinsCooldownMs: number;
   purchaseSparkleNonce: number;
+  /** Перейти в другую комнату (поздравление с готовой комнатой ведёт в следующую). */
+  onOpenRoom: (zone: ActiveZone) => void;
+  /** На поле — когда следующая комната ещё ждёт уровня. */
+  onPlay: () => void;
 }
 
 export default function RoomScreen({
@@ -48,6 +52,8 @@ export default function RoomScreen({
   adCoinsReward,
   adCoinsCooldownMs,
   purchaseSparkleNonce,
+  onOpenRoom,
+  onPlay,
 }: RoomScreenProps) {
   const pid = progressZoneId(activeZone);
   const inZone = UPGRADES.filter((u) => u.zone === pid);
@@ -235,13 +241,13 @@ export default function RoomScreen({
         ) : null}
 
         <section>
-          <h2 className="mb-2 text-[11px] font-medium" style={{ color: "var(--c-muted)" }}>
-            Купить
-          </h2>
+          {availableHere.length > 0 ? (
+            <h2 className="mb-2 text-[11px] font-medium" style={{ color: "var(--c-muted)" }}>
+              Купить
+            </h2>
+          ) : null}
           {availableHere.length === 0 ? (
-            <p className="text-[12px] font-medium" style={{ color: "var(--c-muted)" }}>
-              Все улучшения этой зоны уже куплены.
-            </p>
+            <RoomDoneCard activeZone={activeZone} level={progState.level} onOpenRoom={onOpenRoom} onPlay={onPlay} />
           ) : (
             // Две колонки с картинкой предмета: списком без картинок игрок не видел, что покупает (06.12.2026).
             <ul className="room-shop grid grid-cols-2 gap-2">
@@ -296,6 +302,58 @@ export default function RoomScreen({
         </section>
       </div>
 
+    </div>
+  );
+}
+
+/**
+ * Комната обставлена: поздравление и куда дальше. Раньше здесь была серая строка «Все улучшения
+ * этой зоны уже куплены», и игрок не знал, что делать (отзыв 06.12.2026: «поздравление приятное
+ * и предложение перейти к следующей комнате»).
+ */
+function RoomDoneCard({
+  activeZone,
+  level,
+  onOpenRoom,
+  onPlay,
+}: {
+  activeZone: ActiveZone;
+  level: number;
+  onOpenRoom: (zone: ActiveZone) => void;
+  onPlay: () => void;
+}) {
+  const idx = HUB_ZONES.findIndex((z) => z.id === activeZone);
+  const here = HUB_ZONES[idx];
+  const next = idx >= 0 ? HUB_ZONES[idx + 1] : undefined;
+  const nextOpen = next != null && level >= next.unlockLevel;
+  return (
+    <div className="room-done" data-room-done>
+      <PartyPopper className="room-done__icon" aria-hidden />
+      <p className="text-[17px] font-black leading-tight" style={{ color: "var(--c-browndark)" }}>
+        {here?.displayName ?? "Комната"} — готово!
+      </p>
+      <p className="text-[13px] font-medium" style={{ color: "var(--c-brown)" }}>
+        Всё на своих местах. Гостям здесь уютно, как при бабушке.
+      </p>
+      {next == null ? (
+        <p className="text-[13px] font-bold" style={{ color: "var(--c-greendark)" }}>Это была последняя комната. Спасибо!</p>
+      ) : nextOpen ? (
+        <button type="button" className="ds-btn-primary room-done__btn" onClick={() => onOpenRoom(next.id)}>
+          Дальше: {next.displayName}
+          <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
+        </button>
+      ) : (
+        <>
+          <p className="text-[13px] font-medium" style={{ color: "var(--c-browndark)" }}>
+            Следующая — <b>{next.displayName}</b>, откроется на уровне {next.unlockLevel}
+            {next.unlockLevel - level > 0 ? ` (ещё ${next.unlockLevel - level} ур.)` : ""}.
+          </p>
+          <button type="button" className="ds-btn-primary room-done__btn" onClick={onPlay}>
+            <Play className="h-4 w-4 shrink-0" aria-hidden />
+            Играть
+          </button>
+        </>
+      )}
     </div>
   );
 }

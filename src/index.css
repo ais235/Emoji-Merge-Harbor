@@ -1652,7 +1652,7 @@ body {
 .quest-card--ready { border-color: var(--c-green); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-green) 25%, transparent); }
 .quest-card--claimed { background: color-mix(in srgb, var(--c-green) 9%, var(--c-cream)); border-color: color-mix(in srgb, var(--c-green) 45%, var(--c-peach2)); }
 .quest-badge { position: relative; width: 56px; height: 56px; flex-shrink: 0; }
-.quest-badge svg { position: absolute; inset: 0; }
+.quest-badge > svg { position: absolute; inset: 0; }
 .quest-badge__icon {
   position: absolute; inset: 9px; border-radius: 999px; display: flex; align-items: center; justify-content: center;
   box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.12);
@@ -1716,3 +1716,17 @@ body {
 @media (min-width: 900px) {
   .quest-bar__label, .login-day__n, .login-day__c, .room-shop__lock { font-size: 12px; }
 }
+/* Предмет на зелёном подносе «Отдать»: светлая подложка, чтобы картинка читалась на зелёном. */
+.order-deliver__item { display: inline-flex; border-radius: 8px; background: rgba(255, 255, 255, 0.85); padding: 1px; }
+
+/* Комната обставлена: поздравление и следующий шаг. */
+.room-done {
+  display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;
+  padding: 16px 14px; border-radius: var(--ds-radius-card);
+  background: linear-gradient(180deg, #fff6e2, color-mix(in srgb, var(--c-green) 14%, var(--c-cream)));
+  border: 2px solid color-mix(in srgb, var(--c-green) 55%, var(--c-peach2));
+  animation: room-done-in 400ms ease-out;
+}
+@keyframes room-done-in { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.room-done__icon { width: 40px; height: 40px; color: var(--c-golddark); animation: quest-star-pop 600ms ease-out; }
+.room-done__btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; width: 100%; max-width: 320px; }

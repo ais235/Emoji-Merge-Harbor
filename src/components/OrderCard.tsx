@@ -104,23 +104,27 @@ export function OrderCard({
         }}
       >
         {/*
-          Собранный заказ: кнопка занимает место подноса, а не висит абсолютом над ним.
-          Прежняя кнопка была `absolute left-1/2 -translate-x-1/2 whitespace-nowrap` — то есть
-          шире своей карточки на любом окне (79 px против 44–99), и на 568×260 уезжала за левый
-          край экрана. В поток её добавить нельзя: 44 px высоты сверху карточки отняли бы их
-          у поля. Поднос, когда всё собрано, уже ничего не сообщает — показывать надо «отдай».
-          Высота у кнопки и подноса одна (.order-tray-body): кнопка в 44 px была на 11 px ниже
-          подноса, и карточка с «Отдать» становилась короче соседних (отзыв 06.12.2026).
+          Собранный заказ: поднос сам становится кнопкой «Отдать», предметы на нём остаются
+          видны. Отзыв 06.12.2026: кнопка, заменявшая поднос, прятала, что именно отдаём, а
+          кнопка поверх портрета на телефоне закрывала лицо и награду. Высота та же
+          (.order-tray-body), весь поднос — цель нажатия не меньше 44 px.
         */}
         {allMet ? (
           <button
             type="button"
             data-tut="deliver"
-            className="order-deliver order-tray-body flex w-full items-center justify-center self-stretch rounded-md border-none font-extrabold text-white outline-none"
+            className="order-deliver order-tray-body flex w-full flex-col items-center justify-center gap-0.5 rounded-md border-none px-0.5 py-1 font-extrabold text-white outline-none"
             style={{ background: "#4CAF50", boxShadow: "0 3px 0 #2E7D32", cursor: "pointer" }}
             onClick={(e) => onDeliver(order.id, order.instanceId, e.currentTarget.getBoundingClientRect())}
           >
-            Отдать
+            <span className="flex items-center justify-center gap-0.5" aria-hidden>
+              {reqs.map((req, ri) => (
+                <span key={`${order.instanceId}-ready-${ri}`} className="order-deliver__item">
+                  <ItemIcon itemId={req.itemId} size={26} />
+                </span>
+              ))}
+            </span>
+            <span className="leading-none">Отдать</span>
           </button>
         ) : (
         <div

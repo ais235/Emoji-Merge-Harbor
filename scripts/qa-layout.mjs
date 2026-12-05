@@ -35,7 +35,7 @@ const WINDOWS = [
 ];
 const only = process.env.QA_ONLY?.split(',');
 const windows = only ? WINDOWS.filter(([w, h]) => only.includes(`${w}x${h}`)) : WINDOWS;
-const SCREENS = (process.env.QA_SCREENS ?? 'newgame,dialog,menu,settings,game,orderready,iteminfo,geninfo,storage,hub,room,daily,collection,shop').split(',');
+const SCREENS = (process.env.QA_SCREENS ?? 'newgame,dialog,menu,settings,game,orderready,iteminfo,geninfo,storage,hub,room,roomdone,daily,collection,shop').split(',');
 
 mkdirSync(SHOTS, { recursive: true });
 const b = await chromium.launch();
@@ -188,6 +188,26 @@ const NAV = {
   },
   hub: async p => { await NAV.game(p); await click(p, '[data-tut="home"]'); await closeOverlays(p); },
   room: async p => { await NAV.hub(p); await click(p, '[data-tut="room-hall"]'); },
+  // Зал обставлен целиком, а кухня ещё закрыта: вместо пустого магазина — поздравление и
+  // «следующая откроется на уровне N». Без этой сцены карточку не мерил никто.
+  roomdone: async p => {
+    await p.evaluate(async () => {
+      const { UPGRADES } = await import('/src/progressionData.ts');
+      const { progressZoneId } = await import('/src/types.ts');
+      const key = 'emoji_merge_harbor_state_v2';
+      const save = JSON.parse(localStorage.getItem(key));
+      const hall = progressZoneId('hall');
+      save.progState.level = 2;
+      save.progState.purchasedUpgrades = UPGRADES.filter(u => u.zone === hall && u.effectType === 'visual').map(u => u.id);
+      localStorage.setItem(key, JSON.stringify(save));
+    });
+    await p.reload();
+    await p.getByRole('button', { name: /Продолжить/ }).first().click({ timeout: 15_000 }).catch(() => {});
+    await p.waitForTimeout(500);
+    await closeOverlays(p);
+    await NAV.room(p);
+    await p.waitForSelector('.room-done', { timeout: 10_000 });
+  },
   daily: async p => { await NAV.hub(p); await clickText(p, /Задания/); },
   collection: async p => { await NAV.hub(p); await clickText(p, /Коллекция/); },
   shop: async p => { await NAV.hub(p); await clickText(p, /Улучшения/); },

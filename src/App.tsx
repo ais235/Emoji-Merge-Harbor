@@ -1948,6 +1948,11 @@ export default function App() {
               setCurrentScreen("hub");
             }}
             onPurchaseUpgrade={handlePurchaseUpgrade}
+            onOpenRoom={(zone) => {
+              setRoomPurchaseToast(null);
+              setActiveZone(zone);
+            }}
+            onPlay={handlePlayFromHub}
             onWatchAdCoins={handleWatchAdCoins}
             adCoinsReward={COINS_AD_REWARD}
             adCoinsCooldownMs={coinsAdCooldownMs}
