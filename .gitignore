@@ -16,6 +16,7 @@ art/raw/
 art/old/
 art/requests/
 art/zones/*/gen/
-art/zones/*/rejected/*.png
+art/zones/*/rejected/**/*.png
+art/zones/*/crops/
 art/zones/*/critic.png
 art/zones/*/preview.png

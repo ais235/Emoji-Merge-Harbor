@@ -23,26 +23,26 @@
       "emoji": "🔨",
       "description": "Каждому ключу своё место",
       "line": "Всё на виду — Том опять находит отвёртку с первого раза.",
-      "size": 62,
-      "cost": 680,
+      "cost": 640,
       "requiredLevel": 39,
       "z": 0,
-      "x": 38.31,
-      "y": 28.22
+      "x": 41.26,
+      "y": 32.39,
+      "size": 59.3
     },
     {
       "id": "workshop_lamp",
-      "name": "Лампа над верстаком",
+      "name": "Лампа над креслом",
       "label": "Лампа",
       "emoji": "💡",
       "description": "Тёплый круг света",
-      "line": "Под лампой даже мелкие винтики видно.",
-      "size": 34,
-      "cost": 440,
+      "line": "Под лампой и почитать можно, и винтик найти.",
+      "cost": 420,
       "requiredLevel": 37,
       "z": 1,
-      "x": 74.33,
-      "y": 36.09
+      "x": 76.56,
+      "y": 38.26,
+      "size": 32.06
     },
     {
       "id": "workshop_bench",
@@ -51,12 +51,12 @@
       "emoji": "🪚",
       "description": "Крепкий, как в прежние годы",
       "line": "Верстак держит — значит, и мастерская держится.",
-      "size": 92,
-      "cost": 990,
+      "cost": 980,
       "requiredLevel": 41,
-      "z": 3,
-      "x": 40.4,
-      "y": 39.89
+      "z": 6,
+      "x": 39.35,
+      "y": 48.58,
+      "size": 92.08
     },
     {
       "id": "workshop_shelf",
@@ -65,12 +65,12 @@
       "emoji": "🎨",
       "description": "Банки всех оттенков кафе",
       "line": "Вот тот самый голубой, которым красили ставни кафе!",
-      "size": 50,
       "cost": 610,
       "requiredLevel": 39,
       "z": 4,
-      "x": 58.81,
-      "y": 38.18
+      "x": 60.58,
+      "y": 40.72,
+      "size": 53.86
     },
     {
       "id": "workshop_planks",
@@ -79,12 +79,12 @@
       "emoji": "🪵",
       "description": "Запас на любой ремонт",
       "line": "Хорошие доски — половина дела.",
-      "size": 46,
-      "cost": 540,
-      "requiredLevel": 38,
-      "z": 2,
-      "x": 49.65,
-      "y": 36.22
+      "cost": 390,
+      "requiredLevel": 37,
+      "z": 3,
+      "x": 50.71,
+      "y": 33.81,
+      "size": 23.66
     },
     {
       "id": "workshop_sawhorse",
@@ -93,12 +93,12 @@
       "emoji": "🪑",
       "description": "Бабушкин стул ждёт починки",
       "line": "Ещё немного клея — и стул вернётся в зал.",
-      "size": 70,
-      "cost": 790,
+      "cost": 870,
       "requiredLevel": 40,
-      "z": 6,
-      "x": 49.47,
-      "y": 52.67
+      "z": 9,
+      "x": 49.43,
+      "y": 58.71,
+      "size": 89.13
     },
     {
       "id": "workshop_toolbox",
@@ -107,12 +107,12 @@
       "emoji": "🧰",
       "description": "Старый, но надёжный",
       "line": "На крышке ещё видны инициалы Тома.",
-      "size": 44,
-      "cost": 530,
+      "cost": 510,
       "requiredLevel": 38,
-      "z": 8,
-      "x": 33.84,
-      "y": 60.67
+      "z": 7,
+      "x": 25.64,
+      "y": 55.78,
+      "size": 42.2
     },
     {
       "id": "workshop_armchair",
@@ -121,12 +121,12 @@
       "emoji": "🛋️",
       "description": "Место для перерыва",
       "line": "Том говорит, в этом кресле думается лучше всего.",
-      "size": 66,
-      "cost": 760,
+      "cost": 720,
       "requiredLevel": 40,
-      "z": 9,
-      "x": 65,
-      "y": 57.24
+      "z": 8,
+      "x": 76.63,
+      "y": 54.26,
+      "size": 63.65
     },
     {
       "id": "workshop_radio",
@@ -135,12 +135,12 @@
       "emoji": "📻",
       "description": "Ловит одну станцию — зато любимую",
       "line": "Из радио — та же песня, что играла в кафе.",
-      "size": 40,
-      "cost": 470,
-      "requiredLevel": 37,
+      "cost": 480,
+      "requiredLevel": 38,
       "z": 5,
-      "x": 70.76,
-      "y": 50.62
+      "x": 68.18,
+      "y": 51.04,
+      "size": 35.87
     },
     {
       "id": "workshop_rug",
@@ -149,13 +149,13 @@
       "emoji": "🟫",
       "description": "Чтобы стружку не разносить",
       "line": "Теперь опилки остаются в мастерской.",
-      "size": 70,
       "flat": true,
-      "cost": 850,
+      "cost": 1030,
       "requiredLevel": 41,
-      "z": 7,
-      "x": 49.31,
-      "y": 70.37
+      "z": 2,
+      "x": 53.69,
+      "y": 73.58,
+      "size": 104.4
     }
   ],
   "story": [
@@ -250,74 +250,81 @@
       "date": "2026-12-04"
     },
     {
+      "file": "art/zones/workshop/room.webp",
+      "origin": "own",
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = room to furnish, keep it unchanged\nImage 2 = furniture style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nFurnish this exact empty isometric room. Keep the room itself pixel-identical to the reference: same walls, brick, green planks, window, concrete floor, skirting boards, camera angle, framing and blurred backdrop. Only add furniture, standing neatly and logically like in a carefully designed cozy room, every piece aligned to the floor and wall lines in the same isometric perspective as the room, backs flush against the walls, nothing floating, nothing crossing the skirting boards, nothing overlapping another piece, the middle of the floor left open. Furniture: along the left brick wall, starting from the back corner: a tall stack of long weathered wooden planks leaning in the back corner; then a sturdy old wooden workbench with a vise and a hand plane, pushed against the brick wall to the right of the window; above the workbench on the brick wall a wooden pegboard with neatly hung hand tools; a vintage red metal toolbox on the floor under the window against the wall. Along the right green plank wall, from the back corner: a tall freestanding wooden shelf with paint cans in muted colours pushed against the wall; a small wooden vintage radio on a low wooden stool; a worn cozy rose armchair with a knitted blanket, its back to the green wall, facing into the room; a vintage enamel wall lamp with a cream shade mounted on the green wall above the armchair. On the floor slightly in front of the workbench: two wooden sawhorses with an old bistro chair standing upright on a plank across them. Near the open front edge of the floor: a flat braided rag rug in brown, rust and cream stripes. Warm, tidy, friendly, soft lighting.\n\nCanvas: 1408x768 px (11:6 landscape); if that exact size is unavailable, use the closest size with the same aspect ratio.",
+      "date": "2026-12-05"
+    },
+    {
       "file": "/rooms/workshop/workshop_tools.webp",
       "origin": "own",
-      "model": "codex / codex built-in image_gen",
-      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = style and angle reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA wooden pegboard panel hanging on a wall with neatly arranged hand tools: hammer, saws, wrenches, screwdrivers, pliers, a coil of string. Single piece of furniture or decor for a cozy isometric room, same isometric angle and style as the reference.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
-      "date": "2026-12-04"
+      "model": "codex / codex image_gen",
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A wooden pegboard panel with neatly hung hand tools: screwdrivers, hammer, saw, pliers, a square. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
     },
     {
       "file": "/rooms/workshop/workshop_lamp.webp",
       "origin": "own",
       "model": "codex / codex image_gen",
-      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = style and angle reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA vintage enamel wall lamp with a cream metal shade on a bent brass arm, mounted on a small wooden wall plate. Single piece of furniture or decor for a cozy isometric room, same isometric angle and style as the reference.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
-      "date": "2026-12-04"
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A vintage enamel wall lamp with a cream shade on a curved brass arm and wall mount. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
     },
     {
       "file": "/rooms/workshop/workshop_bench.webp",
       "origin": "own",
       "model": "codex / codex image_gen",
-      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = style and angle reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA sturdy old wooden workbench with a vise on one end, a few wood shavings, a hand plane and a jar of nails on top, lower shelf with a wooden box. Single piece of furniture or decor for a cozy isometric room, same isometric angle and style as the reference.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
-      "date": "2026-12-04"
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A sturdy old wooden workbench with a metal vise on the left end and a hand plane on top, lower shelf with two storage boxes. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
     },
     {
       "file": "/rooms/workshop/workshop_shelf.webp",
       "origin": "own",
       "model": "codex / codex image_gen",
-      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = style and angle reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA tall freestanding wooden shelf unit with paint cans in muted colours (sage, rose, sky blue, cream), brushes in a jar and folded rags. Single piece of furniture or decor for a cozy isometric room, same isometric angle and style as the reference.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
-      "date": "2026-12-04"
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A tall freestanding wooden shelf unit with paint cans in muted cream, sage and rose colours. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
     },
     {
       "file": "/rooms/workshop/workshop_planks.webp",
       "origin": "own",
       "model": "codex / codex image_gen",
-      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = style and angle reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA neat stack of long weathered wooden planks leaning upright in a corner, tied with an old rope, a few short offcuts at the base. Muted pale grey-honey wood, slightly faded, soft colours, not orange. Single piece of furniture or decor for a cozy isometric room, same isometric angle and style as the reference.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
-      "date": "2026-12-04"
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A tall stack of long weathered pale wooden planks leaning upright against a wall corner. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
     },
     {
       "file": "/rooms/workshop/workshop_sawhorse.webp",
       "origin": "own",
       "model": "codex / codex image_gen",
-      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = style and angle reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nTwo wooden sawhorses with an old cafe bistro chair turned upside down on top of them, one chair leg freshly sanded lighter, a small clamp attached. Single piece of furniture or decor for a cozy isometric room, same isometric angle and style as the reference.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
-      "date": "2026-12-04"
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: Two wooden sawhorses with a long plank across them and an old bentwood bistro chair standing upright on the plank. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
     },
     {
       "file": "/rooms/workshop/workshop_toolbox.webp",
       "origin": "own",
       "model": "codex / codex image_gen",
-      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = style and angle reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA vintage red metal toolbox with a carry handle, lid slightly open showing tools inside, a little worn paint on the edges. Single piece of furniture or decor for a cozy isometric room, same isometric angle and style as the reference.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
-      "date": "2026-12-04"
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A vintage red metal toolbox with a carry handle, closed. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
     },
     {
       "file": "/rooms/workshop/workshop_armchair.webp",
       "origin": "own",
       "model": "codex / codex image_gen",
-      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = style and angle reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA worn but cozy old armchair with faded rose fabric upholstery and a knitted blanket over one armrest, small patch on the seat. Single piece of furniture or decor for a cozy isometric room, same isometric angle and style as the reference.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
-      "date": "2026-12-04"
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A worn cozy dusty-rose armchair with a cream knitted blanket over the back and armrest. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
     },
     {
       "file": "/rooms/workshop/workshop_radio.webp",
       "origin": "own",
       "model": "codex / codex image_gen",
-      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = style and angle reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA small wooden vintage tabletop radio with a fabric speaker grille and two round knobs, standing on a low wooden stool. Single piece of furniture or decor for a cozy isometric room, same isometric angle and style as the reference.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
-      "date": "2026-12-04"
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A small wooden vintage radio standing on a low wooden stool. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
     },
     {
       "file": "/rooms/workshop/workshop_rug.webp",
       "origin": "own",
       "model": "codex / codex image_gen",
-      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = style and angle reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA flat rectangular braided rag rug in warm brown, rust and cream stripes lying on the floor, seen in isometric view, completely flat. Single piece of furniture or decor for a cozy isometric room, same isometric angle and style as the reference.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
-      "date": "2026-12-04"
+      "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A flat rectangular braided rag rug in brown, rust and cream stripes lying on the floor. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+      "date": "2026-12-05"
     }
   ]
 }

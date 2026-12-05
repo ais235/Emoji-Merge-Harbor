@@ -1,0 +1,37 @@
+{
+  "name": "workshop-room",
+  "provider": "codex",
+  "status": "ok",
+  "started": "2026-12-05T05:03:57",
+  "model": "codex image_gen",
+  "size_requested": "1408x768",
+  "size_sent": "1408x768",
+  "quality": null,
+  "seed": null,
+  "prompt_source": "inline",
+  "refs": [
+    {
+      "path": "public/rooms/workshop-bg.webp",
+      "label": "room to furnish, keep it unchanged"
+    },
+    {
+      "path": "public/rooms/kitchen/kitchen_corner.webp",
+      "label": "furniture style reference"
+    }
+  ],
+  "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = room to furnish, keep it unchanged\nImage 2 = furniture style reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nFurnish this exact empty isometric room. Keep the room itself pixel-identical to the reference: same walls, brick, green planks, window, concrete floor, skirting boards, camera angle, framing and blurred backdrop. Only add furniture, standing neatly and logically like in a carefully designed cozy room, every piece aligned to the floor and wall lines in the same isometric perspective as the room, backs flush against the walls, nothing floating, nothing crossing the skirting boards, nothing overlapping another piece, the middle of the floor left open. Furniture: along the left brick wall, starting from the back corner: a tall stack of long weathered wooden planks leaning in the back corner; then a sturdy old wooden workbench with a vise and a hand plane, pushed against the brick wall to the right of the window; above the workbench on the brick wall a wooden pegboard with neatly hung hand tools; a vintage red metal toolbox on the floor under the window against the wall. Along the right green plank wall, from the back corner: a tall freestanding wooden shelf with paint cans in muted colours pushed against the wall; a small wooden vintage radio on a low wooden stool; a worn cozy rose armchair with a knitted blanket, its back to the green wall, facing into the room; a vintage enamel wall lamp with a cream shade mounted on the green wall above the armchair. On the floor slightly in front of the workbench: two wooden sawhorses with an old bistro chair standing upright on a plank across them. Near the open front edge of the floor: a flat braided rag rug in brown, rust and cream stripes. Warm, tidy, friendly, soft lighting.\n\nCanvas: 1408x768 px (11:6 landscape); if that exact size is unavailable, use the closest size with the same aspect ratio.",
+  "raw": "art/raw\\workshop-room.png",
+  "out": "art/gen\\workshop-room.png",
+  "request_id": "01a243f1-a2b5-7bb0-b59c-617fe2283bda",
+  "native_alpha_returned": false,
+  "size_raw": "1698x926",
+  "size_final": "1408x768",
+  "alpha": {
+    "requested": "none",
+    "plan": "none",
+    "method": "none",
+    "fit": "cover"
+  },
+  "warnings": [],
+  "seconds": 66.2
+}

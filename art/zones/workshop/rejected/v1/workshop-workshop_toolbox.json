@@ -1,0 +1,50 @@
+{
+  "name": "workshop-workshop_toolbox",
+  "provider": "codex",
+  "status": "ok",
+  "started": "2026-12-05T01:13:35",
+  "model": "codex image_gen",
+  "size_requested": "1024x1024",
+  "size_sent": "1024x1024",
+  "quality": null,
+  "seed": null,
+  "prompt_source": "inline",
+  "refs": [
+    {
+      "path": "D:\\project\\Emoji-Merge-Harbor\\public\\rooms\\kitchen\\kitchen_corner.webp",
+      "label": "style and angle reference"
+    }
+  ],
+  "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = style and angle reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA vintage red metal toolbox with a carry handle, lid slightly open showing tools inside, a little worn paint on the edges. Single piece of furniture or decor for a cozy isometric room, same isometric angle and style as the reference.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+  "raw": "art/raw\\workshop-workshop_toolbox.png",
+  "out": "art/gen\\workshop-workshop_toolbox.png",
+  "request_id": "01a2431e-b745-7c01-baa5-02a076bd33f1",
+  "native_alpha_returned": false,
+  "size_raw": "1254x1254",
+  "size_final": "1024x1024",
+  "alpha": {
+    "requested": "key",
+    "plan": "key",
+    "validation": {
+      "ok": false,
+      "kind": "opaque",
+      "has_alpha_channel": false,
+      "clear_frac": 0.0
+    },
+    "method": "key",
+    "key": {
+      "key_requested": "#FF00FF",
+      "border_match": 1.0,
+      "key_used": "#FC03FA",
+      "thresholds": [
+        0.035,
+        0.145
+      ],
+      "transparent_frac": 0.6984,
+      "partial_frac": 0.003
+    },
+    "fit": "stretch"
+  },
+  "warnings": [],
+  "seconds": 71.6
+}

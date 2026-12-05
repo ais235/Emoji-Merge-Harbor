@@ -6,7 +6,25 @@
   "room": {
     "bgColor": "#F6EFE6",
     "bgEmoji": "🔧",
-    "prompt": "This room is an old garage workshop of a kind elderly neighbour: left wall of warm red-brown brick, right wall of vertical weathered wooden planks painted faded sage green, smooth grey-beige concrete floor with a few soft worn patches, one small square window with a wooden frame on the left wall. Warm, tidy and friendly, not dirty, not dark."
+    "prompt": "This room is an old garage workshop of a kind elderly neighbour: left wall of warm red-brown brick, right wall of vertical weathered wooden planks painted faded sage green, smooth grey-beige concrete floor with a few soft worn patches, one small square window with a wooden frame on the left wall. Warm, tidy and friendly, not dirty, not dark.",
+    "furnish": "Furniture: along the left brick wall, starting from the back corner: a tall stack of long weathered wooden planks leaning in the back corner; then a sturdy old wooden workbench with a vise and a hand plane, pushed against the brick wall to the right of the window; above the workbench on the brick wall a wooden pegboard with neatly hung hand tools; a vintage red metal toolbox on the floor under the window against the wall. Along the right green plank wall, from the back corner: a tall freestanding wooden shelf with paint cans in muted colours pushed against the wall; a small wooden vintage radio on a low wooden stool; a worn cozy rose armchair with a knitted blanket, its back to the green wall, facing into the room; a vintage enamel wall lamp with a cream shade mounted on the green wall above the armchair. On the floor slightly in front of the workbench: two wooden sawhorses with an old bistro chair standing upright on a plank across them. Near the open front edge of the floor: a flat braided rag rug in brown, rust and cream stripes.",
+    "geo": {
+      "floor": {
+        "back": [
+          702,
+          285
+        ],
+        "left": [
+          197,
+          503
+        ],
+        "right": [
+          1188,
+          505
+        ]
+      }
+    },
+    "saturation": 0.82
   },
   "furnitureLine": "Мастерская снова пахнет стружкой.",
   "enterLines": [
@@ -23,20 +41,30 @@
       "emoji": "🔨",
       "description": "Каждому ключу своё место",
       "line": "Всё на виду — Том опять находит отвёртку с первого раза.",
-      "slot": "wall_left_1",
-      "size": 62,
-      "prompt": "A wooden pegboard panel hanging on a wall with neatly arranged hand tools: hammer, saws, wrenches, screwdrivers, pliers, a coil of string."
+      "prompt": "A wooden pegboard panel with neatly hung hand tools: screwdrivers, hammer, saw, pliers, a square.",
+      "box": [
+        495,
+        96,
+        668,
+        300
+      ],
+      "hang": true
     },
     {
       "id": "workshop_lamp",
-      "name": "Лампа над верстаком",
+      "name": "Лампа над креслом",
       "label": "Лампа",
       "emoji": "💡",
       "description": "Тёплый круг света",
-      "line": "Под лампой даже мелкие винтики видно.",
-      "slot": "wall_right_2",
-      "size": 34,
-      "prompt": "A vintage enamel wall lamp with a cream metal shade on a bent brass arm, mounted on a small wooden wall plate."
+      "line": "Под лампой и почитать можно, и винтик найти.",
+      "prompt": "A vintage enamel wall lamp with a cream shade on a curved brass arm and wall mount.",
+      "box": [
+        1027,
+        220,
+        1128,
+        302
+      ],
+      "hang": true
     },
     {
       "id": "workshop_bench",
@@ -45,9 +73,13 @@
       "emoji": "🪚",
       "description": "Крепкий, как в прежние годы",
       "line": "Верстак держит — значит, и мастерская держится.",
-      "slot": "along_left_1",
-      "size": 92,
-      "prompt": "A sturdy old wooden workbench with a vise on one end, a few wood shavings, a hand plane and a jar of nails on top, lower shelf with a wooden box."
+      "prompt": "A sturdy old wooden workbench with a metal vise on the left end and a hand plane on top, lower shelf with two storage boxes.",
+      "box": [
+        418,
+        262,
+        696,
+        476
+      ]
     },
     {
       "id": "workshop_shelf",
@@ -56,9 +88,13 @@
       "emoji": "🎨",
       "description": "Банки всех оттенков кафе",
       "line": "Вот тот самый голубой, которым красили ставни кафе!",
-      "slot": "along_right_1",
-      "size": 50,
-      "prompt": "A tall freestanding wooden shelf unit with paint cans in muted colours (sage, rose, sky blue, cream), brushes in a jar and folded rags."
+      "prompt": "A tall freestanding wooden shelf unit with paint cans in muted cream, sage and rose colours.",
+      "box": [
+        774,
+        124,
+        932,
+        442
+      ]
     },
     {
       "id": "workshop_planks",
@@ -67,9 +103,13 @@
       "emoji": "🪵",
       "description": "Запас на любой ремонт",
       "line": "Хорошие доски — половина дела.",
-      "slot": "corner",
-      "size": 46,
-      "prompt": "A neat stack of long weathered wooden planks leaning upright in a corner, tied with an old rope, a few short offcuts at the base. Muted pale grey-honey wood, slightly faded, soft colours, not orange."
+      "prompt": "A tall stack of long weathered pale wooden planks leaning upright against a wall corner.",
+      "box": [
+        676,
+        74,
+        756,
+        346
+      ]
     },
     {
       "id": "workshop_sawhorse",
@@ -78,9 +118,13 @@
       "emoji": "🪑",
       "description": "Бабушкин стул ждёт починки",
       "line": "Ещё немного клея — и стул вернётся в зал.",
-      "slot": "center",
-      "size": 70,
-      "prompt": "Two wooden sawhorses with an old cafe bistro chair turned upside down on top of them, one chair leg freshly sanded lighter, a small clamp attached."
+      "prompt": "Two wooden sawhorses with a long plank across them and an old bentwood bistro chair standing upright on the plank.",
+      "box": [
+        563,
+        332,
+        823,
+        620
+      ]
     },
     {
       "id": "workshop_toolbox",
@@ -89,9 +133,13 @@
       "emoji": "🧰",
       "description": "Старый, но надёжный",
       "line": "На крышке ещё видны инициалы Тома.",
-      "slot": "front_left",
-      "size": 44,
-      "prompt": "A vintage red metal toolbox with a carry handle, lid slightly open showing tools inside, a little worn paint on the edges."
+      "prompt": "A vintage red metal toolbox with a carry handle, closed.",
+      "box": [
+        297,
+        392,
+        426,
+        498
+      ]
     },
     {
       "id": "workshop_armchair",
@@ -100,9 +148,13 @@
       "emoji": "🛋️",
       "description": "Место для перерыва",
       "line": "Том говорит, в этом кресле думается лучше всего.",
-      "slot": "front_right",
-      "size": 66,
-      "prompt": "A worn but cozy old armchair with faded rose fabric upholstery and a knitted blanket over one armrest, small patch on the seat."
+      "prompt": "A worn cozy dusty-rose armchair with a cream knitted blanket over the back and armrest.",
+      "box": [
+        987,
+        322,
+        1173,
+        533
+      ]
     },
     {
       "id": "workshop_radio",
@@ -111,9 +163,13 @@
       "emoji": "📻",
       "description": "Ловит одну станцию — зато любимую",
       "line": "Из радио — та же песня, что играла в кафе.",
-      "slot": "along_right_2",
-      "size": 40,
-      "prompt": "A small wooden vintage tabletop radio with a fabric speaker grille and two round knobs, standing on a low wooden stool."
+      "prompt": "A small wooden vintage radio standing on a low wooden stool.",
+      "box": [
+        904,
+        320,
+        1013,
+        474
+      ]
     },
     {
       "id": "workshop_rug",
@@ -122,10 +178,14 @@
       "emoji": "🟫",
       "description": "Чтобы стружку не разносить",
       "line": "Теперь опилки остаются в мастерской.",
-      "slot": "front",
-      "size": 70,
       "flat": true,
-      "prompt": "A flat rectangular braided rag rug in warm brown, rust and cream stripes lying on the floor, seen in isometric view, completely flat."
+      "prompt": "A flat rectangular braided rag rug in brown, rust and cream stripes lying on the floor.",
+      "box": [
+        604,
+        564,
+        908,
+        702
+      ]
     }
   ],
   "story": [

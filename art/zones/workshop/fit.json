@@ -1,0 +1,104 @@
+[
+ {
+  "id": "workshop_tools",
+  "err": 26,
+  "cx": 581,
+  "cy": 198,
+  "width": 170
+ },
+ {
+  "id": "workshop_lamp",
+  "err": 20.6,
+  "cx": 1078,
+  "cy": 260,
+  "width": 92
+ },
+ {
+  "id": "workshop_bench",
+  "err": 27.5,
+  "cx": 554,
+  "cy": 369,
+  "width": 265,
+  "uv": {
+   "u": 0.64,
+   "v": 0.22
+  }
+ },
+ {
+  "id": "workshop_shelf",
+  "err": 26,
+  "cx": 853,
+  "cy": 286,
+  "width": 155,
+  "uv": {
+   "u": 0.16,
+   "v": 0.56
+  }
+ },
+ {
+  "id": "workshop_planks",
+  "err": 25.8,
+  "cx": 714,
+  "cy": 213,
+  "width": 68,
+  "uv": {
+   "u": 0.05,
+   "v": 0.11
+  }
+ },
+ {
+  "id": "workshop_sawhorse",
+  "err": 26.4,
+  "cx": 696,
+  "cy": 476,
+  "width": 256,
+  "uv": {
+   "u": 0.81,
+   "v": 0.7
+  }
+ },
+ {
+  "id": "workshop_toolbox",
+  "err": 16.9,
+  "cx": 361,
+  "cy": 445,
+  "width": 121,
+  "uv": {
+   "u": 0.84,
+   "v": 0.12
+  }
+ },
+ {
+  "id": "workshop_armchair",
+  "err": 18.9,
+  "cx": 1079,
+  "cy": 429,
+  "width": 183,
+  "uv": {
+   "u": 0.16,
+   "v": 0.96
+  }
+ },
+ {
+  "id": "workshop_radio",
+  "err": 29,
+  "cx": 960,
+  "cy": 395,
+  "width": 103,
+  "uv": {
+   "u": 0.14,
+   "v": 0.7
+  }
+ },
+ {
+  "id": "workshop_rug",
+  "err": 11,
+  "cx": 756,
+  "cy": 633,
+  "width": 300,
+  "uv": {
+   "u": 0.93,
+   "v": 0.97
+  }
+ }
+]

@@ -10,91 +10,102 @@
   "fit": "cover"
  },
  {
-  "name": "workshop-workshop_tools",
-  "prompt": "A wooden pegboard panel hanging on a wall with neatly arranged hand tools: hammer, saws, wrenches, screwdrivers, pliers, a coil of string. Single piece of furniture or decor for a cozy isometric room, same isometric angle and style as the reference.",
+  "name": "workshop-room",
+  "prompt": "Furnish this exact empty isometric room. Keep the room itself identical to the reference: same walls, window, floor, skirting boards, camera angle, framing and blurred backdrop. Only add furniture, standing neatly and logically like in a carefully designed cozy room: every piece aligned to the floor and wall lines in the same isometric perspective as the room, backs flush against the walls, nothing floating, nothing crossing the skirting boards, no piece overlapping another, the middle of the floor left open. Furniture: along the left brick wall, starting from the back corner: a tall stack of long weathered wooden planks leaning in the back corner; then a sturdy old wooden workbench with a vise and a hand plane, pushed against the brick wall to the right of the window; above the workbench on the brick wall a wooden pegboard with neatly hung hand tools; a vintage red metal toolbox on the floor under the window against the wall. Along the right green plank wall, from the back corner: a tall freestanding wooden shelf with paint cans in muted colours pushed against the wall; a small wooden vintage radio on a low wooden stool; a worn cozy rose armchair with a knitted blanket, its back to the green wall, facing into the room; a vintage enamel wall lamp with a cream shade mounted on the green wall above the armchair. On the floor slightly in front of the workbench: two wooden sawhorses with an old bistro chair standing upright on a plank across them. Near the open front edge of the floor: a flat braided rag rug in brown, rust and cream stripes.",
   "ref": [
-   "D:\\project\\Emoji-Merge-Harbor\\public\\rooms\\kitchen\\kitchen_corner.webp=style and angle reference"
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\workshop\\gen\\workshop-bg.png=room to furnish, keep it unchanged",
+   "D:\\project\\Emoji-Merge-Harbor\\public\\rooms\\kitchen\\kitchen_corner.webp=furniture style reference"
+  ],
+  "size": "1408x768",
+  "alpha": "none",
+  "fit": "cover"
+ },
+ {
+  "name": "workshop-workshop_tools",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A wooden pegboard panel with neatly hung hand tools: screwdrivers, hammer, saw, pliers, a square. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+  "ref": [
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\workshop\\crops\\workshop_tools.png=the object to draw, keep its exact shape and angle"
   ],
   "size": "1024x1024",
   "alpha": "key"
  },
  {
   "name": "workshop-workshop_lamp",
-  "prompt": "A vintage enamel wall lamp with a cream metal shade on a bent brass arm, mounted on a small wooden wall plate. Single piece of furniture or decor for a cozy isometric room, same isometric angle and style as the reference.",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A vintage enamel wall lamp with a cream shade on a curved brass arm and wall mount. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
   "ref": [
-   "D:\\project\\Emoji-Merge-Harbor\\public\\rooms\\kitchen\\kitchen_corner.webp=style and angle reference"
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\workshop\\crops\\workshop_lamp.png=the object to draw, keep its exact shape and angle"
   ],
   "size": "1024x1024",
   "alpha": "key"
  },
  {
   "name": "workshop-workshop_bench",
-  "prompt": "A sturdy old wooden workbench with a vise on one end, a few wood shavings, a hand plane and a jar of nails on top, lower shelf with a wooden box. Single piece of furniture or decor for a cozy isometric room, same isometric angle and style as the reference.",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A sturdy old wooden workbench with a metal vise on the left end and a hand plane on top, lower shelf with two storage boxes. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
   "ref": [
-   "D:\\project\\Emoji-Merge-Harbor\\public\\rooms\\kitchen\\kitchen_corner.webp=style and angle reference"
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\workshop\\crops\\workshop_bench.png=the object to draw, keep its exact shape and angle"
   ],
   "size": "1024x1024",
   "alpha": "key"
  },
  {
   "name": "workshop-workshop_shelf",
-  "prompt": "A tall freestanding wooden shelf unit with paint cans in muted colours (sage, rose, sky blue, cream), brushes in a jar and folded rags. Single piece of furniture or decor for a cozy isometric room, same isometric angle and style as the reference.",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A tall freestanding wooden shelf unit with paint cans in muted cream, sage and rose colours. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
   "ref": [
-   "D:\\project\\Emoji-Merge-Harbor\\public\\rooms\\kitchen\\kitchen_corner.webp=style and angle reference"
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\workshop\\crops\\workshop_shelf.png=the object to draw, keep its exact shape and angle"
   ],
   "size": "1024x1024",
   "alpha": "key"
  },
  {
   "name": "workshop-workshop_planks",
-  "prompt": "A neat stack of long weathered wooden planks leaning upright in a corner, tied with an old rope, a few short offcuts at the base. Muted pale grey-honey wood, slightly faded, soft colours, not orange. Single piece of furniture or decor for a cozy isometric room, same isometric angle and style as the reference.",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A tall stack of long weathered pale wooden planks leaning upright against a wall corner. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
   "ref": [
-   "D:\\project\\Emoji-Merge-Harbor\\public\\rooms\\kitchen\\kitchen_corner.webp=style and angle reference"
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\workshop\\crops\\workshop_planks.png=the object to draw, keep its exact shape and angle"
   ],
   "size": "1024x1024",
   "alpha": "key"
  },
  {
   "name": "workshop-workshop_sawhorse",
-  "prompt": "Two wooden sawhorses with an old cafe bistro chair turned upside down on top of them, one chair leg freshly sanded lighter, a small clamp attached. Single piece of furniture or decor for a cozy isometric room, same isometric angle and style as the reference.",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: Two wooden sawhorses with a long plank across them and an old bentwood bistro chair standing upright on the plank. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
   "ref": [
-   "D:\\project\\Emoji-Merge-Harbor\\public\\rooms\\kitchen\\kitchen_corner.webp=style and angle reference"
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\workshop\\crops\\workshop_sawhorse.png=the object to draw, keep its exact shape and angle"
   ],
   "size": "1024x1024",
   "alpha": "key"
  },
  {
   "name": "workshop-workshop_toolbox",
-  "prompt": "A vintage red metal toolbox with a carry handle, lid slightly open showing tools inside, a little worn paint on the edges. Single piece of furniture or decor for a cozy isometric room, same isometric angle and style as the reference.",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A vintage red metal toolbox with a carry handle, closed. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
   "ref": [
-   "D:\\project\\Emoji-Merge-Harbor\\public\\rooms\\kitchen\\kitchen_corner.webp=style and angle reference"
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\workshop\\crops\\workshop_toolbox.png=the object to draw, keep its exact shape and angle"
   ],
   "size": "1024x1024",
   "alpha": "key"
  },
  {
   "name": "workshop-workshop_armchair",
-  "prompt": "A worn but cozy old armchair with faded rose fabric upholstery and a knitted blanket over one armrest, small patch on the seat. Single piece of furniture or decor for a cozy isometric room, same isometric angle and style as the reference.",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A worn cozy dusty-rose armchair with a cream knitted blanket over the back and armrest. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
   "ref": [
-   "D:\\project\\Emoji-Merge-Harbor\\public\\rooms\\kitchen\\kitchen_corner.webp=style and angle reference"
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\workshop\\crops\\workshop_armchair.png=the object to draw, keep its exact shape and angle"
   ],
   "size": "1024x1024",
   "alpha": "key"
  },
  {
   "name": "workshop-workshop_radio",
-  "prompt": "A small wooden vintage tabletop radio with a fabric speaker grille and two round knobs, standing on a low wooden stool. Single piece of furniture or decor for a cozy isometric room, same isometric angle and style as the reference.",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A small wooden vintage radio standing on a low wooden stool. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
   "ref": [
-   "D:\\project\\Emoji-Merge-Harbor\\public\\rooms\\kitchen\\kitchen_corner.webp=style and angle reference"
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\workshop\\crops\\workshop_radio.png=the object to draw, keep its exact shape and angle"
   ],
   "size": "1024x1024",
   "alpha": "key"
  },
  {
   "name": "workshop-workshop_rug",
-  "prompt": "A flat rectangular braided rag rug in warm brown, rust and cream stripes lying on the floor, seen in isometric view, completely flat. Single piece of furniture or decor for a cozy isometric room, same isometric angle and style as the reference.",
+  "prompt": "Draw exactly the object shown in the reference crop, alone: A flat rectangular braided rag rug in brown, rust and cream stripes lying on the floor. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
   "ref": [
-   "D:\\project\\Emoji-Merge-Harbor\\public\\rooms\\kitchen\\kitchen_corner.webp=style and angle reference"
+   "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\workshop\\crops\\workshop_rug.png=the object to draw, keep its exact shape and angle"
   ],
   "size": "1024x1024",
   "alpha": "key"

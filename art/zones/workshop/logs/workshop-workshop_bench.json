@@ -2,7 +2,7 @@
   "name": "workshop-workshop_bench",
   "provider": "codex",
   "status": "ok",
-  "started": "2026-12-05T01:11:22",
+  "started": "2026-12-05T05:09:26",
   "model": "codex image_gen",
   "size_requested": "1024x1024",
   "size_sent": "1024x1024",
@@ -11,14 +11,14 @@
   "prompt_source": "inline",
   "refs": [
     {
-      "path": "D:\\project\\Emoji-Merge-Harbor\\public\\rooms\\kitchen\\kitchen_corner.webp",
-      "label": "style and angle reference"
+      "path": "D:\\project\\Emoji-Merge-Harbor\\art\\zones\\workshop\\crops\\workshop_bench.png",
+      "label": "the object to draw, keep its exact shape and angle"
     }
   ],
-  "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = style and angle reference\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nA sturdy old wooden workbench with a vise on one end, a few wood shavings, a hand plane and a jar of nails on top, lower shelf with a wooden box. Single piece of furniture or decor for a cozy isometric room, same isometric angle and style as the reference.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
+  "prompt": "REFERENCE IMAGES (attached in this order):\nImage 1 = the object to draw, keep its exact shape and angle\n\nCozy casual mobile merge-game art, isometric 2:1 projection seen from the front-left corner. Soft painterly cel shading: three tones per material (light, mid, shadow) with soft edges, gentle gradients only on large surfaces. Thin warm dark-brown outline (#5a3a24) around every object, slightly thicker on the silhouette. Warm palette: honey wood, cream, terracotta, sage green, muted rose; no neon, no pure black, no pure white. Light: warm afternoon key light from the upper left, soft cool-cream fill from the right, no cast shadow on the ground. Calm large shapes, small details only where the eye lands (handles, knobs, leaves). Isolated single object centered with generous margin on a flat plain light background. No text, no logos, no watermark, no glow, no light rays, no cast shadows, no floor, no people.\n\nASSET:\nDraw exactly the object shown in the reference crop, alone: A sturdy old wooden workbench with a metal vise on the left end and a hand plane on top, lower shelf with two storage boxes. Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.\n\nCanvas: 1024x1024 px (1:1 square); if that exact size is unavailable, use the closest size with the same aspect ratio.\n\nBackground: everywhere outside the ASSET, perfectly flat solid #FF00FF (key colour); no gradient, no vignette, no ground or shadow beyond what the ASSET describes",
   "raw": "art/raw\\workshop-workshop_bench.png",
   "out": "art/gen\\workshop-workshop_bench.png",
-  "request_id": "01a2431c-b631-78b0-ad69-8e067a28998b",
+  "request_id": "01a243f6-a7fc-7062-9ab9-029ff48aa30d",
   "native_alpha_returned": false,
   "size_raw": "1254x1254",
   "size_final": "1024x1024",
@@ -35,16 +35,16 @@
     "key": {
       "key_requested": "#FF00FF",
       "border_match": 1.0,
-      "key_used": "#FC03FA",
+      "key_used": "#FC04FA",
       "thresholds": [
         0.035,
         0.145
       ],
-      "transparent_frac": 0.6941,
-      "partial_frac": 0.0038
+      "transparent_frac": 0.6096,
+      "partial_frac": 0.004
     },
     "fit": "stretch"
   },
   "warnings": [],
-  "seconds": 127.3
+  "seconds": 122.1
 }

@@ -27,20 +27,35 @@ const ROOT = path.resolve(import.meta.dirname, "..");
 const GEN_PY = path.join(os.homedir(), ".claude/skills/gamedev-pipeline/vendor/ref2game/scripts/gen.py");
 
 // ── Описание зоны ────────────────────────────────────────────────────────────
-export type Slot = keyof typeof SLOTS;
+/**
+ * Мебель расставляет не конвейер, а сам генератор: сначала он обставляет пустую комнату целиком
+ * на одном листе (`art/zones/<id>/room.webp`) — так перспектива, размеры и расстановка выходят
+ * согласованными, как у художника. Потом каждый предмет рисуется отдельно по вырезке с листа
+ * (скрытые соседями части дорисовываются), и конвейер ставит его туда, где он стоит на листе:
+ * подбирает масштаб и сдвиг по совпадению пикселей. `box` — где предмет на листе, px фона.
+ */
 type BriefFurniture = Omit<PackFurniture, "cost" | "requiredLevel" | "z" | "x" | "y" | "size" | "image"> & {
-  slot: Slot;
-  /** Ширина на сцене в px при холсте 490 px (как `size` в пакете). */
-  size: number;
+  box: [number, number, number, number];
+  /** Висит на стене: не проверяется, стоит ли он на полу. */
+  hang?: boolean;
   /** Что нарисовать, по-английски: только предмет, без стиля — стиль добавляет библия. */
   prompt: string;
+};
+type RoomGeo = {
+  /** Углы пола в пикселях фона, по стыку пола с плинтусом: задний, левый, правый. */
+  floor: { back: [number, number]; left: [number, number]; right: [number, number] };
 };
 type Brief = {
   id: string;
   row: number;
   name: string;
   emoji: string;
-  room: { bgColor: string; bgEmoji: string; prompt: string };
+  /** `furnish` — как обставить комнату на листе: что и у какой стены. */
+  /**
+   * `saturation` — тон зоны: множитель насыщенности всей мебели, если генератор нарисовал лист
+   * ярче мебели кафе (судит `npm run critic`). Один на зону, чтобы предметы не разошлись по тону.
+   */
+  room: { bgColor: string; bgEmoji: string; prompt: string; furnish: string; geo: RoomGeo; saturation?: number };
   furnitureLine: string;
   enterLines: ZonePack["enterLines"];
   furniture: BriefFurniture[];
@@ -55,49 +70,31 @@ type Brief = {
 
 // ── Геометрия комнаты (пиксели фона 1408×768) ───────────────────────────────
 const BG_W = 1408, BG_H = 768;
-/** Углы пола: задний, левый, правый — сняты с фона кухни, по нему же генерируются новые фоны. */
-const BACK = { x: 700, y: 266 }, LEFT = { x: 198, y: 494 }, RIGHT = { x: 1195, y: 489 };
-/** Точка пола: u — от заднего угла к левому, v — к правому (0…1). */
-const floor = (u: number, v: number) => ({
-  x: BACK.x + u * (LEFT.x - BACK.x) + v * (RIGHT.x - BACK.x),
-  y: BACK.y + u * (LEFT.y - BACK.y) + v * (RIGHT.y - BACK.y),
-});
-/**
- * Слоты: где в комнате стоит предмет. `wall` — висит на стене на высоте `h` px над полом
- * (центр картинки; 185 — выше верстака и шкафа у той же стены), иначе стоит на полу (низ
- * картинки — на точке).
- */
-const SLOTS = {
-  corner: { u: 0.13, v: 0.13 },
-  along_left_1: { u: 0.36, v: 0.1 },
-  along_left_2: { u: 0.7, v: 0.1 },
-  along_right_1: { u: 0.1, v: 0.36 },
-  along_right_2: { u: 0.1, v: 0.7 },
-  center: { u: 0.5, v: 0.5 },
-  front_left: { u: 0.82, v: 0.38 },
-  front_right: { u: 0.38, v: 0.82 },
-  front: { u: 0.82, v: 0.82 },
-  wall_left_1: { u: 0.32, v: 0, wall: true, h: 185 },
-  wall_left_2: { u: 0.7, v: 0, wall: true, h: 185 },
-  wall_right_1: { u: 0, v: 0.32, wall: true, h: 185 },
-  wall_right_2: { u: 0, v: 0.7, wall: true, h: 185 },
-} as const satisfies Record<string, { u: number; v: number; wall?: boolean; h?: number }>;
-
 /** Как в `RoomCanvas`: холст 490 px по ширине, y мебели — в старой рамке 4:3. */
 const REF_W = 490;
 const BG_SPAN_PCT = (100 * (4 / 3)) / (BG_W / BG_H);
 const BG_TOP_PCT = (100 - BG_SPAN_PCT) / 2;
 const fromCanvasY = (canvasPct: number) => BG_TOP_PCT + (canvasPct * BG_SPAN_PCT) / 100;
+const toCanvasPx = (yPct: number) => ((yPct - BG_TOP_PCT) / BG_SPAN_PCT) * BG_H;
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
-/** Центр картинки в координатах пакета (x %, y % старой рамки) по слоту и пропорциям картинки. */
-export function placeInSlot(slot: Slot, size: number, aspectHW: number): { x: number; y: number } {
-  const s = SLOTS[slot] as { u: number; v: number; wall?: boolean; h?: number };
-  const p = floor(s.u, s.v);
-  const wBg = (size * BG_W) / REF_W, hBg = wBg * aspectHW;
-  // Низ картинки чуть ниже точки пола: передний угол основания предмета выходит к зрителю.
-  const cy = s.wall ? p.y - (s.h ?? 185) : p.y - hBg / 2 + 0.12 * hBg;
-  return { x: round2((p.x / BG_W) * 100), y: round2(fromCanvasY((cy / BG_H) * 100)) };
+/** Точка пикселя фона → (u, v) пола: u — вдоль левой стены от заднего угла, v — вдоль правой. */
+export function floorUV(geo: RoomGeo, x: number, y: number) {
+  const [B, L, R] = [geo.floor.back, geo.floor.left, geo.floor.right];
+  const ax = L[0] - B[0], ay = L[1] - B[1], bx = R[0] - B[0], by = R[1] - B[1];
+  const det = ax * by - ay * bx, dx = x - B[0], dy = y - B[1];
+  return { u: (dx * by - dy * bx) / det, v: (ax * dy - ay * dx) / det };
+}
+
+/** Нижняя точка силуэта (передний угол основания) в пикселях картинки. */
+async function lowestPoint(input: Buffer | string) {
+  const { data, info } = await sharp(input).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  for (let y = info.height - 1; y >= 0; y--) {
+    const xs: number[] = [];
+    for (let x = 0; x < info.width; x++) if (data[(y * info.width + x) * 4 + 3]! > 128) xs.push(x);
+    if (xs.length) return { x: (xs[0]! + xs[xs.length - 1]!) / 2, y, W: info.width, H: info.height };
+  }
+  return { x: info.width / 2, y: info.height - 1, W: info.width, H: info.height };
 }
 
 // ── Цены и уровни из таблицы ─────────────────────────────────────────────────
@@ -131,7 +128,12 @@ const BG_REF = path.join(ROOT, "public/rooms/kitchen-bg.webp");
 const FURNITURE_REF = path.join(ROOT, "public/rooms/kitchen/kitchen_corner.webp");
 const ITEM_REF = path.join(ROOT, "public/items/hl5.webp");
 
-function jobs(id: string) {
+/**
+ * Задания по этапам: каждый следующий опирается на готовый предыдущий, поэтому `jobs` + `gen`
+ * повторяются, пока всё не сгенерировано: фон → лист с обставленной комнатой → предметы по
+ * вырезкам с листа (вырезки — в `art/zones/<id>/crops/`, нужен `box` у каждого предмета).
+ */
+async function jobs(id: string) {
   const b = readBrief(id);
   const list: Record<string, unknown>[] = [];
   list.push({
@@ -146,14 +148,46 @@ function jobs(id: string) {
     alpha: "none",
     fit: "cover",
   });
-  for (const f of b.furniture) {
+  const bgDone = fs.existsSync(genOut(id, `${id}-bg`));
+  if (bgDone) {
     list.push({
-      name: `${id}-${f.id}`,
-      prompt: `${f.prompt} Single piece of furniture or decor for a cozy isometric room, same isometric angle and style as the reference.`,
-      ref: [`${FURNITURE_REF}=style and angle reference`],
-      size: "1024x1024",
-      alpha: "key",
+      name: `${id}-room`,
+      prompt:
+        "Furnish this exact empty isometric room. Keep the room itself identical to the reference: same walls, window, floor, " +
+        "skirting boards, camera angle, framing and blurred backdrop. Only add furniture, standing neatly and logically like in a " +
+        "carefully designed cozy room: every piece aligned to the floor and wall lines in the same isometric perspective as the room, " +
+        "backs flush against the walls, nothing floating, nothing crossing the skirting boards, no piece overlapping another, " +
+        "the middle of the floor left open. " +
+        b.room.furnish,
+      ref: [`${genOut(id, `${id}-bg`)}=room to furnish, keep it unchanged`, `${FURNITURE_REF}=furniture style reference`],
+      size: "1408x768",
+      alpha: "none",
+      fit: "cover",
     });
+  }
+  const sheet = genOut(id, `${id}-room`);
+  if (fs.existsSync(sheet)) {
+    fs.mkdirSync(path.join(zoneDir(id), "crops"), { recursive: true });
+    for (const f of b.furniture) {
+      const [x0, y0, x1, y1] = f.box, m = 14;
+      const crop = path.join(zoneDir(id), "crops", `${f.id}.png`);
+      const left = Math.max(0, x0 - m), top = Math.max(0, y0 - m);
+      await sharp(sheet)
+        .extract({ left, top, width: Math.min(BG_W, x1 + m) - left, height: Math.min(BG_H, y1 + m) - top })
+        .resize(768, 768, { fit: "inside" })
+        .png()
+        .toFile(crop);
+      list.push({
+        name: `${id}-${f.id}`,
+        prompt:
+          `Draw exactly the object shown in the reference crop, alone: ${f.prompt} ` +
+          "Same shape, isometric angle, proportions, colours and details as in the crop; draw completely any part hidden behind other " +
+          "objects in the crop. Nothing else from the crop: no wall, no floor, no window, no other furniture, no shadow on the floor.",
+        ref: [`${crop}=the object to draw, keep its exact shape and angle`],
+        size: "1024x1024",
+        alpha: "key",
+      });
+    }
   }
   if (b.chain) {
     for (const it of [b.chain.generator, ...b.chain.items]) {
@@ -167,7 +201,7 @@ function jobs(id: string) {
     }
   }
   fs.writeFileSync(path.join(zoneDir(id), "JOBS.json"), JSON.stringify(list, null, 1) + "\n");
-  console.log(`${id}: ${list.length} заданий → art/zones/${id}/JOBS.json`);
+  console.log(`${id}: ${list.length} заданий → art/zones/${id}/JOBS.json${bgDone ? "" : " (после фона — ещё раз: лист комнаты)"}`);
 }
 
 function gen(id: string) {
@@ -207,10 +241,12 @@ async function cut(id: string) {
   const b = readBrief(id);
   fs.mkdirSync(path.join(ROOT, "public/rooms", id), { recursive: true });
   await sharp(genOut(id, `${id}-bg`)).resize(BG_W, BG_H, { fit: "cover" }).webp({ quality: 86 }).toFile(path.join(ROOT, `public/rooms/${id}-bg.webp`));
+  // Лист с обставленной комнатой — в репозиторий: по нему стоит мебель, и он же образец для глаза.
+  await sharp(genOut(id, `${id}-room`)).resize(BG_W, BG_H, { fit: "cover" }).webp({ quality: 80 }).toFile(path.join(zoneDir(id), "room.webp"));
   for (const f of b.furniture) {
     // Обрезаем прозрачные поля, длинная сторона — 300 px (как у мебели кафе).
     const trimmed = await sharp(genOut(id, `${id}-${f.id}`)).trim({ threshold: 1 }).toBuffer();
-    await sharp(trimmed).resize(300, 300, { fit: "inside" }).webp({ quality: 88, alphaQuality: 100 }).toFile(path.join(ROOT, `public/rooms/${id}/${f.id}.webp`));
+    await sharp(trimmed).resize(300, 300, { fit: "inside" }).modulate({ saturation: b.room.saturation ?? 1 }).webp({ quality: 88, alphaQuality: 100 }).toFile(path.join(ROOT, `public/rooms/${id}/${f.id}.webp`));
   }
   if (b.chain) {
     for (const it of [b.chain.generator, ...b.chain.items]) {
@@ -239,33 +275,97 @@ function origin(id: string, name: string, file: string): PackArtOrigin {
   };
 }
 
+/**
+ * Где предмет стоит на листе комнаты: перебор масштаба и сдвига картинки вокруг `box`, оценка —
+ * средняя разница цвета под непрозрачными пикселями (с потолком: часть предмета на листе закрыта
+ * соседом). Считается на половинном разрешении. Возвращает центр и ширину в px фона и ошибку.
+ */
+async function matchOnSheet(sheet: { data: Buffer; W: number; H: number }, spriteFile: string, box: [number, number, number, number]) {
+  const D = 2; // во сколько раз уменьшен лист
+  const meta = await sharp(spriteFile).metadata();
+  const sw = meta.width!, sh = meta.height!;
+  const [x0, y0, x1, y1] = box;
+  const s0 = Math.min((x1 - x0) / sw, (y1 - y0) / sh);
+  const bcx = (x0 + x1) / 2, bcy = (y0 + y1) / 2;
+  let best = { err: Infinity, s: s0, cx: bcx, cy: bcy };
+  for (let ds = -0.18; ds <= 0.18 + 1e-9; ds += 0.015) {
+    const s = s0 * (1 + ds);
+    const w = Math.max(4, Math.round((sw * s) / D));
+    const { data, info } = await sharp(spriteFile).resize({ width: w }).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    const px: number[] = [];
+    for (let y = 0; y < info.height; y += 1)
+      for (let x = (y & 1); x < info.width; x += 2) {
+        const i = (y * info.width + x) * 4;
+        if (data[i + 3]! > 220) px.push(x, y, data[i]!, data[i + 1]!, data[i + 2]!);
+      }
+    const R = 14; // сдвиг ±R px половинного листа
+    for (let oy = -R; oy <= R; oy++)
+      for (let ox = -R; ox <= R; ox++) {
+        const cx = bcx / D + ox, cy = bcy / D + oy;
+        const left = Math.round(cx - info.width / 2), top = Math.round(cy - info.height / 2);
+        let sum = 0, n = 0;
+        for (let k = 0; k < px.length; k += 5) {
+          const X = left + px[k]!, Y = top + px[k + 1]!;
+          if (X < 0 || Y < 0 || X >= sheet.W || Y >= sheet.H) { sum += 80; n++; continue; }
+          const j = (Y * sheet.W + X) * 3;
+          const d = (Math.abs(sheet.data[j]! - px[k + 2]!) + Math.abs(sheet.data[j + 1]! - px[k + 3]!) + Math.abs(sheet.data[j + 2]! - px[k + 4]!)) / 3;
+          sum += Math.min(d, 80); n++;
+        }
+        const err = sum / Math.max(1, n);
+        if (err < best.err) best = { err, s, cx: (left + info.width / 2) * D, cy: (top + info.height / 2) * D };
+      }
+  }
+  return { cx: best.cx, cy: best.cy, width: sw * best.s, err: Math.round(best.err * 10) / 10 };
+}
+
+/** Порог ошибки совпадения с листом: выше — картинка нарисовала не тот предмет или не тем ракурсом. */
+const MATCH_MAX = Number(process.env.MATCH_MAX ?? 32);
+
 async function pack(id: string) {
   const b = readBrief(id);
-  const prices = priceFurniture(b.row, b.furniture);
-  const art: PackArtOrigin[] = [origin(id, `${id}-bg`, `/rooms/${id}-bg.webp`)];
+  // Дороже то, что крупнее на листе (ширина в px холста 490).
+  const prices = priceFurniture(b.row, b.furniture.map((f) => ({ size: ((f.box[2] - f.box[0]) * REF_W) / BG_W })));
+  const art: PackArtOrigin[] = [origin(id, `${id}-bg`, `/rooms/${id}-bg.webp`), origin(id, `${id}-room`, `art/zones/${id}/room.webp`)];
+  const D = 2;
+  const sheetImg = await sharp(path.join(zoneDir(id), "room.webp")).resize(BG_W / D, BG_H / D).modulate({ saturation: b.room.saturation ?? 1 }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const sheet = { data: sheetImg.data, W: sheetImg.info.width, H: sheetImg.info.height };
+  const errs: string[] = [];
+  const placed: { f: BriefFurniture; cx: number; cy: number; width: number; bottom: number; err: number; uv?: { u: number; v: number } }[] = [];
+  for (const f of b.furniture) {
+    const file = path.join(ROOT, "public/rooms", id, `${f.id}.webp`);
+    const m = await matchOnSheet(sheet, file, f.box);
+    const lp = await lowestPoint(file);
+    const k = m.width / lp.W;
+    const bottom = m.cy + (lp.y - lp.H / 2) * k;
+    const p = { f, ...m, bottom, uv: f.hang ? undefined : floorUV(b.room.geo, m.cx + (lp.x - lp.W / 2) * k, bottom) };
+    placed.push(p);
+    if (m.err > MATCH_MAX) errs.push(`${f.id}: на листе не нашёлся (ошибка ${m.err} > ${MATCH_MAX}) — перегенерировать по вырезке`);
+    if (p.uv && (p.uv.u < -0.02 || p.uv.v < -0.02 || p.uv.u > 1.02 || p.uv.v > 1.02))
+      errs.push(`${f.id}: стоит за полом (u ${p.uv.u.toFixed(2)}, v ${p.uv.v.toFixed(2)})`);
+  }
+  fs.writeFileSync(
+    path.join(zoneDir(id), "fit.json"),
+    JSON.stringify(placed.map((p) => ({ id: p.f.id, err: p.err, cx: Math.round(p.cx), cy: Math.round(p.cy), width: Math.round(p.width), uv: p.uv && { u: round2(p.uv.u), v: round2(p.uv.v) } })), null, 1) + "\n",
+  );
+  for (const p of placed) console.log(`  ${p.f.id.padEnd(22)} ошибка ${String(p.err).padStart(5)}  ширина ${Math.round(p.width)} px`);
+  if (errs.length) throw new Error(`${id}: расстановка не годится:\n  ${errs.join("\n  ")}`);
+  // Порядок отрисовки: висящее на стене, потом ковры, потом стоящее — дальнее (выше низ) раньше.
+  const rank = (p: (typeof placed)[number]) => (p.f.hang ? 0 : p.f.flat ? 1 : 2) * 10000 + p.bottom;
+  const order = placed.slice().sort((x, y) => rank(x) - rank(y)).map((p) => p.f.id);
   const furniture: PackFurniture[] = [];
-  // Порядок отрисовки: дальше от зрителя (меньше u + v, стена раньше пола) — раньше.
-  const depth = (f: BriefFurniture) => {
-    const s = SLOTS[f.slot] as { u: number; v: number; wall?: boolean };
-    return (s.wall ? -1 : 0) + s.u + s.v + (f.flat ? -0.5 : 0);
-  };
-  const zOrder = b.furniture.map((f, i) => ({ i, d: depth(f) })).sort((a, c) => a.d - c.d);
-  for (const [i, f] of b.furniture.entries()) {
-    const src = `/rooms/${id}/${f.id}.webp`;
-    const meta = await sharp(path.join(ROOT, "public", src)).metadata();
-    const pos = placeInSlot(f.slot, f.size, (meta.height ?? 1) / (meta.width ?? 1));
-    const { slot: _slot, prompt: _prompt, ...rest } = f;
-    void _slot; void _prompt;
+  for (const [i, p] of placed.entries()) {
+    const { box: _b, prompt: _p, hang: _h, ...rest } = p.f;
+    void _b; void _p; void _h;
     furniture.push({
       ...rest,
       cost: prices[i]!.cost,
       requiredLevel: prices[i]!.requiredLevel,
-      z: zOrder.findIndex((o) => o.i === i),
-      x: pos.x,
-      y: pos.y,
-      size: f.size,
+      z: order.indexOf(p.f.id),
+      x: round2((p.cx / BG_W) * 100),
+      y: round2(fromCanvasY((p.cy / BG_H) * 100)),
+      size: round2((p.width * REF_W) / BG_W),
     });
-    art.push(origin(id, `${id}-${f.id}`, src));
+    art.push(origin(id, `${id}-${p.f.id}`, `/rooms/${id}/${p.f.id}.webp`));
   }
   let chain: ZonePack["chain"];
   if (b.chain) {
@@ -308,12 +408,20 @@ async function preview(id: string) {
     const w = Math.round(f.size * k);
     const buf = await sharp(file).resize({ width: w }).toBuffer();
     const h = (await sharp(buf).metadata()).height ?? w;
-    const cx = (f.x / 100) * BG_W, cy = (((f.y - BG_TOP_PCT) / BG_SPAN_PCT) * BG_H);
+    const cx = (f.x / 100) * BG_W, cy = toCanvasPx(f.y);
     layers.push({ input: buf, left: Math.round(cx - w / 2), top: Math.round(cy - h / 2) });
   }
+  const ours = await sharp(path.join(ROOT, "public", p.room.bgImage)).composite(layers).png().toBuffer();
+  const sheetFile = path.join(zoneDir(id), "room.webp");
   const out = path.join(zoneDir(id), "preview.png");
-  await sharp(path.join(ROOT, "public", p.room.bgImage)).composite(layers).png().toFile(out);
-  console.log(`${id}: превью art/zones/${id}/preview.png`);
+  // Сверху — как соберёт игра, снизу — лист, по которому расставлено: должны совпадать.
+  const parts = [{ input: ours, left: 0, top: 0 }];
+  if (fs.existsSync(sheetFile)) parts.push({ input: await sharp(sheetFile).png().toBuffer(), left: 0, top: BG_H + 8 });
+  await sharp({ create: { width: BG_W, height: parts.length * BG_H + (parts.length - 1) * 8, channels: 3, background: "#ffffff" } })
+    .composite(parts)
+    .png()
+    .toFile(out);
+  console.log(`${id}: превью art/zones/${id}/preview.png (сверху игра, снизу лист)`);
 }
 
 /** Пересобирает `src/content/zones/index.ts` по файлам пакетов в папке. */
@@ -344,7 +452,7 @@ async function main() {
     console.error("usage: npx tsx scripts/zone-pipeline.ts <id> jobs|gen|cut|pack|preview|all");
     process.exit(2);
   }
-  if (step === "jobs" || step === "all") jobs(id);
+  if (step === "jobs" || step === "all") await jobs(id);
   if (step === "gen" || step === "all") gen(id);
   if (step === "cut" || step === "all") await cut(id);
   if (step === "pack" || step === "all") await pack(id);
