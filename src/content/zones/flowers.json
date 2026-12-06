@@ -23,7 +23,7 @@
       "emoji": "🌹",
       "description": "Розы стоят свежими неделю",
       "line": "За стеклом розы как будто только что срезали.",
-      "cost": 2430,
+      "cost": 1710,
       "requiredLevel": 40,
       "z": 7,
       "x": 18.89,
@@ -37,7 +37,7 @@
       "emoji": "🪣",
       "description": "Тюльпаны, пионы, ромашки",
       "line": "Прохожие замедляют шаг у окна. Работает!",
-      "cost": 3180,
+      "cost": 2240,
       "requiredLevel": 42,
       "z": 6,
       "x": 30.47,
@@ -51,7 +51,7 @@
       "emoji": "🛎️",
       "description": "С колокольчиком для гостей",
       "line": "Динь! Первый покупатель уже звонит в колокольчик.",
-      "cost": 3620,
+      "cost": 2550,
       "requiredLevel": 43,
       "z": 4,
       "x": 43.39,
@@ -65,7 +65,7 @@
       "emoji": "🖍️",
       "description": "Цены и цветок дня",
       "line": "Вера написала: «Цветок дня — тот, что вам нравится».",
-      "cost": 2110,
+      "cost": 1480,
       "requiredLevel": 40,
       "z": 0,
       "x": 41.05,
@@ -79,7 +79,7 @@
       "emoji": "🪴",
       "description": "Зелень, которая живёт годами",
       "line": "Каждому горшку Нина дала имя. Я пока запомнила три.",
-      "cost": 2690,
+      "cost": 1890,
       "requiredLevel": 41,
       "z": 3,
       "x": 55.33,
@@ -93,7 +93,7 @@
       "emoji": "✂️",
       "description": "Здесь рождаются букеты",
       "line": "Ленты, ножницы, шпагат — всё под рукой у Нины.",
-      "cost": 3960,
+      "cost": 2790,
       "requiredLevel": 44,
       "z": 5,
       "x": 65.34,
@@ -107,7 +107,7 @@
       "emoji": "🌿",
       "description": "Плющ спускается до самого стола",
       "line": "Плющ скоро доберётся до потолка. Нина только рада.",
-      "cost": 3570,
+      "cost": 2510,
       "requiredLevel": 43,
       "z": 1,
       "x": 69.53,
@@ -121,7 +121,7 @@
       "emoji": "🚲",
       "description": "Доставка по всему кварталу",
       "line": "Звонок у велосипеда тот же, что и тридцать лет назад.",
-      "cost": 3230,
+      "cost": 2270,
       "requiredLevel": 42,
       "z": 9,
       "x": 76.21,
@@ -135,7 +135,7 @@
       "emoji": "🌻",
       "description": "Утром её выкатят на улицу",
       "line": "Утром выкатим тележку к кафе, пусть улица цветёт.",
-      "cost": 2780,
+      "cost": 1960,
       "requiredLevel": 41,
       "z": 8,
       "x": 46.73,
@@ -150,7 +150,7 @@
       "description": "Чтобы лепестки не разлетались",
       "line": "Лепестки теперь остаются на коврике, а не в кафе.",
       "flat": true,
-      "cost": 5740,
+      "cost": 4040,
       "requiredLevel": 44,
       "z": 2,
       "x": 47.3,
@@ -284,26 +284,6 @@
       "chainOnly": true
     },
     {
-      "id": "flowers_nina",
-      "condition": {
-        "type": "upgrade_bought",
-        "upgradeId": "flowers_table"
-      },
-      "npc": "nina",
-      "text": "Стол флориста! Я за таким тридцать лет вязала букеты. Руки сами всё вспоминают.",
-      "choices": [
-        {
-          "label": "Научите меня?",
-          "nextBeatId": null
-        },
-        {
-          "label": "Он ваш",
-          "nextBeatId": null
-        }
-      ],
-      "shownOnce": true
-    },
-    {
       "id": "flowers_bicycle_memory",
       "condition": {
         "type": "upgrade_bought",
@@ -318,6 +298,26 @@
         },
         {
           "label": "Как в кафе",
+          "nextBeatId": null
+        }
+      ],
+      "shownOnce": true
+    },
+    {
+      "id": "flowers_nina",
+      "condition": {
+        "type": "upgrade_bought",
+        "upgradeId": "flowers_table"
+      },
+      "npc": "nina",
+      "text": "Стол флориста! Я за таким тридцать лет вязала букеты. Руки сами всё вспоминают.",
+      "choices": [
+        {
+          "label": "Научите меня?",
+          "nextBeatId": null
+        },
+        {
+          "label": "Он ваш",
           "nextBeatId": null
         }
       ],

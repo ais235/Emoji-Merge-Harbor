@@ -333,6 +333,30 @@ ok("финал достижим: вся мебель покупается не �
   assert.equal(cafeRestoration(visual.map((u) => u.id)), 1, "купив всё, ремонт не доходит до 100%");
 });
 
+ok("сцены на покупку идут в том же порядке, в каком мебель становится доступна", () => {
+  // Слепая зона 6 декабря 2026: сцену Веры «Лев на сцене, как в тот вечер» открывала эстрада
+  // (ур. 53), а сцену, где Лев садится играть, — пианино (ур. 54). Вера успевала восхититься
+  // игрой до того, как Лев к ней приступал. Движок берёт первый непоказанный бит с выполненным
+  // условием, поэтому порядок в массиве — это порядок показа только тогда, когда условия
+  // созревают по возрастанию. Проверок на это не было: ссылки целы, сцены достижимы — а смысл врёт.
+  const levelOf = new Map(UPGRADES.map((u) => [u.id, u.requiredLevel]));
+  let prevLevel = 0;
+  let prevId = "";
+  for (const b of STORY_BEATS) {
+    if (b.chainOnly || b.condition.type !== "upgrade_bought") continue;
+    const id = b.condition.upgradeId === "chair" ? "chair_fix" : b.condition.upgradeId;
+    const lvl = levelOf.get(id);
+    assert.ok(lvl !== undefined, `${b.id}: условие ссылается на несуществующий апгрейд ${id}`);
+    assert.ok(
+      lvl >= prevLevel,
+      `${b.id} открывается на ур. ${lvl}, а идущая раньше сцена ${prevId} — только на ${prevLevel}: ` +
+        "игрок увидит их в обратном порядке"
+    );
+    prevLevel = lvl;
+    prevId = b.id;
+  }
+});
+
 ok("сюжет: условия достижимы, ссылки целы, продолжения не висят", () => {
   const ids = new Set(STORY_BEATS.map((b) => b.id));
   const zones = new Set<string>(HUB_ZONES.map((z) => z.id));
