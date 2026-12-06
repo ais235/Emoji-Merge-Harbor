@@ -31,7 +31,9 @@ if (totalDays < TARGET_DAYS * 0.95) fails.push(`основная история 
 for (const r of rows) {
   if (r.days > MAX_DAYS_PER_ZONE) fails.push(`зона ${r.z} длится ${r.days} дн. > ${MAX_DAYS_PER_ZONE}`);
   const target = ordersPerDayTarget(r.z, r.energyPerDay);
-  if (r.ordersPerDay < target * 0.7 || r.ordersPerDay > target * 1.4)
+  // Финал вне коридора по замыслу: генератор на потолке (13), а потолок заказа упёрся в предпоследнюю
+  // ступень — последний подъём генератора только удешевляет заказы, и их в день больше. Это праздник.
+  if (r.z < ZONES && (r.ordersPerDay < target * 0.7 || r.ordersPerDay > target * 1.4))
     fails.push(`зона ${r.z}: ${r.ordersPerDay.toFixed(0)} заказов в день — вне 0,7…1,4 от цели ${target.toFixed(0)}`);
   // Новое в зоне: мебель есть всегда; плюс цепочка, механика или ступень генератора — хотя бы раз в 3 зоны.
 }

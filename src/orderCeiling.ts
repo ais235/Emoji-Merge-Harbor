@@ -19,7 +19,7 @@
  */
 import { HUB_ZONES, roomFurnitureProgress } from "./progressionData";
 import { ZONES, gap as tableGap } from "./progressionTable";
-import { generatorLevelOf, generatorLevelStats, minOrderTierForGeneratorLevel } from "./generators";
+import { generatorLevelOf } from "./generators";
 import {
   ALL_ITEMS,
   COBWEB_UNKNOWN_ITEM_ID,
@@ -32,13 +32,6 @@ import {
 
 /** Зон в основной истории (таблица прогрессии). */
 export const STORY_ZONES = ZONES;
-
-/**
- * Самая низкая ступень, которую вообще можно просить: первую генератор даёт тапом. Пока минимум
- * был единицей, независимая проверка 4 декабря 2026 прошла три минуты игры нового игрока —
- * 399 тапов, 0 слияний, 23 заказа сдано: слияние в merge-игре было необязательным.
- */
-export const ORDER_MIN_TIER = 2;
 
 /**
  * Разрыв «потолок заказа − выдача генератора» в точке истории `z` (1…25, дробное): от 2 до 4
@@ -59,35 +52,9 @@ export function storyZoneProgress(purchasedUpgrades: readonly string[]): number 
   return Math.min(STORY_ZONES, z);
 }
 
-/** Дробный потолок цепочки: средняя выдача генератора плюс разрыв точки истории. */
-export function chainOrderCeiling(genLevel: number, zoneProgress: number): number {
-  return generatorLevelStats(genLevel).avgTier + orderTierGap(zoneProgress);
-}
-
-export type ChainOrderWindowInput = {
-  genLevel: number;
-  /** Число предметов цепочки, которые можно сливать (без генератора). */
-  chainLength: number;
-  /** Самая высокая ступень цепочки, которую игрок уже собирал или видит на поле. */
-  seenTier: number;
-  zoneProgress: number;
-  /**
-   * Бросок 0…1 за дробную часть потолка. Без броска (подсчёт слотов, замена повторов)
-   * верхняя неполная ступень входит в окно целиком: пул шире, а реже её просит сам бросок.
-   */
-  roll?: number;
-};
-
-export function chainOrderWindow(w: ChainOrderWindowInput): { min: number; max: number; ceiling: number } {
-  const ceiling = chainOrderCeiling(w.genLevel, w.zoneProgress);
-  const whole = Math.floor(ceiling);
-  const frac = ceiling - whole;
-  const partial = frac > 1e-9 && (w.roll === undefined || w.roll < frac) ? 1 : 0;
-  const top = Math.max(ORDER_MIN_TIER, w.chainLength - 1);
-  const max = Math.min(whole + partial, Math.max(1, w.seenTier) + 1, top);
-  const min = Math.max(ORDER_MIN_TIER, minOrderTierForGeneratorLevel(w.genLevel));
-  return { min, max: Math.max(min, max), ceiling };
-}
+// Окно ступеней заказа считает таблица прогрессии: по нему же она берёт цену заказа в энергии
+// (06.12.2026). Раньше у таблицы была своя гладкая модель, и бот карьеры в части зон платил на 20% больше.
+export { ORDER_MIN_TIER, chainOrderCeiling, chainOrderWindow, type ChainOrderWindowInput } from "./progressionTable";
 
 /** Уровень генератора каждой цепочки на поле; несколько генераторов одной цепочки — по сильнейшему. */
 export function chainGeneratorLevels(grid: GridCell[]): Map<string, number> {

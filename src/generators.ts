@@ -3,7 +3,7 @@
  *
  * Уровень живёт в клетке генератора (`GridCell.genLevel`), картинка та же. От уровня зависят:
  * - средняя ступень выдачи: 1 + (уровень − 1) / 2, как в таблице прогрессии
- *   (scripts/progression-plan.ts, `generatorLevel`). Дробная часть — шанс ступени повыше:
+ *   (`generatorLevelStats` в gameBalance.ts — по ней же цену заказа считает таблица). Дробная часть — шанс ступени повыше:
  *   средняя 2,5 = вторая ступень, с шансом 50% третья;
  * - заряды и скорость их восстановления;
  * - нижняя ступень заказов по этой цепочке: заказ не просит то, что генератор выдаёт
@@ -13,51 +13,32 @@
  * таблицу прогрессии.
  */
 
+// Числа уровней генератора живут в gameBalance.ts: их читает и таблица прогрессии, а этот модуль
+// тянет за собой предметы и пакеты зон.
 import {
-  GENERATOR_TIER2_CHANCE,
-  GENERATOR_TIER3_CHANCE,
+  GENERATOR_MAX_LEVEL,
+  GENERATOR_UPGRADES_FROM_PLAYER_LEVEL,
+  generatorLevelStats,
+  maxGeneratorLevelForChain,
+  maxGeneratorLevelForPlayer,
+} from "./gameBalance";
+export {
+  GENERATOR_MAX_LEVEL,
+  GENERATOR_UPGRADES_FROM_PLAYER_LEVEL,
+  generatorLevelStats,
+  generatorTapYield,
+  maxGeneratorLevelForChain,
+  maxGeneratorLevelForPlayer,
+  minOrderTierForGeneratorLevel,
+  type GeneratorLevelStats,
 } from "./gameBalance";
 import { ALL_ITEMS, ITEM_CHAINS, itemIsGenerator, type GridCell } from "./types";
-
-/** Верх уровня генератора: столько даёт таблица прогрессии к последней зоне. */
-export const GENERATOR_MAX_LEVEL = 13;
-
-/** С какого уровня игрока открываются улучшения (зона 3 таблицы, «уровни генераторов»). */
-export const GENERATOR_UPGRADES_FROM_PLAYER_LEVEL = 9;
 
 /** Уровень генератора в клетке. Старое сохранение и новая клетка уровня не знают — это 1. */
 export function generatorLevelOf(cell: Pick<GridCell, "genLevel">): number {
   const raw = cell.genLevel;
   if (typeof raw !== "number" || !Number.isFinite(raw)) return 1;
   return Math.min(GENERATOR_MAX_LEVEL, Math.max(1, Math.floor(raw)));
-}
-
-export interface GeneratorLevelStats {
-  level: number;
-  /** Средняя ступень выдачи без учёта удачи. */
-  avgTier: number;
-  /** Ступень, которую генератор выдаёт всегда. */
-  baseTier: number;
-  /** Шанс выдать ступень на одну выше базовой. */
-  upChance: number;
-  /** Шанс удачи: сразу на две ступени выше базовой. */
-  luckyChance: number;
-}
-
-export function generatorLevelStats(level: number): GeneratorLevelStats {
-  const L = Math.min(GENERATOR_MAX_LEVEL, Math.max(1, Math.floor(level)));
-  const avgTier = 1 + (L - 1) / 2;
-  const baseTier = Math.floor(avgTier);
-  const frac = avgTier - baseTier;
-  return {
-    level: L,
-    avgTier,
-    baseTier,
-    // На целой средней ступени остаётся прежняя удача первого уровня (12% на ступень выше),
-    // на половинной — каждая вторая выдача на ступень выше.
-    upChance: frac > 0 ? frac : GENERATOR_TIER2_CHANCE,
-    luckyChance: GENERATOR_TIER3_CHANCE,
-  };
 }
 
 /**
@@ -79,30 +60,6 @@ export function rollGeneratorTier(
   tier = Math.max(1, Math.min(tier, chainLength, Math.max(seenCap, s.baseTier)));
   // Пузырь — только на настоящей удаче: выше того, что уровень обещает и так.
   return { tier, lucky: tier > Math.ceil(s.avgTier) };
-}
-
-/**
- * Нижняя ступень заказа по цепочке генератора этого уровня: на одну выше того, что генератор
- * обычно выдаёт сам. На первом уровне — вторая ступень, как и было.
- */
-export function minOrderTierForGeneratorLevel(level: number): number {
-  return Math.ceil(generatorLevelStats(level).avgTier) + 1;
-}
-
-/**
- * Потолок уровня по длине цепочки: заказы этой цепочки должны оставаться хотя бы на
- * предпоследней ступени, иначе просить у игрока по ней становится нечего.
- */
-export function maxGeneratorLevelForChain(chainLength: number): number {
-  let L = 1;
-  while (L < GENERATOR_MAX_LEVEL && minOrderTierForGeneratorLevel(L + 1) <= chainLength - 1) L++;
-  return L;
-}
-
-/** Потолок уровня по уровню игрока: +1 каждые 8 уровней с девятого (2 зоны таблицы). */
-export function maxGeneratorLevelForPlayer(playerLevel: number): number {
-  if (playerLevel < GENERATOR_UPGRADES_FROM_PLAYER_LEVEL) return 1;
-  return Math.min(GENERATOR_MAX_LEVEL, 1 + Math.floor((playerLevel - 1) / 8));
 }
 
 export { generatorUpgradeCost } from "./gameBalance";

@@ -33,10 +33,11 @@ import { orderRewardMult, orderRewardMultiplier } from "../src/orders";
 import { defaultReconstructionState, RECONSTRUCTION_STAGES } from "../src/reconstruction";
 import { DAILY_QUESTS, DAILY_REWARDS, WEEKLY_QUEST } from "../src/dailyQuests";
 import { chainOrderWindow, storyZoneProgress } from "../src/orderCeiling";
-import { checkGeneratorUpgrade, generatorLevelStats } from "../src/generators";
+import { checkGeneratorUpgrade, generatorTapYield } from "../src/generators";
 import { playerTierOrderChainSliceCount } from "../src/utils/sessionGridProgress";
 import { checkBuyStorageSlot, STORAGE_START_SLOTS } from "../src/storage";
 import { GENERATOR_RESOURCE_DROP_CHANCE, progressZoneId, type ProgressionState } from "../src/types";
+import * as T from "../src/progressionTable";
 import { CAFE_ZONES, MAX_DAYS_PER_ZONE, TABLE_ROWS } from "../src/progressionTable";
 import { ROOM_MERGE_CHAINS, ZONE_TO_GENERATOR_ID } from "../src/roomMergeCatalog";
 
@@ -50,14 +51,11 @@ let seed = 1;
 const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
 Math.random = rnd;
 
-// Секунды на действие — темп живого игрока (для восстановления энергии во время игры).
-const TAP_S = Number(process.env.TAP_S ?? 1.0), MERGE_S = Number(process.env.MERGE_S ?? 1.5), DELIVER_S = Number(process.env.DELIVER_S ?? 3);
+// Секунды на действие — темп живого игрока (для восстановления энергии во время игры); те же, что в таблице.
+const TAP_S = Number(process.env.TAP_S ?? T.TAP_S), MERGE_S = Number(process.env.MERGE_S ?? T.MERGE_S), DELIVER_S = Number(process.env.DELIVER_S ?? T.DELIVER_S);
 
-/** Единиц первой ступени за тап генератора уровня L (база, ступень выше, удача +2). */
-const tapYieldAt = (L: number) => {
-  const g = generatorLevelStats(L);
-  return (1 - g.upChance - g.luckyChance) * 2 ** (g.baseTier - 1) + g.upChance * 2 ** g.baseTier + g.luckyChance * 2 ** (g.baseTier + 1);
-};
+/** Единиц первой ступени за тап генератора уровня L — та же формула, по которой цену заказа считает таблица. */
+const tapYieldAt = generatorTapYield;
 
 const visual = UPGRADES.filter((u) => u.effectType === "visual");
 const metaAll = UPGRADES.filter((u) => u.zone === "meta");
@@ -267,13 +265,13 @@ const f1d = (x: number) => (Number.isFinite(x) ? x.toFixed(1).replace(".", ",") 
 console.log(`Бот карьеры по дням: ${RUNS} прогонов, ${SESSIONS_PER_DAY} захода в день (медианы)\n`);
 console.log("Комната              откр.(табл.)  обставлена   дней(табл.)  заказов(табл.)");
 const fails: string[] = [];
-// Временный допуск бота (06.12.2026). Когда разрыв между комнатами убрали (кухня с 4-го уровня, мебель
-// по уровням 1→4), комната стала длиться ровно до следующей, и вскрылся поздний темп: бот выполняет
-// заказов на ~24% меньше таблицы, и комнаты 21–25 идут 5,3–5,7 дня, есть пустые дни. Раньше это прятал
-// разрыв. Правило таблицы остаётся 5 дней; бот пока пропускает до 6 и до 10 пустых дней — до
-// перебаланса позднего темпа. Строгий прогон: BOT_DAYS_PER_ZONE=5 MAX_EMPTY_DAYS=0 — обязан упасть.
-const BOT_DAYS_PER_ZONE = Number(process.env.BOT_DAYS_PER_ZONE ?? 6);
-const MAX_EMPTY_DAYS = Number(process.env.MAX_EMPTY_DAYS ?? 10);
+// Пороги: комната не дольше правила таблицы (5 дней) и ни одного пустого дня в медиане. 06.12.2026 они
+// временно были 6 и 10: когда убрали разрыв между комнатами, вскрылся поздний темп (заказ у бота на
+// 15–25% дороже таблицы, уровни по 1,05–1,3 дня, сотня тысяч монет без дела). Закрыто перебалансом
+// таблицы (цена заказа по окну игры, энергия входа и восстановления, опыт уровня по его заказам,
+// потолок зоны 3,9) и стоком монет в позднем магазине. Переопределяются, чтобы видеть, что проверка падает.
+const BOT_DAYS_PER_ZONE = Number(process.env.BOT_DAYS_PER_ZONE ?? MAX_DAYS_PER_ZONE);
+const MAX_EMPTY_DAYS = Number(process.env.MAX_EMPTY_DAYS ?? 0);
 HUB_ZONES.forEach((z, i) => {
   const zs = zoneStats.get(z.id)!;
   const row = TABLE_ROWS[i]!;
