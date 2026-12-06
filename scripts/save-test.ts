@@ -12,7 +12,7 @@ import { ALL_ITEMS } from "../src/types";
 import { migrateLegacyGridCell } from "../src/utils/gridUnlockHelpers";
 import { migrateSave, readSave, remapLevelV4, sanitizeSave, saveBackupKey, SAVE_KEY, SAVE_VERSION, serializeSave } from "../src/save/saveFormat";
 import { HUB_ZONES, UPGRADES } from "../src/progressionData";
-import { tableXpForLevel } from "../src/progressionTable";
+import { TABLE_ROWS, tableXpForLevel } from "../src/progressionTable";
 
 let failed = 0;
 const check = (ok: boolean, what: string) => {
@@ -111,9 +111,14 @@ for (const file of fixtures) {
     check(ps.xp === half, `v3: половина пути до уровня осталась половиной (${ps.xp} из ${tableXpForLevel(7)})`);
     check((res.save.gameState.storage as string[]).join() === "hl3,kt2" && res.save.gameState.storageSlots === 4, "v3: склад пережил перенос");
   }
-  // Начало каждой комнаты в старой шкале — начало той же комнаты в новой; шкала не убывает.
+  // Начало каждой комнаты в старой шкале — первый уровень той же комнаты в новой; шкала не убывает.
+  // Комната открывается на уровень раньше (последний уровень прошлой, 06.12.2026), поэтому сверка —
+  // с уровнями строки таблицы, а перенос не должен уводить игрока ни в прошлую, ни в следующую комнату.
   const oldStarts = [1, 8, 18, 26, 34, 42, 50, 58, 66];
-  check(oldStarts.every((L, i) => remapLevelV4(L) === HUB_ZONES[i]!.unlockLevel), "v3: начала комнат переходят в начала тех же комнат");
+  check(
+    oldStarts.every((L, i) => remapLevelV4(L) === TABLE_ROWS[i]!.levelFrom && remapLevelV4(L) >= HUB_ZONES[i]!.unlockLevel),
+    "v3: начала комнат переходят в начала тех же комнат",
+  );
   let mono = true;
   for (let L = 2; L <= 120; L++) if (remapLevelV4(L) < remapLevelV4(L - 1)) mono = false;
   check(mono && remapLevelV4(120) <= 100, "v3: перевод уровней не убывает и не выходит за 100");

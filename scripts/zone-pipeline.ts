@@ -21,7 +21,7 @@ import { spawnSync } from "node:child_process";
 import os from "node:os";
 import sharp from "sharp";
 import type { PackArtOrigin, PackCharacter, PackFurniture, ZonePack } from "../src/content/zonePack";
-import { TABLE_ROWS } from "../src/progressionTable";
+import { TABLE_ROWS, furnitureLevelWindow } from "../src/progressionTable";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const GEN_PY = path.join(os.homedir(), ".claude/skills/gamedev-pipeline/vendor/ref2game/scripts/gen.py");
@@ -116,12 +116,14 @@ export function priceFurniture(row: number, items: { size: number }[]): { cost: 
   // По порядку уровней: дешёвое раньше.
   const order = items.map((_, i) => i).sort((a, b) => weights[a]! - weights[b]!);
   const lvl = new Array<number>(n);
+  const win = furnitureLevelWindow(row);
   order.forEach((idx, k) => {
-    // Вся мебель открывается за первые два уровня зоны, дальше её держат монеты. Раньше последний
-    // предмет ждал входа в следующую зону — комнату нельзя было закончить быстрее 5–6 дней при правиле
-    // «не больше 5», а когда мебель держали уровни, в дни без нового уровня покупать было нечего
-    // (бот карьеры, 05.12.2026).
-    lvl[idx] = r.levelFrom + Math.round((k * Math.min(1, r.levelTo - r.levelFrom)) / Math.max(1, n - 1));
+    // Мебель открывается по всем уровням зоны (furnitureLevelWindow: от открытия комнаты до открытия следующей). 05.12.2026 её сжали в первые
+    // два уровня, чтобы у бота не было дней без покупок, — и живой игрок, у которого сверх заказов
+    // приходят задания, вход и цели восстановления (~1500 монет за первый час), выкупил зал на 2-м
+    // уровне и три уровня ждал кухню (отзыв 06.12.2026). Комнату нельзя закончить раньше её уровней;
+    // следующая открывается на следующем.
+    lvl[idx] = win.from + Math.round((k * (win.to - win.from)) / Math.max(1, n - 1));
   });
   // Рост цены внутри зоны: предмет позже по уровню на ~40% дороже первого.
   const raw = items.map((_, i) => weights[i]! * (1 + (0.4 * (lvl[i]! - r.levelFrom)) / LEVEL_SPAN(r)));

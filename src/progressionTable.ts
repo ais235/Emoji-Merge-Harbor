@@ -232,8 +232,22 @@ for (let z = 1; z <= ZONES; z++) {
 export const CAFE_ZONES = 9;
 
 /** Уровень игрока, на котором открывается зона `z` (1…25). */
+/**
+ * Уровень, на котором открывается комната зоны: последний уровень прошлой зоны — тот же, на котором
+ * открываются последние вещи прошлой комнаты (мебель зоны — `furnitureLevelWindow`). Так в последней
+ * открытой комнате всегда есть вещь на уровень выше, и состояния «всё обставлено, а следующая
+ * закрыта» не бывает. Раньше комната открывалась уровнем позже: зал выкупали на 2-м уровне и три
+ * уровня ждали кухню (отзыв 06.12.2026), бот карьеры насчитал так 1300–3400 заказов за игру.
+ */
 export function zoneUnlockLevel(z: number): number {
-  return TABLE_ROWS[Math.min(ZONES, Math.max(1, z)) - 1]!.levelFrom;
+  const row = Math.min(ZONES, Math.max(1, z));
+  return row === 1 ? 1 : TABLE_ROWS[row - 1]!.levelFrom - 1;
+}
+
+/** Уровни мебели зоны: от открытия комнаты до открытия следующей включительно. */
+export function furnitureLevelWindow(z: number): { from: number; to: number } {
+  const r = TABLE_ROWS[Math.min(ZONES, Math.max(1, z)) - 1]!;
+  return { from: zoneUnlockLevel(z), to: r.levelTo };
 }
 
 /** Строка таблицы, в которой игрок этого уровня (уровни после последней — последняя строка). */

@@ -5,18 +5,9 @@
 
 import { Coins, Zap } from "lucide-react";
 
-export const DAILY_REWARDS: Record<
-  number,
-  { coins: number; energy: number; subtitle?: string }
-> = {
-  1: { coins: 50, energy: 10 },
-  2: { coins: 75, energy: 10 },
-  3: { coins: 100, energy: 15 },
-  4: { coins: 125, energy: 15 },
-  5: { coins: 150, energy: 20 },
-  6: { coins: 200, energy: 20 },
-  7: { coins: 300, energy: 30, subtitle: "Отличная неделя!" },
-};
+import { DAILY_REWARDS } from "../dailyQuests";
+
+export { DAILY_REWARDS };
 
 export interface DailyBonusModalProps {
   day: number;

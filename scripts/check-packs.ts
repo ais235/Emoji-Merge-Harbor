@@ -20,7 +20,7 @@ import sharp from "sharp";
 import { ALL_ZONE_PACKS as ZONE_PACKS, PLAYABLE_ROWS } from "../src/content/zones";
 import type { PackArtOrigin, ZonePack } from "../src/content/zonePack";
 import { MAX_CHAIN_TIERS, STARTER_CHAIN_ID } from "../src/roomMergeCatalog";
-import { TABLE_ROWS, ZONES, ZONE_LIST } from "../src/progressionTable";
+import { TABLE_ROWS, ZONES, ZONE_LIST, furnitureLevelWindow } from "../src/progressionTable";
 import { STORY_BEATS } from "../src/story/storyData";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
@@ -221,9 +221,12 @@ async function main() {
         fail(z, `мебель стоит ${sum}, бюджет зоны ${row.furnitureBudget} (коридор ×${BUDGET_LO}…×${BUDGET_HI})`);
       }
       for (const f of p.furniture) {
-        // Последний предмет зоны — на первом уровне следующей: зона закрывается вместе с открытием новой.
-        if (f.requiredLevel < row.levelFrom || f.requiredLevel > row.levelTo + 1) {
-          fail(z, `${f.id}: уровень ${f.requiredLevel} вне уровней зоны ${row.levelFrom}…${row.levelTo + 1}`);
+        // Окно мебели — от открытия зоны (последний уровень прошлой) до её последнего уровня: следующая
+        // комната открывается раньше, чем куплен последний предмет, и разрыва «всё куплено, дальше
+        // закрыто» нет (06.12.2026).
+        const win = furnitureLevelWindow(p.row);
+        if (f.requiredLevel < win.from || f.requiredLevel > win.to) {
+          fail(z, `${f.id}: уровень ${f.requiredLevel} вне окна мебели ${win.from}…${win.to}`);
         }
       }
       if (VERBOSE) console.log(`  ${z}: мебель ${p.furniture.length} шт. за ${sum} (бюджет ${row.furnitureBudget})`);

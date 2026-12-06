@@ -18,6 +18,20 @@ export type DailyQuestsState = {
   weekStart: string;
 };
 
+/** Награда за вход по дню серии (1–7). Здесь, а не в окне, чтобы её видел и бот карьеры. */
+export const DAILY_REWARDS: Record<
+  number,
+  { coins: number; energy: number; subtitle?: string }
+> = {
+  1: { coins: 50, energy: 10 },
+  2: { coins: 75, energy: 10 },
+  3: { coins: 100, energy: 15 },
+  4: { coins: 125, energy: 15 },
+  5: { coins: 150, energy: 20 },
+  6: { coins: 200, energy: 20 },
+  7: { coins: 300, energy: 30, subtitle: "Отличная неделя!" },
+};
+
 export const DAILY_QUESTS = [
   { id: "dq_orders", text: "Выполни 3 заказа", goal: 3, reward: 80 },
   { id: "dq_merges", text: "Слей 10 предметов", goal: 10, reward: 60 },

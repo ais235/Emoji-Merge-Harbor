@@ -5,7 +5,7 @@
 
 import { useEffect, useState } from "react";
 import { Check, Coins, Home, Star, Zap, Package, Sparkles, Sofa } from "lucide-react";
-import { DAILY_REWARDS } from "../components/DailyBonusModal";
+import { DAILY_REWARDS } from "../dailyQuests";
 import {
   DAILY_QUESTS,
   WEEKLY_QUEST,
