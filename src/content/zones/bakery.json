@@ -271,7 +271,7 @@
       "choices": [
         {
           "label": "Поможем!",
-          "nextBeatId": null
+          "nextBeatId": "bakery_unlock_b"
         },
         {
           "label": "Вы Гриша?",
@@ -287,7 +287,7 @@
         "zone": "bakery"
       },
       "npc": "grisha",
-      "text": "Он самый. Каждое утро в шесть носил твоей бабушке горячий хлеб. Она платила пирогами.",
+      "text": "Гриша я, пекарь. Каждое утро в шесть носил твоей бабушке горячий хлеб. Она платила пирогами.",
       "choices": [
         {
           "label": "Похоже на неё",
@@ -316,7 +316,7 @@
         },
         {
           "label": "Вот это да",
-          "nextBeatId": null
+          "nextBeatId": "bakery_pages_b"
         }
       ],
       "shownOnce": true

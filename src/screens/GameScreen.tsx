@@ -238,7 +238,7 @@ function GameScreenContent({
   useEffect(() => {
     if (progState.level > prevLevelForDialogRef.current) {
       prevLevelForDialogRef.current = progState.level;
-      const line = getFieldLine("level_up");
+      const line = getFieldLine("level_up", { level: progState.level });
       if (line) {
         showPanel({
           npc: line.npc,
@@ -268,7 +268,7 @@ function GameScreenContent({
     } catch {
       /* ignore */
     }
-    const line = getFieldLine("room_enter", z);
+    const line = getFieldLine("room_enter", { zone: z });
     if (line) {
       showPanel({
         npc: line.npc,
@@ -279,9 +279,15 @@ function GameScreenContent({
     }
   }, [state.playZone, showPanel]);
 
+  // Заказов за игру тысячи: реплика на каждый превращается в шум, поэтому
+  // звучит первая и дальше каждая пятая.
+  const deliveredCountRef = useRef(0);
+  const ORDER_LINE_EVERY = 5;
   useEffect(() => {
     if (coinFly?.source !== "order") return;
-    const line = getFieldLine("order_delivered");
+    const n = deliveredCountRef.current++;
+    if (n % ORDER_LINE_EVERY !== 0) return;
+    const line = getFieldLine("order_delivered", { level: progState.level });
     if (line) {
       showPanel({
         npc: line.npc,
@@ -290,7 +296,37 @@ function GameScreenContent({
         duration: 3400,
       });
     }
-  }, [coinFly, showPanel]);
+  }, [coinFly, showPanel, progState.level]);
+
+  // Паутина: подсказка один раз за игру, когда игрок впервые видит её на поле.
+  const cobwebHintShownRef = useRef(false);
+  useEffect(() => {
+    if (cobwebHintShownRef.current) return;
+    if (quietRef.current) return;
+    const hasCobweb = state.grid.some(
+      (c) => c.cellType === "cobweb" && !isCobwebUnknownPlaceholder(c)
+    );
+    if (!hasCobweb) return;
+    try {
+      if (localStorage.getItem("cobwebHintSeen") === "1") {
+        cobwebHintShownRef.current = true;
+        return;
+      }
+      localStorage.setItem("cobwebHintSeen", "1");
+    } catch {
+      /* ignore */
+    }
+    cobwebHintShownRef.current = true;
+    const line = getFieldLine("grey_merge_first");
+    if (line) {
+      showPanel({
+        npc: line.npc,
+        emotion: "surprised",
+        text: line.text,
+        duration: 5200,
+      });
+    }
+  }, [state.grid, showPanel]);
 
   const lastLenaHintIdRef = useRef<number | null>(null);
   useEffect(() => {
@@ -322,7 +358,7 @@ function GameScreenContent({
     }
     if (noMovesDialogShownRef.current) return;
     noMovesDialogShownRef.current = true;
-    const line = getFieldLine("no_moves");
+    const line = getFieldLine("no_moves", { level: progState.level });
     if (line) {
       showPanel({
         npc: line.npc,
@@ -331,7 +367,7 @@ function GameScreenContent({
         duration: 5200,
       });
     }
-  }, [isNoMoves, showPanel]);
+  }, [isNoMoves, showPanel, progState.level]);
 
   /** Актуальная сетка для нативных слушателей window (вне замыкания React). */
   const gridSnapshotRef = useRef(state.grid);

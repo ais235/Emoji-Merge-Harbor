@@ -202,7 +202,7 @@
         },
         {
           "label": "А успеем?",
-          "nextBeatId": null
+          "nextBeatId": "market_unlock_b"
         }
       ],
       "shownOnce": true

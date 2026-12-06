@@ -5,6 +5,8 @@
 
 import { BookOpen, ClipboardList, Coins, Lock, Star, Wrench, Zap } from "lucide-react";
 import { motion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { getFieldLine } from "../fieldDialogs";
 import { progressZoneId, type ActiveZone, type ReconstructionState } from "../types";
 import { ACT_TITLES, HUB_ZONES, cafeRestoration, roomFurnitureProgress } from "../progressionData";
 import { getRoomVisual } from "../story/roomData";
@@ -64,6 +66,26 @@ export default function CafeHubScreen({
   canDeliverReconstructionItem,
   onDeliverReconstructionItem,
 }: CafeHubScreenProps) {
+  // Том отзывается на сданный предмет: иначе восстановление — молчаливый счётчик.
+  const deliveredTotal = Object.values(reconstruction.itemsDelivered).reduce(
+    (a, b) => a + (b ?? 0),
+    0
+  );
+  const prevDeliveredRef = useRef(deliveredTotal);
+  const [reconLine, setReconLine] = useState<string | null>(null);
+  useEffect(() => {
+    if (deliveredTotal <= prevDeliveredRef.current) {
+      prevDeliveredRef.current = deliveredTotal;
+      return;
+    }
+    prevDeliveredRef.current = deliveredTotal;
+    const line = getFieldLine("reconstruction_deliver");
+    if (!line) return;
+    setReconLine(line.text);
+    const t = window.setTimeout(() => setReconLine(null), 4200);
+    return () => window.clearTimeout(t);
+  }, [deliveredTotal]);
+
   const reconStage = getCurrentReconstructionStage(reconstruction);
   const reconDone = isReconstructionFullyComplete(reconstruction);
   const reconOrders = reconStage ? reconstructionOrdersProgress(reconstruction, reconStage) : null;
@@ -212,6 +234,26 @@ export default function CafeHubScreen({
                 >
                   {canDeliverReconstructionItem ? "Сдать предмет" : "Нужный предмет не найден на поле"}
                 </button>
+                {reconLine ? (
+                  <div
+                    className="mt-2 flex items-start gap-1.5 rounded-lg border px-2 py-1.5"
+                    style={{ borderColor: "var(--c-peach2)", background: "var(--c-cream)" }}
+                  >
+                    <img
+                      src={asset("/avatars/tom_proud.webp")}
+                      alt=""
+                      width={26}
+                      height={26}
+                      className="flex-shrink-0 rounded-full"
+                    />
+                    <p
+                      className="text-[12px] font-medium leading-snug"
+                      style={{ color: "var(--c-brown)" }}
+                    >
+                      {reconLine}
+                    </p>
+                  </div>
+                ) : null}
               </>
             ) : null}
 

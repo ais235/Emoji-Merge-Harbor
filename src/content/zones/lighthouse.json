@@ -285,7 +285,7 @@
         },
         {
           "label": "Здравствуйте",
-          "nextBeatId": null
+          "nextBeatId": "lighthouse_unlock_b"
         }
       ],
       "shownOnce": true

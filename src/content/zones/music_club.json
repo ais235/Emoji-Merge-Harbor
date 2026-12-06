@@ -188,7 +188,7 @@
       "choices": [
         {
           "label": "Пора вспомнить",
-          "nextBeatId": null
+          "nextBeatId": "music_club_unlock_b"
         },
         {
           "label": "Почему?",

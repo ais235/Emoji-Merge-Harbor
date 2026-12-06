@@ -267,7 +267,7 @@
       "choices": [
         {
           "label": "Наведём порядок",
-          "nextBeatId": null
+          "nextBeatId": "post_unlock_b"
         },
         {
           "label": "Вы почтальон?",
@@ -312,7 +312,7 @@
         },
         {
           "label": "Не может быть",
-          "nextBeatId": null
+          "nextBeatId": "post_letter_b"
         }
       ],
       "shownOnce": true

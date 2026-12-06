@@ -253,7 +253,7 @@
       "choices": [
         {
           "label": "Конечно!",
-          "nextBeatId": null
+          "nextBeatId": "flowers_unlock_b"
         },
         {
           "label": "А кто с цветами?",

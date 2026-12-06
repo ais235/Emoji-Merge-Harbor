@@ -15,7 +15,8 @@ import { buildInitialGrid } from "../src/utils/buildInitialGrid";
 import { handleMergeFieldProgress, handleOrderFieldProgress } from "../src/utils/mergeFieldProgress";
 import { ProgressionManager } from "../src/progressionManager";
 import { HUB_ZONES, LEVELS, UPGRADES, cafeRestoration } from "../src/progressionData";
-import { STORY_BEATS } from "../src/story/storyData";
+import { STORY_BEATS, type StoryChoice } from "../src/story/storyData";
+import { fieldLinePool, getFieldLine, type FieldTrigger } from "../src/fieldDialogs";
 import { ROOM_VISUALS } from "../src/story/roomData";
 import { RECONSTRUCTION_STAGES } from "../src/reconstruction";
 import {
@@ -601,6 +602,64 @@ ok("места склада докупаются по растущей цене 
   assert.equal(checkBuyStorageSlot(2, STORAGE_FROM_LEVEL, 100).ok, true);
   assert.equal(checkBuyStorageSlot(STORAGE_MAX_SLOTS, 99, 1e9).ok, false, "выше 12 нельзя");
   assert.equal(checkBuyStorageSlot(2, STORAGE_FROM_LEVEL - 1, 1e9).ok, false, "до кухни нельзя");
+});
+
+
+// Сюжет за кнопкой: продолжение должно быть достижимо любым ответом.
+// Исключение — обучение: там лишний экран нарушает правило «каждый шаг
+// продвигается действием», поэтому у этих двух сцен ветка одна.
+const ONE_SIDED_OK = new Set(["start", "first_upgrade"]);
+ok("продолжение сцены доступно с обеих кнопок, кроме двух сцен обучения", () => {
+  const bad: string[] = [];
+  for (const b of STORY_BEATS) {
+    const ch: StoryChoice[] = b.choices ?? [];
+    if (ch.length < 2) continue;
+    const withNext = ch.filter((c) => c.nextBeatId);
+    if (withNext.length === 0 || withNext.length === ch.length) continue;
+    if (ONE_SIDED_OK.has(b.id)) continue;
+    bad.push(`${b.id}: продолжение ${withNext[0]!.nextBeatId} только за «${withNext[0]!.label}»`);
+  }
+  assert.deepEqual(bad, [], "сюжет зависит от угаданной кнопки: " + bad.join("; "));
+});
+
+// Фоновые реплики: за игру заказов тысячи, и один и тот же текст читается как
+// поломка. Порог переопределяется (MIN_AMBIENT=99 обязан уронить прогон).
+ok("у фоновых реплик хватает вариантов и ни один триггер не пуст", () => {
+  const MIN_AMBIENT = Number(process.env.MIN_AMBIENT ?? 8);
+  const triggers: FieldTrigger[] = [
+    "level_up",
+    "no_moves",
+    "order_delivered",
+    "grey_merge_first",
+    "reconstruction_deliver",
+  ];
+  for (const t of triggers)
+    assert.ok(fieldLinePool(t).length > 0, `триггер ${t} без реплик`);
+  for (const t of ["level_up", "order_delivered"] as FieldTrigger[])
+    assert.ok(
+      fieldLinePool(t).length >= MIN_AMBIENT,
+      `${t}: реплик ${fieldLinePool(t).length}, нужно ${MIN_AMBIENT}`
+    );
+  for (const lvl of [1, 20, 36, 37, 55, 68, 69, 90, 100]) {
+    for (const t of ["level_up", "order_delivered"] as FieldTrigger[]) {
+      const line = getFieldLine(t, { level: lvl });
+      assert.ok(line, `${t}: на уровне ${lvl} нет реплики`);
+      const src = fieldLinePool(t).find((l) => l.text === line!.text)!;
+      assert.ok(
+        (src.from ?? 1) <= lvl && lvl <= (src.to ?? Number.MAX_SAFE_INTEGER),
+        `${t}: на уровне ${lvl} выбрана реплика чужого акта`
+      );
+    }
+  }
+});
+
+ok("у каждой зоны есть реплика входа", () => {
+  // Ключ пула — id зоны, как его передаёт поле (`state.playZone`), а не id из сейва.
+  for (const z of HUB_ZONES)
+    assert.ok(
+      fieldLinePool("room_enter", z.id).length > 0,
+      `${z.id}: нет реплики входа`
+    );
 });
 
 console.log(`\n${checks} проверок пройдено`);

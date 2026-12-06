@@ -285,7 +285,7 @@
         },
         {
           "label": "Сначала крапива",
-          "nextBeatId": null
+          "nextBeatId": "embankment_unlock_b"
         }
       ],
       "shownOnce": true

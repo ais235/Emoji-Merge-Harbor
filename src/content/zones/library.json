@@ -282,7 +282,7 @@
       "choices": [
         {
           "label": "Вернём их сюда",
-          "nextBeatId": null
+          "nextBeatId": "library_unlock_b"
         },
         {
           "label": "Чьи они?",
@@ -298,7 +298,7 @@
         "zone": "library"
       },
       "npc": "lev",
-      "text": "Не знаю. Она только улыбнулась и сказала: «Одного очень любимого читателя».",
+      "text": "Чьи — так и не сказала. Только улыбнулась: «Одного очень любимого читателя».",
       "choices": [
         {
           "label": "Загадочно",
@@ -323,7 +323,7 @@
       "choices": [
         {
           "label": "Покажу Вере",
-          "nextBeatId": null
+          "nextBeatId": "library_books_b"
         },
         {
           "label": "Мама...",

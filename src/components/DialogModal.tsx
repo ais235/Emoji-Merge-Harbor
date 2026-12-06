@@ -82,6 +82,42 @@ const BEAT_EMOTION: Partial<Record<string, string>> = {
   secret_unlock: "surprised",
   secret_safe: "warm",
   garden_unlock: "warm",
+  guest_mystery: "warm",
+  // Акт 2 — улица. Только те лица, что есть на диске: Лена (happy/surprised/
+  // worried), Том (proud/sheepish), Вера (nostalgic/warm) — иначе аватар
+  // молча падает в neutral, и запись ничего не меняет.
+  bakery_pages_b: "happy",
+  bakery_done: "surprised",
+  library_books: "surprised",
+  library_books_b: "worried",
+  library_done: "proud",
+  fountain_unlock: "proud",
+  flowers_unlock: "warm",
+  workshop_unlock_b: "sheepish",
+  workshop_photo: "nostalgic",
+  workshop_done: "proud",
+  music_club_vera: "nostalgic",
+  music_club_done: "surprised",
+  cinema_unlock: "worried",
+  cinema_letter: "happy",
+  cinema_letter_b: "warm",
+  cinema_done: "proud",
+  market_unlock: "happy",
+  market_done: "warm",
+  // Акт 3 — гавань.
+  boathouse_unlock: "surprised",
+  embankment_unlock: "happy",
+  embankment_done: "surprised",
+  pier_unlock: "proud",
+  pier_letter_b: "surprised",
+  pier_done: "happy",
+  harbor_square_mayor: "proud",
+  harbor_square_mayor_b: "warm",
+  harbor_square_done: "happy",
+  lighthouse_chest: "worried",
+  lighthouse_chest_b: "nostalgic",
+  lighthouse_night_photo: "happy",
+  lighthouse_night_done_b: "proud",
 };
 
 function avatarSrc(npc: StoryBeat["npc"], beatId: string): string {

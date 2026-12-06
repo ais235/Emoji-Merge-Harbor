@@ -202,7 +202,7 @@
         },
         {
           "label": "Приведём в порядок",
-          "nextBeatId": null
+          "nextBeatId": "fountain_unlock_b"
         }
       ],
       "shownOnce": true
