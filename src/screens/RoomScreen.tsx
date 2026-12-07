@@ -5,11 +5,11 @@
 
 import { useCallback, useLayoutEffect, useState } from "react";
 import { adsAvailable } from "../services/AbstractAdService";
-import { Home, Coins, Lock, PartyPopper, ArrowRight, Play } from "lucide-react";
+import { Home, Coins, Lock, PartyPopper, ArrowRight, Play, Wrench } from "lucide-react";
 import { publicAssetUrl } from "../utils/assetUrl";
 import RoomCanvas from "../components/RoomCanvas";
 import RoomLayoutEditorPanel from "../components/RoomLayoutEditorPanel";
-import { HUB_ZONES, UPGRADES } from "../progressionData";
+import { HUB_ZONES, UPGRADES, affordableShopUpgrades } from "../progressionData";
 import type { FurnitureLayer } from "../story/roomData";
 import { getRoomVisual } from "../story/roomData";
 import type { ActiveZone, ProgressionState } from "../types";
@@ -41,6 +41,8 @@ export interface RoomScreenProps {
   onOpenRoom: (zone: ActiveZone) => void;
   /** На поле — когда следующая комната ещё ждёт уровня. */
   onPlay: () => void;
+  /** Открыть магазин улучшений — когда в комнате купить нечего, а монеты есть. */
+  onOpenCoinShop?: () => void;
 }
 
 export default function RoomScreen({
@@ -54,6 +56,7 @@ export default function RoomScreen({
   purchaseSparkleNonce,
   onOpenRoom,
   onPlay,
+  onOpenCoinShop,
 }: RoomScreenProps) {
   const pid = progressZoneId(activeZone);
   const inZone = UPGRADES.filter((u) => u.zone === pid);
@@ -61,6 +64,10 @@ export default function RoomScreen({
   const availableHere = inZone
     .filter((u) => !progState.purchasedUpgrades.includes(u.id))
     .sort((a, b) => a.requiredLevel - b.requiredLevel || a.cost - b.cost);
+  const buyableHere = availableHere.some(
+    (u) => progState.level >= u.requiredLevel && progState.coins >= u.cost && progState.unlockedZones.includes(u.zone)
+  );
+  const shopCount = affordableShopUpgrades(progState.coins, progState.level, progState.purchasedUpgrades);
   const purchasedHere = inZone
     .filter((u) => progState.purchasedUpgrades.includes(u.id))
     .sort((a, b) => a.requiredLevel - b.requiredLevel || a.name.localeCompare(b.name));
@@ -238,6 +245,17 @@ export default function RoomScreen({
               ))}
             </ul>
           </section>
+        ) : null}
+
+        {!buyableHere && shopCount > 0 && onOpenCoinShop ? (
+          // В комнате купить нечего, а монеты лежат: туда, где их есть на что потратить.
+          <button type="button" className="ds-card room-shop-hint mb-3 flex min-h-[48px] w-full items-center gap-2 text-left" onClick={onOpenCoinShop} data-room-shop-hint>
+            <Wrench className="h-5 w-5 shrink-0" style={{ color: "var(--c-rosedark)" }} aria-hidden />
+            <span className="flex-1 text-[13px] font-bold leading-snug" style={{ color: "var(--c-browndark)" }}>
+              Монет хватает на улучшения кафе: {shopCount}
+            </span>
+            <ArrowRight className="h-4 w-4 shrink-0" style={{ color: "var(--c-brown)" }} aria-hidden />
+          </button>
         ) : null}
 
         <section>

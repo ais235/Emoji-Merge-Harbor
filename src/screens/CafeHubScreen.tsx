@@ -33,6 +33,8 @@ export interface CafeHubScreenProps {
   dailyUnclaimedCount: number;
   onOpenDaily: () => void;
   onOpenCoinShop?: () => void;
+  /** Улучшений магазина по карману сейчас — значок на кнопке «Улучшения». */
+  shopAffordableCount?: number;
   onOpenCollection?: () => void;
   onBackToMenu: () => void;
   onPlay: () => void;
@@ -57,6 +59,7 @@ export default function CafeHubScreen({
   dailyUnclaimedCount,
   onOpenDaily,
   onOpenCoinShop,
+  shopAffordableCount = 0,
   onOpenCollection,
   onBackToMenu,
   onPlay,
@@ -160,8 +163,12 @@ export default function CafeHubScreen({
             type="button"
             disabled={!onOpenCoinShop}
             onClick={() => onOpenCoinShop?.()}
-            className={`ds-hub-util-btn ${!onOpenCoinShop ? "cursor-not-allowed opacity-50" : ""}`}
+            className={`relative ds-hub-util-btn ${!onOpenCoinShop ? "cursor-not-allowed opacity-50" : ""}`}
+            data-shop-affordable={shopAffordableCount}
           >
+            {shopAffordableCount > 0 ? (
+              <span className="ds-badge absolute -right-0.5 -top-0.5 z-[1] min-w-[16px] px-1">{shopAffordableCount}</span>
+            ) : null}
             <Wrench className="h-5 w-5" style={{ color: "var(--c-rosedark)" }} aria-hidden />
             <span>Улучшения</span>
           </button>

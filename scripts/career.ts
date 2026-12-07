@@ -38,6 +38,7 @@ import { playerTierOrderChainSliceCount } from "../src/utils/sessionGridProgress
 import { checkBuyStorageSlot, STORAGE_START_SLOTS } from "../src/storage";
 import { GENERATOR_RESOURCE_DROP_CHANCE, progressZoneId, type ProgressionState } from "../src/types";
 import * as T from "../src/progressionTable";
+import { META_UPGRADES } from "../src/metaUpgrades";
 import { CAFE_ZONES, MAX_DAYS_PER_ZONE, TABLE_ROWS } from "../src/progressionTable";
 import { ROOM_MERGE_CHAINS, ZONE_TO_GENERATOR_ID } from "../src/roomMergeCatalog";
 
@@ -303,6 +304,51 @@ const gapMed = med(gapRuns);
 console.log(`Разрыв (комнаты обставлены, следующая закрыта): ${gapMed} заказов в медиане, максимум ${Math.max(...gapRuns)}.`);
 // Порог — пять заказов: меньше трети уровня в начале игры.
 if (gapMed > Number(process.env.MAX_GAP_ORDERS ?? 5)) fails.push(`разрыв между комнатами: ${gapMed} заказов`);
+
+// Начало игры глазами игрока, который смотрит в комнату (отзыв 07.12.2026: «денег много, а купить на
+// них с 1 по 5 уровень нечего»). Он покупает мебель, а когда в комнате купить нечего — улучшение из
+// подсказки (`affordableShopUpgrades`); генераторы и склад не трогает. Заказ «без цели» — когда в
+// открытых комнатах не осталось вещей по уровню и в магазине тоже. Бот выше этого не видел: он сам
+// заходил в магазин, а мебель зала за 990 выкупал за полдня.
+{
+  const EARLY_LEVELS = Number(process.env.EARLY_LEVELS ?? 8);
+  const idleRuns: number[] = [], peakRuns: number[] = [];
+  const zoneLvl = (zone: string) => HUB_ZONES.find((z) => progressZoneId(z.id) === zone)?.unlockLevel ?? 999;
+  for (let run = 0; run < RUNS; run++) {
+    seed = 5000 + run * 7919;
+    let st = { level: 1, xp: 0, coins: DAILY_REWARDS[1]!.coins, unlockedZones: ["hall"], purchasedUpgrades: [], reconstruction: defaultReconstructionState(), collectedItems: {} } as unknown as ProgressionState;
+    let orders = 0, idle = 0, peak = 0;
+    while (st.level <= EARLY_LEVELS) {
+      const cx = pickOrderComplexity(st.level);
+      const units = cx === "simple" ? 1 : cx === "medium" ? (Math.random() < 0.5 ? 1 : 2) : 2 + Math.floor(Math.random() * 2);
+      const slots = cx === "hard" ? 2 : 1;
+      const base = EconomyManager.calculateOrderReward(cx);
+      const mult = orderRewardMult(cx, units, slots), lv = orderRewardMultiplier(st.level);
+      const m = new ProgressionManager(st);
+      m.addXp(Math.round(base.xp * mult * lv.xp)); m.addCoins(Math.round(base.coins * mult * lv.coins));
+      st = m.getState(); orders++;
+      for (const [k, at] of [[0, (RECONSTRUCTION_STAGES[0]!.requirement as { count: number }).count], [1, 15]] as const)
+        if (RECONSTRUCTION_STAGES[k] && orders === at) st = { ...st, coins: st.coins + RECONSTRUCTION_STAGES[k]!.rewardCoins };
+      if (orders === 3) st = { ...st, coins: st.coins + DAILY_QUESTS.reduce((a, q) => a + q.reward, 0) };
+      const openFurniture = () => visual.filter((u) => !st.purchasedUpgrades.includes(u.id) && st.level >= u.requiredLevel && st.level >= zoneLvl(u.zone));
+      for (;;) {
+        const fu = openFurniture().filter((u) => u.cost <= st.coins).sort((a, c) => a.cost - c.cost)[0];
+        const mu = META_UPGRADES.filter((u) => !st.purchasedUpgrades.includes(u.id) && st.level >= u.requiredLevel && u.cost <= st.coins).sort((a, c) => a.cost - c.cost)[0];
+        const pick = fu ?? mu;
+        if (!pick) break;
+        st = { ...st, coins: st.coins - pick.cost, purchasedUpgrades: [...st.purchasedUpgrades, pick.id] };
+      }
+      const shopLeft = META_UPGRADES.some((u) => !st.purchasedUpgrades.includes(u.id) && st.level >= u.requiredLevel);
+      if (openFurniture().length === 0 && !shopLeft) idle++;
+      peak = Math.max(peak, st.coins);
+    }
+    idleRuns.push(idle); peakRuns.push(peak);
+  }
+  const idleMed = med(idleRuns), peakMed = med(peakRuns);
+  console.log(`Начало (ур. 1–${EARLY_LEVELS}), игрок комнаты: заказов без цели ${idleMed} в медиане, пик монет ${peakMed}.`);
+  if (idleMed > Number(process.env.MAX_EARLY_IDLE ?? 3)) fails.push(`в начале ${idleMed} заказов без цели: купить нечего ни в комнате, ни в магазине`);
+  if (peakMed > Number(process.env.MAX_EARLY_PEAK ?? 600)) fails.push(`в начале на руках до ${peakMed} монет без дела`);
+}
 
 if (process.argv.includes("--epo"))
   for (const [i, x] of epo.entries()) {

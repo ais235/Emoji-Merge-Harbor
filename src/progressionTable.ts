@@ -18,7 +18,8 @@ import {
   maxGeneratorLevelForPlayer,
   minOrderTierForGeneratorLevel,
 } from "./gameBalance";
-import { DAILY_REWARDS } from "./dailyQuests";
+import { DAILY_QUESTS, DAILY_REWARDS, WEEKLY_QUEST } from "./dailyQuests";
+import { RECONSTRUCTION_STAGES } from "./reconstruction";
 import { META_UPGRADES } from "./metaUpgrades";
 import type { Upgrade } from "./types";
 
@@ -258,6 +259,12 @@ const GEN_SPEND: number[] = [0];
   }
   GEN_SPEND[ZONES + 1] = 0;
 }
+/** Монеты в день не с заказов — те же источники, что у бота карьеры. */
+export const EXTRA_COINS_PER_DAY =
+  LOGIN_COINS_PER_DAY() + DAILY_QUESTS.reduce((a, q) => a + q.reward, 0) + WEEKLY_QUEST.reward / 7;
+function LOGIN_COINS_PER_DAY() { return Object.values(DAILY_REWARDS).reduce((a, r) => a + r.coins, 0) / Object.keys(DAILY_REWARDS).length; }
+/** Награды целей восстановления кафе — все приходят в первой зоне. */
+export const RECON_COINS = RECONSTRUCTION_STAGES.reduce((a, s) => a + s.rewardCoins, 0);
 let day = 0, chainsOpen = 0, spare = 0;
 const owned: Upgrade[] = [];
 const shopLeft = META_UPGRADES.slice().sort((a, b) => a.cost - b.cost);
@@ -296,6 +303,12 @@ for (let z = 1; z <= ZONES; z++) {
   // между мебелью и магазином. Раньше бюджет мебели считался без прибавок магазина, и к концу у бота
   // копились сотни тысяч.
   const income = orders * coins * (1 + fx.income) * (1 + fx.bonusChance);
+  // Доход не с заказов — бонус входа, задания дня, недельное задание, а в первой зоне награды
+  // восстановления кафе — целиком идёт в бюджет мебели: игрок тратит его в комнате, куда смотрит, а не в
+  // магазине улучшений. До 07.12.2026 таблица его не видела: в зале это ~900 монет сверх 1650 с заказов,
+  // мебель зала стоила 990, и игрок с 1-го по 5-й уровень держал 1000–1900 монет, а купить было нечего.
+  // В расчёт магазина (spare) он не входит, поэтому поздний темп таблицы не меняется.
+  const extra = days * EXTRA_COINS_PER_DAY + (z === 1 ? RECON_COINS : 0);
   // Генератор растёт раз в две зоны: трату делим поровну на две, иначе цены мебели скачут через зону вдвое.
   // Делим с зоной перед подъёмом, а не после: игрок платит за подъём сразу на уровне, где тот открылся
   // (81, 89, 97 — 16 цепочек по 7–8 тыс.), и копить на него надо заранее. Пока половина ложилась на
@@ -312,7 +325,7 @@ for (let z = 1; z <= ZONES; z++) {
     z, name: zone.name, act: zone.act, days, dayFrom: day, dayTo: day + days,
     levelFrom, levelTo: LEVELS_PER_ZONE * z,
     hi, lo, gen, spawn, energyPerOrder, energyPerDay: perDay, orders, levelOrders, ordersPerDay: orders / days, coins,
-    furniture: zone.furniture, furnitureBudget: Math.round((free * furnitureShare(z)) / 10) * 10, shopBought: owned.length,
+    furniture: zone.furniture, furnitureBudget: Math.round((free * furnitureShare(z) + extra) / 10) * 10, shopBought: owned.length,
     chainsOpen, newChain: CHAIN_INTRO[z] ?? "", mechanic: MECHANIC_INTRO[z] ?? "", story: zone.story,
   });
   day += days;

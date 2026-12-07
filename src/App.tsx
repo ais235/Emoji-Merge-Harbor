@@ -40,7 +40,7 @@ import GameScreen from "./screens/GameScreen";
 import CollectionScreen from "./screens/CollectionScreen";
 import { ProgressionManager } from "./progressionManager";
 import { onUpgradePurchased } from "./upgradeDialogs";
-import { cafeRestoration, HUB_ZONES, mergeUnlockedZonesForLevel, migrateLegacyUpgradeIds, UPGRADES } from "./progressionData";
+import { cafeRestoration, HUB_ZONES, mergeUnlockedZonesForLevel, migrateLegacyUpgradeIds, UPGRADES, affordableShopUpgrades } from "./progressionData";
 import {
   hydrateCollectionFromGrid,
   normalizeCollectionFields,
@@ -1902,6 +1902,7 @@ export default function App() {
             dailyUnclaimedCount={questBanner.unclaimedCount}
             onOpenDaily={() => setCurrentScreen("daily")}
             onOpenCoinShop={() => setCoinShopOpen(true)}
+            shopAffordableCount={affordableShopUpgrades(progState.coins, progState.level, progState.purchasedUpgrades)}
             onOpenCollection={() => setCurrentScreen("collection")}
             onBackToMenu={handleBackToMainMenu}
             onPlay={handlePlayFromHub}
@@ -1955,10 +1956,19 @@ export default function App() {
               setActiveZone(zone);
             }}
             onPlay={handlePlayFromHub}
+            onOpenCoinShop={() => setCoinShopOpen(true)}
             onWatchAdCoins={handleWatchAdCoins}
             adCoinsReward={COINS_AD_REWARD}
             adCoinsCooldownMs={coinsAdCooldownMs}
             purchaseSparkleNonce={purchaseSparkleNonce}
+          />
+          <CoinShopModal
+            open={coinShopOpen}
+            onClose={() => setCoinShopOpen(false)}
+            coins={progState.coins}
+            level={progState.level}
+            purchasedUpgrades={progState.purchasedUpgrades}
+            onPurchaseUpgrade={handlePurchaseUpgrade}
           />
         </div>
       )}

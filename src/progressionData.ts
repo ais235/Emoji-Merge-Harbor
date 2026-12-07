@@ -134,6 +134,15 @@ export function migrateLegacyUpgradeIds(purchased: string[]): string[] {
 
 export const META_COIN_UPGRADES: string[] = META_UPGRADES.map((u) => u.id);
 
+/**
+ * Сколько улучшений магазина можно купить прямо сейчас. Таблица отдаёт магазину ~40% дохода, а игрок
+ * смотрит в комнату и в магазин не ходит: с 1-го по 8-й уровень у него лежало без дела до 1200 монет
+ * (отзыв 07.12.2026). Число показывают кнопка «Улучшения» в «Доме» и комната, где купить нечего.
+ */
+export function affordableShopUpgrades(coins: number, level: number, purchased: readonly string[]): number {
+  return META_UPGRADES.filter((u) => !purchased.includes(u.id) && level >= u.requiredLevel && coins >= u.cost).length;
+}
+
 /** Куплено предметов интерьера комнаты / всего по сцене (слои) или по списку апгрейдов зоны. */
 export function roomFurnitureProgress(
   zoneId: ActiveZone,

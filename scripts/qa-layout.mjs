@@ -35,7 +35,7 @@ const WINDOWS = [
 ];
 const only = process.env.QA_ONLY?.split(',');
 const windows = only ? WINDOWS.filter(([w, h]) => only.includes(`${w}x${h}`)) : WINDOWS;
-const SCREENS = (process.env.QA_SCREENS ?? 'newgame,dialog,menu,settings,game,orderready,iteminfo,geninfo,storage,hub,room,roomdone,daily,collection,shop').split(',');
+const SCREENS = (process.env.QA_SCREENS ?? 'newgame,dialog,menu,settings,game,orderready,iteminfo,geninfo,storage,hub,room,roomdone,roomshop,daily,collection,shop').split(',');
 
 mkdirSync(SHOTS, { recursive: true });
 const b = await chromium.launch();
@@ -207,6 +207,26 @@ const NAV = {
     await closeOverlays(p);
     await NAV.room(p);
     await p.waitForSelector('.room-done', { timeout: 10_000 });
+  },
+  // В комнате купить нечего, а монеты есть — подсказка ведёт в магазин улучшений (07.12.2026).
+  roomshop: async p => {
+    await p.evaluate(async () => {
+      const { UPGRADES } = await import('/src/progressionData.ts');
+      const { progressZoneId } = await import('/src/types.ts');
+      const key = 'emoji_merge_harbor_state_v2';
+      const save = JSON.parse(localStorage.getItem(key));
+      const hall = progressZoneId('hall');
+      save.progState.level = 3;
+      save.progState.coins = 450;
+      save.progState.purchasedUpgrades = UPGRADES.filter(u => u.zone === hall && u.effectType === 'visual' && u.requiredLevel <= 3).map(u => u.id);
+      localStorage.setItem(key, JSON.stringify(save));
+    });
+    await p.reload();
+    await p.getByRole('button', { name: /Продолжить/ }).first().click({ timeout: 15_000 }).catch(() => {});
+    await p.waitForTimeout(500);
+    await closeOverlays(p);
+    await NAV.room(p);
+    await p.waitForSelector('[data-room-shop-hint]', { timeout: 10_000 });
   },
   daily: async p => { await NAV.hub(p); await clickText(p, /Задания/); },
   collection: async p => { await NAV.hub(p); await clickText(p, /Коллекция/); },
