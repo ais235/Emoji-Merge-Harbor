@@ -45,18 +45,18 @@ function formatCooldown(ms: number): string {
   return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
 }
 
-/** px-0.5 у ряда сетки + рамка p-1 + border ~1px с каждой стороны (горизонтальный «хром» вокруг клеток) */
-const GRID_WRAP_CHROME_PX = 14;
+/** Рамка вокруг клеток: p-0.5 + border 1px с каждой стороны. */
+const GRID_WRAP_CHROME_PX = 6;
 /** Верхняя граница размера ячейки на очень широких портретах */
 const GRID_CELL_MAX_PX = 58;
 const GRID_GAP_PX = 2;
 
 /** Держать синхронно с `.game-col` в index.css: в этом окне шапка и заказы слева, поле справа. */
-const GAME_LANDSCAPE_MQ = "(max-height: 520px) and (min-width: 480px)";
+const GAME_LANDSCAPE_MQ = "(max-height: 520px) and (min-width: 480px), (min-width: 1024px) and (min-aspect-ratio: 5/4)";
 const GAME_SIDE_MIN_PX = 214;
 
-/** Ниже этого поле не сжимается, а прокручивается внутри своей рамки. */
-const GRID_CELL_MIN_PX = 36;
+/** Ниже этого поле не сжимается, а прокручивается внутри своей рамки (если позволяет ширина). */
+const GRID_CELL_MIN_PX = 40;
 
 /**
  * Клетка — остаток, а не доля экрана: по ширине колонки и по высоте, которая осталась
@@ -202,9 +202,10 @@ function GameScreenContent({
       const cs = getComputedStyle(el);
       const padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) || 16;
       const innerW = Math.max(0, el.clientWidth - padX);
-      // Низкий ландшафт: поле во второй колонке, слева шапка и заказы (GAME_SIDE_MIN_PX).
+      // Ландшафт: поле во второй колонке, слева шапка и заказы (GAME_SIDE_MIN_PX).
+      // Портрет: поле шире колонки на её отступ (.game-field-area в index.css) — меряем само поле.
       const sideBySide = window.matchMedia(GAME_LANDSCAPE_MQ).matches;
-      const fieldW = sideBySide ? innerW - GAME_SIDE_MIN_PX : innerW;
+      const fieldW = sideBySide ? innerW - GAME_SIDE_MIN_PX : region.clientWidth;
       setCellSize(computeGridCellSize(fieldW, region.clientHeight, gridWidth, gridHeight));
     };
     measure();
@@ -642,10 +643,10 @@ function GameScreenContent({
         монеты и энергию.
       */}
       <div className="game-field-area relative flex min-h-0 w-full flex-1 flex-col">
-      <div ref={fieldRegionRef} className="game-field scroll-touch-y flex min-h-0 w-full flex-1 overflow-auto px-0.5 pb-1">
+      <div ref={fieldRegionRef} className="game-field scroll-touch-y flex min-h-0 w-full flex-1 overflow-auto pb-1">
         <div className="m-auto flex shrink-0 items-center justify-center">
         <div
-          className="relative shrink-0 rounded-[12px] border p-1"
+          className="relative shrink-0 rounded-[12px] border p-0.5"
           style={{ borderColor: "var(--c-peach2)", background: "var(--c-peach)" }}
         >
           <div

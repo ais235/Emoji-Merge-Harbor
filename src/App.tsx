@@ -1155,8 +1155,10 @@ export default function App() {
     if (currentScreen !== "hub" || !progState) return;
     // Диалог Лены и модалка бонуса не должны наезжать друг на друга.
     if (currentBeat || showFinale) return;
-    // Пока обучение ведёт по полю, бонус не перебивает его окном.
-    if (tutorialOnField(tutorialStep)) return;
+    // Пока идёт обучение, бонус не перебивает его окном. Раньше молчал только на шагах
+    // по полю, и на шаге «обставь зал» окно бонуса на 568×260 уводило «Забрать!» за край,
+    // а рука обучения пряталась под ним (оценка 06.12.2026).
+    if (tutorialStep !== "done") return;
     const last = localStorage.getItem(LAST_DAILY_BONUS_KEY);
     const now = Date.now();
     if (last && now - Number(last) <= DAILY_BONUS_COOLDOWN_MS) return;
@@ -1830,7 +1832,7 @@ export default function App() {
 
   // Очередь блокирующих окон «Дома»: кто первый в списке, тот и на экране.
   const showHubBeat = currentScreen === "hub" && !showFinale && currentBeat != null;
-  const showHubDailyBonus = showDailyBonus && !showFinale && !showHubBeat;
+  const showHubDailyBonus = showDailyBonus && !showFinale && !showHubBeat && tutorialStep === "done";
 
   const hasSave =
     saveLoadedFromDisk ||

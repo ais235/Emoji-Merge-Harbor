@@ -25,7 +25,7 @@ const URL = process.env.GAME_URL ?? 'http://127.0.0.1:5174/';
 const MIN_TAP = Number(process.env.MIN_TAP ?? 44);
 const MIN_FONT = Number(process.env.MIN_FONT ?? 11);
 const MIN_FONT_DESKTOP = Number(process.env.MIN_FONT_DESKTOP ?? 12);
-const MIN_CELL = Number(process.env.MIN_CELL ?? 34);
+const MIN_CELL = Number(process.env.MIN_CELL ?? 40);
 const SHOTS = process.env.QA_SHOTS ?? 'qa-shots';
 
 const WINDOWS = [
@@ -274,10 +274,14 @@ async function audit(p, w, h) {
       const label = isCell ? 'клетка поля' : name(el);
       const short = Math.min(r.width, r.height);
       if (isCell) {
-        // Поле 9 колонок: на 320 px ширины физически выходит 30 px. Порог там снижен
-        // — решение автора 30.11.2026: 9 колонок, как у жанра (docs/tehnicheskaya-realizaciya.md).
-        const minCell = vw < 340 ? Math.min(MIN_CELL, 30) : MIN_CELL;
-        if (short < minCell - 0.5 && !seen.has('cell')) { seen.add('cell'); out.push(['cell', `клетка поля ${Math.round(short)} px < ${MIN_CELL}`]); }
+        // Поле 9 колонок — решение автора 30.11.2026, как у жанра (docs/tehnicheskaya-realizaciya.md).
+        // 9 × 40 px с зазорами — 376 px: на узком окне порог — то, что физически даёт ширина
+        // (поле от края до края на портрете, справа от шапки в низком ландшафте). Остальным
+        // окнам — MIN_CELL: по высоте поле не сжимается, а прокручивается в рамке.
+        const landscape = vh <= 520 && vw >= 480;
+        const byWidth = Math.floor(((landscape ? vw - 16 - 214 : vw - 4) - 6 - 16) / 9);
+        const minCell = Math.min(MIN_CELL, byWidth);
+        if (short < minCell - 0.5 && !seen.has('cell')) { seen.add('cell'); out.push(['cell', `клетка поля ${Math.round(short)} px < ${minCell}`]); }
       } else if (short < MIN_TAP - 0.5) out.push(['tap', `«${label}» ${Math.round(r.width)}×${Math.round(r.height)} < ${MIN_TAP}`]);
 
       const c = clipRect(el);
