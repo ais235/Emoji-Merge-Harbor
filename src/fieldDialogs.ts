@@ -16,6 +16,7 @@
 
 import { ZONE_PACKS } from "./content/zones";
 
+import { translateDeep } from "./i18n";
 export type FieldTrigger =
   | "level_up"
   | "no_moves"
@@ -39,7 +40,7 @@ export interface FieldLine {
 export const ACT1_LAST_LEVEL = 36;
 export const ACT2_LAST_LEVEL = 68;
 
-const FIELD_LINES: Record<string, FieldLine[]> = {
+const FIELD_LINES: Record<string, FieldLine[]> = translateDeep({
   level_up: [
     { npc: "lena", text: "Растём! Бабушка бы порадовалась." },
     { npc: "lena", text: "Ещё один шаг к настоящему кафе." },
@@ -152,7 +153,7 @@ const FIELD_LINES: Record<string, FieldLine[]> = {
   ],
   // Реплики при входе в зону — из пакетов зон (`enterLines`).
   ...Object.fromEntries(ZONE_PACKS.map((p) => [`room_enter_${p.id}`, p.enterLines])),
-};
+});
 
 function pickRandom<T>(arr: T[]): T {
   return arr[Math.floor(Math.random() * arr.length)]!;

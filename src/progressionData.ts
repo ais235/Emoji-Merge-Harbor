@@ -5,6 +5,7 @@ import { getRoomVisual } from "./story/roomData";
 import { ZONE_PACKS } from "./content/zones";
 import { LEVELS_PER_ZONE, ZONES, ZONE_LIST, tableXpForLevel, zoneUnlockLevel } from "./progressionTable";
 
+import { t } from "./i18n";
 /**
  * Зоны на хабе «Дом»: id экрана, отображение, уровень открытия (совпадает с `unlockedZones` через
  * progressZoneId). Берутся из пакетов зон по порядку строк таблицы прогрессии, уровень открытия —
@@ -26,7 +27,7 @@ export const HUB_ZONES: {
 }));
 
 /** Подписи актов на хабе. */
-export const ACT_TITLES: Record<1 | 2 | 3, string> = { 1: "Кафе", 2: "Улица", 3: "Гавань" };
+export const ACT_TITLES: Record<1 | 2 | 3, string> = { 1: t("Кафе"), 2: t("Улица"), 3: t("Гавань") };
 
 function v(
   id: string,

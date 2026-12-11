@@ -13,6 +13,7 @@ import {
   normalizeDailyQuestsState,
 } from "../dailyQuests";
 
+import { t } from "../i18n";
 const LAST_DAILY_BONUS_KEY = "lastDailyBonus";
 
 function formatCountdown(ms: number): string {
@@ -91,14 +92,14 @@ function QuestCard({
       </div>
       <div className="relative shrink-0">
         {claimed ? (
-          <span className="quest-stamp">Готово</span>
+          <span className="quest-stamp">{t("Готово")}</span>
         ) : (
           <button
             type="button"
             disabled={!done}
             onClick={() => { setBurst(Date.now()); onClaim(); }}
             className={`quest-claim${done ? " quest-claim--ready" : ""}`}
-            aria-label={done ? `Забрать ${reward} монет` : `Награда ${reward} монет`}
+            aria-label={done ? t("Забрать {reward} монет", { reward }) : t("Награда {reward} монет", { reward })}
           >
             <Coins className="h-4 w-4 shrink-0" aria-hidden />
             <span className="tabular-nums">{reward}</span>
@@ -146,9 +147,9 @@ export default function DailyScreen({
       <header className="ds-topbar">
         <button type="button" onClick={onBack} className="ds-pill-home shrink-0 gap-1.5">
           <Home className="h-4 w-4 shrink-0" aria-hidden />
-          Дом
+          {t("Дом")}
         </button>
-        <h1 className="ds-topbar-title">Задания</h1>
+        <h1 className="ds-topbar-title">{t("Задания")}</h1>
         <span className="ds-topbar-spacer" aria-hidden />
       </header>
 
@@ -161,15 +162,15 @@ export default function DailyScreen({
             ))}
           </div>
           <div className="text-[15px] font-bold" style={{ color: "var(--c-browndark)" }}>
-            {claimedCount === DAILY_QUESTS.length ? "Все задания дня выполнены!" : `Задания дня: ${claimedCount} из ${DAILY_QUESTS.length}`}
+            {claimedCount === DAILY_QUESTS.length ? t("Все задания дня выполнены!") : t("Задания дня: {claimedCount} из {length}", { claimedCount, length: DAILY_QUESTS.length })}
           </div>
           <div className="text-[12px] font-medium" style={{ color: "var(--c-brown)" }}>
-            {claimedCount === DAILY_QUESTS.length ? "Новые — завтра" : readyCount > 0 ? "Награда ждёт — забери монеты" : "Играй — и звёзды загорятся"}
+            {claimedCount === DAILY_QUESTS.length ? t("Новые — завтра") : readyCount > 0 ? t("Награда ждёт — забери монеты") : t("Играй — и звёзды загорятся")}
           </div>
         </section>
 
         <section>
-          <h2 className="mb-2 px-1 text-[12px] font-bold" style={{ color: "var(--c-brown)" }}>Ежедневные задания</h2>
+          <h2 className="mb-2 px-1 text-[12px] font-bold" style={{ color: "var(--c-brown)" }}>{t("Ежедневные задания")}</h2>
           <div className="space-y-2.5">
             {DAILY_QUESTS.map((task) => (
               <QuestCard
@@ -187,7 +188,7 @@ export default function DailyScreen({
         </section>
 
         <section>
-          <h2 className="mb-2 px-1 text-[12px] font-bold" style={{ color: "var(--c-brown)" }}>Цель недели</h2>
+          <h2 className="mb-2 px-1 text-[12px] font-bold" style={{ color: "var(--c-brown)" }}>{t("Цель недели")}</h2>
           <QuestCard
             id={WEEKLY_QUEST.id}
             text={WEEKLY_QUEST.text}
@@ -201,15 +202,15 @@ export default function DailyScreen({
         </section>
 
         <section className="ds-card">
-          <h2 className="mb-3 text-[12px] font-bold" style={{ color: "var(--c-brown)" }}>Ежедневный вход</h2>
+          <h2 className="mb-3 text-[12px] font-bold" style={{ color: "var(--c-brown)" }}>{t("Ежедневный вход")}</h2>
           <div className="login-days mb-3">
             {[1, 2, 3, 4, 5, 6, 7].map((i) => {
               const past = i < safeStreak || (i === safeStreak && !eligible);
               const current = i === safeStreak && eligible;
               return (
                 <div key={i} className={`login-day${past ? " login-day--past" : ""}${current ? " login-day--now" : ""}${i === 7 ? " login-day--big" : ""}`}>
-                  <span className="login-day__n">{i === 7 ? "7 ★" : `День ${i}`}</span>
-                  {past ? <Check className="h-5 w-5" strokeWidth={3} aria-label="получено" /> : <Coins className="h-5 w-5" aria-hidden />}
+                  <span className="login-day__n">{i === 7 ? "7 ★" : t("День {i}", { i })}</span>
+                  {past ? <Check className="h-5 w-5" strokeWidth={3} aria-label={t("получено")} /> : <Coins className="h-5 w-5" aria-hidden />}
                   <span className="login-day__c tabular-nums">{DAILY_REWARDS[i]!.coins}</span>
                 </div>
               );
@@ -218,20 +219,20 @@ export default function DailyScreen({
           {eligible ? (
             <>
               <p className="mb-2 flex items-center justify-center gap-1.5 text-center text-[12px] font-medium" style={{ color: "var(--c-browndark)" }}>
-                Сегодня:
+                {t("Сегодня:")}
                 <Coins className="h-3.5 w-3.5 shrink-0" style={{ color: "var(--c-golddark)" }} aria-hidden />
                 {rewardToday.coins}
                 <span>·</span>
-                <Zap className="h-3.5 w-3.5 shrink-0" style={{ color: "var(--c-bluedark)" }} aria-label="энергия" />
+                <Zap className="h-3.5 w-3.5 shrink-0" style={{ color: "var(--c-bluedark)" }} aria-label={t("энергия")} />
                 {rewardToday.energy}
               </p>
               <button type="button" onClick={() => onClaimDailyBonus(rewardToday.coins, rewardToday.energy)} className="ds-btn-primary w-full">
-                Забрать бонус
+                {t("Забрать бонус")}
               </button>
             </>
           ) : (
             <p className="text-center text-[12px] font-medium" style={{ color: "var(--c-brown)" }}>
-              Следующий бонус через {formatCountdown(countdownMs)}
+              {t("Следующий бонус через")} {formatCountdown(countdownMs)}
             </p>
           )}
         </section>

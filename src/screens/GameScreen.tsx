@@ -38,6 +38,7 @@ import { anyGeneratorUpgradeReady, generatorLevelOf } from "../generators";
 import StorageModal from "../components/StorageModal";
 import { storageOf, storageUnlocked } from "../storage";
 
+import { t } from "../i18n";
 const GRID_DRAG_THRESHOLD_PX = 12;
 
 function formatCooldown(ms: number): string {
@@ -505,7 +506,7 @@ function GameScreenContent({
             }}
             role="status"
           >
-            ×2 бонус монет
+            {t("×2 бонус монет")}
           </div>
         ) : null}
         <GameHeader
@@ -543,8 +544,9 @@ function GameScreenContent({
             onClick={() => setSelectionInfoOpen(true)}
             className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--ds-radius-btn)] border transition-transform active:scale-[0.97]"
             style={{ borderColor: "var(--c-peach2)", background: "var(--c-cream)", color: "var(--c-rosedark)" }}
-            aria-label="Информация о выделенной клетке и генераторах"
-            title="О выделенном предмете и улучшение генераторов"
+            aria-label={t("Информация о выделенной клетке и генераторах")}
+            data-cell-info
+            title={t("О выделенном предмете и улучшение генераторов")}
             data-gen-upgrade-ready={genUpgradeReady ? "1" : undefined}
           >
             <CircleAlert className="h-5 w-5" strokeWidth={2.25} />
@@ -565,7 +567,7 @@ function GameScreenContent({
               onClick={() => setStorageOpen(true)}
               className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--ds-radius-btn)] border transition-transform active:scale-[0.97]"
               style={{ borderColor: "var(--c-peach2)", background: "var(--c-cream)", color: "var(--c-brown)" }}
-              aria-label={`Склад, занято ${storage.items.length} из ${storage.slots}`}
+              aria-label={t("Склад, занято {length} из {slots}", { length: storage.items.length, slots: storage.slots })}
               data-storage-button
             >
               <Archive className="h-5 w-5" />
@@ -583,7 +585,7 @@ function GameScreenContent({
               onClick={onOpenTutorial}
               className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--ds-radius-btn)] border transition-transform active:scale-[0.97]"
               style={{ borderColor: "var(--c-peach2)", background: "var(--c-cream)", color: "var(--c-muted)" }}
-              aria-label="Справка по игре"
+              aria-label={t("Справка по игре")}
             >
               <HelpCircle className="h-5 w-5" />
             </button>
@@ -601,14 +603,14 @@ function GameScreenContent({
           <div className="my-auto w-full max-w-[420px] rounded-2xl border border-[var(--c-peach2)] bg-[var(--c-cream)] p-4 shadow-2xl">
             <div className="mb-2 flex justify-center"><ItemIcon itemId={generatorUnlockFx.id} size={56} /></div>
             <h3 className="mb-1 text-center text-[16px] font-bold" style={{ color: "var(--c-browndark)" }}>
-              Поздравляю! Новый генератор
+              {t("Поздравляю! Новый генератор")}
             </h3>
             <p className="mb-3 text-center text-[13px] font-semibold" style={{ color: "var(--c-brown)" }}>
               {generatorUnlockFx.name}
             </p>
             <div className="mb-4 rounded-xl border border-[var(--c-peach2)] bg-white/70 px-2 py-2">
               <p className="mb-2 text-center text-[11px] font-medium" style={{ color: "var(--c-muted)" }}>
-                Цепочка предметов генератора
+                {t("Цепочка предметов генератора")}
               </p>
               <div className="flex flex-wrap items-center justify-center gap-1.5">
                 {generatorChainItems.map((it) => (
@@ -618,7 +620,7 @@ function GameScreenContent({
                   >
                     <ItemIcon itemId={it.id} size={24} />
                     <span className="mt-0.5 text-[11px] font-medium" style={{ color: "var(--c-brown)" }}>
-                      Ур. {it.level}
+                      {t("Ур.")} {it.level}
                     </span>
                   </div>
                 ))}
@@ -629,7 +631,7 @@ function GameScreenContent({
               className="ds-btn-primary w-full"
               onClick={() => onDismissGeneratorUnlockFx?.()}
             >
-              Продолжить
+              {t("Продолжить")}
             </button>
           </div>
         </div>
@@ -721,8 +723,8 @@ function GameScreenContent({
                   title={
                     isCobweb
                       ? isCobwebUnknownPlaceholder(cell)
-                        ? "Скрыто, пока нет генератора этой комнаты на поле"
-                        : "Под паутиной — сольите такой же предмет, чтобы снять"
+                        ? t("Скрыто, пока нет генератора этой комнаты на поле")
+                        : t("Под паутиной — сольите такой же предмет, чтобы снять")
                       : undefined
                   }
                   tabIndex={isBlocked || isCobweb ? -1 : 0}
@@ -750,7 +752,7 @@ function GameScreenContent({
                       {isGeneratorChest ? (
                         <span
                           className="pointer-events-none absolute left-0.5 top-0.5 z-[3] text-[11px] leading-none drop-shadow-sm"
-                          title="Сундук с новым генератором"
+                          title={t("Сундук с новым генератором")}
                           aria-hidden
                         >
                           <Sparkles className="h-3 w-3" style={{ color: "var(--c-golddark)" }} />
@@ -764,7 +766,7 @@ function GameScreenContent({
                       style={{ color: "var(--c-greendark)" }}
                       aria-hidden
                     >
-                      бесплатно
+                      {t("бесплатно")}
                     </span>
                   ) : null}
                   {/*
@@ -777,7 +779,7 @@ function GameScreenContent({
                       data-gen-level={genLevel}
                       className="gen-level-badge pointer-events-none absolute left-0 top-0 z-10 rounded-br-[4px] rounded-tl-[4px] px-[2px] text-[11px] font-black leading-[11px]"
                       style={{ background: "var(--c-golddark)", color: "var(--c-cream)" }}
-                      aria-label={`Уровень генератора ${genLevel}`}
+                      aria-label={t("Уровень генератора {genLevel}", { genLevel })}
                     >
                       {genLevel}
                     </span>
@@ -786,7 +788,7 @@ function GameScreenContent({
                   {isBubbled ? (
                     <span
                       className="cell-bubble pointer-events-none absolute inset-0 z-[7] rounded-[5px]"
-                      title="Лопни пузырь"
+                      title={t("Лопни пузырь")}
                       aria-hidden
                     />
                   ) : null}
@@ -833,7 +835,7 @@ function GameScreenContent({
                         borderColor: "var(--c-peach2)",
                         background: item.grantsCoins > 0 ? "var(--c-golddark)" : "var(--c-bluedark)",
                       }}
-                      title="Нажми, чтобы забрать"
+                      title={t("Нажми, чтобы забрать")}
                     >
                       {item.grantsCoins > 0 ? `+${item.grantsCoins}` : `+${item.grantsEnergy}`}
                     </div>
@@ -843,7 +845,7 @@ function GameScreenContent({
                       className="pointer-events-none absolute bottom-0.5 left-0.5 z-[11] flex h-3.5 w-3.5 items-center justify-center rounded-full border-[1.5px] border-white text-[11px] font-black text-white"
                       style={{ background: "#4CAF50" }}
                       aria-hidden
-                      title="По заказам на поле хватает таких предметов"
+                      title={t("По заказам на поле хватает таких предметов")}
                     >
                       ✓
                     </span>
@@ -873,11 +875,10 @@ function GameScreenContent({
             className="ds-card scroll-touch-y pointer-events-auto max-h-full w-full max-w-[280px] overflow-y-auto p-4 text-center"
           >
             <h2 id="no-moves-title" className="mb-2 text-[15px] font-medium" style={{ color: "var(--c-browndark)" }}>
-              Нет доступных ходов
+              {t("Нет доступных ходов")}
             </h2>
             <p className="mb-4 text-[11px] font-medium leading-snug" style={{ color: "var(--c-brown)" }}>
-              Сливайте одинаковые предметы, выполняйте заказы и используйте генератор (нужна энергия и свободная
-              клетка).
+              {t("Сливайте одинаковые предметы, выполняйте заказы и используйте генератор (нужна энергия и свободная клетка).")}
             </p>
             <div className="flex flex-col gap-2">
               {state.energy === 0 && adsAvailable() ? (
@@ -888,12 +889,12 @@ function GameScreenContent({
                   className={`w-full ${energyAdCooldownMs > 0 ? "ds-btn-secondary opacity-70" : "ds-btn-primary"}`}
                 >
                   {energyAdCooldownMs > 0
-                    ? `Реклама через ${formatCooldown(energyAdCooldownMs)}`
-                    : `Смотреть рекламу → +${ENERGY_AD_REWARD} энергии`}
+                    ? t("Реклама через {p0}", { p0: formatCooldown(energyAdCooldownMs) })
+                    : t("Смотреть рекламу → +{ENERGY_AD_REWARD} энергии", { ENERGY_AD_REWARD })}
                 </button>
               ) : null}
               <button type="button" onClick={onNoMovesExitHome} className="ds-btn-secondary w-full">
-                Выйти домой
+                {t("Выйти домой")}
               </button>
             </div>
           </div>
@@ -914,7 +915,7 @@ function GameScreenContent({
           role="status"
         >
           <span className="text-[11px] font-medium leading-snug text-white">
-            Энергия закончилась. Слияния и подбор энергии на поле работают
+            {t("Энергия закончилась. Слияния и подбор энергии на поле работают")}
           </span>
           {adsAvailable() ? (
             <button
@@ -924,13 +925,13 @@ function GameScreenContent({
               className={`max-w-[260px] ${energyAdCooldownMs > 0 ? "ds-btn-secondary opacity-70" : "ds-btn-primary"}`}
             >
               {energyAdCooldownMs > 0
-                ? `Реклама через ${formatCooldown(energyAdCooldownMs)}`
-                : `Смотреть рекламу → +${ENERGY_AD_REWARD} энергии`}
+                ? t("Реклама через {p0}", { p0: formatCooldown(energyAdCooldownMs) })
+                : t("Смотреть рекламу → +{ENERGY_AD_REWARD} энергии", { ENERGY_AD_REWARD })}
             </button>
           ) : null}
           <span className="text-[11px] font-medium leading-snug text-white/90">
-            {adsAvailable() ? "Или подождите" : "Подождите"}: +1 энергии каждые{" "}
-            {Math.round(ENERGY_REGEN_INTERVAL_MS / 60000)} мин
+            {adsAvailable() ? t("Или подождите") : t("Подождите")}{t(": +1 энергии каждые")}{" "}
+            {Math.round(ENERGY_REGEN_INTERVAL_MS / 60000)} {t("мин")}
           </span>
         </div>
       ) : null}

@@ -14,6 +14,7 @@ import type { StoryBeat } from "../story/storyData";
 import { ZONE_PACKS } from "../content/zones";
 import { publicAssetUrl } from "../utils/assetUrl";
 
+import { t } from "../i18n";
 interface NPCStyle {
   name: string;
   /** Префикс файлов портрета в public/avatars (vera использует портреты guest). */
@@ -26,28 +27,28 @@ interface NPCStyle {
 /** Свои персонажи; к ним добавляются персонажи из пакетов зон (`npcs`). */
 const BASE_NPC_STYLE: Record<string, NPCStyle> = {
   lena: {
-    name: "Лена",
+    name: t("Лена"),
     file: "lena",
     color: "#C96E4A",
     avatar: "/avatars/lena_neutral.webp",
     avatarFallback: "👩‍🍳",
   },
   tom: {
-    name: "Том",
+    name: t("Том"),
     file: "tom",
     color: "#4A7D9E",
     avatar: "/avatars/tom_neutral.webp",
     avatarFallback: "👨‍🔧",
   },
   guest: {
-    name: "Незнакомка",
+    name: t("Незнакомка"),
     file: "guest",
     color: "#8A6AAE",
     avatar: "/avatars/guest_neutral.webp",
     avatarFallback: "🎭",
   },
   vera: {
-    name: "Вера",
+    name: t("Вера"),
     file: "guest",
     color: "#8A6AAE",
     avatar: "/avatars/guest_warm.webp",

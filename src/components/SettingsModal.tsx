@@ -5,6 +5,14 @@
 
 import { X } from "lucide-react";
 
+import { LANG, setLang, t, type Lang } from "../i18n";
+
+/** Названия языков пишутся на самих языках — их не переводят. */
+const LANGS: { id: Lang; label: string }[] = [
+  { id: "ru", label: "Русский" }, // i18n-keep
+  { id: "en", label: "English" },
+];
+
 export interface SettingsModalProps {
   open: boolean;
   onClose: () => void;
@@ -64,28 +72,49 @@ export default function SettingsModal({
       >
         <div className="flex shrink-0 items-center justify-between border-b border-[var(--c-peach2)] py-1 pl-4 pr-1">
           <h2 id="settings-title" className="text-[17px] font-bold text-[var(--c-browndark)]">
-            Настройки
+            {t("Настройки")}
           </h2>
           <button
             type="button"
             onClick={onClose}
             className="flex h-11 w-11 items-center justify-center rounded-lg text-[var(--c-brown)] active:bg-[var(--c-peach)]"
-            aria-label="Закрыть"
+            aria-label={t("Закрыть")}
           >
             <X className="h-5 w-5" />
           </button>
         </div>
         {/* Содержимое прокручивается, заголовок с крестиком — всегда на виду. */}
         <div className="min-h-0 space-y-2 overflow-y-auto p-3">
-          <ToggleRow label="Звук" on={soundOn} onChange={onSoundOnChange} />
-          <ToggleRow label="Музыка" on={musicOn} onChange={onMusicOnChange} />
+          <ToggleRow label={t("Звук")} on={soundOn} onChange={onSoundOnChange} />
+          <ToggleRow label={t("Музыка")} on={musicOn} onChange={onMusicOnChange} />
+          <div className="rounded-xl border border-[var(--c-peach2)] bg-[var(--c-peach)] px-3 py-2" data-lang-picker>
+            <span className="block pb-1.5 text-[15px] font-semibold text-[var(--c-browndark)]">{t("Язык")}</span>
+            <div className="grid grid-cols-2 gap-2">
+              {LANGS.map((l) => (
+                <button
+                  key={l.id}
+                  type="button"
+                  data-lang={l.id}
+                  aria-pressed={LANG === l.id ? "true" : "false"}
+                  onClick={() => (LANG === l.id ? undefined : setLang(l.id))}
+                  className={`min-h-[44px] rounded-lg border-2 text-[15px] font-semibold ${
+                    LANG === l.id
+                      ? "border-[var(--c-green)] bg-[var(--c-cream)] text-[var(--c-browndark)]"
+                      : "border-[var(--c-peach2)] bg-[var(--c-cream)] text-[var(--c-brown)]"
+                  }`}
+                >
+                  {l.label}
+                </button>
+              ))}
+            </div>
+          </div>
           {/*
             Титры. Указывать авторов музыки лицензии не требуют — ни Pixabay, ни CC0, —
             но автор CC0-трека просит об этом в описании, и площадке проще, когда
             источник виден прямо в игре. Полный список прав — docs/music-licenses.md.
           */}
           <p className="pt-1 text-center text-[11px] leading-snug text-[var(--c-brown)]">
-            Музыка: Lofi_Music_Library, Playlistsons (Pixabay), Alex McCulloch (CC0)
+            {t("Музыка: Lofi_Music_Library, Playlistsons (Pixabay), Alex McCulloch (CC0)")}
           </p>
           {/*
             Графика сгенерирована в проекте по своим промптам. Генератор ставил на
@@ -94,9 +123,9 @@ export default function SettingsModal({
             происхождения — docs/art-licenses.md.
           */}
           <p className="text-center text-[11px] leading-snug text-[var(--c-brown)]">
-            Графика сгенерирована ИИ по промптам автора
+            {t("Графика сгенерирована ИИ по промптам автора")}
           </p>
-          <p className="text-center text-[12px] text-[var(--c-brown)]">Версия {__APP_VERSION__}</p>
+          <p className="text-center text-[12px] text-[var(--c-brown)]">{t("Версия")} {__APP_VERSION__}</p>
         </div>
       </div>
     </div>

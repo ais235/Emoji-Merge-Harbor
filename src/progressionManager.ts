@@ -1,6 +1,7 @@
 import { LEVELS, UPGRADES } from "./progressionData";
 import type { ProgressionState } from "./types";
 
+import { t } from "./i18n";
 /** Суммарные эффекты купленных апгрейдов. Все, кроме `energy_max`, — доли (0 = нет эффекта). */
 export interface ActiveBonuses {
   /** Прибавка к потолку энергии (целое). */
@@ -83,10 +84,10 @@ export class ProgressionManager {
   public purchaseUpgrade(upgradeId: string): { success: boolean; newState: ProgressionState; error?: string } {
     const upgrade = UPGRADES.find(u => u.id === upgradeId);
     
-    if (!upgrade) return { success: false, newState: this.state, error: "Улучшение не найдено" };
-    if (this.state.level < upgrade.requiredLevel) return { success: false, newState: this.state, error: "Недостаточный уровень" };
-    if (this.state.coins < upgrade.cost) return { success: false, newState: this.state, error: "Недостаточно монет" };
-    if (this.state.purchasedUpgrades.includes(upgradeId)) return { success: false, newState: this.state, error: "Уже куплено" };
+    if (!upgrade) return { success: false, newState: this.state, error: t("Улучшение не найдено") };
+    if (this.state.level < upgrade.requiredLevel) return { success: false, newState: this.state, error: t("Недостаточный уровень") };
+    if (this.state.coins < upgrade.cost) return { success: false, newState: this.state, error: t("Недостаточно монет") };
+    if (this.state.purchasedUpgrades.includes(upgradeId)) return { success: false, newState: this.state, error: t("Уже куплено") };
 
     this.state = {
       ...this.state,

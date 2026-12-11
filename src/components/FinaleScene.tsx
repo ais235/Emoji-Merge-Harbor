@@ -10,10 +10,11 @@
 
 import { publicAssetUrl as asset } from "../utils/assetUrl";
 
+import { t } from "../i18n";
 const LINES: { who: string; file: string; text: string }[] = [
-  { who: "Лена", file: "lena_happy", text: "Все столики заняты. Бабушка, у нас получилось." },
-  { who: "Том", file: "tom_proud", text: "Гирлянды развесил. Розы цветут. Я тут посижу, ладно?" },
-  { who: "Вера", file: "guest_warm", text: "Я испекла её пирог по той самой книжке. Гости просят ещё." },
+  { who: t("Лена"), file: "lena_happy", text: t("Все столики заняты. Бабушка, у нас получилось.") },
+  { who: t("Том"), file: "tom_proud", text: t("Гирлянды развесил. Розы цветут. Я тут посижу, ладно?") },
+  { who: t("Вера"), file: "guest_warm", text: t("Я испекла её пирог по той самой книжке. Гости просят ещё.") },
 ];
 
 export default function FinaleScene({ onClose }: { onClose: () => void }) {
@@ -22,11 +23,11 @@ export default function FinaleScene({ onClose }: { onClose: () => void }) {
       <img className="finale__bg" src={asset("hub/facade-new.webp")} alt="" draggable={false} />
       <div className="finale__shade" />
       <div className="finale__card">
-        <p className="finale__sup">Кафе восстановлено</p>
+        <p className="finale__sup">{t("Кафе восстановлено")}</p>
         <h2 id="finale-title" className="finale__title">
-          Двери снова{" "}
+          {t("Двери снова")}{" "}
           <br />
-          <em>открыты</em>
+          <em>{t("открыты")}</em>
         </h2>
         <ul className="finale__lines">
           {LINES.map((l, i) => (
@@ -40,7 +41,7 @@ export default function FinaleScene({ onClose }: { onClose: () => void }) {
           ))}
         </ul>
         <button type="button" className="ds-btn-primary finale__btn" data-tut-fallback="1" onClick={onClose}>
-          Продолжить играть
+          {t("Продолжить играть")}
         </button>
       </div>
     </div>

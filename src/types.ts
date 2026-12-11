@@ -12,6 +12,7 @@ export type ItemRarity = "common" | "rare" | "epic";
 
 /** Редкость ступени цепочки: низ / середина / верх. Для одной ступени (ключ) — epic. */
 import type { EndlessState } from "./endless";
+import { t } from "./i18n";
 export function rarityForMergeableLevel(level: number, chainItemCount: number): ItemRarity {
   if (chainItemCount <= 1) return "epic";
   if (level <= 2) return "common";
@@ -596,7 +597,7 @@ const GENERATOR_ITEMS: Record<ItemId, ItemDefinition> = {
 const META_GRID_ITEMS: Record<ItemId, MergeableItemDefinition> = {
   [COBWEB_UNKNOWN_ITEM_ID]: {
     id: COBWEB_UNKNOWN_ITEM_ID,
-    name: "Скрытый предмет",
+    name: t("Скрытый предмет"),
     emoji: "❓",
     level: 1,
     chain: "meta_cobweb",
@@ -609,7 +610,7 @@ const META_GRID_ITEMS: Record<ItemId, MergeableItemDefinition> = {
 const RESOURCE_PICKUP_ITEMS: Record<ItemId, ItemDefinition> = {
   [COIN_PICKUP_ITEM_ID]: {
     id: COIN_PICKUP_ITEM_ID,
-    name: "Монеты",
+    name: t("Монеты"),
     emoji: "🪙",
     chain: "resource",
     isResourcePickup: true,
@@ -621,7 +622,7 @@ const RESOURCE_PICKUP_ITEMS: Record<ItemId, ItemDefinition> = {
   },
   [ENERGY_PICKUP_ITEM_ID]: {
     id: ENERGY_PICKUP_ITEM_ID,
-    name: "Энергия",
+    name: t("Энергия"),
     emoji: "⚡",
     chain: "resource",
     isResourcePickup: true,

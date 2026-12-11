@@ -16,6 +16,7 @@ import {
   type Order,
 } from "../types";
 
+import { t } from "../i18n";
 export interface OrderCardProps {
   orders: Order[];
   order: Order;
@@ -64,7 +65,7 @@ export function OrderCard({
       >
         <div
           className="order-card-reward pointer-events-none absolute right-1 top-1 z-10"
-          aria-label={`Награда ${order.rewardCoins} монет`}
+          aria-label={t("Награда {rewardCoins} монет", { rewardCoins: order.rewardCoins })}
         >
           <Coins className="h-3 w-3 shrink-0" style={{ color: "var(--c-golddark)" }} aria-hidden />
           <span className="tabular-nums">{order.rewardCoins}</span>
@@ -124,7 +125,7 @@ export function OrderCard({
                 </span>
               ))}
             </span>
-            <span className="leading-none">Отдать</span>
+            <span className="leading-none">{t("Отдать")}</span>
           </button>
         ) : (
         <div
@@ -146,7 +147,8 @@ export function OrderCard({
                 type="button"
                 className="relative flex min-h-[44px] min-w-[44px] shrink-0 flex-col items-center justify-center border-0 bg-transparent p-0"
                 onClick={() => onItemInfo(req.itemId)}
-                title="Подсказка по предмету"
+                title={t("Подсказка по предмету")}
+                data-item-hint
               >
                 <span className="order-card-tray-emoji block leading-none">
                   <ItemIcon itemId={req.itemId} size={34} />

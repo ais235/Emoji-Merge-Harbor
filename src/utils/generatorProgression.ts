@@ -10,6 +10,7 @@ import { generatorGridCell } from "./gridCells";
 import { revealUnknownCobwebsForChain } from "./openAdjacentBox";
 import { isCobwebUnknownPlaceholder } from "../types";
 
+import { t } from "../i18n";
 function collectPlacedGeneratorIds(grid: GridCell[]): Set<string> {
   const s = new Set<string>();
   for (const c of grid) {
@@ -68,7 +69,7 @@ export function syncUnlockedGeneratorsForLevel(
     const def = ROOM_GENERATOR_DEFS[genId];
     added.push({
       id: genId,
-      name: def?.name ?? "Новый генератор",
+      name: def?.name ?? t("Новый генератор"),
       emoji: def?.emoji ?? "✨",
       targetIndex: slot,
     });

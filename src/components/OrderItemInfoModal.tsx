@@ -8,6 +8,7 @@ import { ALL_ITEMS, ITEM_CHAINS, itemIsMergeable, type ItemId } from "../types";
 import { ROOM_GENERATOR_DEFS } from "../roomMergeCatalog";
 import { ItemIcon } from "./ItemIcon";
 
+import { t } from "../i18n";
 export interface OrderItemInfoModalProps {
   open: boolean;
   onClose: () => void;
@@ -47,14 +48,14 @@ export default function OrderItemInfoModal({ open, onClose, itemId }: OrderItemI
           style={{ borderColor: "var(--c-peach2)", background: "var(--c-peach)" }}
         >
           <h2 id="order-item-info-title" className="text-[13px] font-bold" style={{ color: "var(--c-browndark)" }}>
-            Предмет
+            {t("Предмет")}
           </h2>
           <button
             type="button"
             onClick={onClose}
             className="flex h-11 w-11 items-center justify-center rounded-[var(--ds-radius-btn)]"
             style={{ color: "var(--c-brown)" }}
-            aria-label="Закрыть"
+            aria-label={t("Закрыть")}
           >
             <X className="h-5 w-5" />
           </button>
@@ -70,7 +71,7 @@ export default function OrderItemInfoModal({ open, onClose, itemId }: OrderItemI
             </p>
             <div className="ds-card w-full text-left">
               <p className="mb-1 text-[11px] font-bold uppercase tracking-wide" style={{ color: "var(--c-brown)" }}>
-                Генератор
+                {t("Генератор")}
               </p>
               {generators.length > 0 ? (
                 <div className="space-y-1">
@@ -83,13 +84,13 @@ export default function OrderItemInfoModal({ open, onClose, itemId }: OrderItemI
                 </div>
               ) : (
                 <p className="text-[12px]" style={{ color: "var(--c-brown)" }}>
-                  Для этой цепочки генератор не найден.
+                  {t("Для этой цепочки генератор не найден.")}
                 </p>
               )}
             </div>
             <div className="ds-card w-full">
               <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wide" style={{ color: "var(--c-brown)" }}>
-                Цепочка
+                {t("Цепочка")}
               </p>
               <div className="flex flex-wrap items-center justify-center gap-1.5">
                 {chainItems.map((it) => {
@@ -106,7 +107,7 @@ export default function OrderItemInfoModal({ open, onClose, itemId }: OrderItemI
                     >
                       <ItemIcon itemId={it.id} size={24} />
                       <span className="mt-0.5 text-[11px] font-bold" style={{ color: "var(--c-brown)" }}>
-                        Ур. {it.level}
+                        {t("Ур.")} {it.level}
                       </span>
                     </div>
                   );
@@ -117,7 +118,7 @@ export default function OrderItemInfoModal({ open, onClose, itemId }: OrderItemI
         </div>
         <div className="shrink-0 px-4 pb-3 pt-1">
           <button type="button" onClick={onClose} className="ds-btn-primary w-full">
-            Понятно
+            {t("Понятно")}
           </button>
         </div>
       </div>

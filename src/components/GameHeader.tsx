@@ -9,6 +9,7 @@
 import { useMemo } from "react";
 import { Coins, Star, Zap } from "lucide-react";
 
+import { t } from "../i18n";
 export interface GameHeaderProps {
   energy: number;
   maxEnergy: number;
@@ -44,7 +45,7 @@ export function GameHeader({
   const xpFill =
     nextLevelXP > 0 ? Math.min(100, (playerXP / nextLevelXP) * 100) : 0;
   const showRegen = energy < maxEnergy && msUntilNextEnergy > 0;
-  const ordersLabel = `Заказов: ${totalOrdersCompleted}`;
+  const ordersLabel = t("Заказов: {totalOrdersCompleted}", { totalOrdersCompleted });
 
   const regenTimer = useMemo(
     () => formatRegenCountdown(msUntilNextEnergy),
@@ -56,7 +57,7 @@ export function GameHeader({
       <div className="flex items-center gap-1 sm:gap-1.5">
         <div className="flex min-w-0 flex-1 items-center justify-start">
           <button type="button" onClick={onGoHome} className="ds-pill-home shrink-0" data-tut="home">
-            ← Дом
+            {t("← Дом")}
           </button>
         </div>
 
@@ -65,7 +66,7 @@ export function GameHeader({
             <div className="mb-0.5 flex items-center gap-0.5">
               <Star className="h-2.5 w-2.5 shrink-0" style={{ color: "var(--c-golddark)" }} aria-hidden />
               <span className="text-[11px] font-medium" style={{ color: "var(--c-brown)" }}>
-                Уровень {playerLevel}
+                {t("Уровень")} {playerLevel}
               </span>
             </div>
             <div className="ds-progress w-full">

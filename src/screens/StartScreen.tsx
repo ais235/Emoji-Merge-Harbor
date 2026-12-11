@@ -1,4 +1,5 @@
-/**
+
+import { t } from "../i18n";/**
  * Стартовый экран: типографика Playfair Display + Lora, портрет Лены (public/avatars/lena_neutral.webp).
  */
 
@@ -30,8 +31,8 @@ export default function StartScreen({
   const saveAgeText =
     saveInfo.hasSave && saveAgeMinutes != null
       ? saveAgeMinutes < 1
-        ? "Сохранено только что"
-        : `Сохранено ${Math.round(saveAgeMinutes)} мин назад`
+        ? t("Сохранено только что")
+        : t("Сохранено {p0} мин назад", { p0: Math.round(saveAgeMinutes) })
       : null;
 
 
@@ -49,7 +50,7 @@ export default function StartScreen({
           <div className="ss-portrait">
             <img
               src={`${import.meta.env.BASE_URL}avatars/lena_neutral.webp`}
-              alt="Лена"
+              alt={t("Лена")}
               onError={(e) => {
                 (e.target as HTMLImageElement).style.display = "none";
               }}
@@ -57,14 +58,14 @@ export default function StartScreen({
           </div>
           <div className="ss-header">
             {/* Названия игры в интерфейсе нет: оно живёт только в <title> и на площадке. */}
-            <div className="ss-sup">кафе бабушки ждёт</div>
+            <div className="ss-sup">{t("кафе бабушки ждёт")}</div>
             <div className="ss-ornament">✦</div>
             <div className="ss-title">
-              Добро
+              {t("Добро")}
               <br />
-              <em>пожаловать</em>
+              <em>{t("пожаловать")}</em>
             </div>
-            <div className="ss-tagline">История одного маленького места</div>
+            <div className="ss-tagline">{t("История одного маленького места")}</div>
           </div>
         </div>
 
@@ -72,30 +73,30 @@ export default function StartScreen({
           <div className="ss-buttons">
             {saveInfo.hasSave ? (
               <button type="button" className="ss-btn ss-btn-primary" onClick={onContinue}>
-                Продолжить →
+                {t("Продолжить →")}
                 <span className="ss-btn-sub">
-                  Уровень {saveInfo.level} · {saveInfo.zoneName} · {saveInfo.energy}/{saveInfo.maxEnergy} энергии
+                  {t("Уровень")} {saveInfo.level} · {saveInfo.zoneName} · {saveInfo.energy}/{saveInfo.maxEnergy} {t("энергии")}
                 </span>
                 {saveAgeText ? <span className="ss-btn-save-age">{saveAgeText}</span> : null}
               </button>
             ) : (
               <button type="button" className="ss-btn ss-btn-primary" onClick={onNewGame}>
-                Начать игру →
+                {t("Начать игру →")}
               </button>
             )}
             <div className={`ss-btn-row${!saveInfo.hasSave ? " ss-btn-row--solo" : ""}`}>
               {saveInfo.hasSave ? (
                 <button type="button" className="ss-btn ss-btn-secondary" onClick={onNewGame}>
-                  Новая игра
+                  {t("Новая игра")}
                 </button>
               ) : null}
               <button type="button" className="ss-btn ss-btn-secondary" onClick={onSettings}>
-                Настройки
+                {t("Настройки")}
               </button>
             </div>
           </div>
 
-          <div className="ss-footer">Версия {__APP_VERSION__}</div>
+          <div className="ss-footer">{t("Версия")} {__APP_VERSION__}</div>
         </div>
       </div>
     </div>

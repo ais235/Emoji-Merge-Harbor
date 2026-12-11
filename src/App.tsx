@@ -136,6 +136,7 @@ import {
   repairActiveOrdersUniqueItemIds,
 } from "./orders";
 
+import { t } from "./i18n";
 /** Бонус доступен раз в ~сутки; стрик рвётся, если игрок не заходил больше двух суток. */
 const DAILY_BONUS_COOLDOWN_MS = 20 * 60 * 60 * 1000;
 const DAILY_STREAK_BREAK_MS = 48 * 60 * 60 * 1000;
@@ -557,16 +558,16 @@ export default function App() {
     const remaining = lastEnergyAdAt <= 0 ? 0 : ENERGY_AD_COOLDOWN_MS - (Date.now() - lastEnergyAdAt);
     if (remaining > 0) {
       const seconds = Math.ceil(remaining / 1000);
-      showToast(`Реклама будет доступна через ${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`);
+      showToast(t("Реклама будет доступна через {p0}:{p1}", { p0: Math.floor(seconds / 60), p1: String(seconds % 60).padStart(2, "0") }));
       return;
     }
 
     const shown = await adService.showRewarded(() => {
       setState((s) => (s ? { ...s, energy: Math.min(s.maxEnergy, s.energy + ENERGY_AD_REWARD) } : s));
       setLastEnergyAdAt(Date.now());
-      showToast(`+${ENERGY_AD_REWARD} энергии за просмотр рекламы`);
+      showToast(t("+{ENERGY_AD_REWARD} энергии за просмотр рекламы", { ENERGY_AD_REWARD }));
     });
-    if (!shown) showToast("Реклама сейчас недоступна. Попробуйте чуть позже.");
+    if (!shown) showToast(t("Реклама сейчас недоступна. Попробуйте чуть позже."));
   }, [lastEnergyAdAt]);
 
   useEffect(() => {
@@ -635,7 +636,7 @@ export default function App() {
     if (coinsAdCooldownMs > 0) {
       const seconds = Math.ceil(coinsAdCooldownMs / 1000);
       const label = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
-      pushRoomToast(`Реклама будет доступна через ${label}`);
+      pushRoomToast(t("Реклама будет доступна через {label}", { label }));
       return;
     }
     const shown = await adService.showRewarded(() => {
@@ -646,10 +647,10 @@ export default function App() {
         return m.getState();
       });
       setLastCoinsAdAt(Date.now());
-      pushRoomToast(`+${COINS_AD_REWARD} монет за просмотр рекламы`);
+      pushRoomToast(t("+{COINS_AD_REWARD} монет за просмотр рекламы", { COINS_AD_REWARD }));
     });
     if (!shown) {
-      pushRoomToast("Реклама сейчас недоступна. Попробуйте чуть позже.");
+      pushRoomToast(t("Реклама сейчас недоступна. Попробуйте чуть позже."));
     }
   }, [coinsAdCooldownMs, pushRoomToast]);
 
@@ -673,7 +674,7 @@ export default function App() {
       setGeneratorUnlockFx({ ...first, fxId: Date.now() });
       setGeneratorAppearIndices([first.targetIndex]);
       window.setTimeout(() => setGeneratorAppearIndices([]), 1500);
-      setLenaHint({ id: Date.now(), text: `Поздравляю! Новый генератор «${first.name}» уже на поле.` });
+      setLenaHint({ id: Date.now(), text: t("Поздравляю! Новый генератор «{name}» уже на поле.", { name: first.name }) });
     }
   }, [state?.grid, progState?.level]);
 
@@ -697,7 +698,7 @@ export default function App() {
     if (Math.random() > 0.45) return;
     setShownUpgradeHints((prev) => [...prev, nextVisualUpgradeOffer.id]);
     lastLenaHintAtRef.current = now;
-    setLenaHint({ id: now, text: `Теперь мы можем купить «${nextVisualUpgradeOffer.name}» в Доме.` });
+    setLenaHint({ id: now, text: t("Теперь мы можем купить «{name}» в Доме.", { name: nextVisualUpgradeOffer.name }) });
   }, [
     currentScreen,
     progState?.coins,
@@ -718,11 +719,11 @@ export default function App() {
     prevUnlockedZonesRef.current = [...progState.unlockedZones];
     const nextZone = fresh.find((z) => !shownRoomHints.includes(z));
     if (!nextZone) return;
-    const zoneName = HUB_ZONES.find((z) => progressZoneId(z.id) === nextZone)?.displayName ?? "новая комната";
+    const zoneName = HUB_ZONES.find((z) => progressZoneId(z.id) === nextZone)?.displayName ?? t("новая комната");
     setShownRoomHints((prevHints) => [...prevHints, nextZone]);
     const now = Date.now();
     lastLenaHintAtRef.current = now;
-    setLenaHint({ id: now, text: `Открылась «${zoneName}». Заглянем в Дом и посмотрим!` });
+    setLenaHint({ id: now, text: t("Открылась «{zoneName}». Заглянем в Дом и посмотрим!", { zoneName }) });
   }, [progState?.unlockedZones, shownRoomHints]);
 
   /**
@@ -1095,7 +1096,7 @@ export default function App() {
           mLoot.addCoins(opened.bonusLootCoins);
           progAfter = mLoot.getState();
           updateQuestProgress("coins", opened.bonusLootCoins);
-          pushRoomToast(`В ящике нашлись ${opened.bonusLootCoins} монет!`, 2200);
+          pushRoomToast(t("В ящике нашлись {bonusLootCoins} монет!", { bonusLootCoins: opened.bonusLootCoins }), 2200);
         }
 
         let leveledUp = leveledFromMerge;
@@ -1109,18 +1110,18 @@ export default function App() {
           const chName = chId ? ITEM_CHAINS[chId]?.name : null;
           setRoomPurchaseToast(
             chName
-              ? `Новый источник предметов! Открыт «${chName}». Предметы под паутиной обновились.`
-              : "Новый источник предметов! Предметы под паутиной обновились."
+              ? t("Новый источник предметов! Открыт «{chName}». Предметы под паутиной обновились.", { chName })
+              : t("Новый источник предметов! Предметы под паутиной обновились.")
           );
           window.setTimeout(() => setRoomPurchaseToast(null), 3600);
           if (opened.zoneJustCompleted) {
             window.setTimeout(() => {
-              setRoomPurchaseToast(`Зона «${opened.zoneJustCompleted!.name}» полностью открыта!`);
+              setRoomPurchaseToast(t("Зона «{name}» полностью открыта!", { name: opened.zoneJustCompleted!.name }));
               window.setTimeout(() => setRoomPurchaseToast(null), 3200);
             }, 3800);
           }
         } else if (opened.zoneJustCompleted) {
-          setRoomPurchaseToast(`Зона «${opened.zoneJustCompleted.name}» полностью открыта!`);
+          setRoomPurchaseToast(t("Зона «{name}» полностью открыта!", { name: opened.zoneJustCompleted.name }));
           window.setTimeout(() => setRoomPurchaseToast(null), 3200);
         }
         progAfter = bumpMaxSeenItemLevelFromGrid(progAfter, newGrid);
@@ -1322,7 +1323,7 @@ export default function App() {
     setProgState({ ...progState, coins: progState.coins - check.cost });
     setState({ ...state, grid });
     playSfx("purchase", 0.5);
-    showToast(`${def.name}: уровень ${check.nextLevel}`);
+    showToast(t("{name}: уровень {nextLevel}", { name: def.name, nextLevel: check.nextLevel }));
   };
 
   /** Настроение комнаты (бесконечный режим, src/endless.ts): купить и сразу включить. */
@@ -1332,7 +1333,7 @@ export default function App() {
     if (r.ok === false) {
       if (r.reason === "coins") {
         playSfx("deny", 0.45);
-        showToast("Не хватает монет — выполните ещё заказы");
+        showToast(t("Не хватает монет — выполните ещё заказы"));
       }
       return;
     }
@@ -1354,7 +1355,7 @@ export default function App() {
     if (r.ok === false) {
       if ((r as { reason: string }).reason === "full") {
         playSfx("deny", 0.45);
-        showToast("Склад полон — докупите место или достаньте предмет");
+        showToast(t("Склад полон — докупите место или достаньте предмет"));
       }
       return;
     }
@@ -1370,7 +1371,7 @@ export default function App() {
     if (r.ok === false) {
       if ((r as { reason: string }).reason === "no_empty_cell") {
         playSfx("deny", 0.45);
-        showToast("На поле нет свободной клетки");
+        showToast(t("На поле нет свободной клетки"));
       }
       return;
     }
@@ -1389,7 +1390,7 @@ export default function App() {
     setProgState({ ...progState, coins: progState.coins + coins });
     setSelectedCell(null);
     playSfx("coin_land", 0.4);
-    showToast(`Продано: +${coins} монет`);
+    showToast(t("Продано: +{coins} монет", { coins }));
   };
 
   const handleBuyStorageSlot = () => {
@@ -1400,7 +1401,7 @@ export default function App() {
     setProgState({ ...progState, coins: progState.coins - c.cost });
     setState({ ...state, storage: st.items, storageSlots: st.slots + 1 });
     playSfx("purchase", 0.5);
-    showToast(`Склад: ${st.slots + 1} мест`);
+    showToast(t("Склад: {p0} мест", { p0: st.slots + 1 }));
   };
 
   const handleCellClick = (index: number, _shiftKey = false) => {
@@ -1602,22 +1603,22 @@ export default function App() {
       const chName = chId ? ITEM_CHAINS[chId]?.name : null;
       setRoomPurchaseToast(
         chName
-          ? `Новый источник предметов! Открыт «${chName}». Предметы под паутиной обновились.`
-          : "Новый источник предметов! Предметы под паутиной обновились."
+          ? t("Новый источник предметов! Открыт «{chName}». Предметы под паутиной обновились.", { chName })
+          : t("Новый источник предметов! Предметы под паутиной обновились.")
       );
       window.setTimeout(() => setRoomPurchaseToast(null), 3600);
       if (fieldOrder.zoneJustCompleted) {
         const zoneName = fieldOrder.zoneJustCompleted.name;
         window.setTimeout(() => {
-          setRoomPurchaseToast(`Зона «${zoneName}» полностью открыта!`);
+          setRoomPurchaseToast(t("Зона «{zoneName}» полностью открыта!", { zoneName }));
           window.setTimeout(() => setRoomPurchaseToast(null), 3200);
         }, 3800);
       }
     } else if (fieldOrder.zoneJustCompleted) {
-      setRoomPurchaseToast(`Зона «${fieldOrder.zoneJustCompleted.name}» полностью открыта!`);
+      setRoomPurchaseToast(t("Зона «{name}» полностью открыта!", { name: fieldOrder.zoneJustCompleted.name }));
       window.setTimeout(() => setRoomPurchaseToast(null), 3200);
     } else if (fieldOrder.bonusLootCoins > 0) {
-      pushRoomToast(`В ящике нашлись ${fieldOrder.bonusLootCoins} монет!`, 2200);
+      pushRoomToast(t("В ящике нашлись {bonusLootCoins} монет!", { bonusLootCoins: fieldOrder.bonusLootCoins }), 2200);
     }
 
     if (fieldOrder.openedCellIndices.length > 0) {
@@ -1646,7 +1647,7 @@ export default function App() {
       const star = fameStar;
       window.setTimeout(() => {
         sounds.levelUp();
-        pushRoomToast(`Звезда славы кафе №${star.n}! +${star.reward} монет`, 3200);
+        pushRoomToast(t("Звезда славы кафе №{n}! +{reward} монет", { n: star.n, reward: star.reward }), 3200);
       }, 700);
     }
     if (anchorRect) {
@@ -1754,9 +1755,9 @@ export default function App() {
           const azRoom = upgradeZoneToActiveZone(u.zone);
           const roomLabel =
             azRoom != null
-              ? (HUB_ZONES.find((z) => z.id === azRoom)?.displayName ?? "комнате")
-              : "комнате";
-          toastMsg = `${toastMsg} Заказы для комнаты «${roomLabel}» снова доступны — жми «Играть» в доме.`;
+              ? (HUB_ZONES.find((z) => z.id === azRoom)?.displayName ?? t("комнате"))
+              : t("комнате");
+          toastMsg = t("{toastMsg} Заказы для комнаты «{roomLabel}» снова доступны — жми «Играть» в доме.", { toastMsg, roomLabel });
         }
         setRoomPurchaseToast(toastMsg);
         purchaseToastClearRef.current = window.setTimeout(() => {
@@ -1771,12 +1772,12 @@ export default function App() {
       ) {
         const az = upgradeZoneToActiveZone(u.zone);
         const roomLabel =
-          az != null ? (HUB_ZONES.find((z) => z.id === az)?.displayName ?? "комнате") : "комнате";
+          az != null ? (HUB_ZONES.find((z) => z.id === az)?.displayName ?? t("комнате")) : t("комнате");
         if (hubOrdersToastClearRef.current) {
           window.clearTimeout(hubOrdersToastClearRef.current);
           hubOrdersToastClearRef.current = null;
         }
-        setHubOrdersBackToast(`Отлично! Заказы для комнаты «${roomLabel}» снова доступны. Жми «Играть»!`);
+        setHubOrdersBackToast(t("Отлично! Заказы для комнаты «{roomLabel}» снова доступны. Жми «Играть»!", { roomLabel }));
         setHubPulsePlayButton(true);
         hubOrdersToastClearRef.current = window.setTimeout(() => {
           setHubOrdersBackToast(null);
@@ -1861,7 +1862,7 @@ export default function App() {
     // Спрашиваем только если есть что терять: на пустом старте кнопка называется «Начать игру».
     const hasProgress =
       saveLoadedFromDisk || ordersCompleted > 0 || (progState?.level ?? 1) > 1 || (progState?.coins ?? 0) > 0;
-    if (hasProgress && !window.confirm("Ты уверен? Весь прогресс будет сброшен.")) return;
+    if (hasProgress && !window.confirm(t("Ты уверен? Весь прогресс будет сброшен."))) return;
     setSaveLoadedFromDisk(false);
     resetGame();
     setCurrentScreen("hub");
@@ -1912,16 +1913,16 @@ export default function App() {
           className="mb-4 h-12 w-12 animate-spin rounded-full border-4 border-t-transparent"
           style={{ borderColor: "var(--c-peach2)", borderTopColor: "var(--c-rosedark)" }}
         />
-        <h1 className="mb-2 text-[15px] font-medium">Загрузка игры…</h1>
+        <h1 className="mb-2 text-[15px] font-medium">{t("Загрузка игры…")}</h1>
         <p className="mb-4 max-w-xs text-[12px] font-medium" style={{ color: "var(--c-brown)" }}>
-          Если игра не загружается, попробуйте сбросить данные.
+          {t("Если игра не загружается, попробуйте сбросить данные.")}
         </p>
         <button
           type="button"
           onClick={resetGame}
           className="ds-btn-secondary w-auto min-w-[200px] border-[var(--c-rose)] text-[var(--c-rosedark)]"
         >
-          Сбросить данные
+          {t("Сбросить данные")}
         </button>
       </div>
     );
@@ -1960,7 +1961,7 @@ export default function App() {
             saveAgeMinutes={readSaveAgeMinutes()}
             playerLevel={progState.level}
             currentRoomName={
-              HUB_ZONES.find((z) => z.id === state.playZone)?.displayName ?? "Зал"
+              HUB_ZONES.find((z) => z.id === state.playZone)?.displayName ?? t("Зал")
             }
             energy={state.energy}
             maxEnergy={state.maxEnergy}
@@ -2176,7 +2177,7 @@ export default function App() {
                 <Play className="h-7 w-7" style={{ color: "var(--c-bluedark)" }} fill="var(--c-blue)" />
               </div>
               <h2 className="mb-3 text-[15px] font-medium" style={{ color: "var(--c-browndark)" }}>
-                Как играть
+                {t("Как играть")}
               </h2>
               <div className="mb-6 space-y-3 text-left text-[11px] font-medium" style={{ color: "var(--c-brown)" }}>
                 <div className="flex gap-2">
@@ -2187,8 +2188,7 @@ export default function App() {
                     1
                   </div>
                   <p>
-                    Нажми на <b>генератор</b> (в зале это колокольчик) — рядом появится предмет 1 уровня. Каждая выдача
-                    тратит <b>1 энергии</b>.
+                    {t("Нажми на")} <b>{t("генератор")}</b> {t("(в зале это колокольчик) — рядом появится предмет 1 уровня. Каждая выдача тратит")} <b>{t("1 энергии")}</b>.
                   </p>
                 </div>
                 <div className="flex gap-2">
@@ -2199,8 +2199,7 @@ export default function App() {
                     2
                   </div>
                   <p>
-                    Соединяй <b>одинаковые</b> предметы — перетащи один на другой или нажми на оба по очереди.
-                    Получится предмет следующего уровня.
+                    {t("Соединяй")} <b>{t("одинаковые")}</b> {t("предметы — перетащи один на другой или нажми на оба по очереди. Получится предмет следующего уровня.")}
                   </p>
                 </div>
                 <div className="flex gap-2">
@@ -2211,12 +2210,12 @@ export default function App() {
                     3
                   </div>
                   <p>
-                    Собери всё для <b>заказа</b> сверху и жми «Отдать» — это монеты, опыт и новые клетки поля.
+                    {t("Собери всё для")} <b>{t("заказа")}</b> {t("сверху и жми «Отдать» — это монеты, опыт и новые клетки поля.")}
                   </p>
                 </div>
               </div>
             <button type="button" onClick={() => setShowTutorial(false)} className="ds-btn-primary w-full">
-              Понятно
+              {t("Понятно")}
             </button>
             {tutorialStep !== "done" ? (
               <button
@@ -2227,7 +2226,7 @@ export default function App() {
                 }}
                 className="ds-btn-secondary mt-2 w-full"
               >
-                Пропустить обучение
+                {t("Пропустить обучение")}
               </button>
             ) : null}
           </div>
@@ -2261,7 +2260,7 @@ export default function App() {
               }}
             >
               <Star className="mb-1 h-7 w-7 fill-current" />
-              Новый уровень!
+              {t("Новый уровень!")}
             </div>
           </motion.div>
         )}

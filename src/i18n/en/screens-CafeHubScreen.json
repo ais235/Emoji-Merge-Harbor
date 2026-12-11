@@ -1,0 +1,23 @@
+{
+  "← Меню": "← Menu",
+  "Дом": "Home",
+  "Играть": "Play",
+  "Задания": "Tasks",
+  "Улучшения": "Upgrades",
+  "Коллекция": "Collection",
+  "Слава кафе": "Café fame",
+  "Все комнаты готовы. Каждый заказ прибавляет славы, а за звезду — награда.": "Every room is done. Each order adds fame, and each star brings a reward.",
+  "Заказов:": "Orders:",
+  "Звезда: +": "Star: +",
+  "Сдать предмет": "Hand in item",
+  "Нужный предмет не найден на поле": "The item isn't on the board",
+  "Награда:": "Reward:",
+  "монет ·": "coins ·",
+  "опыта": "XP",
+  "Комнаты": "Rooms",
+  "скоро": "soon",
+  " · звёзд: {stars}": " · stars: {stars}",
+  "{displayName}, обставлено {furnBought} из {furnTotal}": "{displayName}, furnished {furnBought} of {furnTotal}",
+  "{displayName}, откроется на уровне {unlockLevel}": "{displayName}, opens at level {unlockLevel}",
+  "ещё {levelsLeft} ур.": "{levelsLeft} more Lv."
+}

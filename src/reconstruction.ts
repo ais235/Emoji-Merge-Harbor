@@ -2,6 +2,7 @@ import type { GridCell, ItemId, ReconstructionState } from "./types";
 import { emptyGridCell } from "./utils/gridCells";
 import { starterChainItemId } from "./roomMergeCatalog";
 
+import { translateDeep } from "./i18n";
 export type ReconstructionRequirement =
   | { type: "orders"; count: number }
   | { type: "items"; needs: { itemId: ItemId; count: number }[] };
@@ -17,7 +18,7 @@ export interface ReconstructionStage {
   unlockZones?: string[];
 }
 
-export const RECONSTRUCTION_STAGES: ReconstructionStage[] = [
+export const RECONSTRUCTION_STAGES: ReconstructionStage[] = translateDeep([
   {
     // id сохранён ради старых сохранений. Комнату этап больше не открывает:
     // комнаты открываются уровнем, а этап открывал кухню на 3-м уровне при мебели с 8-го.
@@ -45,7 +46,7 @@ export const RECONSTRUCTION_STAGES: ReconstructionStage[] = [
     rewardCoins: 450,
     rewardXp: 150,
   },
-];
+]);
 
 export function defaultReconstructionState(): ReconstructionState {
   return { stageIndex: 0, ordersForStage: 0, itemsDelivered: {} };

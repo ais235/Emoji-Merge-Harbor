@@ -10,6 +10,7 @@ import type { FurnitureLayer, RoomVisual } from "../story/roomData";
 import { publicAssetUrl } from "../utils/assetUrl";
 
 
+import { t } from "../i18n";
 export type RoomCanvasEditorApi = {
   selectedUpgradeId: string | null;
   onSelectUpgradeId: (id: string | null) => void;
@@ -243,10 +244,10 @@ export default function RoomCanvas({
             aria-label={!editor ? layer.label : undefined}
             title={
               editor
-                ? "Тащите или выберите и двигайте стрелками"
+                ? t("Тащите или выберите и двигайте стрелками")
                 : owned
                   ? undefined
-                  : "Купить в магазине ниже"
+                  : t("Купить в магазине ниже")
             }
             onPointerDown={(e) => handleLayerPointerDown(e, layer)}
             onPointerMove={(e) => handleLayerPointerMove(e, layer)}

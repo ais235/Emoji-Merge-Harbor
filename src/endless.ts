@@ -18,6 +18,7 @@
 import { HUB_ZONES, roomFurnitureProgress } from "./progressionData";
 import { TABLE_ROWS } from "./progressionTable";
 
+import { t } from "./i18n";
 export type MoodId = "morning" | "evening" | "garland";
 
 export type EndlessState = {
@@ -32,9 +33,9 @@ export type EndlessState = {
 };
 
 export const MOODS: { id: MoodId; label: string; hint: string }[] = [
-  { id: "morning", label: "Утро", hint: "Свежий солнечный свет" },
-  { id: "evening", label: "Вечер", hint: "Тёплые сумерки" },
-  { id: "garland", label: "Гирлянды", hint: "Огоньки под потолком" },
+  { id: "morning", label: t("Утро"), hint: t("Свежий солнечный свет") },
+  { id: "evening", label: t("Вечер"), hint: t("Тёплые сумерки") },
+  { id: "garland", label: t("Гирлянды"), hint: t("Огоньки под потолком") },
 ];
 
 export const EMPTY_ENDLESS: EndlessState = { stars: 0, orders: 0, moods: {}, active: {} };

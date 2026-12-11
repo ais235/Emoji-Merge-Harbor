@@ -1,7 +1,7 @@
 {
   "name": "emoji-merge-harbor",
   "private": true,
-  "version": "0.12.0",
+  "version": "0.13.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -10,7 +10,7 @@
     "clean": "rm -rf dist",
     "lint": "tsc --noEmit",
     "test": "tsx scripts/smoke.ts",
-    "check": "tsc --noEmit && node scripts/check-music.mjs && node scripts/check-sfx.mjs && node scripts/check-art.mjs && node scripts/check-avatars.mjs && tsx scripts/check-packs.ts && tsx scripts/smoke.ts && tsx scripts/save-test.ts && tsx scripts/analytics-test.ts && tsx scripts/endless-test.ts && tsx scripts/career.ts --check && tsx scripts/progression-plan.ts --check",
+    "check": "tsc --noEmit && node scripts/check-music.mjs && node scripts/check-sfx.mjs && node scripts/check-art.mjs && node scripts/check-avatars.mjs && tsx scripts/check-i18n.ts && tsx scripts/check-packs.ts && tsx scripts/smoke.ts && tsx scripts/save-test.ts && tsx scripts/analytics-test.ts && tsx scripts/endless-test.ts && tsx scripts/career.ts --check && tsx scripts/progression-plan.ts --check",
     "career": "tsx scripts/career.ts",
     "icons": "tsx scripts/slice-icons.ts",
     "qa:story": "node scripts/with-server.mjs scripts/qa-story.mjs",
@@ -23,6 +23,7 @@
     "sfx": "node scripts/gen-sfx.mjs",
     "check:art": "node scripts/check-art.mjs",
     "check:avatars": "node scripts/check-avatars.mjs",
+    "check:i18n": "tsx scripts/check-i18n.ts",
     "check:packs": "tsx scripts/check-packs.ts",
     "qa:defects": "node scripts/with-server.mjs scripts/qa-defects.mjs",
     "qa:merge": "node scripts/with-server.mjs scripts/qa-merge-required.mjs",

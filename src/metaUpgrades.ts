@@ -6,6 +6,7 @@
 import type { Upgrade } from "./types";
 import { BOX_BONUS_LOOT_COINS } from "./gameBalance";
 
+import { t, translateDeep } from "./i18n";
 function meta(
   id: string,
   name: string,
@@ -18,7 +19,7 @@ function meta(
   return { id, name, zone: "meta", cost, requiredLevel, effectType, effectValue, description };
 }
 
-export const META_UPGRADES: Upgrade[] = [
+export const META_UPGRADES: Upgrade[] = translateDeep([
   {
     id: "meta_gen_plus_charge_i",
     name: "Макс. энергия +10 (I)",
@@ -58,7 +59,7 @@ export const META_UPGRADES: Upgrade[] = [
     requiredLevel: 1,
     effectType: "box_loot_chance",
     effectValue: 0.12,
-    description: `Шанс 12%, что в открытом ящике найдётся ещё ${BOX_BONUS_LOOT_COINS} монет.`,
+    description: t("Шанс 12%, что в открытом ящике найдётся ещё {n} монет.", { n: BOX_BONUS_LOOT_COINS }),
   },
   {
     id: "meta_dirty_drop_bonus_ii",
@@ -180,7 +181,7 @@ export const META_UPGRADES: Upgrade[] = [
   meta("meta_lucky_tip_iv", "Щедрые гости (IV)", 1150, 17, "bonus_chance", 0.04, "Ещё +4% к шансу удвоить монеты за заказ."),
   meta("meta_lucky_tip_v", "Щедрые гости (V)", 1750, 23, "bonus_chance", 0.04, "Ещё +4% к шансу удвоить монеты за заказ."),
   meta("meta_lucky_tip_vi", "Щедрые гости (VI)", 2500, 29, "bonus_chance", 0.04, "Ещё +4% к шансу удвоить монеты за заказ."),
-];
+]);
 
 /**
  * Ступени VII–XII — для улицы и гавани (зоны 10–25, уровни 37–100). Без них магазин выкупался к
@@ -196,11 +197,11 @@ const ROMAN = ["VII", "VIII", "IX", "X", "XI", "XII"];
 export const LATE_SHOP_COST = 14000;
 export const LATE_SHOP_GROWTH = 1.06;
 const LATE_LINES: { key: string; name: (r: string) => string; shift: number; costK: number; type: Exclude<Upgrade["effectType"], "visual">; value: number; desc: string }[] = [
-  { key: "meta_gen_plus_charge", name: (r) => `Макс. энергия +5 (${r})`, shift: 0, costK: 1.0, type: "energy_max", value: 5, desc: "Ещё +5 к максимуму энергии." },
-  { key: "meta_dirty_drop_bonus", name: (r) => `Ящики: находки (${r})`, shift: 2, costK: 0.8, type: "box_loot_chance", value: 0.03, desc: "Ещё +3% к шансу находки в ящике." },
-  { key: "meta_free_spawn", name: (r) => `Бесплатный спавн (${r})`, shift: 4, costK: 1.1, type: "free_spawn_chance", value: 0.01, desc: "Ещё +1% к шансу бесплатного спавна." },
-  { key: "meta_income", name: (r) => `Доход с заказов +10% (${r})`, shift: 6, costK: 1.2, type: "income_bonus", value: 0.1, desc: "Ещё +10% к монетам за заказ." },
-  { key: "meta_lucky_tip", name: (r) => `Щедрые гости (${r})`, shift: 8, costK: 0.9, type: "bonus_chance", value: 0.03, desc: "Ещё +3% к шансу удвоить монеты за заказ." },
+  { key: "meta_gen_plus_charge", name: (r) => t("Макс. энергия +5 ({r})", { r }), shift: 0, costK: 1.0, type: "energy_max", value: 5, desc: t("Ещё +5 к максимуму энергии.") },
+  { key: "meta_dirty_drop_bonus", name: (r) => t("Ящики: находки ({r})", { r }), shift: 2, costK: 0.8, type: "box_loot_chance", value: 0.03, desc: t("Ещё +3% к шансу находки в ящике.") },
+  { key: "meta_free_spawn", name: (r) => t("Бесплатный спавн ({r})", { r }), shift: 4, costK: 1.1, type: "free_spawn_chance", value: 0.01, desc: t("Ещё +1% к шансу бесплатного спавна.") },
+  { key: "meta_income", name: (r) => t("Доход с заказов +10% ({r})", { r }), shift: 6, costK: 1.2, type: "income_bonus", value: 0.1, desc: t("Ещё +10% к монетам за заказ.") },
+  { key: "meta_lucky_tip", name: (r) => t("Щедрые гости ({r})", { r }), shift: 8, costK: 0.9, type: "bonus_chance", value: 0.03, desc: t("Ещё +3% к шансу удвоить монеты за заказ.") },
 ];
 for (const [i, r] of ROMAN.entries())
   for (const l of LATE_LINES)

@@ -1,0 +1,18 @@
+{
+  "Готово": "Done",
+  "Все задания дня выполнены!": "All daily tasks done!",
+  "Новые — завтра": "New ones tomorrow",
+  "Награда ждёт — забери монеты": "Reward waiting — collect your coins",
+  "Играй — и звёзды загорятся": "Play and the stars will light up",
+  "Ежедневные задания": "Daily tasks",
+  "Цель недели": "Weekly goal",
+  "Ежедневный вход": "Daily login",
+  "получено": "claimed",
+  "Сегодня:": "Today:",
+  "Забрать бонус": "Claim bonus",
+  "Следующий бонус через": "Next bonus in",
+  "Забрать {reward} монет": "Claim {reward} coins",
+  "Награда {reward} монет": "Reward {reward} coins",
+  "Задания дня: {claimedCount} из {length}": "Daily tasks: {claimedCount} of {length}",
+  "День {i}": "Day {i}"
+}

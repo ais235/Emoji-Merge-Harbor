@@ -3,6 +3,7 @@
  * в этой папке; порядок — строки таблицы прогрессии (`row`).
  */
 import type { ZonePack } from "../zonePack";
+import { translateDeep } from "../../i18n";
 import hall from "./hall.json";
 import kitchen from "./kitchen.json";
 import bedroom from "./bedroom.json";
@@ -44,4 +45,5 @@ export const ALL_ZONE_PACKS: ZonePack[] = (
  */
 export const PLAYABLE_ROWS = 25;
 
-export const ZONE_PACKS: ZonePack[] = ALL_ZONE_PACKS.filter((p) => p.row <= PLAYABLE_ROWS);
+/** Пакеты в игре — на языке игрока: строки переводятся здесь один раз (src/i18n). */
+export const ZONE_PACKS: ZonePack[] = translateDeep(ALL_ZONE_PACKS.filter((p) => p.row <= PLAYABLE_ROWS));

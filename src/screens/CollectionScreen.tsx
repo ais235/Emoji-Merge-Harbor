@@ -13,6 +13,7 @@ import {
 } from "../types";
 import { chainCompleteReward, collectionChainsInHubOrder } from "../collection";
 
+import { t } from "../i18n";
 export interface CollectionScreenProps {
   progState: ProgressionState;
   onBack: () => void;
@@ -28,9 +29,9 @@ export default function CollectionScreen({ progState, onBack }: CollectionScreen
       <header className="ds-topbar -mx-2 -mt-2 mb-2 rounded-none px-2">
         <button type="button" onClick={onBack} className="ds-pill-home shrink-0 gap-1.5">
           <Home className="h-4 w-4 shrink-0" aria-hidden />
-          Дом
+          {t("Дом")}
         </button>
-        <h1 className="ds-topbar-title">Коллекция</h1>
+        <h1 className="ds-topbar-title">{t("Коллекция")}</h1>
         <span className="ds-topbar-spacer" aria-hidden />
       </header>
 
@@ -51,12 +52,12 @@ export default function CollectionScreen({ progState, onBack }: CollectionScreen
                   {chain.name}
                 </h2>
                 <p className="mt-0.5 text-[12px] font-medium" style={{ color: "var(--c-muted)" }}>
-                  Собрано {got}/{total}
+                  {t("Собрано")} {got}/{total}
                   {reward ? (
                     <>
                       {" "}
-                      · Полный сбор: +{reward.coins} монет +{reward.energy} энергии
-                      {got === total && total > 0 ? (claimed ? " · награда получена" : " · награда ждёт") : null}
+                      {t("· Полный сбор: +")}{reward.coins} {t("монет +")}{reward.energy} {t("энергии")}
+                      {got === total && total > 0 ? (claimed ? t(" · награда получена") : t(" · награда ждёт")) : null}
                     </>
                   ) : null}
                 </p>
@@ -68,7 +69,7 @@ export default function CollectionScreen({ progState, onBack }: CollectionScreen
                 >
                   <Coins className="h-3.5 w-3.5 shrink-0" style={{ color: "var(--c-golddark)" }} aria-hidden />
                   <span style={{ color: "var(--c-golddark)" }}>+{reward.coins}</span>
-                  <Zap className="h-3.5 w-3.5 shrink-0" style={{ color: "var(--c-bluedark)" }} aria-label="энергия" />
+                  <Zap className="h-3.5 w-3.5 shrink-0" style={{ color: "var(--c-bluedark)" }} aria-label={t("энергия")} />
                   <span>+{reward.energy}</span>
                 </div>
               ) : null}
@@ -84,7 +85,7 @@ export default function CollectionScreen({ progState, onBack }: CollectionScreen
                           ? { background: "var(--c-cream)", borderColor: "var(--c-peach2)" }
                           : { background: "var(--c-peach)", borderColor: "var(--c-peach2)" }
                       }
-                      title={open ? it.name : "Не открыто"}
+                      title={open ? it.name : t("Не открыто")}
                     >
                       <span className="flex h-[42px] w-[42px] select-none items-center justify-center text-[30px] leading-none" aria-hidden>
                         {/* Неоткрытое — силуэтом: видно, что впереди, но не что именно. */}
@@ -98,7 +99,7 @@ export default function CollectionScreen({ progState, onBack }: CollectionScreen
                         className="mt-1 line-clamp-2 min-h-[2.1em] text-center text-[11px] font-medium leading-tight"
                         style={{ color: open ? "var(--c-browndark)" : "var(--c-muted)" }}
                       >
-                        {open ? it.name : "level" in it ? `Ур. ${it.level}` : "—"}
+                        {open ? it.name : "level" in it ? t("Ур. {level}", { level: it.level }) : "—"}
                       </span>
                     </div>
                   );

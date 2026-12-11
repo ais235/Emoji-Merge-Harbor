@@ -20,6 +20,7 @@ import { checkGeneratorUpgrade, generatorChainLength, generatorLevelOf, generato
 import { useState } from "react";
 import { cellIsStorable, sellPrice, storageUnlocked } from "../storage";
 
+import { t } from "../i18n";
 /**
  * «На склад» и «Продать» для выделенного предмета. Продажа предмета 4-й ступени и выше —
  * в два нажатия: он стоит заметных трудов, а кнопка рядом с соседней.
@@ -52,7 +53,7 @@ function ItemActions({
         className="flex min-h-11 items-center justify-center rounded-[var(--ds-radius-btn)] border px-2 text-[14px] font-bold disabled:opacity-60"
         style={{ background: "var(--c-cream)", borderColor: "var(--c-peach2)", color: "var(--c-browndark)" }}
       >
-        {storageFull ? "Склад полон" : "На склад"}
+        {storageFull ? t("Склад полон") : t("На склад")}
       </button>
       <button
         type="button"
@@ -65,9 +66,9 @@ function ItemActions({
             : { background: "var(--c-cream)", borderColor: "var(--c-peach2)", color: "var(--c-browndark)" }
         }
       >
-        {confirm ? "Точно? +" : "Продать +"}
+        {confirm ? t("Точно? +") : t("Продать +")}
         {price}
-        <Coins className="ml-0.5 h-4 w-4 shrink-0" style={{ color: "var(--c-golddark)" }} aria-label="монет" />
+        <Coins className="ml-0.5 h-4 w-4 shrink-0" style={{ color: "var(--c-golddark)" }} aria-label={t("монет")} />
       </button>
     </div>
   );
@@ -89,8 +90,8 @@ function tierRangeText(level: number): string {
   const s = generatorLevelStats(level);
   const top = s.baseTier + 1;
   return s.upChance >= 0.5
-    ? `ступени ${s.baseTier}–${top} поровну`
-    : `ступень ${s.baseTier}, изредка ${top}`;
+    ? t("ступени {baseTier}–{top} поровну", { baseTier: s.baseTier, top })
+    : t("ступень {baseTier}, изредка {top}", { baseTier: s.baseTier, top });
 }
 
 /**
@@ -114,12 +115,12 @@ function GeneratorUpgradeRow({
   const check = checkGeneratorUpgrade(level, generatorChainLength(cell), progState.level, progState.coins);
   const label =
     check.ok === true
-      ? `Улучшить · ${check.cost} монет`
+      ? t("Улучшить · {cost} монет", { cost: check.cost })
       : check.reason === "max"
-        ? "Наивысший уровень"
+        ? t("Наивысший уровень")
         : check.reason === "player_level"
-          ? `Улучшение с уровня ${check.needPlayerLevel}`
-          : `Улучшить · ${check.cost} монет (не хватает)`;
+          ? t("Улучшение с уровня {needPlayerLevel}", { needPlayerLevel: check.needPlayerLevel })
+          : t("Улучшить · {cost} монет (не хватает)", { cost: check.cost });
   return (
     <li
       data-gen-row={index}
@@ -129,10 +130,10 @@ function GeneratorUpgradeRow({
         <ItemIcon itemId={def.id} size={36} />
         <div className="min-w-0 flex-1">
           <p className="font-black">
-            {def.name} · ур. {level}
+            {def.name} {t("· ур.")} {level}
           </p>
           <p className="text-[12px] text-[var(--c-brown)]">
-            Выдаёт: {tierRangeText(level)}
+            {t("Выдаёт:")} {tierRangeText(level)}
           </p>
         </div>
       </div>
@@ -191,17 +192,17 @@ export default function GameSelectionInfoModal({
   const def = itemId ? ALL_ITEMS[itemId] : null;
 
   const generatorCells = grid.map((c, i) => ({ c, i })).filter(({ c }) => c.cellType === "generator");
-  let title = "Подсказка по выделению";
+  let title = t("Подсказка по выделению");
   let body: React.ReactNode = null;
 
   if (selectedCell == null || !def) {
     // Генераторы — первыми: сюда ведёт точка «можно улучшить» на кнопке.
-    if (generatorCells.length > 0) title = "Генераторы и подсказки";
+    if (generatorCells.length > 0) title = t("Генераторы и подсказки");
     body = (
       <div className="space-y-2 text-xs leading-relaxed text-[var(--c-brown)]">
         {generatorCells.length > 0 ? (
           <>
-            <p className="text-sm font-black text-[var(--c-browndark)]">Генераторы на поле</p>
+            <p className="text-sm font-black text-[var(--c-browndark)]">{t("Генераторы на поле")}</p>
             <ul className="space-y-2">
               {generatorCells.map(({ c, i }) => (
                 <GeneratorUpgradeRow key={i} cell={c} index={i} progState={progState} onUpgrade={onUpgradeGenerator} />
@@ -209,23 +210,19 @@ export default function GameSelectionInfoModal({
             </ul>
           </>
         ) : null}
-        {generatorCells.length > 0 ? <p className="pt-1 text-sm font-black text-[var(--c-browndark)]">Как играть</p> : null}
+        {generatorCells.length > 0 ? <p className="pt-1 text-sm font-black text-[var(--c-browndark)]">{t("Как играть")}</p> : null}
         <p>
-          Выбери клетку с предметом или генератором — появится рамка. <strong>Слияние и обмен</strong> — перетаскиванием
-          одной клетки на другую.
+          {t("Выбери клетку с предметом или генератором — появится рамка.")} <strong>{t("Слияние и обмен")}</strong> {t("— перетаскиванием одной клетки на другую.")}
         </p>
         <p className="text-[11px] text-[var(--c-brown)]">
-          <strong>Ящики</strong> открываются после слияний рядом: внутри предмет под паутиной — перетащи на него такой
-          же предмет, чтобы снять паутину и сдать в заказ.
+          <strong>{t("Ящики")}</strong> {t("открываются после слияний рядом: внутри предмет под паутиной — перетащи на него такой же предмет, чтобы снять паутину и сдать в заказ.")}
         </p>
         <p className="text-[11px] text-[var(--c-brown)]">
-          Генератор: нажми — появится предмет (−1 <Zap className="inline h-[1em] w-[1em] align-[-0.15em]" style={{ color: "var(--c-bluedark)" }} aria-label="энергия" /> к общей
-          энергии). Улучшенный выдаёт ступени повыше.
+          {t("Генератор: нажми — появится предмет (−1")} <Zap className="inline h-[1em] w-[1em] align-[-0.15em]" style={{ color: "var(--c-bluedark)" }} aria-label={t("энергия")} /> {t("к общей энергии). Улучшенный выдаёт ступени повыше.")}
         </p>
         {storageUnlocked(progState.level) ? (
           <p className="text-[11px] text-[var(--c-brown)]">
-            <strong>Склад и продажа:</strong> выдели предмет — здесь появятся «На склад» и «Продать». Склад открывается
-            кнопкой рядом с заказами.
+            <strong>{t("Склад и продажа:")}</strong> {t("выдели предмет — здесь появятся «На склад» и «Продать». Склад открывается кнопкой рядом с заказами.")}
           </p>
         ) : null}
         {onOpenTutorial ? (
@@ -234,20 +231,19 @@ export default function GameSelectionInfoModal({
             onClick={onOpenTutorial}
             className="flex min-h-11 w-full items-center justify-center gap-2 rounded-[var(--ds-radius-btn)] border px-2 text-[14px] font-bold"
             style={{ background: "var(--c-cream)", borderColor: "var(--c-peach2)", color: "var(--c-brown)" }}
-            aria-label="Справка по игре"
+            aria-label={t("Справка по игре")}
           >
             <HelpCircle className="h-5 w-5" aria-hidden />
-            Справка по игре
+            {t("Справка по игре")}
           </button>
         ) : null}
       </div>
     );
   } else if (itemIsResourcePickup(def)) {
-    title = "Награда";
+    title = t("Награда");
     body = (
       <p className="text-xs leading-relaxed text-[var(--c-brown)]">
-        Это разовая награда: кликни, чтобы забрать {def.grantsCoins > 0 ? "монеты" : "энергию"} и убрать предмет с
-        клетки.
+        {t("Это разовая награда: кликни, чтобы забрать")} {def.grantsCoins > 0 ? t("монеты") : t("энергию")} {t("и убрать предмет с клетки.")}
       </p>
     );
   } else if (itemIsGenerator(def)) {
@@ -257,7 +253,7 @@ export default function GameSelectionInfoModal({
     );
     const resPct = Math.round(GENERATOR_RESOURCE_DROP_CHANCE * 100);
 
-    title = "Генератор";
+    title = t("Генератор");
     body = (
       <div className="space-y-3 text-xs text-[var(--c-browndark)]">
         <div className="flex items-center gap-2">
@@ -266,7 +262,7 @@ export default function GameSelectionInfoModal({
           </span>
           <div>
             <p className="text-sm font-black text-[var(--c-browndark)]">{def.name}</p>
-            <p className="text-[11px] text-[var(--c-brown)]">Уровень: {cell ? generatorLevelOf(cell) : 1}</p>
+            <p className="text-[11px] text-[var(--c-brown)]">{t("Уровень:")} {cell ? generatorLevelOf(cell) : 1}</p>
           </div>
         </div>
         {cell && selectedCell != null ? (
@@ -275,25 +271,24 @@ export default function GameSelectionInfoModal({
           </ul>
         ) : null}
         <p>
-          <span className="font-bold text-[var(--c-brown)]">Энергия для выдач:</span> {energy} / {maxEnergy} (та же шкала, что
-          вверху экрана).
+          <span className="font-bold text-[var(--c-brown)]">{t("Энергия для выдач:")}</span> {energy} / {maxEnergy} {t("(та же шкала, что вверху экрана).")}
         </p>
         {chain ? (
           <>
             <p>
-              <span className="font-bold text-[var(--c-brown)]">Цепочка:</span> {chain.name}
+              <span className="font-bold text-[var(--c-brown)]">{t("Цепочка:")}</span> {chain.name}
             </p>
             {lvl1 ? (
               <p>
-                <span className="font-bold text-[var(--c-brown)]">Первая ступень:</span> <ItemIcon itemId={lvl1.id} size={18} className="inline-block align-middle" /> {lvl1.name}
+                <span className="font-bold text-[var(--c-brown)]">{t("Первая ступень:")}</span> <ItemIcon itemId={lvl1.id} size={18} className="inline-block align-middle" /> {lvl1.name}
               </p>
             ) : null}
           </>
         ) : (
-          <p className="text-[var(--c-rosedark)]">Цепочка не найдена в данных ({def.spawnsChainId}).</p>
+          <p className="text-[var(--c-rosedark)]">{t("Цепочка не найдена в данных (")}{def.spawnsChainId}).</p>
         )}
         <p className="text-[11px] leading-snug text-[var(--c-brown)]">
-          С вероятностью около {resPct}% вместо предмета выпадут монеты или энергия на клетку.
+          {t("С вероятностью около")} {resPct}{t("% вместо предмета выпадут монеты или энергия на клетку.")}
         </p>
       </div>
     );
@@ -301,14 +296,14 @@ export default function GameSelectionInfoModal({
     const chainId = def.chain;
     const chain = ITEM_CHAINS[chainId];
     const gens = generatorsSpawningChain(chainId);
-    title = "Предмет и цепочка";
+    title = t("Предмет и цепочка");
     body = (
       <div className="space-y-3 text-xs text-[var(--c-browndark)]">
         <div className="flex items-center gap-2">
           <ItemIcon itemId={def.id} size={38} />
           <div>
             <p className="text-sm font-black text-[var(--c-browndark)]">{def.name}</p>
-            <p className="text-[11px] text-[var(--c-brown)]">Уровень в цепочке: {def.level}</p>
+            <p className="text-[11px] text-[var(--c-brown)]">{t("Уровень в цепочке:")} {def.level}</p>
           </div>
         </div>
         {cell && selectedCell != null && onStoreCell && onSellCell && storageUnlocked(progState.level) ? (
@@ -338,7 +333,7 @@ export default function GameSelectionInfoModal({
                         open ? "" : "opacity-40 grayscale"
                       } ${current ? "ring-2 ring-[var(--c-rose)] ring-offset-1" : ""}`}
                     >
-                      {open ? <ItemIcon itemId={it.id} size={30} /> : <HelpCircle className="h-[30px] w-[30px] text-[var(--c-peach2)]" aria-label="ещё не открыт" />}
+                      {open ? <ItemIcon itemId={it.id} size={30} /> : <HelpCircle className="h-[30px] w-[30px] text-[var(--c-peach2)]" aria-label={t("ещё не открыт")} />}
                       <span className="mt-0.5 text-center text-[11px] font-bold leading-tight text-[var(--c-brown)]">
                         {open ? it.name : "—"}
                       </span>
@@ -348,10 +343,10 @@ export default function GameSelectionInfoModal({
             </div>
           </>
         ) : (
-          <p className="text-[var(--c-rosedark)]">Цепочка не найдена ({chainId}).</p>
+          <p className="text-[var(--c-rosedark)]">{t("Цепочка не найдена (")}{chainId}).</p>
         )}
         <div>
-          <p className="mb-1 font-bold text-[var(--c-browndark)]">Генерируется из:</p>
+          <p className="mb-1 font-bold text-[var(--c-browndark)]">{t("Генерируется из:")}</p>
           {gens.length > 0 ? (
             <ul className="space-y-1">
               {gens.map((g) => (
@@ -365,13 +360,13 @@ export default function GameSelectionInfoModal({
               ))}
             </ul>
           ) : (
-            <p className="text-[11px] text-[var(--c-brown)]">Для этой цепочки в справочнике нет отдельного генератора.</p>
+            <p className="text-[11px] text-[var(--c-brown)]">{t("Для этой цепочки в справочнике нет отдельного генератора.")}</p>
           )}
         </div>
       </div>
     );
   } else {
-    body = <p className="text-xs text-[var(--c-brown)]">Нет подсказки для этого типа предмета.</p>;
+    body = <p className="text-xs text-[var(--c-brown)]">{t("Нет подсказки для этого типа предмета.")}</p>;
   }
 
   return (
@@ -396,7 +391,7 @@ export default function GameSelectionInfoModal({
             type="button"
             onClick={onClose}
             className="flex h-11 w-11 items-center justify-center rounded-[var(--ds-radius-btn)] text-[var(--c-brown)]"
-            aria-label="Закрыть"
+            aria-label={t("Закрыть")}
           >
             <X className="h-5 w-5" />
           </button>

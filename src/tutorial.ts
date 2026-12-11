@@ -16,6 +16,7 @@ import {
   type ProgressionState,
 } from "./types";
 
+import { t } from "./i18n";
 export type TutorialStep = "spawn" | "merge" | "deliver" | "free" | "decorate" | "done";
 
 const TUTORIAL_KEY = "tutorialStep";
@@ -143,26 +144,26 @@ export function tutorialTarget(
   if (step === "done" || step === "free") return null;
 
   if (step === "decorate") {
-    if (screen === "game") return { mode: "tap", selector: '[data-tut="home"]', caption: "Монет хватает — обставим кафе!" };
-    if (screen === "hub") return { mode: "tap", selector: '[data-tut="room-hall"]', caption: "Заглянем в зал" };
-    if (screen === "room") return { mode: "tap", selector: '[data-tut="buy"]', caption: "Купи — и зал оживёт" };
+    if (screen === "game") return { mode: "tap", selector: '[data-tut="home"]', caption: t("Монет хватает — обставим кафе!") };
+    if (screen === "hub") return { mode: "tap", selector: '[data-tut="room-hall"]', caption: t("Заглянем в зал") };
+    if (screen === "room") return { mode: "tap", selector: '[data-tut="buy"]', caption: t("Купи — и зал оживёт") };
     return null;
   }
 
   // Шаги на поле: с других экранов зовём обратно к игре.
-  if (screen === "hub") return { mode: "tap", selector: '[data-tut="play"]', caption: "Гости ждут!" };
+  if (screen === "hub") return { mode: "tap", selector: '[data-tut="play"]', caption: t("Гости ждут!") };
   if (screen !== "game") return null;
 
   const g = findGeneratorCell(grid);
   const spawn: TutorialTargetBase | null =
-    g == null ? null : { mode: "tap", selector: cellSel(g), caption: "Нажми — появится чайник" };
+    g == null ? null : { mode: "tap", selector: cellSel(g), caption: t("Нажми — появится чайник") };
   const pair = findMergePair(grid);
   const merge: TutorialTargetBase | null = pair
-    ? { mode: "drag", from: cellSel(pair[0]), to: cellSel(pair[1]), caption: "Соедини два одинаковых" }
+    ? { mode: "drag", from: cellSel(pair[0]), to: cellSel(pair[1]), caption: t("Соедини два одинаковых") }
     : null;
 
   if (step === "spawn") return spawn;
   if (step === "merge") return merge ?? spawn;
   // deliver: есть кнопка «Отдать» — к ней; нет — собирать дальше.
-  return { mode: "tap", selector: '[data-tut="deliver"]', caption: "Отдай гостю заказ", fallback: merge ?? spawn };
+  return { mode: "tap", selector: '[data-tut="deliver"]', caption: t("Отдай гостю заказ"), fallback: merge ?? spawn };
 }

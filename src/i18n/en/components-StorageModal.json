@@ -1,0 +1,14 @@
+{
+  "Склад ·": "Storage ·",
+  "из": "of",
+  "Выделите предмет на поле, чтобы убрать его сюда.": "Select an item on the board to put it here.",
+  "Места склада": "Storage slots",
+  "пусто": "empty",
+  "На поле нет свободной клетки — освободите место, чтобы достать предмет.": "No free cell on the board — make room to take an item out.",
+  "Нажмите на предмет — он вернётся на свободную клетку поля.": "Tap an item to put it back on a free board cell.",
+  "Ещё место · {cost} монет": "Extra slot · {cost} coins",
+  "Больше мест не бывает ({STORAGE_MAX_SLOTS})": "That's the maximum ({STORAGE_MAX_SLOTS})",
+  "Ещё место · {cost} монет (не хватает)": "Extra slot · {cost} coins (not enough)",
+  "Убрать на склад: {selName}": "To storage: {selName}",
+  "Достать на поле: {p0}": "Put on board: {p0}"
+}

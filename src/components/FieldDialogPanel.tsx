@@ -18,6 +18,7 @@ import {
 import type { FieldNPC } from "../fieldDialogs";
 import { publicAssetUrl } from "../utils/assetUrl";
 
+import { t } from "../i18n";
 export type NPCEmotion =
   | "neutral"
   | "happy"
@@ -49,8 +50,8 @@ export function useFieldDialog() {
 }
 
 const NPC_CONFIG: Record<FieldNPC, { color: string; name: string; emoji: string }> = {
-  lena: { color: "#C96E4A", name: "Лена", emoji: "👩‍🍳" },
-  tom: { color: "#4A7D9E", name: "Том", emoji: "👨‍🔧" },
+  lena: { color: "#C96E4A", name: t("Лена"), emoji: "👩‍🍳" },
+  tom: { color: "#4A7D9E", name: t("Том"), emoji: "👨‍🔧" },
 };
 
 function avatarSrc(npc: FieldNPC, emotion: NPCEmotion = "neutral"): string {

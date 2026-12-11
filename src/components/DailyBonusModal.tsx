@@ -7,6 +7,7 @@ import { Coins, Zap } from "lucide-react";
 
 import { DAILY_REWARDS } from "../dailyQuests";
 
+import { t } from "../i18n";
 export { DAILY_REWARDS };
 
 export interface DailyBonusModalProps {
@@ -37,10 +38,10 @@ export default function DailyBonusModal({
         onClick={(e) => e.stopPropagation()}
       >
         <h2 className="text-xl font-bold text-[var(--c-browndark)]" style={{ fontFamily: '"Playfair Display Variable", Georgia, serif' }}>
-          Ежедневный бонус
+          {t("Ежедневный бонус")}
         </h2>
         <p className="mt-1 text-sm font-semibold text-[var(--c-brown)]">
-          День {safeDay} из 7
+          {t("День")} {safeDay} {t("из 7")}
         </p>
 
         <div className="mt-4 flex justify-center gap-2">
@@ -65,14 +66,14 @@ export default function DailyBonusModal({
         </div>
 
         <div className="mt-5 rounded-2xl border border-[var(--c-peach2)] bg-[var(--c-peach)] py-4">
-          <p className="text-xs font-bold uppercase tracking-wide text-[var(--c-brown)]">Сегодня</p>
+          <p className="text-xs font-bold uppercase tracking-wide text-[var(--c-brown)]">{t("Сегодня")}</p>
           <div className="mt-2 flex items-center justify-center gap-4 text-lg font-bold text-[var(--c-browndark)]">
             <span className="inline-flex items-center gap-1.5">
               <Coins className="h-5 w-5 shrink-0 text-[var(--c-golddark)]" aria-hidden />
               {reward.coins}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Zap className="h-5 w-5 shrink-0" style={{ color: "var(--c-bluedark)" }} aria-label="энергия" />
+              <Zap className="h-5 w-5 shrink-0" style={{ color: "var(--c-bluedark)" }} aria-label={t("энергия")} />
               {reward.energy}
             </span>
           </div>
@@ -90,7 +91,7 @@ export default function DailyBonusModal({
           }}
           className={`mt-5 w-full text-[15px] font-bold ${canClaim ? "ds-btn-primary" : "ds-btn-secondary ds-btn-disabled"}`}
         >
-          {canClaim ? "Забрать!" : "Уже получено"}
+          {canClaim ? t("Забрать!") : t("Уже получено")}
         </button>
       </div>
     </div>

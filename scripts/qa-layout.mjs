@@ -18,10 +18,25 @@
 //
 //   node scripts/with-server.mjs scripts/qa-layout.mjs
 //   QA_ONLY=360x487 QA_SCREENS=game,hub node scripts/with-server.mjs scripts/qa-layout.mjs
+//   QA_LANG=en … — английская версия; заодно ищет на экране русский текст.
 import { chromium } from 'playwright';
 import { mkdirSync } from 'node:fs';
 
-const URL = process.env.GAME_URL ?? 'http://127.0.0.1:5174/';
+// Язык — параметр прогона: у английских строк другая длина, и матрицу гоняют на каждом.
+const LANG = process.env.QA_LANG ?? 'ru';
+const BASE_URL = process.env.GAME_URL ?? 'http://127.0.0.1:5174/';
+const URL = `${BASE_URL}${BASE_URL.includes('?') ? '&' : '?'}lang=${LANG}`;
+// Подписи кнопок, по которым ходит проверка, — на языке прогона.
+const EN = LANG === 'en';
+const RX = {
+  cont: EN ? /Continue/ : /Продолжить/,
+  contExact: EN ? 'Continue' : 'Продолжить',
+  tasks: EN ? /Tasks/ : /Задания/,
+  collection: EN ? /Collection/ : /Коллекция/,
+  upgrades: EN ? /Upgrades/ : /Улучшения/,
+  menu: EN ? /Menu/ : /Меню/,
+  settings: EN ? /^Settings$/ : /^Настройки$/,
+};
 const MIN_TAP = Number(process.env.MIN_TAP ?? 44);
 const MIN_FONT = Number(process.env.MIN_FONT ?? 11);
 const MIN_FONT_DESKTOP = Number(process.env.MIN_FONT_DESKTOP ?? 12);
@@ -77,13 +92,13 @@ async function newPlayerPage(w, h, fresh = false) {
       localStorage.setItem('finaleShown', '1');
     });
     await p.reload();
-    await p.getByRole('button', { name: /Продолжить/ }).click({ timeout: 15_000 });
+    await p.getByRole('button', { name: RX.cont }).click({ timeout: 15_000 });
     await p.waitForSelector('.dm-choice', { timeout: 10_000 });
   } else if (!fresh) {
     // Сохранение из localStorage игра читает при запуске — после записи перезагружаем.
     await p.evaluate(seed);
     await p.reload();
-    await p.getByRole('button', { name: /Продолжить/ }).click({ timeout: 15_000 });
+    await p.getByRole('button', { name: RX.cont }).click({ timeout: 15_000 });
     await p.waitForTimeout(500);
     await closeOverlays(p);
   }
@@ -138,7 +153,7 @@ const NAV = {
     });
     // После перезагрузки игра возвращается в меню: путь к полю тот же, каким идёт игрок.
     await p.reload();
-    await p.getByRole('button', { name: /Продолжить/ }).click({ timeout: 15_000 }).catch(() => {});
+    await p.getByRole('button', { name: RX.cont }).click({ timeout: 15_000 }).catch(() => {});
     await p.waitForTimeout(500);
     await closeOverlays(p);
     if (!(await p.locator('[data-grid-cell-index]').count())) {
@@ -149,12 +164,12 @@ const NAV = {
     await p.waitForSelector('[data-tut="deliver"]', { timeout: 15_000 });
   },
   // Карточки-справки на поле: предмет из заказа и выделенный генератор (там жил эмодзи 🔍-генератора).
-  iteminfo: async p => { await NAV.game(p); await click(p, '[title="Подсказка по предмету"]'); },
+  iteminfo: async p => { await NAV.game(p); await click(p, '[data-item-hint]'); },
   geninfo: async p => {
     await NAV.game(p);
     await p.locator('[data-grid-cell-index]:has(img[src*="items/gen_"])').first().click({ timeout: 5000 });
     await p.waitForTimeout(300);
-    await click(p, '[aria-label^="Информация о выделенной клетке"]');
+    await click(p, '[data-cell-info]');
   },
   // Склад с кухни (src/storage.ts): полный, 12 мест, предметы с самыми длинными названиями.
   storage: async p => {
@@ -173,11 +188,11 @@ const NAV = {
       localStorage.setItem(key, JSON.stringify(save));
     });
     await p.reload();
-    await p.getByRole('button', { name: /Продолжить/ }).first().click({ timeout: 15_000 }).catch(() => {});
+    await p.getByRole('button', { name: RX.cont }).first().click({ timeout: 15_000 }).catch(() => {});
     await p.waitForTimeout(500);
     await NAV.game(p);
     for (let i = 0; i < 4; i++) {
-      const cont = p.getByRole('button', { name: 'Продолжить', exact: true });
+      const cont = p.getByRole('button', { name: RX.contExact, exact: true });
       if (!(await cont.count())) break;
       await cont.first().click();
       await p.waitForTimeout(400);
@@ -202,7 +217,7 @@ const NAV = {
       localStorage.setItem(key, JSON.stringify(save));
     });
     await p.reload();
-    await p.getByRole('button', { name: /Продолжить/ }).first().click({ timeout: 15_000 }).catch(() => {});
+    await p.getByRole('button', { name: RX.cont }).first().click({ timeout: 15_000 }).catch(() => {});
     await p.waitForTimeout(500);
     await closeOverlays(p);
     await NAV.room(p);
@@ -222,7 +237,7 @@ const NAV = {
       localStorage.setItem(key, JSON.stringify(save));
     });
     await p.reload();
-    await p.getByRole('button', { name: /Продолжить/ }).first().click({ timeout: 15_000 }).catch(() => {});
+    await p.getByRole('button', { name: RX.cont }).first().click({ timeout: 15_000 }).catch(() => {});
     await p.waitForTimeout(500);
     await closeOverlays(p);
     await NAV.room(p);
@@ -237,7 +252,7 @@ const NAV = {
       localStorage.setItem(key, JSON.stringify(save));
     });
     await p.reload();
-    await p.getByRole('button', { name: /Продолжить/ }).first().click({ timeout: 15_000 }).catch(() => {});
+    await p.getByRole('button', { name: RX.cont }).first().click({ timeout: 15_000 }).catch(() => {});
     await p.waitForTimeout(500);
     await closeOverlays(p);
     await NAV.room(p);
@@ -255,11 +270,11 @@ const NAV = {
     await p.locator('[data-mood="garland"]').first().click({ timeout: 10_000 });
     await p.waitForSelector('.room-canvas[data-mood="garland"]', { timeout: 5_000 });
   },
-  daily: async p => { await NAV.hub(p); await clickText(p, /Задания/); },
-  collection: async p => { await NAV.hub(p); await clickText(p, /Коллекция/); },
-  shop: async p => { await NAV.hub(p); await clickText(p, /Улучшения/); },
-  menu: async p => { await NAV.hub(p); await clickText(p, /Меню/); },
-  settings: async p => { await NAV.menu(p); await clickText(p, /^Настройки$/); },
+  daily: async p => { await NAV.hub(p); await clickText(p, RX.tasks); },
+  collection: async p => { await NAV.hub(p); await clickText(p, RX.collection); },
+  shop: async p => { await NAV.hub(p); await clickText(p, RX.upgrades); },
+  menu: async p => { await NAV.hub(p); await clickText(p, RX.menu); },
+  settings: async p => { await NAV.menu(p); await clickText(p, RX.settings); },
 };
 
 async function seedEndless(p) {
@@ -278,13 +293,13 @@ async function seedEndless(p) {
     localStorage.setItem('finaleShown', '1');
   });
   await p.reload();
-  await p.getByRole('button', { name: /Продолжить/ }).first().click({ timeout: 15_000 }).catch(() => {});
+  await p.getByRole('button', { name: RX.cont }).first().click({ timeout: 15_000 }).catch(() => {});
   await p.waitForTimeout(500);
   await closeOverlays(p);
 }
 
 async function audit(p, w, h) {
-  return p.evaluate(({ MIN_TAP, MIN_FONT, MIN_FONT_DESKTOP, MIN_CELL, w }) => {
+  return p.evaluate(({ MIN_TAP, MIN_FONT, MIN_FONT_DESKTOP, MIN_CELL, w, EN }) => {
     const out = [];
     const vw = innerWidth, vh = innerHeight;
     const name = el => (el.getAttribute('aria-label') || el.innerText || el.getAttribute('title') || el.className?.toString?.() || el.tagName).trim().replace(/\s+/g, ' ').slice(0, 40);
@@ -424,8 +439,24 @@ async function audit(p, w, h) {
       if (hits.size) out.push(['emoji', `эмодзи в интерфейсе: ${[...hits].slice(0, 5).map(x => `«${x}»`).join(', ')}`]);
     }
     for (const [k, list] of fontHits) out.push(['font', `кегль ${k} < ${minFont}: ${list.map(s => `«${s}»`).join(', ')}`]);
+    // Английская версия: ни одной видимой русской строки — ни в тексте, ни в подписях для чтеца.
+    if (EN) {
+      const ru = new Set();
+      const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      for (let n = tw.nextNode(); n; n = tw.nextNode()) {
+        const t = n.textContent ?? '';
+        if (!/[А-Яа-яЁё]/.test(t) || !n.parentElement || !visible(n.parentElement)) continue;
+        if (n.parentElement.closest('[data-lang-picker]')) continue; // «Русский» в переключателе — намеренно
+        ru.add(t.trim().slice(0, 40));
+      }
+      for (const el of document.querySelectorAll('[aria-label],[title],img[alt]')) {
+        const t = el.getAttribute('aria-label') || el.getAttribute('title') || el.getAttribute('alt') || '';
+        if (/[А-Яа-яЁё]/.test(t) && visible(el)) ru.add(t.trim().slice(0, 40));
+      }
+      if (ru.size) out.push(['lang', `русский текст в английской версии (${ru.size}): ${[...ru].slice(0, 6).map(x => `«${x}»`).join(', ')}`]);
+    }
     return out;
-  }, { MIN_TAP, MIN_FONT, MIN_FONT_DESKTOP, MIN_CELL, w });
+  }, { MIN_TAP, MIN_FONT, MIN_FONT_DESKTOP, MIN_CELL, w, EN });
 }
 
 for (const [w, h] of windows) {

@@ -21,6 +21,7 @@ import {
   reconstructionOrdersProgress,
 } from "../reconstruction";
 
+import { t } from "../i18n";
 export interface CafeHubScreenProps {
   energy: number;
   maxEnergy: number;
@@ -103,9 +104,9 @@ export default function CafeHubScreen({
     >
       <header className="ds-topbar">
         <button type="button" onClick={onBackToMenu} className="ds-pill-home shrink-0">
-          ← Меню
+          {t("← Меню")}
         </button>
-        <h1 className="ds-topbar-title">Дом</h1>
+        <h1 className="ds-topbar-title">{t("Дом")}</h1>
         <motion.button
           type="button"
           whileTap={{ scale: 0.97 }}
@@ -119,7 +120,7 @@ export default function CafeHubScreen({
           transition={pulsePlayButton ? { duration: 1.1, repeat: Infinity, ease: "easeInOut" } : undefined}
           className="ds-btn-primary shrink-0 px-3 py-2 text-[12px]"
         >
-          Играть
+          {t("Играть")}
         </motion.button>
       </header>
 
@@ -139,7 +140,7 @@ export default function CafeHubScreen({
               <div className="mb-0.5 flex items-center gap-0.5">
                 <Star className="h-2.5 w-2.5 shrink-0" style={{ color: "var(--c-golddark)" }} aria-hidden />
                 <span className="text-[11px] font-medium" style={{ color: "var(--c-brown)" }}>
-                  Уровень {level}
+                  {t("Уровень")} {level}
                 </span>
               </div>
               <div className="ds-progress w-full max-w-[140px]">
@@ -162,7 +163,7 @@ export default function CafeHubScreen({
               <span className="ds-badge absolute -right-0.5 -top-0.5 z-[1] min-w-[16px] px-1">{dailyUnclaimedCount}</span>
             ) : null}
             <ClipboardList className="h-5 w-5" style={{ color: "var(--c-rosedark)" }} aria-hidden />
-            <span>Задания</span>
+            <span>{t("Задания")}</span>
           </button>
           <button
             type="button"
@@ -175,7 +176,7 @@ export default function CafeHubScreen({
               <span className="ds-badge absolute -right-0.5 -top-0.5 z-[1] min-w-[16px] px-1">{shopAffordableCount}</span>
             ) : null}
             <Wrench className="h-5 w-5" style={{ color: "var(--c-rosedark)" }} aria-hidden />
-            <span>Улучшения</span>
+            <span>{t("Улучшения")}</span>
           </button>
           <button
             type="button"
@@ -184,7 +185,7 @@ export default function CafeHubScreen({
             className={`ds-hub-util-btn ${!onOpenCollection ? "cursor-not-allowed opacity-50" : ""}`}
           >
             <BookOpen className="h-5 w-5" style={{ color: "var(--c-rosedark)" }} aria-hidden />
-            <span>Коллекция</span>
+            <span>{t("Коллекция")}</span>
           </button>
         </div>
 
@@ -193,11 +194,11 @@ export default function CafeHubScreen({
             <div className="mb-1 flex items-center gap-1.5">
               <Star className="h-4 w-4 shrink-0" style={{ color: "var(--c-golddark)" }} aria-hidden />
               <span className="text-[13px] font-bold" style={{ color: "var(--c-browndark)" }}>
-                Слава кафе{fame.stars > 0 ? ` · звёзд: ${fame.stars}` : ""}
+                {t("Слава кафе")}{fame.stars > 0 ? t(" · звёзд: {stars}", { stars: fame.stars }) : ""}
               </span>
             </div>
             <p className="mb-2 text-[12px] font-medium leading-snug" style={{ color: "var(--c-brown)" }}>
-              Все комнаты готовы. Каждый заказ прибавляет славы, а за звезду — награда.
+              {t("Все комнаты готовы. Каждый заказ прибавляет славы, а за звезду — награда.")}
             </p>
             <div className="ds-progress mb-1 w-full">
               <div
@@ -207,9 +208,9 @@ export default function CafeHubScreen({
             </div>
             <div className="flex justify-between text-[12px] font-medium tabular-nums" style={{ color: "var(--c-brown)" }}>
               <span>
-                Заказов: {fame.orders}/{fame.goal}
+                {t("Заказов:")} {fame.orders}/{fame.goal}
               </span>
-              <span>Звезда: +{fame.reward} монет</span>
+              <span>{t("Звезда: +")}{fame.reward} {t("монет")}</span>
             </div>
           </div>
         ) : null}
@@ -237,7 +238,7 @@ export default function CafeHubScreen({
                   />
                 </div>
                 <div className="text-[11px] font-medium tabular-nums" style={{ color: "var(--c-brown)" }}>
-                  Заказов: {Math.min(reconOrders.current, reconOrders.target)}/{reconOrders.target}
+                  {t("Заказов:")} {Math.min(reconOrders.current, reconOrders.target)}/{reconOrders.target}
                 </div>
               </>
             ) : null}
@@ -270,7 +271,7 @@ export default function CafeHubScreen({
                   disabled={!canDeliverReconstructionItem}
                   className={`w-full ${canDeliverReconstructionItem ? "ds-btn-primary" : "ds-btn-secondary opacity-60"}`}
                 >
-                  {canDeliverReconstructionItem ? "Сдать предмет" : "Нужный предмет не найден на поле"}
+                  {canDeliverReconstructionItem ? t("Сдать предмет") : t("Нужный предмет не найден на поле")}
                 </button>
                 {reconLine ? (
                   <div
@@ -296,7 +297,7 @@ export default function CafeHubScreen({
             ) : null}
 
             <div className="mt-2 text-[11px] font-medium" style={{ color: "var(--c-muted)" }}>
-              Награда: {reconStage.rewardCoins} монет · {reconStage.rewardXp} опыта
+              {t("Награда:")} {reconStage.rewardCoins} {t("монет ·")} {reconStage.rewardXp} {t("опыта")}
             </div>
           </div>
         ) : null}
@@ -309,7 +310,7 @@ export default function CafeHubScreen({
           .map((act, i, acts) => (
             <section key={act} className={i > 0 ? "mt-3" : undefined}>
               <p className="mb-1.5 text-center text-[11px] font-medium" style={{ color: "var(--c-muted)" }}>
-                {acts.length > 1 ? ACT_TITLES[act] : "Комнаты"}
+                {acts.length > 1 ? ACT_TITLES[act] : t("Комнаты")}
               </p>
               <div className="hub-rooms pb-[env(safe-area-inset-bottom,12px)]">
                 {HUB_ZONES.filter((z) => z.act === act).map((zone) => {
@@ -327,14 +328,14 @@ export default function CafeHubScreen({
                       data-tut={`room-${zone.id}`}
                       onClick={() => onNavigateRoom(zone.id)}
                       className={`hub-room${isOpen ? "" : " hub-room--locked"}`}
-                      aria-label={isOpen ? `${zone.displayName}, обставлено ${furnBought} из ${furnTotal}` : `${zone.displayName}, откроется на уровне ${zone.unlockLevel}`}
+                      aria-label={isOpen ? t("{displayName}, обставлено {furnBought} из {furnTotal}", { displayName: zone.displayName, furnBought, furnTotal }) : t("{displayName}, откроется на уровне {unlockLevel}", { displayName: zone.displayName, unlockLevel: zone.unlockLevel })}
                     >
                       <span className="hub-room__pic">
                         {bg ? <img src={asset(bg)} alt="" draggable={false} loading="lazy" /> : null}
                         {!isOpen ? (
                           <span className="hub-room__lock">
                             <Lock className="h-4 w-4" aria-hidden />
-                            Ур. {zone.unlockLevel}
+                            {t("Ур.")} {zone.unlockLevel}
                           </span>
                         ) : done ? (
                           <span className="hub-room__done">✓</span>
@@ -354,7 +355,7 @@ export default function CafeHubScreen({
                           </span>
                         </span>
                       ) : (
-                        <span className="hub-room__hint">{levelsLeft > 0 ? `ещё ${levelsLeft} ур.` : "скоро"}</span>
+                        <span className="hub-room__hint">{levelsLeft > 0 ? t("ещё {levelsLeft} ур.", { levelsLeft }) : t("скоро")}</span>
                       )}
                     </button>
                   );

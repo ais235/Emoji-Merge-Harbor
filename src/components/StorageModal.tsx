@@ -7,6 +7,7 @@ import { ALL_ITEMS, type GridCell, type ItemId } from "../types";
 import { ItemIcon } from "./ItemIcon";
 import { cellIsStorable, checkBuyStorageSlot, nearestEmptyCell, STORAGE_MAX_SLOTS } from "../storage";
 
+import { t } from "../i18n";
 export interface StorageModalProps {
   open: boolean;
   onClose: () => void;
@@ -44,10 +45,10 @@ export default function StorageModal({
   const buy = checkBuyStorageSlot(slots, playerLevel, coins);
   const buyLabel =
     buy.ok === true
-      ? `Ещё место · ${buy.cost} монет`
+      ? t("Ещё место · {cost} монет", { cost: buy.cost })
       : buy.reason === "max"
-        ? `Больше мест не бывает (${STORAGE_MAX_SLOTS})`
-        : `Ещё место · ${buy.cost} монет (не хватает)`;
+        ? t("Больше мест не бывает ({STORAGE_MAX_SLOTS})", { STORAGE_MAX_SLOTS })
+        : t("Ещё место · {cost} монет (не хватает)", { cost: buy.cost });
   const selName = selected?.item ? ALL_ITEMS[selected.item]?.name : "";
 
   return (
@@ -67,13 +68,13 @@ export default function StorageModal({
       >
         <div className="sticky top-0 z-[1] flex items-center justify-between border-b border-[var(--c-peach2)] bg-[var(--c-peach)] py-1 pl-3 pr-1">
           <h2 id="storage-title" className="text-sm font-black text-[var(--c-browndark)]">
-            Склад · {items.length} из {slots}
+            {t("Склад ·")} {items.length} {t("из")} {slots}
           </h2>
           <button
             type="button"
             onClick={onClose}
             className="flex h-11 w-11 items-center justify-center rounded-[var(--ds-radius-btn)] text-[var(--c-brown)]"
-            aria-label="Закрыть"
+            aria-label={t("Закрыть")}
           >
             <X className="h-5 w-5" />
           </button>
@@ -89,12 +90,12 @@ export default function StorageModal({
               style={{ background: "var(--c-rosedark)", borderColor: "var(--c-rosedark)", color: "var(--c-cream)" }}
             >
               {selected?.item ? <ItemIcon itemId={selected.item} size={24} /> : null}
-              {full ? "Склад полон" : `Убрать на склад: ${selName}`}
+              {full ? t("Склад полон") : t("Убрать на склад: {selName}", { selName })}
             </button>
           ) : (
-            <p className="text-[12px]">Выделите предмет на поле, чтобы убрать его сюда.</p>
+            <p className="text-[12px]">{t("Выделите предмет на поле, чтобы убрать его сюда.")}</p>
           )}
-          <ul className="grid grid-cols-4 gap-2" aria-label="Места склада">
+          <ul className="grid grid-cols-4 gap-2" aria-label={t("Места склада")}>
             {Array.from({ length: slots }, (_, i) => {
               const id = items[i];
               if (!id) {
@@ -103,7 +104,7 @@ export default function StorageModal({
                     key={i}
                     className="flex aspect-square min-h-11 items-center justify-center rounded-lg border border-dashed border-[var(--c-peach2)] text-[11px]"
                   >
-                    пусто
+                    {t("пусто")}
                   </li>
                 );
               }
@@ -115,7 +116,7 @@ export default function StorageModal({
                     disabled={noRoom}
                     onClick={() => onTake(i)}
                     className="flex aspect-square min-h-11 w-full flex-col items-center justify-center rounded-lg border border-[var(--c-peach2)] bg-[var(--c-peach)] p-1 disabled:opacity-60"
-                    aria-label={`Достать на поле: ${ALL_ITEMS[id]?.name ?? id}`}
+                    aria-label={t("Достать на поле: {p0}", { p0: ALL_ITEMS[id]?.name ?? id })}
                   >
                     <ItemIcon itemId={id} size={36} />
                   </button>
@@ -124,7 +125,7 @@ export default function StorageModal({
             })}
           </ul>
           <p className="text-[12px]">
-            {noRoom ? "На поле нет свободной клетки — освободите место, чтобы достать предмет." : "Нажмите на предмет — он вернётся на свободную клетку поля."}
+            {noRoom ? t("На поле нет свободной клетки — освободите место, чтобы достать предмет.") : t("Нажмите на предмет — он вернётся на свободную клетку поля.")}
           </p>
           <button
             type="button"

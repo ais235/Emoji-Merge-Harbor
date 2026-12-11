@@ -12,6 +12,7 @@
 import { useEffect, useState } from "react";
 import { publicAssetUrl as asset } from "../utils/assetUrl";
 
+import { t } from "../i18n";
 export const FACADE_STAGES = ["facade-old", "facade-s1", "facade-s2", "facade-s3", "facade-new"] as const;
 export const FACADE_STAGE_SEEN_KEY = "facadeStageSeen";
 
@@ -73,10 +74,10 @@ export default function FacadeHero({ restoration }: { restoration: number }) {
 
   const chip =
     restoration >= 1
-      ? "Кафе снова открыто!"
+      ? t("Кафе снова открыто!")
       : celebrate
-        ? "Новый этап ремонта!"
-        : `Кафе восстановлено на ${Math.round(restoration * 100)}%`;
+        ? t("Новый этап ремонта!")
+        : t("Кафе восстановлено на {p0}%", { p0: Math.round(restoration * 100) });
 
   return (
     <div className={`hub-hero mb-3${celebrate ? " hub-hero--celebrate" : ""}`} data-facade-stage={revealed ? stage : from}>

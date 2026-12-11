@@ -7,6 +7,7 @@ import { Coins, X } from "lucide-react";
 import { META_COIN_UPGRADES, UPGRADES } from "../progressionData";
 import type { Upgrade } from "../types";
 
+import { t } from "../i18n";
 const SHOP_UPGRADES: Upgrade[] = META_COIN_UPGRADES.map((id) => UPGRADES.find((u) => u.id === id)).filter(
   (u): u is Upgrade => u != null
 );
@@ -15,15 +16,15 @@ function effectLabel(u: Upgrade): string {
   const pct = Math.round(u.effectValue * 100);
   switch (u.effectType) {
     case "energy_max":
-      return `+${u.effectValue} к макс. энергии`;
+      return t("+{effectValue} к макс. энергии", { effectValue: u.effectValue });
     case "box_loot_chance":
-      return `+${pct}% к шансу находки в ящике`;
+      return t("+{pct}% к шансу находки в ящике", { pct });
     case "free_spawn_chance":
-      return `+${pct}% бесплатного спавна`;
+      return t("+{pct}% бесплатного спавна", { pct });
     case "income_bonus":
-      return `+${pct}% монет за заказ`;
+      return t("+{pct}% монет за заказ", { pct });
     case "bonus_chance":
-      return `+${pct}% к шансу двойных монет`;
+      return t("+{pct}% к шансу двойных монет", { pct });
     default:
       return u.description;
   }
@@ -32,17 +33,17 @@ function effectLabel(u: Upgrade): string {
 function groupLabel(u: Upgrade): string {
   switch (u.effectType) {
     case "energy_max":
-      return "Энергия";
+      return t("Энергия");
     case "box_loot_chance":
-      return "Находки";
+      return t("Находки");
     case "free_spawn_chance":
-      return "Бесплатный спавн";
+      return t("Бесплатный спавн");
     case "income_bonus":
-      return "Доход";
+      return t("Доход");
     case "bonus_chance":
-      return "Чаевые";
+      return t("Чаевые");
     default:
-      return "Бонус";
+      return t("Бонус");
   }
 }
 
@@ -82,14 +83,14 @@ export default function CoinShopModal({
           style={{ borderColor: "var(--c-peach2)", background: "var(--c-peach)" }}
         >
           <h2 id="coin-shop-title" className="flex items-center gap-1 text-[13px] font-medium" style={{ color: "var(--c-browndark)" }}>
-            Улучшения за <Coins className="h-3.5 w-3.5 shrink-0" style={{ color: "var(--c-golddark)" }} aria-hidden />
+            {t("Улучшения за")} <Coins className="h-3.5 w-3.5 shrink-0" style={{ color: "var(--c-golddark)" }} aria-hidden />
           </h2>
           <button
             type="button"
             onClick={onClose}
             className="flex h-11 w-11 items-center justify-center rounded-[var(--ds-radius-btn)] border transition-transform active:scale-[0.97]"
             style={{ borderColor: "var(--c-peach2)", color: "var(--c-brown)" }}
-            aria-label="Закрыть"
+            aria-label={t("Закрыть")}
           >
             <X className="h-5 w-5" />
           </button>
@@ -125,7 +126,7 @@ export default function CoinShopModal({
                     {u.description}
                   </p>
                   <p className="mb-2 text-[11px] font-bold leading-snug" style={{ color: "var(--c-greendark)" }}>
-                    Эффект: {effectLabel(u)}
+                    {t("Эффект:")} {effectLabel(u)}
                   </p>
                   <div className="mb-2 flex items-center justify-between text-[12px]">
                     <span className="inline-flex items-center gap-1 font-medium" style={{ color: "var(--c-golddark)" }}>
@@ -134,12 +135,12 @@ export default function CoinShopModal({
                     </span>
                     {owned ? (
                       <span className="font-medium" style={{ color: "var(--c-greendark)" }}>
-                        Куплено
+                        {t("Куплено")}
                       </span>
                     ) : !isUnlocked ? (
-                      <span style={{ color: "var(--c-muted)" }}>Ур. {u.requiredLevel}</span>
+                      <span style={{ color: "var(--c-muted)" }}>{t("Ур.")} {u.requiredLevel}</span>
                     ) : !canAfford ? (
-                      <span style={{ color: "var(--c-rose)" }}>Не хватает</span>
+                      <span style={{ color: "var(--c-rose)" }}>{t("Не хватает")}</span>
                     ) : null}
                   </div>
                   <button
@@ -156,7 +157,7 @@ export default function CoinShopModal({
                           : "ds-btn-secondary ds-btn-disabled w-full"
                     }
                   >
-                    {owned ? "В наличии" : "Купить"}
+                    {owned ? t("В наличии") : t("Купить")}
                   </button>
                 </li>
               );

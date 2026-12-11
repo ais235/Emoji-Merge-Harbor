@@ -2,6 +2,7 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
+import { translateDeep } from "./i18n";
 
 export const DAILY_QUEST_STORAGE_KEY = "dailyQuests";
 
@@ -22,7 +23,7 @@ export type DailyQuestsState = {
 export const DAILY_REWARDS: Record<
   number,
   { coins: number; energy: number; subtitle?: string }
-> = {
+> = translateDeep({
   1: { coins: 50, energy: 10 },
   2: { coins: 75, energy: 10 },
   3: { coins: 100, energy: 15 },
@@ -30,20 +31,20 @@ export const DAILY_REWARDS: Record<
   5: { coins: 150, energy: 20 },
   6: { coins: 200, energy: 20 },
   7: { coins: 300, energy: 30, subtitle: "Отличная неделя!" },
-};
+});
 
-export const DAILY_QUESTS = [
+export const DAILY_QUESTS = translateDeep([
   { id: "dq_orders", text: "Выполни 3 заказа", goal: 3, reward: 80 },
   { id: "dq_merges", text: "Слей 10 предметов", goal: 10, reward: 60 },
   { id: "dq_coins", text: "Заработай 100 монет", goal: 100, reward: 50 },
-] as const;
+ ] as const);
 
-export const WEEKLY_QUEST = {
+export const WEEKLY_QUEST = translateDeep({
   id: "wq_upgrades",
   text: "Купи 2 улучшения",
   goal: 2,
   reward: 500,
-};
+});
 
 export function todayKey(): string {
   const d = new Date();

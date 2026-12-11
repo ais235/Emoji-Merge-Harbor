@@ -6,6 +6,7 @@
 import type { GridCell } from "../types";
 import { isSealedFieldCell } from "../types";
 
+import { t } from "../i18n";
 export const FIELD_CONSTANTS = {
   ZONE_1_MERGES_PER_TILE: 2,
   /** Первое открытие клетки зоны 1 после стольких подходящих слияний (0 — сразу по кратности). */
@@ -36,10 +37,10 @@ export interface FieldZoneEntry {
 }
 
 export const FIELD_ZONES: FieldZoneEntry[] = [
-  { id: "zone_0", name: "Стартовая зона", distMin: 0, distMax: 2, opensVia: "start" },
+  { id: "zone_0", name: t("Стартовая зона"), distMin: 0, distMax: 2, opensVia: "start" },
   {
     id: "zone_1",
-    name: "Ближняя зона",
+    name: t("Ближняя зона"),
     distMin: 3,
     distMax: 4,
     opensVia: "merges",
@@ -49,7 +50,7 @@ export const FIELD_ZONES: FieldZoneEntry[] = [
   },
   {
     id: "zone_2",
-    name: "Средняя зона",
+    name: t("Средняя зона"),
     distMin: 5,
     distMax: 6,
     opensVia: "orders",
@@ -59,7 +60,7 @@ export const FIELD_ZONES: FieldZoneEntry[] = [
     id: "zone_3",
     // distMax с запасом покрывает самые дальние углы поля (для 9×12 манхэттен от центра = 10).
     // При distMax: 9 две угловые клетки не попадали ни в одну очередь и не открывались никогда.
-    name: "Дальняя зона",
+    name: t("Дальняя зона"),
     distMin: 7,
     distMax: 12,
     opensVia: "orders",

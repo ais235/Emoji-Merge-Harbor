@@ -16,8 +16,9 @@ import { getRoomVisual } from "../story/roomData";
 import type { ActiveZone, ProgressionState } from "../types";
 import { progressZoneId } from "../types";
 
+import { t } from "../i18n";
 function zoneTitle(z: ActiveZone): string {
-  return HUB_ZONES.find((h) => h.id === z)?.displayName ?? "Комната";
+  return HUB_ZONES.find((h) => h.id === z)?.displayName ?? t("Комната");
 }
 
 /**
@@ -137,10 +138,10 @@ export default function RoomScreen({
       <header className="ds-topbar -mx-2 -mt-2 mb-2 rounded-none px-2">
         <button type="button" onClick={onBack} className="ds-pill-home shrink-0 gap-1.5">
           <Home className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden />
-          Дом
+          {t("Дом")}
         </button>
         <h1 className="ds-topbar-title">{zoneTitle(activeZone)}</h1>
-        <div className="ds-stat-pill shrink-0" title="Монеты">
+        <div className="ds-stat-pill shrink-0" title={t("Монеты")}>
           <Coins className="h-3.5 w-3.5 shrink-0" style={{ color: "var(--c-golddark)" }} aria-hidden />
           <span className="truncate font-medium tabular-nums">{progState.coins}</span>
         </div>
@@ -149,7 +150,7 @@ export default function RoomScreen({
       {adsAvailable() ? (
       <section className="ds-card mb-2 p-3">
         <div className="mb-2 text-[12px] font-medium" style={{ color: "var(--c-brown)" }}>
-          Реклама
+          {t("Реклама")}
         </div>
         <button
           type="button"
@@ -159,7 +160,7 @@ export default function RoomScreen({
             adCoinsCooldownMs > 0 ? "ds-btn-secondary ds-btn-disabled" : "ds-btn-primary"
           }`}
         >
-          {adCooldownLabel ? `Доступно через ${adCooldownLabel}` : `Смотреть рекламу и получить +${adCoinsReward} монет`}
+          {adCooldownLabel ? t("Доступно через {adCooldownLabel}", { adCooldownLabel }) : t("Смотреть рекламу и получить +{adCoinsReward} монет", { adCoinsReward })}
         </button>
       </section>
       ) : null}
@@ -168,13 +169,13 @@ export default function RoomScreen({
       {totalLayers > 0 ? (
         <>
           <p className="mb-2 text-center text-[11px] font-medium" style={{ color: "var(--c-brown)" }}>
-            Обустроено: {placedCount} из {totalLayers} предметов
+            {t("Обустроено:")} {placedCount} {t("из")} {totalLayers} {t("предметов")}
           </p>
 
           {ROOM_EDITOR ? (
             <div className="mb-2 flex justify-center">
               <button type="button" onClick={toggleRoomEditor} className="ds-btn-secondary min-h-0 py-2 text-[11px]">
-                {roomEditorOpen ? "Скрыть редактор раскладки" : "Редактор раскладки"}
+                {roomEditorOpen ? t("Скрыть редактор раскладки") : t("Редактор раскладки")}
               </button>
             </div>
           ) : null}
@@ -228,7 +229,7 @@ export default function RoomScreen({
           className="mb-3 flex h-[220px] w-full shrink-0 items-center justify-center rounded-[var(--ds-radius-card)] border text-[12px] font-medium"
           style={{ background: "var(--c-peach)", borderColor: "var(--c-peach2)", color: "var(--c-muted)" }}
         >
-          Нет сцены для этой зоны
+          {t("Нет сцены для этой зоны")}
         </div>
       )}
       </div>
@@ -237,7 +238,7 @@ export default function RoomScreen({
         {purchasedHere.length > 0 ? (
           <section>
             <h2 className="mb-2 text-[11px] font-medium" style={{ color: "var(--c-muted)" }}>
-              Уже в комнате
+              {t("Уже в комнате")}
             </h2>
             <ul className="flex flex-wrap gap-1.5">
               {purchasedHere.map((u) => (
@@ -274,7 +275,7 @@ export default function RoomScreen({
           <button type="button" className="ds-card room-shop-hint mb-3 flex min-h-[48px] w-full items-center gap-2 text-left" onClick={onOpenCoinShop} data-room-shop-hint>
             <Wrench className="h-5 w-5 shrink-0" style={{ color: "var(--c-rosedark)" }} aria-hidden />
             <span className="flex-1 text-[13px] font-bold leading-snug" style={{ color: "var(--c-browndark)" }}>
-              Монет хватает на улучшения кафе: {shopCount}
+              {t("Монет хватает на улучшения кафе:")} {shopCount}
             </span>
             <ArrowRight className="h-4 w-4 shrink-0" style={{ color: "var(--c-brown)" }} aria-hidden />
           </button>
@@ -283,7 +284,7 @@ export default function RoomScreen({
         <section>
           {availableHere.length > 0 ? (
             <h2 className="mb-2 text-[11px] font-medium" style={{ color: "var(--c-muted)" }}>
-              Купить
+              {t("Купить")}
             </h2>
           ) : null}
           {availableHere.length === 0 ? (
@@ -304,7 +305,7 @@ export default function RoomScreen({
                       {img ? <img src={publicAssetUrl(img)} alt="" loading="lazy" draggable={false} /> : null}
                       {!isUnlocked ? (
                         <span className="room-shop__lock">
-                          <Lock className="h-3.5 w-3.5" aria-hidden /> Ур. {u.requiredLevel}
+                          <Lock className="h-3.5 w-3.5" aria-hidden /> {t("Ур.")} {u.requiredLevel}
                         </span>
                       ) : null}
                     </div>
@@ -323,9 +324,9 @@ export default function RoomScreen({
                         className={`flex h-11 w-full items-center justify-center gap-1 px-1 text-[13px] font-bold ${canBuy ? "ds-btn-primary" : "ds-btn-secondary ds-btn-disabled"}`}
                       >
                         {!zoneUnlocked ? (
-                          "Комната закрыта"
+                          t("Комната закрыта")
                         ) : !isUnlocked ? (
-                          `Нужен ур. ${u.requiredLevel}`
+                          t("Нужен ур. {requiredLevel}", { requiredLevel: u.requiredLevel })
                         ) : (
                           <>
                             <Coins className="h-4 w-4 shrink-0" style={{ color: canBuy ? "#fff6dc" : "var(--c-golddark)" }} aria-hidden />
@@ -372,34 +373,34 @@ function RoomDoneCard({
     <div className="room-done" data-room-done>
       <PartyPopper className="room-done__icon" aria-hidden />
       <p className="text-[17px] font-black leading-tight" style={{ color: "var(--c-browndark)" }}>
-        {here?.displayName ?? "Комната"} — готово!
+        {here?.displayName ?? t("Комната")} {t("— готово!")}
       </p>
       <p className="text-[13px] font-medium" style={{ color: "var(--c-brown)" }}>
-        Всё на своих местах. Гостям здесь уютно, как при бабушке.
+        {t("Всё на своих местах. Гостям здесь уютно, как при бабушке.")}
       </p>
       {next == null ? (
         <>
-          <p className="text-[13px] font-bold" style={{ color: "var(--c-greendark)" }}>Это была последняя комната. Спасибо!</p>
+          <p className="text-[13px] font-bold" style={{ color: "var(--c-greendark)" }}>{t("Это была последняя комната. Спасибо!")}</p>
           {endlessOpen ? (
             <p className="text-[13px] font-medium" style={{ color: "var(--c-browndark)" }}>
-              Кафе работает дальше: заказы приносят звёзды славы, а каждой комнате можно выбрать настроение.
+              {t("Кафе работает дальше: заказы приносят звёзды славы, а каждой комнате можно выбрать настроение.")}
             </p>
           ) : null}
         </>
       ) : nextOpen ? (
         <button type="button" className="ds-btn-primary room-done__btn" onClick={() => onOpenRoom(next.id)}>
-          Дальше: {next.displayName}
+          {t("Дальше:")} {next.displayName}
           <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
         </button>
       ) : (
         <>
           <p className="text-[13px] font-medium" style={{ color: "var(--c-browndark)" }}>
-            Следующая — <b>{next.displayName}</b>, откроется на уровне {next.unlockLevel}
-            {next.unlockLevel - level > 0 ? ` (ещё ${next.unlockLevel - level} ур.)` : ""}.
+            {t("Следующая —")} <b>{next.displayName}</b>{t(", откроется на уровне")} {next.unlockLevel}
+            {next.unlockLevel - level > 0 ? t(" (ещё {p0} ур.)", { p0: next.unlockLevel - level }) : ""}.
           </p>
           <button type="button" className="ds-btn-primary room-done__btn" onClick={onPlay}>
             <Play className="h-4 w-4 shrink-0" aria-hidden />
-            Играть
+            {t("Играть")}
           </button>
         </>
       )}
@@ -433,7 +434,7 @@ function MoodPicker({
   return (
     <section data-mood-picker={zone}>
       <h2 className="mb-2 text-[11px] font-medium" style={{ color: "var(--c-muted)" }}>
-        Настроение комнаты
+        {t("Настроение комнаты")}
       </h2>
       <div className="grid grid-cols-2 gap-2">
         <button
@@ -444,8 +445,8 @@ function MoodPicker({
         >
           <Lamp className="h-5 w-5 shrink-0" aria-hidden />
           <span className="mood-btn__text">
-            <b>Обычный</b>
-            <span>Дневной свет</span>
+            <b>{t("Обычный")}</b>
+            <span>{t("Дневной свет")}</span>
           </span>
         </button>
         {MOODS.map((m) => {
