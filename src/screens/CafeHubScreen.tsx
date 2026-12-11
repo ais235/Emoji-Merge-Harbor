@@ -45,6 +45,8 @@ export interface CafeHubScreenProps {
   /** Можно ли прямо сейчас сдать предмет в этап типа `items` (есть на поле). */
   canDeliverReconstructionItem: boolean;
   onDeliverReconstructionItem: () => void;
+  /** Бесконечный режим: слава кафе после последней комнаты (src/endless.ts); null — ещё не открыт. */
+  fame?: { stars: number; orders: number; goal: number; reward: number } | null;
 }
 
 export default function CafeHubScreen({
@@ -68,6 +70,7 @@ export default function CafeHubScreen({
   reconstruction,
   canDeliverReconstructionItem,
   onDeliverReconstructionItem,
+  fame = null,
 }: CafeHubScreenProps) {
   // Том отзывается на сданный предмет: иначе восстановление — молчаливый счётчик.
   const deliveredTotal = Object.values(reconstruction.itemsDelivered).reduce(
@@ -96,7 +99,7 @@ export default function CafeHubScreen({
 
   return (
     <div
-      className="ds-screen ds-screen-hub flex min-h-0 flex-col overflow-hidden"
+      className="hub-screen ds-screen ds-screen-hub flex min-h-0 flex-col overflow-hidden"
     >
       <header className="ds-topbar">
         <button type="button" onClick={onBackToMenu} className="ds-pill-home shrink-0">
@@ -121,6 +124,8 @@ export default function CafeHubScreen({
       </header>
 
       <div className="no-scrollbar scroll-touch-y min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+        <div className="hub-body">
+        <div className="hub-side">
         <FacadeHero restoration={restoration} />
         <div className="ds-card-peach mb-3">
           <div className="flex items-center justify-between gap-2">
@@ -182,6 +187,32 @@ export default function CafeHubScreen({
             <span>Коллекция</span>
           </button>
         </div>
+
+        {fame ? (
+          <div className="ds-card-peach mb-3" data-fame>
+            <div className="mb-1 flex items-center gap-1.5">
+              <Star className="h-4 w-4 shrink-0" style={{ color: "var(--c-golddark)" }} aria-hidden />
+              <span className="text-[13px] font-bold" style={{ color: "var(--c-browndark)" }}>
+                Слава кафе{fame.stars > 0 ? ` · звёзд: ${fame.stars}` : ""}
+              </span>
+            </div>
+            <p className="mb-2 text-[12px] font-medium leading-snug" style={{ color: "var(--c-brown)" }}>
+              Все комнаты готовы. Каждый заказ прибавляет славы, а за звезду — награда.
+            </p>
+            <div className="ds-progress mb-1 w-full">
+              <div
+                className="ds-progress__fill ds-progress__fill--gold"
+                style={{ width: `${Math.min(100, (fame.orders / fame.goal) * 100)}%` }}
+              />
+            </div>
+            <div className="flex justify-between text-[12px] font-medium tabular-nums" style={{ color: "var(--c-brown)" }}>
+              <span>
+                Заказов: {fame.orders}/{fame.goal}
+              </span>
+              <span>Звезда: +{fame.reward} монет</span>
+            </div>
+          </div>
+        ) : null}
 
         {reconStage && !reconDone ? (
           <div className="ds-card-peach mb-3">
@@ -270,6 +301,8 @@ export default function CafeHubScreen({
           </div>
         ) : null}
 
+        </div>
+        <div className="hub-rooms-col">
         {/* Комнаты по актам истории; заголовок акта — только когда актов на хабе больше одного. */}
         {([1, 2, 3] as const)
           .filter((act) => HUB_ZONES.some((z) => z.act === act))
@@ -329,6 +362,8 @@ export default function CafeHubScreen({
               </div>
             </section>
           ))}
+        </div>
+        </div>
       </div>
 
       {hubOrdersToast ? (

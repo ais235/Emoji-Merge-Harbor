@@ -11,6 +11,7 @@ export type ItemId = string;
 export type ItemRarity = "common" | "rare" | "epic";
 
 /** Редкость ступени цепочки: низ / середина / верх. Для одной ступени (ключ) — epic. */
+import type { EndlessState } from "./endless";
 export function rarityForMergeableLevel(level: number, chainItemCount: number): ItemRarity {
   if (chainItemCount <= 1) return "epic";
   if (level <= 2) return "common";
@@ -486,6 +487,8 @@ export interface ProgressionState {
   totalOrdersCompleted: number;
   /** Макс. уровень mergeable-предмета, который игрок уже «видел» на поле (для недостижимых заказов). */
   maxSeenItemLevel: number;
+  /** Бесконечный режим после последней комнаты (src/endless.ts); в старых сохранениях нет. */
+  endless?: EndlessState;
 }
 
 /** Прогресс зонального открытия поля (очереди, слияния для зоны 1, заказы для зон 2–3). */

@@ -1316,8 +1316,9 @@ body {
 /*
  * Комната в низком ландшафте: картинка слева на всю высоту, покупки справа.
  * В одну колонку картинка съедала окно, и «Купить» оказывалась за краем.
+ * На широком ПК так же: в колонку 520 px две трети экрана оставались фоном.
  */
-@media (max-height: 520px) and (min-width: 480px) {
+@media (max-height: 520px) and (min-width: 480px), (min-width: 1024px) and (min-aspect-ratio: 5/4) {
   .room-col {
     display: grid;
     grid-template-columns: minmax(0, 1.25fr) minmax(220px, 1fr);
@@ -1335,6 +1336,28 @@ body {
     --room-max-h: calc(100dvh - 90px);
   }
   .room-col > .room-list { grid-row: 4; }
+}
+/* На ПК картинке — больше ширины: высоты хватает, а в 1.25fr она занимала треть окна. */
+@media (min-width: 1024px) and (min-aspect-ratio: 5/4) {
+  .room-col {
+    grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr);
+    max-width: min(100%, 1200px);
+  }
+}
+
+/*
+ * Хаб на широком ПК: фасад, состояние и ремонт — слева, комнаты — справа.
+ * В одну колонку 520 px на 1366×768 комнаты уходили под край, а по бокам был фон.
+ */
+@media (min-width: 1024px) and (min-aspect-ratio: 5/4) {
+  .ds-screen.hub-screen { max-width: min(100%, 980px); }
+  .hub-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 14px;
+    align-items: start;
+  }
+  .hub-body .hub-hero { max-height: none; }
 }
 
 /* ── Хаб: фасад кафе и плитки комнат ── */
@@ -1739,3 +1762,63 @@ body {
 @keyframes room-done-in { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 .room-done__icon { width: 40px; height: 40px; color: var(--c-golddark); animation: quest-star-pop 600ms ease-out; }
 .room-done__btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; width: 100%; max-width: 320px; }
+
+/*
+ * Настроение комнаты (бесконечный режим, src/endless.ts). Свет кладётся на всю сцену:
+ * фильтр на фон и мебель сразу и слой поверх. Слои не ловят нажатия.
+ */
+.room-mood > img,
+.room-mood > .room-layer-owned { transition: filter 0.6s ease; }
+.room-mood::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+.room-mood--morning > img,
+.room-mood--morning > .room-layer-owned { filter: brightness(1.04) saturate(1.06); }
+.room-mood--morning::after {
+  background: linear-gradient(118deg, rgba(255, 251, 232, 0.42) 0%, rgba(255, 251, 232, 0) 38%);
+  mix-blend-mode: screen;
+}
+.room-mood--evening > img,
+.room-mood--evening > .room-layer-owned { filter: sepia(0.32) saturate(1.35) brightness(0.9) contrast(1.05); }
+.room-mood--evening::after {
+  background: radial-gradient(ellipse at 62% 38%, rgba(255, 206, 150, 0) 30%, rgba(170, 85, 40, 0.3) 100%);
+  mix-blend-mode: multiply;
+}
+.room-mood--garland > img,
+.room-mood--garland > .room-layer-owned { filter: brightness(0.82) saturate(1.15) sepia(0.22); }
+.room-mood--garland::after {
+  background: radial-gradient(ellipse at 42% 36%, rgba(255, 210, 150, 0) 32%, rgba(115, 60, 45, 0.36) 100%);
+  mix-blend-mode: multiply;
+}
+/* Огоньки мерцают через один. */
+.garland-b { animation: garland-twinkle 1.8s ease-in-out infinite alternate; }
+.garland-b--odd { animation-delay: -0.9s; }
+@keyframes garland-twinkle {
+  from { opacity: 0.6; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .garland-b { animation: none; }
+}
+
+.mood-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 8px 10px;
+  border-radius: var(--ds-radius-btn);
+  border: 2px solid var(--c-peach2);
+  background: var(--c-cream);
+  color: var(--c-browndark);
+  text-align: left;
+}
+.mood-btn--on { border-color: var(--c-rosedark); background: var(--c-peach); box-shadow: 0 0 0 2px rgba(200, 120, 80, 0.18); }
+.mood-btn--poor { opacity: 0.6; }
+.mood-btn__text { display: flex; flex-direction: column; min-width: 0; font-size: 12px; line-height: 1.25; }
+.mood-btn__text b { font-size: 13px; }

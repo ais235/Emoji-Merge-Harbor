@@ -40,7 +40,9 @@ import GameScreen from "./screens/GameScreen";
 import CollectionScreen from "./screens/CollectionScreen";
 import { ProgressionManager } from "./progressionManager";
 import { onUpgradePurchased } from "./upgradeDialogs";
-import { cafeRestoration, HUB_ZONES, mergeUnlockedZonesForLevel, migrateLegacyUpgradeIds, UPGRADES, affordableShopUpgrades } from "./progressionData";
+import { cafeRestoration, HUB_ZONES, mergeUnlockedZonesForLevel, migrateLegacyUpgradeIds, UPGRADES, affordableShopUpgrades, roomFurnitureProgress } from "./progressionData";
+import { newlyCompleted, track, trackSessionStart } from "./analytics";
+import { applyOrderToFame, buyMood, endlessOf, fameGoal, fameReward, isEndlessUnlocked, setActiveMood, type MoodId } from "./endless";
 import {
   hydrateCollectionFromGrid,
   normalizeCollectionFields,
@@ -52,6 +54,7 @@ import DialogModal from "./components/DialogModal";
 import DailyBonusModal from "./components/DailyBonusModal";
 import TutorialHand from "./components/TutorialHand";
 import FinaleScene from "./components/FinaleScene";
+import ToastBar from "./components/ToastBar";
 import { FACADE_STAGE_SEEN_KEY } from "./components/FacadeHero";
 import {
   advanceTutorial,
@@ -773,6 +776,62 @@ export default function App() {
     };
   }, []);
 
+  /*
+   * Аналитика (src/analytics.ts). События выводятся из состояния, а не из точек
+   * вызова: уровень растёт в пяти местах, комнату достраивают покупкой и сменой
+   * сохранения — эффект на изменение значения ловит все пути сразу.
+   */
+  const analyticsLevelRef = useRef<number | null>(null);
+  const analyticsRoomsRef = useRef<Set<string> | null>(null);
+  const analyticsTutorialRef = useRef<TutorialStep | null>(null);
+  useEffect(() => {
+    trackSessionStart();
+    let shownAt = Date.now();
+    let ended = false;
+    const end = () => {
+      if (ended) return;
+      ended = true;
+      track("session_end", {
+        seconds: Math.round((Date.now() - shownAt) / 1000),
+        level: analyticsLevelRef.current ?? 0,
+      });
+    };
+    const onVis = () => {
+      if (document.visibilityState === "hidden") end();
+      else if (ended) {
+        ended = false;
+        shownAt = Date.now();
+        trackSessionStart();
+      }
+    };
+    document.addEventListener("visibilitychange", onVis);
+    window.addEventListener("pagehide", end);
+    return () => {
+      document.removeEventListener("visibilitychange", onVis);
+      window.removeEventListener("pagehide", end);
+    };
+  }, []);
+  useEffect(() => {
+    const prev = analyticsTutorialRef.current;
+    analyticsTutorialRef.current = tutorialStep;
+    if (prev !== null && prev !== "done" && tutorialStep === "done") track("tutorial_complete");
+  }, [tutorialStep]);
+  useEffect(() => {
+    if (!progState) return;
+    const prev = analyticsLevelRef.current;
+    analyticsLevelRef.current = progState.level;
+    if (prev !== null && progState.level > prev) track("level_up", { level: progState.level });
+    const done = new Set(
+      HUB_ZONES.filter((z) => {
+        const p = roomFurnitureProgress(z.id, progState.purchasedUpgrades);
+        return p.total > 0 && p.bought >= p.total;
+      }).map((z) => z.id)
+    );
+    const before = analyticsRoomsRef.current;
+    analyticsRoomsRef.current = done;
+    if (before) for (const zone of newlyCompleted(before, done)) track("room_complete", { zone });
+  }, [progState?.level, progState?.purchasedUpgrades]);
+
   const resetGame = () => {
     const startEnergy = INITIAL_ENERGY;
     const initialProgState: ProgressionState = {
@@ -1080,7 +1139,8 @@ export default function App() {
         });
         setSelectedCell(null);
         updateQuestProgress("merge", 1);
-        playSfx("merge_pop", 0.48);
+        // Каждая следующая ступень — на полтона выше: слух ловит рост раньше глаза.
+        playSfx("merge_pop", 0.48, Math.min(1.6, 2 ** ((resultLevel - 2) / 12)));
         setMergeBurstCellIndex(to);
         window.setTimeout(() => setMergeBurstCellIndex(null), 620);
         setCellMergePopIndex(to);
@@ -1261,8 +1321,29 @@ export default function App() {
     grid[index] = upgradedGeneratorCell(cell);
     setProgState({ ...progState, coins: progState.coins - check.cost });
     setState({ ...state, grid });
-    playSfx("merge", 0.5);
+    playSfx("purchase", 0.5);
     showToast(`${def.name}: уровень ${check.nextLevel}`);
+  };
+
+  /** Настроение комнаты (бесконечный режим, src/endless.ts): купить и сразу включить. */
+  const handleBuyMood = (zone: string, mood: MoodId) => {
+    if (!progState) return;
+    const r = buyMood(endlessOf(progState.endless), zone, mood, progState.coins);
+    if (r.ok === false) {
+      if (r.reason === "coins") {
+        playSfx("deny", 0.45);
+        showToast("Не хватает монет — выполните ещё заказы");
+      }
+      return;
+    }
+    setProgState({ ...progState, coins: progState.coins - r.cost, endless: r.next });
+    playSfx("purchase", 0.55);
+    setPurchaseSparkleNonce((n) => n + 1);
+  };
+  const handleSetMood = (zone: string, mood: MoodId | null) => {
+    if (!progState) return;
+    setProgState({ ...progState, endless: setActiveMood(endlessOf(progState.endless), zone, mood) });
+    playSfx("select", 0.5);
   };
 
   /** Склад и продажа (`src/storage.ts`): функции чистые, здесь только применение к состоянию. */
@@ -1271,12 +1352,15 @@ export default function App() {
     const st = storageOf(state);
     const r = storeCell(state.grid, st.items, st.slots, index, progState.level);
     if (r.ok === false) {
-      if ((r as { reason: string }).reason === "full") showToast("Склад полон — докупите место или достаньте предмет");
+      if ((r as { reason: string }).reason === "full") {
+        playSfx("deny", 0.45);
+        showToast("Склад полон — докупите место или достаньте предмет");
+      }
       return;
     }
     setState({ ...state, grid: r.grid, storage: r.storage, storageSlots: st.slots });
     setSelectedCell(null);
-    playSfx("merge", 0.3);
+    playSfx("select", 0.5);
   };
 
   const handleTakeFromStorage = (slot: number) => {
@@ -1284,12 +1368,15 @@ export default function App() {
     const st = storageOf(state);
     const r = takeFromStorage(state.grid, st.items, slot, GRID_WIDTH);
     if (r.ok === false) {
-      if ((r as { reason: string }).reason === "no_empty_cell") showToast("На поле нет свободной клетки");
+      if ((r as { reason: string }).reason === "no_empty_cell") {
+        playSfx("deny", 0.45);
+        showToast("На поле нет свободной клетки");
+      }
       return;
     }
     setState({ ...state, grid: r.grid, storage: r.storage, storageSlots: st.slots });
     setSelectedCell(null);
-    playSfx("merge", 0.3);
+    playSfx("select", 0.5);
   };
 
   const handleSellCell = (index: number) => {
@@ -1312,7 +1399,7 @@ export default function App() {
     if (c.ok === false) return;
     setProgState({ ...progState, coins: progState.coins - c.cost });
     setState({ ...state, storage: st.items, storageSlots: st.slots + 1 });
-    playSfx("merge", 0.5);
+    playSfx("purchase", 0.5);
     showToast(`Склад: ${st.slots + 1} мест`);
   };
 
@@ -1482,6 +1569,18 @@ export default function App() {
     finalProg = { ...finalProg, totalOrdersCompleted: (prog.totalOrdersCompleted ?? 0) + 1 };
     finalProg = bumpMaxSeenItemLevelFromGrid(finalProg, fieldOrder.grid);
 
+    // Бесконечный режим (src/endless.ts): после последней комнаты заказы копят славу кафе.
+    let fameStar: { n: number; reward: number } | null = null;
+    if (isEndlessUnlocked(finalProg.purchasedUpgrades)) {
+      const fame = applyOrderToFame(endlessOf(finalProg.endless));
+      fameStar = fame.star;
+      finalProg = {
+        ...finalProg,
+        endless: fame.next,
+        coins: finalProg.coins + (fame.star?.reward ?? 0),
+      };
+    }
+
     // Заказ возвращает немного энергии — иначе поле упирается в реген и сессия обрывается.
     const energyAfter = anyLevelUp
       ? prev.maxEnergy
@@ -1543,6 +1642,13 @@ export default function App() {
     updateQuestProgress("order", 1);
     updateQuestProgress("coins", finalCoins + reconCoins + fieldOrder.bonusLootCoins);
     playSfx("order_complete", 0.52);
+    if (fameStar) {
+      const star = fameStar;
+      window.setTimeout(() => {
+        sounds.levelUp();
+        pushRoomToast(`Звезда славы кафе №${star.n}! +${star.reward} монет`, 3200);
+      }, 700);
+    }
     if (anchorRect) {
       setCoinFlyBurst({
         id: Date.now(),
@@ -1650,7 +1756,7 @@ export default function App() {
             azRoom != null
               ? (HUB_ZONES.find((z) => z.id === azRoom)?.displayName ?? "комнате")
               : "комнате";
-          toastMsg = `${toastMsg} Задания в «${roomLabel}» снова доступны — жми «Играть» в доме.`;
+          toastMsg = `${toastMsg} Заказы для комнаты «${roomLabel}» снова доступны — жми «Играть» в доме.`;
         }
         setRoomPurchaseToast(toastMsg);
         purchaseToastClearRef.current = window.setTimeout(() => {
@@ -1670,7 +1776,7 @@ export default function App() {
           window.clearTimeout(hubOrdersToastClearRef.current);
           hubOrdersToastClearRef.current = null;
         }
-        setHubOrdersBackToast(`Отлично! Задания в «${roomLabel}» снова доступны. Жми «Играть»!`);
+        setHubOrdersBackToast(`Отлично! Заказы для комнаты «${roomLabel}» снова доступны. Жми «Играть»!`);
         setHubPulsePlayButton(true);
         hubOrdersToastClearRef.current = window.setTimeout(() => {
           setHubOrdersBackToast(null);
@@ -1903,6 +2009,14 @@ export default function App() {
             onOpenDaily={() => setCurrentScreen("daily")}
             onOpenCoinShop={() => setCoinShopOpen(true)}
             shopAffordableCount={affordableShopUpgrades(progState.coins, progState.level, progState.purchasedUpgrades)}
+            fame={
+              isEndlessUnlocked(progState.purchasedUpgrades)
+                ? (() => {
+                    const e = endlessOf(progState.endless);
+                    return { stars: e.stars, orders: e.orders, goal: fameGoal(e.stars), reward: fameReward(e.stars) };
+                  })()
+                : null
+            }
             onOpenCollection={() => setCurrentScreen("collection")}
             onBackToMenu={handleBackToMainMenu}
             onPlay={handlePlayFromHub}
@@ -1957,6 +2071,8 @@ export default function App() {
             }}
             onPlay={handlePlayFromHub}
             onOpenCoinShop={() => setCoinShopOpen(true)}
+            onBuyMood={handleBuyMood}
+            onSetMood={handleSetMood}
             onWatchAdCoins={handleWatchAdCoins}
             adCoinsReward={COINS_AD_REWARD}
             adCoinsCooldownMs={coinsAdCooldownMs}
@@ -2023,18 +2139,7 @@ export default function App() {
         предметов», «Зона полностью открыта», «В ящике нашлись N монет», «Реклама
         недоступна»), не доходили до игрока вовсе.
       */}
-      {roomPurchaseToast ? (
-        <div className="pointer-events-none fixed inset-x-0 top-0 z-[200] flex justify-center px-3 pt-2">
-          <p
-            className="ds-card max-w-[min(100%,var(--app-content-max))] text-[11px] font-medium leading-snug shadow-lg"
-            style={{ color: "var(--c-browndark)" }}
-            role="status"
-            data-toast
-          >
-            {roomPurchaseToast}
-          </p>
-        </div>
-      ) : null}
+      {roomPurchaseToast ? <ToastBar key={roomPurchaseToast} text={roomPurchaseToast} /> : null}
 
       {currentScreen === "hub" && showFinale ? <FinaleScene onClose={closeFinale} /> : null}
 

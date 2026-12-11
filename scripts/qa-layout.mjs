@@ -35,7 +35,7 @@ const WINDOWS = [
 ];
 const only = process.env.QA_ONLY?.split(',');
 const windows = only ? WINDOWS.filter(([w, h]) => only.includes(`${w}x${h}`)) : WINDOWS;
-const SCREENS = (process.env.QA_SCREENS ?? 'newgame,dialog,menu,settings,game,orderready,iteminfo,geninfo,storage,hub,room,roomdone,roomshop,daily,collection,shop').split(',');
+const SCREENS = (process.env.QA_SCREENS ?? 'newgame,dialog,menu,settings,game,orderready,iteminfo,geninfo,storage,hub,room,roomdone,roomshop,roomtoast,endlesshub,endlessroom,daily,collection,shop').split(',');
 
 mkdirSync(SHOTS, { recursive: true });
 const b = await chromium.launch();
@@ -228,12 +228,60 @@ const NAV = {
     await NAV.room(p);
     await p.waitForSelector('[data-room-shop-hint]', { timeout: 10_000 });
   },
+  // Тост после покупки (оценка 06.12.2026: стоял у верхнего края и накрывал «Дом» и монеты).
+  roomtoast: async p => {
+    await p.evaluate(() => {
+      const key = 'emoji_merge_harbor_state_v2';
+      const save = JSON.parse(localStorage.getItem(key));
+      save.progState.coins = 450;
+      localStorage.setItem(key, JSON.stringify(save));
+    });
+    await p.reload();
+    await p.getByRole('button', { name: /Продолжить/ }).first().click({ timeout: 15_000 }).catch(() => {});
+    await p.waitForTimeout(500);
+    await closeOverlays(p);
+    await NAV.room(p);
+    await p.locator('.room-list button:not([disabled])').first().click({ timeout: 10_000 });
+    await p.waitForSelector('[data-toast]', { timeout: 5_000 });
+  },
+  // Бесконечный режим: вся мебель куплена, монет хватает на настроение.
+  endlesshub: async p => {
+    await seedEndless(p); // после «Продолжить» игрок уже на «Доме»
+    await p.waitForSelector('[data-fame]', { timeout: 10_000 });
+  },
+  endlessroom: async p => {
+    await seedEndless(p);
+    await click(p, '[data-tut="room-hall"]');
+    await p.locator('[data-mood="garland"]').first().click({ timeout: 10_000 });
+    await p.waitForSelector('.room-canvas[data-mood="garland"]', { timeout: 5_000 });
+  },
   daily: async p => { await NAV.hub(p); await clickText(p, /Задания/); },
   collection: async p => { await NAV.hub(p); await clickText(p, /Коллекция/); },
   shop: async p => { await NAV.hub(p); await clickText(p, /Улучшения/); },
   menu: async p => { await NAV.hub(p); await clickText(p, /Меню/); },
   settings: async p => { await NAV.menu(p); await clickText(p, /^Настройки$/); },
 };
+
+async function seedEndless(p) {
+  await p.evaluate(async () => {
+    const { UPGRADES } = await import('/src/progressionData.ts');
+    const { STORY_BEATS } = await import('/src/story/storyData.ts');
+    localStorage.setItem('shownBeats', JSON.stringify(STORY_BEATS.map(b => b.id)));
+    const key = 'emoji_merge_harbor_state_v2';
+    const save = JSON.parse(localStorage.getItem(key));
+    save.progState.level = 100;
+    save.progState.coins = 98765;
+    save.progState.purchasedUpgrades = UPGRADES.filter(u => u.effectType === 'visual').map(u => u.id);
+    save.progState.unlockedZones = [...new Set(UPGRADES.map(u => u.zone).filter(z => z !== 'meta'))];
+    save.progState.endless = { stars: 12, orders: 17, moods: {}, active: {} };
+    localStorage.setItem(key, JSON.stringify(save));
+    localStorage.setItem('finaleShown', '1');
+  });
+  await p.reload();
+  await p.getByRole('button', { name: /Продолжить/ }).first().click({ timeout: 15_000 }).catch(() => {});
+  await p.waitForTimeout(500);
+  await closeOverlays(p);
+}
 
 async function audit(p, w, h) {
   return p.evaluate(({ MIN_TAP, MIN_FONT, MIN_FONT_DESKTOP, MIN_CELL, w }) => {
@@ -319,6 +367,20 @@ async function audit(p, w, h) {
       const hit = document.elementFromPoint(cx, cy);
       if (hit && !(el === hit || el.contains(hit) || hit.contains(el)) && getComputedStyle(hit).pointerEvents !== 'none') {
         out.push(['covered', `«${label}» закрыт элементом «${name(hit)}»`]);
+      }
+    }
+
+    // Тост ничего нажимаемого не накрывает: pointer-events:none его прячет от
+    // elementFromPoint, поэтому закрытую им кнопку проверка выше не видит.
+    for (const t of document.querySelectorAll('[data-toast]')) {
+      if (!visible(t)) continue;
+      const tr = t.getBoundingClientRect();
+      for (const el of seen) {
+        if (typeof el === 'string' || el.hasAttribute('data-grid-cell-index')) continue;
+        const r = el.getBoundingClientRect();
+        if (r.left < tr.right && r.right > tr.left && r.top < tr.bottom && r.bottom > tr.top) {
+          out.push(['toast', `тост накрывает «${name(el)}»`]);
+        }
       }
     }
 

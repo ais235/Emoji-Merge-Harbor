@@ -5,7 +5,8 @@
 
 import { useCallback, useLayoutEffect, useState } from "react";
 import { adsAvailable } from "../services/AbstractAdService";
-import { Home, Coins, Lock, PartyPopper, ArrowRight, Play, Wrench } from "lucide-react";
+import { Home, Coins, Lock, PartyPopper, ArrowRight, Play, Wrench, Sun, Sunset, Sparkles, Lamp } from "lucide-react";
+import { MOODS, endlessOf, isEndlessUnlocked, moodPrice, ownsMood, type MoodId } from "../endless";
 import { publicAssetUrl } from "../utils/assetUrl";
 import RoomCanvas from "../components/RoomCanvas";
 import RoomLayoutEditorPanel from "../components/RoomLayoutEditorPanel";
@@ -43,6 +44,9 @@ export interface RoomScreenProps {
   onPlay: () => void;
   /** Открыть магазин улучшений — когда в комнате купить нечего, а монеты есть. */
   onOpenCoinShop?: () => void;
+  /** Бесконечный режим: купить настроение комнате / включить купленное (null — обычный свет). */
+  onBuyMood?: (zone: string, mood: MoodId) => void;
+  onSetMood?: (zone: string, mood: MoodId | null) => void;
 }
 
 export default function RoomScreen({
@@ -57,7 +61,12 @@ export default function RoomScreen({
   onOpenRoom,
   onPlay,
   onOpenCoinShop,
+  onBuyMood,
+  onSetMood,
 }: RoomScreenProps) {
+  const endless = endlessOf(progState.endless);
+  const endlessOpen = isEndlessUnlocked(progState.purchasedUpgrades);
+  const activeMood = endlessOpen ? (endless.active[activeZone] ?? null) : null;
   const pid = progressZoneId(activeZone);
   const inZone = UPGRADES.filter((u) => u.zone === pid);
   // Сначала то, что уже по уровню, дальше по уровню и цене: так в начале списка — что можно купить.
@@ -192,6 +201,7 @@ export default function RoomScreen({
                 layers={displayLayers}
                 purchasedUpgrades={progState.purchasedUpgrades}
                 sparkleNonce={purchaseSparkleNonce}
+                mood={activeMood}
                 editor={
                   ROOM_EDITOR && roomEditorOpen && draftLayers
                     ? {
@@ -247,6 +257,18 @@ export default function RoomScreen({
           </section>
         ) : null}
 
+        {endlessOpen && onBuyMood && onSetMood ? (
+          <MoodPicker
+            zone={activeZone}
+            coins={progState.coins}
+            price={moodPrice(endless)}
+            owns={(m) => ownsMood(endless, activeZone, m)}
+            active={activeMood}
+            onBuy={(m) => onBuyMood(activeZone, m)}
+            onSet={(m) => onSetMood(activeZone, m)}
+          />
+        ) : null}
+
         {!buyableHere && shopCount > 0 && onOpenCoinShop ? (
           // В комнате купить нечего, а монеты лежат: туда, где их есть на что потратить.
           <button type="button" className="ds-card room-shop-hint mb-3 flex min-h-[48px] w-full items-center gap-2 text-left" onClick={onOpenCoinShop} data-room-shop-hint>
@@ -265,7 +287,7 @@ export default function RoomScreen({
             </h2>
           ) : null}
           {availableHere.length === 0 ? (
-            <RoomDoneCard activeZone={activeZone} level={progState.level} onOpenRoom={onOpenRoom} onPlay={onPlay} />
+            <RoomDoneCard activeZone={activeZone} level={progState.level} endlessOpen={endlessOpen} onOpenRoom={onOpenRoom} onPlay={onPlay} />
           ) : (
             // Две колонки с картинкой предмета: списком без картинок игрок не видел, что покупает (06.12.2026).
             <ul className="room-shop grid grid-cols-2 gap-2">
@@ -332,11 +354,13 @@ export default function RoomScreen({
 function RoomDoneCard({
   activeZone,
   level,
+  endlessOpen,
   onOpenRoom,
   onPlay,
 }: {
   activeZone: ActiveZone;
   level: number;
+  endlessOpen: boolean;
   onOpenRoom: (zone: ActiveZone) => void;
   onPlay: () => void;
 }) {
@@ -354,7 +378,14 @@ function RoomDoneCard({
         Всё на своих местах. Гостям здесь уютно, как при бабушке.
       </p>
       {next == null ? (
-        <p className="text-[13px] font-bold" style={{ color: "var(--c-greendark)" }}>Это была последняя комната. Спасибо!</p>
+        <>
+          <p className="text-[13px] font-bold" style={{ color: "var(--c-greendark)" }}>Это была последняя комната. Спасибо!</p>
+          {endlessOpen ? (
+            <p className="text-[13px] font-medium" style={{ color: "var(--c-browndark)" }}>
+              Кафе работает дальше: заказы приносят звёзды славы, а каждой комнате можно выбрать настроение.
+            </p>
+          ) : null}
+        </>
       ) : nextOpen ? (
         <button type="button" className="ds-btn-primary room-done__btn" onClick={() => onOpenRoom(next.id)}>
           Дальше: {next.displayName}
@@ -373,5 +404,80 @@ function RoomDoneCard({
         </>
       )}
     </div>
+  );
+}
+
+const MOOD_ICON: Record<MoodId, typeof Sun> = { morning: Sun, evening: Sunset, garland: Sparkles };
+
+/**
+ * Настроение комнаты — бесконечный режим (src/endless.ts). Обычный свет бесплатный,
+ * остальное покупается один раз и дальше переключается без платы.
+ */
+function MoodPicker({
+  zone,
+  coins,
+  price,
+  owns,
+  active,
+  onBuy,
+  onSet,
+}: {
+  zone: string;
+  coins: number;
+  price: number;
+  owns: (m: MoodId) => boolean;
+  active: MoodId | null;
+  onBuy: (m: MoodId) => void;
+  onSet: (m: MoodId | null) => void;
+}) {
+  return (
+    <section data-mood-picker={zone}>
+      <h2 className="mb-2 text-[11px] font-medium" style={{ color: "var(--c-muted)" }}>
+        Настроение комнаты
+      </h2>
+      <div className="grid grid-cols-2 gap-2">
+        <button
+          type="button"
+          onClick={() => onSet(null)}
+          aria-pressed={active == null}
+          className={`mood-btn ${active == null ? "mood-btn--on" : ""}`}
+        >
+          <Lamp className="h-5 w-5 shrink-0" aria-hidden />
+          <span className="mood-btn__text">
+            <b>Обычный</b>
+            <span>Дневной свет</span>
+          </span>
+        </button>
+        {MOODS.map((m) => {
+          const Icon = MOOD_ICON[m.id];
+          const owned = owns(m.id);
+          const on = active === m.id;
+          const affordable = coins >= price;
+          return (
+            <button
+              key={m.id}
+              type="button"
+              onClick={() => (owned ? onSet(m.id) : onBuy(m.id))}
+              aria-pressed={on}
+              data-mood={m.id}
+              className={`mood-btn ${on ? "mood-btn--on" : ""} ${!owned && !affordable ? "mood-btn--poor" : ""}`}
+            >
+              <Icon className="h-5 w-5 shrink-0" aria-hidden />
+              <span className="mood-btn__text">
+                <b>{m.label}</b>
+                {owned ? (
+                  <span>{m.hint}</span>
+                ) : (
+                  <span className="inline-flex items-center gap-1 tabular-nums">
+                    <Coins className="h-3.5 w-3.5 shrink-0" style={{ color: "var(--c-golddark)" }} aria-hidden />
+                    {price}
+                  </span>
+                )}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </section>
   );
 }

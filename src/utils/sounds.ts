@@ -28,12 +28,15 @@ export function isSoundMuted(): boolean {
   return soundMuted;
 }
 
+import { publicAssetUrl } from "./assetUrl";
+
 let audioCtx: AudioContext | null = null;
 
 export function initAudio(): void {
   if (typeof window === "undefined") return;
   if (!audioCtx) {
     audioCtx = new AudioContext();
+    loadSamples(audioCtx);
   }
   if (audioCtx.state === "suspended") {
     void audioCtx.resume();
@@ -45,7 +48,8 @@ function ensureCtx(): AudioContext | null {
   return audioCtx;
 }
 
-export const sounds = {
+/** Запасной синтез: играет, пока сэмпл не загрузился или если загрузка не удалась. */
+const synth = {
   merge(): void {
     if (soundMuted) return;
     const c = ensureCtx();
@@ -147,4 +151,83 @@ export const sounds = {
       osc.stop(t0 + 0.62);
     });
   },
+};
+
+/**
+ * Сэмплы `public/sfx/*.wav` (scripts/gen-sfx.mjs, права — docs/sfx-licenses.md).
+ * Грузятся один раз при первом касании (initAudio) и дальше играют из памяти.
+ * До 11.12.2026 каждый звук был одной синусоидой — оценка «звучит как прототип».
+ */
+export const SFX_FILES = [
+  "merge",
+  "select",
+  "generator",
+  "box",
+  "coin",
+  "whoosh",
+  "order",
+  "purchase",
+  "levelup",
+  "deny",
+] as const;
+export type SfxName = (typeof SFX_FILES)[number];
+
+const buffers = new Map<SfxName, AudioBuffer>();
+let loading = false;
+
+function loadSamples(c: AudioContext): void {
+  if (loading) return;
+  loading = true;
+  for (const name of SFX_FILES) {
+    fetch(publicAssetUrl(`/sfx/${name}.wav`))
+      .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status)))))
+      .then((data) => c.decodeAudioData(data))
+      .then((b) => buffers.set(name, b))
+      .catch(() => {
+        /* остаётся синтез */
+      });
+  }
+}
+
+const FALLBACK: Record<SfxName, () => void> = {
+  merge: () => synth.merge(),
+  select: () => synth.select(),
+  generator: () => synth.select(),
+  box: () => synth.select(),
+  coin: () => synth.select(),
+  whoosh: () => {},
+  order: () => synth.orderComplete(),
+  purchase: () => synth.purchase(),
+  levelup: () => synth.levelUp(),
+  deny: () => synth.select(),
+};
+
+/** Сыграть сэмпл. `rate` — высота (1 = как записан); лёгкий разброс убирает «пулемёт» повторов. */
+export function playSample(name: SfxName, volume = 0.5, rate = 1): void {
+  if (soundMuted || typeof window === "undefined") return;
+  const c = ensureCtx();
+  if (!c) return;
+  loadSamples(c);
+  const b = buffers.get(name);
+  if (!b) {
+    FALLBACK[name]();
+    return;
+  }
+  const src = c.createBufferSource();
+  src.buffer = b;
+  src.playbackRate.value = rate * (0.97 + Math.random() * 0.06);
+  const g = c.createGain();
+  g.gain.value = Math.max(0, Math.min(1, volume)) * 1.6;
+  src.connect(g);
+  g.connect(c.destination);
+  src.start();
+}
+
+export const sounds = {
+  merge: () => playSample("merge", 0.5),
+  select: () => playSample("select", 0.45),
+  orderComplete: () => playSample("order", 0.55),
+  purchase: () => playSample("purchase", 0.55),
+  levelUp: () => playSample("levelup", 0.55),
+  deny: () => playSample("deny", 0.45),
 };

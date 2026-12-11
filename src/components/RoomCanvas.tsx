@@ -53,6 +53,8 @@ export type RoomCanvasProps = {
   sparkleNonce: number;
   /** Режим редактора: drag/selection, все слои видны как купленные */
   editor?: RoomCanvasEditorApi | undefined;
+  /** Настроение комнаты (бесконечный режим): свет поверх всей сцены. */
+  mood?: "morning" | "evening" | "garland" | null;
 };
 
 export default function RoomCanvas({
@@ -61,6 +63,7 @@ export default function RoomCanvas({
   purchasedUpgrades,
   sparkleNonce,
   editor,
+  mood = null,
 }: RoomCanvasProps) {
   const [justBoughtId, setJustBoughtId] = useState<string | null>(null);
   const [sparkles, setSparkles] = useState<{ id: string; tx: string; ty: string }[]>([]);
@@ -167,7 +170,8 @@ export default function RoomCanvas({
   return (
     <div
       ref={containerRef}
-      className="room-canvas relative w-full overflow-hidden rounded-2xl"
+      className={`room-canvas relative w-full overflow-hidden rounded-2xl${mood ? ` room-mood room-mood--${mood}` : ""}`}
+      data-mood={mood ?? undefined}
       style={{
         // Пропорции держим всегда (раньше maxHeight ломал рамку, и проценты позиций плыли):
         // по высоте ограничиваем ширину, а не высоту.
@@ -187,6 +191,8 @@ export default function RoomCanvas({
           onError={() => setBgLoadFailed(true)}
         />
       ) : null}
+
+      {mood === "garland" ? <Garland /> : null}
 
       {sparkles.length > 0 ? (
         <div
@@ -297,3 +303,58 @@ export default function RoomCanvas({
   );
 }
 
+
+/**
+ * Гирлянда настроения «Гирлянды»: две провисающие нити вдоль верха левой стены.
+ * Левая высокая стена есть у всех 25 фонов (у уличных справа низкий забор), её верх —
+ * от ~(13 %, 30 %) до угла ~(49 %, 4 %) кадра. Координаты — в пикселях фона 1408×768:
+ * холст повторяет его пропорции, поэтому круги не сплющиваются.
+ */
+function Garland() {
+  const A = [183, 236];
+  const B = [690, 40];
+  const M = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2];
+  const loops: [number[], number[]][] = [
+    [A, M],
+    [M, B],
+  ];
+  const bulbs: { x: number; y: number; i: number }[] = [];
+  const wires: string[] = [];
+  for (const [p0, p2] of loops) {
+    const c = [(p0[0] + p2[0]) / 2, (p0[1] + p2[1]) / 2 + 70];
+    wires.push(`M${p0[0]},${p0[1]} Q${c[0]},${c[1]} ${p2[0]},${p2[1]}`);
+    const n = 11;
+    for (let k = 1; k < n; k++) {
+      const t = k / n;
+      const x = (1 - t) ** 2 * p0[0] + 2 * (1 - t) * t * c[0] + t ** 2 * p2[0];
+      const y = (1 - t) ** 2 * p0[1] + 2 * (1 - t) * t * c[1] + t ** 2 * p2[1];
+      bulbs.push({ x, y: y + 9, i: bulbs.length });
+    }
+  }
+  return (
+    <svg
+      className="room-garland pointer-events-none absolute inset-0 z-[16] h-full w-full"
+      viewBox="0 0 1408 768"
+      aria-hidden
+    >
+      <defs>
+        <filter id="garland-glow" x="-100%" y="-100%" width="300%" height="300%">
+          <feGaussianBlur stdDeviation="7" />
+        </filter>
+      </defs>
+      {wires.map((d) => (
+        <path key={d} d={d} fill="none" stroke="#4a3426" strokeWidth="2.5" opacity="0.8" />
+      ))}
+      {bulbs.map((b) => {
+        const color = ["#ffd27a", "#ff9fc4", "#9fe0ff", "#b8f0a0"][b.i % 4];
+        return (
+          <g key={b.i} className={b.i % 2 ? "garland-b garland-b--odd" : "garland-b"}>
+            <circle cx={b.x} cy={b.y} r="16" fill={color} opacity="0.55" filter="url(#garland-glow)" />
+            <circle cx={b.x} cy={b.y} r="6.5" fill={color} />
+            <circle cx={b.x - 1.8} cy={b.y - 2} r="2.2" fill="#fffbe8" />
+          </g>
+        );
+      })}
+    </svg>
+  );
+}

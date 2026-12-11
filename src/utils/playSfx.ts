@@ -1,31 +1,27 @@
 /**
- * SFX — синтез из `sounds.ts`. Файлов звуков в игре нет: раньше каждый звук сперва
- * запрашивал `sounds/<name>.mp3`, получал 404 и только потом играл синтез — в консоли
- * игрока висели ошибки. Если звуки-файлы появятся, загрузку возвращать вместе с ними.
+ * Имена событий игры → сэмплы `public/sfx` (src/utils/sounds.ts).
+ * Имена событий исторические (были пути к mp3, которых не было), поэтому здесь
+ * таблица соответствия, а не переименование по всему коду.
  */
 
-import { isSoundMuted, sounds } from "./sounds";
+import { playSample, type SfxName } from "./sounds";
 
-function playSynth(srcName: string): void {
-  if (isSoundMuted()) return;
-  switch (srcName) {
-    case "merge_pop":
-      sounds.merge();
-      break;
-    case "order_complete":
-      sounds.orderComplete();
-      break;
-    case "coin_fly":
-      break;
-    case "generator_tap":
-    case "box_open":
-    case "coin_land":
-    default:
-      sounds.select();
-  }
-}
+const MAP: Record<string, SfxName> = {
+  merge_pop: "merge",
+  merge: "merge",
+  pop: "merge",
+  order_complete: "order",
+  coin_fly: "whoosh",
+  coin_land: "coin",
+  generator_tap: "generator",
+  box_open: "box",
+  purchase: "purchase",
+  select: "select",
+  deny: "deny",
+};
 
-export function playSfx(srcName: string, _volume = 0.5): void {
+/** `rate` — высота: слияние звучит выше на каждой следующей ступени предмета. */
+export function playSfx(srcName: string, volume = 0.5, rate = 1): void {
   if (typeof window === "undefined") return;
-  playSynth(srcName);
+  playSample(MAP[srcName] ?? "select", volume, rate);
 }
