@@ -28,12 +28,16 @@ await p.evaluate(async () => {
 await p.reload(); await p.waitForTimeout(800); await broken('старт');
 await p.getByRole('button', { name: /Продолжить/ }).click(); await p.waitForTimeout(1200);
 // Все сцены сюжета и финал — каждый портрет хоть раз на экране.
-for (let i = 0; i < 40; i++) {
+// Сцен столько, сколько сюжета на 25 комнат; предел — страховка от зацикливания,
+// и если его не хватило, это так и говорится, а не прячется за таймаутом клика.
+let scenesLeft = true;
+for (let i = 0; i < 400; i++) {
   await broken('сюжет/финал');
   const fb = p.locator('[data-tut-fallback]');
-  if (!(await fb.count())) break;
-  await fb.first().click(); await p.waitForTimeout(450);
+  if (!(await fb.count())) { scenesLeft = false; break; }
+  await fb.first().click(); await p.waitForTimeout(250);
 }
+if (scenesLeft) { console.log('FAIL сюжет не закончился за 400 нажатий — тест не дошёл до комнат'); await b.close(); process.exit(1); }
 for (const r of ['hall', 'kitchen', 'bedroom', 'bathroom', 'terrace', 'office', 'lounge', 'secret', 'garden']) {
   await p.locator(`[data-tut="room-${r}"]`).click(); await p.waitForTimeout(900); await broken(r);
   await p.locator('.ds-pill-home').first().click(); await p.waitForTimeout(400);
