@@ -114,7 +114,7 @@ body {
   min-width: var(--order-card-min);
 }
 
-/** Награда на карточке заказа — как ds-stat-pill в шапке (монетки + число), компактнее под узкую колонку */
+/** Награда на карточке заказа — под подносом, как ds-stat-pill в шапке (монетки + число), компактнее под узкую колонку */
 .order-card-reward {
   display: inline-flex;
   align-items: center;

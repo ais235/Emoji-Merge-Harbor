@@ -56,20 +56,13 @@ export function OrderCard({
         boxShadow: allMet ? "0 3px 0 #2E7D32" : "0 3px 0 #a67c2e",
       }}
     >
-      {/* Портрет; награда — как в шапке игры (иконка монет + число), правый верх */}
+      {/* Портрет — без надписей поверх: плашка награды закрывала лицо (отзыв 12.12.2026). */}
       <div
         className="relative flex shrink-0 flex-col items-center overflow-hidden pb-0"
         style={{
           background: "linear-gradient(175deg, #c9e8ff 0%, #a0c8f0 100%)",
         }}
       >
-        <div
-          className="order-card-reward pointer-events-none absolute right-1 top-1 z-10"
-          aria-label={t("Награда {rewardCoins} монет", { rewardCoins: order.rewardCoins })}
-        >
-          <Coins className="h-3 w-3 shrink-0" style={{ color: "var(--c-golddark)" }} aria-hidden />
-          <span className="tabular-nums">{order.rewardCoins}</span>
-        </div>
         {portraitBroken ? (
           <span
             className="order-card-portrait-emoji select-none leading-none"
@@ -176,6 +169,15 @@ export function OrderCard({
           })}
         </div>
         )}
+
+        {/* Награда — под подносом, в потоке: поверх портрета она закрывала лицо. */}
+        <div
+          className="order-card-reward pointer-events-none"
+          aria-label={t("Награда {rewardCoins} монет", { rewardCoins: order.rewardCoins })}
+        >
+          <Coins className="h-3 w-3 shrink-0" style={{ color: "var(--c-golddark)" }} aria-hidden />
+          <span className="tabular-nums">{order.rewardCoins}</span>
+        </div>
 
         {showCoinFly ? (
           <span
