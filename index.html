@@ -4,9 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Кафе Лены</title>
+    <!--sdk-->
   </head>
   <body>
-    <div id="root"></div>
+    <!-- Загрузчик до бандла: без слов (язык ещё не выбран), React заменит его первым кадром. -->
+    <div id="root"><div style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#fbf3e6"><div style="width:56px;height:56px;border-radius:50%;border:6px solid #ead8bf;border-top-color:#c47a4f;animation:boot-spin .9s linear infinite"></div><style>@keyframes boot-spin{to{transform:rotate(360deg)}}</style></div></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

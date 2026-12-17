@@ -4,6 +4,7 @@
  */
 
 import { publicAssetUrl } from "./assetUrl";
+import { isAudioLocked, onAudioLockChange } from "./audioLock";
 
 const MUSIC_STORAGE_KEY = "emoji_merge_harbor_music_on";
 
@@ -48,6 +49,7 @@ function ensureAudio(): HTMLAudioElement | null {
 function canPlayNow(): boolean {
   if (typeof document === "undefined") return false;
   if (!musicEnabled) return false;
+  if (isAudioLocked()) return false;
   if (!userActivated) return false;
   if (document.visibilityState !== "visible") return false;
   if (!document.hasFocus()) return false;
@@ -111,6 +113,7 @@ export function setupMusicRuntime(): void {
     void playBackgroundMusicIfAllowed();
   };
   document.addEventListener("visibilitychange", refresh);
+  onAudioLockChange(refresh);
   window.addEventListener("focus", refresh);
   window.addEventListener("blur", refresh);
 }

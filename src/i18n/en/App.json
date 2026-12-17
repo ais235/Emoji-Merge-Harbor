@@ -41,5 +41,6 @@
   "Зона «{zoneName}» полностью открыта!": "Area “{zoneName}” fully unlocked!",
   "Звезда славы кафе №{n}! +{reward} монет": "Café fame star #{n}! +{reward} coins",
   "{toastMsg} Заказы для комнаты «{roomLabel}» снова доступны — жми «Играть» в доме.": "{toastMsg} Orders for “{roomLabel}” are back — tap “Play” at Home.",
-  "Отлично! Заказы для комнаты «{roomLabel}» снова доступны. Жми «Играть»!": "Great! Orders for “{roomLabel}” are back. Tap “Play”!"
+  "Отлично! Заказы для комнаты «{roomLabel}» снова доступны. Жми «Играть»!": "Great! Orders for “{roomLabel}” are back. Tap “Play”!",
+  "Награда — за ролик, досмотренный до конца.": "The reward is for watching the video to the end."
 }

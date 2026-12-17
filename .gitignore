@@ -28,3 +28,7 @@ art/chains/gen/
 art/chains/rejected-v1/
 art/chains/sheet*.png
 art/guests/*.png
+
+# Сборки и архивы под площадки (scripts/pack-release.py)
+release/*/build/
+release/*/*.zip

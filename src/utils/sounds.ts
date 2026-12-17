@@ -29,6 +29,15 @@ export function isSoundMuted(): boolean {
 }
 
 import { publicAssetUrl } from "./assetUrl";
+import { isAudioLocked, onAudioLockChange } from "./audioLock";
+
+// Реклама или пауза площадки: глушим весь контекст, а не только новые звуки —
+// хвост уже запущенного сэмпла не должен звучать поверх ролика.
+onAudioLockChange(() => {
+  if (!audioCtx) return;
+  if (isAudioLocked()) void audioCtx.suspend();
+  else void audioCtx.resume();
+});
 
 let audioCtx: AudioContext | null = null;
 
@@ -38,7 +47,7 @@ export function initAudio(): void {
     audioCtx = new AudioContext();
     loadSamples(audioCtx);
   }
-  if (audioCtx.state === "suspended") {
+  if (audioCtx.state === "suspended" && !isAudioLocked()) {
     void audioCtx.resume();
   }
 }
@@ -204,7 +213,7 @@ const FALLBACK: Record<SfxName, () => void> = {
 
 /** Сыграть сэмпл. `rate` — высота (1 = как записан); лёгкий разброс убирает «пулемёт» повторов. */
 export function playSample(name: SfxName, volume = 0.5, rate = 1): void {
-  if (soundMuted || typeof window === "undefined") return;
+  if (soundMuted || typeof window === "undefined" || isAudioLocked()) return;
   const c = ensureCtx();
   if (!c) return;
   loadSamples(c);

@@ -113,6 +113,8 @@ import {
   ENERGY_REGEN_INTERVAL_MS,
 } from "./gameBalance";
 import { AbstractAdService } from "./services/AbstractAdService";
+import { gameplayStart, happyMoment, initPlatform, interstitial, interstitialDue, platformLoaded } from "./services/platform";
+import { audioLocks } from "./utils/audioLock";
 import {
   upgradeZoneToActiveZone,
 } from "./utils/roomOrderLimit";
@@ -562,12 +564,13 @@ export default function App() {
       return;
     }
 
-    const shown = await adService.showRewarded(() => {
+    const result = await adService.showRewardedResult(() => {
       setState((s) => (s ? { ...s, energy: Math.min(s.maxEnergy, s.energy + ENERGY_AD_REWARD) } : s));
       setLastEnergyAdAt(Date.now());
       showToast(t("+{ENERGY_AD_REWARD} энергии за просмотр рекламы", { ENERGY_AD_REWARD }));
     });
-    if (!shown) showToast(t("Реклама сейчас недоступна. Попробуйте чуть позже."));
+    if (result === "skip") showToast(t("Награда — за ролик, досмотренный до конца."));
+    if (result === "none") showToast(t("Реклама сейчас недоступна. Попробуйте чуть позже."));
   }, [lastEnergyAdAt]);
 
   useEffect(() => {
@@ -639,7 +642,7 @@ export default function App() {
       pushRoomToast(t("Реклама будет доступна через {label}", { label }));
       return;
     }
-    const shown = await adService.showRewarded(() => {
+    const result = await adService.showRewardedResult(() => {
       setProgState((ps) => {
         if (!ps) return ps;
         const m = new ProgressionManager(ps);
@@ -649,9 +652,8 @@ export default function App() {
       setLastCoinsAdAt(Date.now());
       pushRoomToast(t("+{COINS_AD_REWARD} монет за просмотр рекламы", { COINS_AD_REWARD }));
     });
-    if (!shown) {
-      pushRoomToast(t("Реклама сейчас недоступна. Попробуйте чуть позже."));
-    }
+    if (result === "skip") pushRoomToast(t("Награда — за ролик, досмотренный до конца."));
+    if (result === "none") pushRoomToast(t("Реклама сейчас недоступна. Попробуйте чуть позже."));
   }, [coinsAdCooldownMs, pushRoomToast]);
 
   /** Нет слияний, заказов, инструментов и выдачи с генератора. */
@@ -830,7 +832,11 @@ export default function App() {
     );
     const before = analyticsRoomsRef.current;
     analyticsRoomsRef.current = done;
-    if (before) for (const zone of newlyCompleted(before, done)) track("room_complete", { zone });
+    if (before)
+      for (const zone of newlyCompleted(before, done)) {
+        track("room_complete", { zone });
+        happyMoment(done.size);
+      }
   }, [progState?.level, progState?.purchasedUpgrades]);
 
   const resetGame = () => {
@@ -1008,8 +1014,19 @@ export default function App() {
     void playBackgroundMusicIfAllowed();
   }, []);
 
+  // Площадка (сборка под портал): загрузка, первый кадр, первое действие игрока.
   useEffect(() => {
-    const onFirst = () => initAudio();
+    initPlatform();
+    const id = requestAnimationFrame(() => platformLoaded());
+    (window as Window & { __audioLocks?: () => string[] }).__audioLocks = audioLocks;
+    return () => cancelAnimationFrame(id);
+  }, []);
+
+  useEffect(() => {
+    const onFirst = () => {
+      initAudio();
+      gameplayStart();
+    };
     window.addEventListener("pointerdown", onFirst, { once: true });
     return () => window.removeEventListener("pointerdown", onFirst);
   }, []);
@@ -1868,6 +1885,16 @@ export default function App() {
     setCurrentScreen("hub");
   }, [saveLoadedFromDisk, ordersCompleted, progState?.level, progState?.coins]);
 
+  /**
+   * «Играть» из кафе — пауза между делами, единственное место межстраничной рекламы на
+   * порталах: не в обучении, не в первые минуты, не чаще раза в 150 с (services/platform.ts).
+   */
+  const playFromHubRef = useRef<() => void>(() => {});
+  const handlePlayWithBreak = useCallback(async () => {
+    if (interstitialDue(tutorialStep === "done")) await interstitial("play");
+    playFromHubRef.current();
+  }, [tutorialStep]);
+
   /** С экрана «Дом» в миниигру; на первом запуске показываем короткий центральный туториал. */
   const handlePlayFromHub = useCallback(() => {
     setHubPulsePlayButton(false);
@@ -1881,6 +1908,7 @@ export default function App() {
       return next;
     });
   }, [state?.isFirstLaunch]);
+  playFromHubRef.current = handlePlayFromHub;
 
   /** Тик раз в секунду для пересчёта ms до следующей энергии на экране игры — должен быть до early return (Rules of Hooks). */
   const [gameEnergyMsTick, setGameEnergyMsTick] = useState(0);
@@ -2020,7 +2048,7 @@ export default function App() {
             }
             onOpenCollection={() => setCurrentScreen("collection")}
             onBackToMenu={handleBackToMainMenu}
-            onPlay={handlePlayFromHub}
+            onPlay={handlePlayWithBreak}
             reconstruction={progState.reconstruction}
             canDeliverReconstructionItem={canDeliverReconstructionItem(progState.reconstruction, state.grid)}
             onDeliverReconstructionItem={handleReconstructionDeliver}
@@ -2070,7 +2098,7 @@ export default function App() {
               setRoomPurchaseToast(null);
               setActiveZone(zone);
             }}
-            onPlay={handlePlayFromHub}
+            onPlay={handlePlayWithBreak}
             onOpenCoinShop={() => setCoinShopOpen(true)}
             onBuyMood={handleBuyMood}
             onSetMood={handleSetMood}

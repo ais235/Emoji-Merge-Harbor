@@ -1,11 +1,16 @@
-export type RewardedAdCallback = () => void;
+import { PLATFORM, portalRewardAvailable, rewarded as portalRewarded, type RewardResult } from "./platform";
 
-type AdPlatform = "yandex" | "ios" | "itch";
+export type RewardedAdCallback = () => void;
+export type { RewardResult };
+
+type AdPlatform = "portal" | "yandex" | "ios" | "itch";
 
 const YANDEX_SESSION_BLOCK_MS = 30_000;
 
 function detectAdPlatform(): AdPlatform {
   if (typeof window === "undefined") return "itch";
+  // Сборка под портал (vite --mode gamepix|gamemonetize|y8): площадку задаёт сборка.
+  if (PLATFORM !== "none") return "portal";
   const w = window as Window & {
     YaGames?: unknown;
     ysdk?: unknown;
@@ -30,7 +35,9 @@ function detectAdPlatform(): AdPlatform {
  * выдавали награду без ролика.
  */
 export function adsAvailable(): boolean {
-  return detectAdPlatform() !== "itch";
+  const p = detectAdPlatform();
+  if (p === "portal") return portalRewardAvailable();
+  return p !== "itch";
 }
 
 async function loadYandexSdk(): Promise<unknown | null> {
@@ -52,6 +59,15 @@ async function loadYandexSdk(): Promise<unknown | null> {
 
 export class AbstractAdService {
   private readonly sessionStartedAt = Date.now();
+
+  /**
+   * Три исхода, и на каждый вызывающий отвечает на экране: 'ok' — награда уже начислена
+   * колбэком, 'skip' — закрыл раньше конца, 'none' — рекламы сейчас нет.
+   */
+  async showRewardedResult(onRewarded: RewardedAdCallback): Promise<RewardResult> {
+    if (detectAdPlatform() === "portal") return portalRewarded("reward", onRewarded);
+    return (await this.showRewarded(onRewarded)) ? "ok" : "none";
+  }
 
   async showRewarded(onRewarded: RewardedAdCallback): Promise<boolean> {
     const platform = detectAdPlatform();
