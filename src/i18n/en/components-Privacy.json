@@ -1,0 +1,18 @@
+{
+  "Статистика игры": "Game statistics",
+  "Можно собирать статистику игры?": "May we collect game statistics?",
+  "Так мы видим, где игра слишком сложная. Имя и почту не собираем. Только для игроков от 16 лет.": "They show us where the game is too hard. We don’t collect names or emails. Only for players aged 16 and over.",
+  "Что именно собирается": "What exactly is collected",
+  "Нет": "No",
+  "Можно": "Yes",
+  "Прогресс и настройки хранятся на устройстве, а после входа на площадку — в аккаунте на ней.": "Your progress and settings are stored on your device, or in your account on the game site once you sign in there.",
+  "С твоего разрешения игра отправляет сервису ByteBrew (США) случайный номер игрока, события игры (обучение, уровни, заказы, энергия, реклама), язык, размер окна и версию игры. Как любой сайт, сервис видит IP-адрес и браузер.": "With your permission, the game sends the ByteBrew service (USA) a random player number, game events (tutorial, levels, orders, energy, ads), your language, the window size and the game version. Like any website, the service sees your IP address and browser.",
+  "Игра отправляет счётчику площадки Y8 события игры (обучение, уровни, заказы, энергия, реклама) и язык. Имя и почту мы не отправляем.": "The game sends game events (tutorial, levels, orders, energy, ads) and your language to the Y8 site’s own statistics. We don’t send your name or email.",
+  "Мы смотрим на общие цифры: где игра слишком сложная и возвращаются ли игроки. Для рекламы эти данные мы не используем.": "We look at overall numbers: where the game is too hard and whether players come back. We don’t use this data for advertising.",
+  "ByteBrew хранит данные не дольше 24 месяцев.": "ByteBrew keeps the data for no more than 24 months.",
+  "Отправку можно выключить в настройках в любой момент.": "You can turn this off in the settings at any time.",
+  "Рекламу показывает площадка — по своей политике конфиденциальности.": "Ads are shown by the game site under its own privacy policy.",
+  "Конфиденциальность": "Privacy",
+  "Вопросы и удаление данных:": "Questions and data deletion:",
+  "Номер игрока — укажи его в письме, пока статистика включена:": "Your player number — include it in your message while statistics are on:"
+}

@@ -17,17 +17,21 @@ import { crazyAd, crazyAdsOn, crazyGameplay, crazyHappy, crazyLoaded } from "./c
 import { setAudioLock } from "../utils/audioLock";
 
 declare const __PLATFORM__: string;
-declare const __PLATFORM_IDS__: { y8App?: string; y8Game?: string };
+type Ids = { y8App?: string; y8Game?: string; bytebrewApp?: string; bytebrewKey?: string; privacyContact?: string };
+declare const __PLATFORM_IDS__: Ids;
 
 export type Platform = "crazygames" | "gamepix" | "gamemonetize" | "y8" | "none";
 export type RewardResult = "ok" | "skip" | "none";
 
 export const PLATFORM: Platform =
   typeof __PLATFORM__ !== "undefined" ? (__PLATFORM__ as Platform) : "none";
-const IDS = typeof __PLATFORM_IDS__ !== "undefined" ? __PLATFORM_IDS__ : {};
+/** Номера игры на площадке и в сервисе аналитики — из release/ids.json и ids.local.json. */
+export const IDS: Ids = typeof __PLATFORM_IDS__ !== "undefined" ? __PLATFORM_IDS__ : {};
 
 type W = Window & {
   GamePix?: any;
+  /** Глобальный объект скрипта Y8; сам SDK создаёт `y8.sdk()`. */
+  y8?: any;
   y8Sdk?: any;
   sdk?: any;
   __gmEvent?: (name: string) => void;
@@ -81,14 +85,18 @@ export function initPlatform(): void {
     }
   }
   if (PLATFORM === "y8") {
+    // Скрипт даёт `window.y8`, а объект SDK надо создать самим — `y8.sdk()`. До 20.12.2026 игра
+    // ждала готовый `window.y8Sdk`, которого нет: ни рекламы, ни счётчика на Y8 не было бы.
     const init = () => {
+      if (w.y8Sdk || !w.y8) return;
       try {
-        w.y8Sdk.init({ appId: IDS.y8App, autoLogin: false }, { gameId: IDS.y8Game, preloadAdBreaks: "auto", sound: "on" });
+        w.y8Sdk = w.y8.sdk();
+        Promise.resolve(w.y8Sdk.init({ appId: IDS.y8App, autoLogin: false }, { gameId: IDS.y8Game, preloadAdBreaks: "auto", sound: "on" })).catch(() => {});
       } catch {
         /* ignore */
       }
     };
-    if (w.y8Sdk) init();
+    if (w.y8) init();
     else window.addEventListener("y8sdk.ready", init, { once: true });
   }
 }
@@ -138,6 +146,11 @@ export function happyMoment(level?: number): void {
   }
 }
 
+/** showAd отклоняет промис, когда реклама не готова: без ловушки игра минуту ждала бы молча. */
+function y8Ad(onFail: () => void, opts: object): void {
+  Promise.resolve(w.y8Sdk.showAd(opts)).catch(onFail);
+}
+
 // ---------- Межстраничная ----------
 /** CrazyGames сам не даёт чаще раза в 3 минуты. */
 const MIN_GAP_S = PLATFORM === "crazygames" ? 180 : 150;
@@ -169,7 +182,7 @@ export async function interstitial(place: string): Promise<boolean> {
     if (PLATFORM === "y8" && w.y8Sdk) {
       shown = await withTimeout(
         new Promise<boolean>((res) => {
-          w.y8Sdk.showAd({
+          y8Ad(() => res(false), {
             type: "next",
             name: place,
             beforeAd: () => setAudioLock("platform", true),
@@ -228,7 +241,7 @@ export async function rewarded(place: string, onReward: () => void): Promise<Rew
       r = await withTimeout(
         new Promise<RewardResult>((res) => {
           let got = false;
-          w.y8Sdk.showAd({
+          y8Ad(() => res("none"), {
             type: "reward",
             name: place,
             beforeAd: () => setAudioLock("platform", true),

@@ -106,6 +106,11 @@ check(hidden.length === 0, `всё, куда ведёт рука, видно в 
 check(final === 'done', `обучение пройдено ботом до конца (остановился на «${final}»)`);
 const purchased = await p.evaluate(() => JSON.parse(localStorage.getItem('emoji_merge_harbor_state_v2') ?? '{}')?.progState?.purchasedUpgrades ?? []);
 check(purchased.length > 0, `обучение заканчивается первой покупкой мебели (${purchased.join(', ') || 'нет'})`);
+// Путь новичка в аналитике (docs/analitika.md): каждый шаг — одно событие, по порядку.
+const log = await p.evaluate(() => JSON.parse(localStorage.getItem('emh_events_v1') ?? '[]'));
+const way = log.filter(e => e.name.startsWith('tutorial_')).map(e => e.params.step ?? `${e.name}:${e.params.skipped}`).join(' ');
+check(way === 'merge deliver decorate tutorial_complete:false', `аналитика видит шаги обучения: ${way}`);
+for (const n of ['first_merge', 'first_order', 'first_repair']) check(log.filter(e => e.name === n).length === 1, `${n} — ровно одно`);
 for (const c of captions) check(c.split(/\s+/).filter(w => /[\p{L}\d]/u.test(w)).length <= MAX_WORDS, `подпись не длиннее ${MAX_WORDS} слов: «${c}»`);
 check(captions.size > 0, 'подписи к руке были');
 check(errors.length === 0, `без ошибок страницы${errors.length ? ': ' + errors.join('; ') : ''}`);

@@ -61,7 +61,7 @@ const WINDOWS = [
 ];
 const only = process.env.QA_ONLY?.split(',');
 const windows = only ? WINDOWS.filter(([w, h]) => only.includes(`${w}x${h}`)) : WINDOWS;
-const SCREENS = (process.env.QA_SCREENS ?? 'newgame,dialog,menu,settings,game,orderready,iteminfo,geninfo,storage,hub,room,roomdone,roomshop,roomtoast,endlesshub,endlessroom,daily,collection,shop,help,dailybonus,collectionall,roomlong,finale').split(',');
+const SCREENS = (process.env.QA_SCREENS ?? 'newgame,dialog,menu,settings,game,orderready,iteminfo,geninfo,storage,hub,room,roomdone,roomshop,roomtoast,endlesshub,endlessroom,daily,collection,shop,help,dailybonus,collectionall,roomlong,finale,consent,privacy,statsettings').split(',');
 
 mkdirSync(SHOTS, { recursive: true });
 // Браузер — свой на каждое окно: за весь обход он съедал память и падал посреди матрицы,
@@ -127,6 +127,14 @@ const closeOverlays = async p => {
   }
 };
 
+const statsOn = async p => {
+  await p.evaluate(() => localStorage.setItem('emh_qa_analytics', '1'));
+  await p.reload();
+  await p.getByRole('button', { name: RX.cont }).click({ timeout: 15_000 });
+  await p.waitForTimeout(500);
+  await closeOverlays(p);
+  if (await p.locator('[data-grid-cell-index]').count()) await click(p, '[data-tut="home"]');
+};
 const NAV = {
   // Новый игрок: сразу поле, рука обучения поверх.
   newgame: async () => {},
@@ -343,6 +351,17 @@ const NAV = {
     await p.getByRole('button', { name: rx('Продолжить играть') }).first().waitFor({ timeout: 10_000 });
   },
   menu: async p => { await NAV.hub(p); await clickText(p, RX.menu); },
+  // Вопрос о статистике, «Конфиденциальность» и строка в настройках: есть только в сборках с
+  // внешней аналитикой, на dev-сервере их включает ключ emh_qa_analytics.
+  consent: async p => { await statsOn(p); await p.waitForSelector('[data-consent-bar]', { timeout: 8000 }); },
+  privacy: async p => {
+    await p.evaluate(() => localStorage.setItem('emh_player_v1', 'ffffffff-ffff-4fff-8fff-ffffffffffff'));
+    await NAV.consent(p); await click(p, '[data-consent-bar] button');
+  },
+  statsettings: async p => {
+    await statsOn(p); await clickText(p, RX.menu); await clickText(p, RX.settings);
+    await p.locator('[data-stats-row]').scrollIntoViewIfNeeded(); await p.waitForTimeout(300);
+  },
   settings: async p => { await NAV.menu(p); await clickText(p, RX.settings); },
 };
 
@@ -449,6 +468,9 @@ async function audit(p, w, h) {
       if (isCell) continue;
       const cx = (c.x1 + c.x2) / 2, cy = (c.y1 + c.y2) / 2;
       const hit = document.elementFromPoint(cx, cy);
+      // Вопрос о статистике накрывает низ «Дома» намеренно и только до ответа. «Играть» и «Меню»
+      // в шапке он закрывать не вправе: для них поблажки нет.
+      if (hit?.closest('[data-consent-bar]') && !el.closest('header')) continue;
       if (hit && !(el === hit || el.contains(hit) || hit.contains(el)) && getComputedStyle(hit).pointerEvents !== 'none') {
         out.push(['covered', `«${label}» закрыт элементом «${name(hit)}»`]);
       }
@@ -514,7 +536,7 @@ async function audit(p, w, h) {
         if (cs.webkitLineClamp !== 'none' && el.scrollHeight > el.clientHeight + 2) out.push(['cut', `${short} обрезан по строкам`]);
         const rg = document.createRange();
         for (const m of raw.matchAll(/[^\s\-–—/·]+/g)) {
-          if (m[0].length < 4) continue;
+          if (m[0].length < 4 || el.hasAttribute('data-code')) continue; // номер игрока переносится где угодно
           rg.setStart(n, m.index); rg.setEnd(n, m.index + m[0].length);
           if (new Set([...rg.getClientRects()].map(r => Math.round(r.top))).size > 1) out.push(['word', `слово «${m[0]}» разорвано`]);
         }

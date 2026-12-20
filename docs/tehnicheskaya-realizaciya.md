@@ -33,7 +33,8 @@
 | `scripts/smoke.ts` | Проверки игровой логики без UI (`npm test`) |
 | `src/components/*` | `DialogModal`, `FieldDialogPanel`, `DailyBonusModal`, `OrderCard`, `CoinShopModal` |
 | `src/utils/sounds.ts` | Звуки: сэмплы `public/sfx` через `AudioContext`, запасной синтез |
-| `src/analytics.ts` | Пять событий игры, журнал и приёмники для сети площадки |
+| `src/analytics.ts` | События игры: журнал, «первые» события, приёмники |
+| `src/analyticsAdapters.ts` | Куда события уходят по площадкам (ByteBrew, Y8) и согласие игрока |
 | `src/endless.ts` | Бесконечный режим после последней комнаты: слава кафе, настроение комнат |
 
 ---
@@ -145,15 +146,14 @@
 
 ## Аналитика
 
-`src/analytics.ts`: `tutorial_complete`, `level_up {level}`, `room_complete {zone}`,
-`session_start {day, returning, lang_source, browser_lang}`, `session_end {seconds, level}`,
-`language_change {to}`. В каждом событии есть `lang` — язык игры сейчас — и `first_lang` — язык
-первого запуска. **Удержание по языкам считать по `first_lang`**: игрок, сменивший язык, не
-перетекает из группы в группу. `browser_lang` показывает спрос на языки, которых в игре нет. События выводятся в `App`
-из изменений состояния, а не из точек вызова. Площадки пока нет, поэтому наружу ничего не
-уходит: события копятся в `localStorage` (последние 200, в консоли — `__gameEvents()`) и
-раздаются приёмникам. Сеть площадки подключается одной строкой `addAnalyticsSink(...)`.
-Личных данных в событиях нет. Тест — `scripts/analytics-test.ts`.
+Справочник событий, отчёты площадок, регистрация в ByteBrew и согласие — `docs/analitika.md`.
+
+Ядро `src/analytics.ts` пишет событие в журнал (последние 200, в консоли — `__gameEvents()`) и
+раздаёт приёмникам; язык (`lang`, `first_lang`) есть в каждом. Наружу его отправляет адаптер
+площадки `src/analyticsAdapters.ts`: CrazyGames — ByteBrew после согласия, Y8 — свой счётчик,
+GamePix и GameMonetize — ничего. `platform.ts` и `crazygames.ts` аналитику не импортируют: она
+тянет за собой язык, а язык выбирается после `bootCrazyGames()`. Личных данных в событиях нет.
+Тесты — `scripts/analytics-test.ts`, `npm run qa:analytics`.
 
 ## Бесконечный режим
 

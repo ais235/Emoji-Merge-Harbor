@@ -60,12 +60,16 @@ const STUB = {
       events: { on: (n, f) => { (H[n] ||= []).push(f); return () => {}; }, off() {} }, ads: { interstitial: () => ad('interstitial'), reward: () => ad('reward') },
       happyMoment: t => log.push('happy:' + t), updateLevel: n => log.push('level:' + n) }; })();`,
   y8: `(() => { const log = window.__sdkLog = [], st = () => window.__stub || {};
-    window.y8Sdk = { init: (a, b) => log.push('init'),
+    // Как настоящий 2.18: глобальный — window.y8, объект создаёт y8.sdk(); готового y8Sdk нет.
+    const ev = window.__y8Events = []; let up = false;
+    const sdk = { init: (a, b) => { up = true; log.push('init'); return Promise.resolve(); },
+      trackCustomEvent: (n, v) => { if (!up) throw new Error('trackCustomEvent до init'); ev.push(n + '=' + v); },
       showAd: o => { log.push(o.type); const r = o.type === 'reward' ? (st().reward || 'ok') : 'ok';
-        if (r === 'nofill') { setTimeout(() => o.adBreakDone && o.adBreakDone({ breakStatus: 'noAdPreloaded' }), 50); return; }
+        if (r === 'nofill') return st().reject ? Promise.reject(new Error('Ads not initialized.')) : (setTimeout(() => o.adBreakDone && o.adBreakDone({ breakStatus: 'noAdPreloaded' }), 50), Promise.resolve());
         const go = () => { o.beforeAd && o.beforeAd(); window.__duringAd = ${locks};
           setTimeout(() => { if (r === 'ok') o.adViewed && o.adViewed(); else o.adDismissed && o.adDismissed(); o.afterAd && o.afterAd(); o.adBreakDone && o.adBreakDone({ breakStatus: r === 'ok' ? 'viewed' : 'dismissed' }); }, st().ad || 1700); };
-        if (o.type === 'reward' && o.beforeReward) o.beforeReward(go); else go(); } };
+        if (o.type === 'reward' && o.beforeReward) o.beforeReward(go); else go(); return Promise.resolve(); } };
+    window.y8 = { sdk: () => sdk, emitReadyEvent() {}, checkEmbedding() {} };
     setTimeout(() => window.dispatchEvent(new Event('y8sdk.ready')), 30); })();`,
   gamemonetize: `(() => { const log = window.__sdkLog = [], st = () => window.__stub || {};
     window.sdk = { showBanner: () => { log.push('banner'); const ev = n => window.SDK_OPTIONS.onEvent({ name: n });
@@ -85,6 +89,11 @@ const browser = await chromium.launch();
 for (const P of ONLY) {
   execSync(`npx vite build --mode ${P} --logLevel error`, { stdio: ['ignore', 'ignore', 'inherit'] });
   const root = `release/${P}/build`;
+  // GamePix запрещает внешнюю аналитику, у GameMonetize нет разрешения, у Y8 — своя: кода
+  // ByteBrew в этих сборках нет даже спящего.
+  if (P !== 'crazygames') for (const x of fs.readdirSync(root, { recursive: true })) {
+    if (/\.(js|html)$/.test(x) && /bytebrew\.io|ByteBrewSDK/.test(fs.readFileSync(path.join(root, x), 'utf8'))) fails.push(`${P}: код ByteBrew в сборке (${x})`);
+  }
   const srv = http.createServer((q, r) => {
     // Портал отдаёт игру из своей подпапки: сервер живёт под /game/, корень — 404.
     let u = decodeURIComponent(q.url.split('?')[0]);
@@ -240,6 +249,14 @@ for (const P of ONLY) {
           if ((await S(() => window.__audioLocks())).length) f(`награда «${r}»: звук не вернулся`);
           await p.waitForTimeout(3000);   // тост уходит
         }
+      }
+      if (P === 'y8') {
+        step = 'события Y8';
+        const E = await S(() => window.__y8Events);
+        for (const x of ['session_start=en', 'ad_offer_energy=en', 'ad_request_energy=en', 'ad_result_energy=none', 'ad_result_energy=skip', 'ad_result_energy=ok'])
+          if (!E.includes(x)) f(`Y8 не получил «${x}»: ${E.join(' ')}`);
+        // SDK отклонил показ: ответ сразу, а не через минуту.
+        await S(() => { window.__stub = { reward: 'nofill', reject: true }; });
       }
       await clearTail();
       if (P === 'crazygames') for (const mode of ['basic', 'foreign']) {

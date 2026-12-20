@@ -1,33 +1,40 @@
 /**
- * События игры — чтобы знать, где уходят игроки (оценка 06.12.2026: «аналитика 0»,
- * а игра рассчитана на 80+ дней).
+ * События игры — чтобы знать, где уходят игроки. Полный справочник — docs/analitika.md.
  *
- * Шесть событий, и больше не нужно, пока нет живых игроков:
- *   tutorial_complete      обучение пройдено
- *   level_up    {level}    новый уровень
- *   room_complete {zone}   комната обставлена целиком
- *   session_start {day, returning}  заход; day — сколько дней с первого запуска
- *   session_end {seconds, level}    ушёл со вкладки / закрыл
- *   language_change {to}   сменил язык в настройках
+ * Здесь ядро: что случилось, один раз или каждый раз, журнал на устройстве. Куда событие
+ * уходит — дело адаптера площадки (src/analyticsAdapters.ts): ByteBrew на CrazyGames, свой
+ * счётчик Y8, никуда на GamePix и GameMonetize.
  *
  * Язык — в каждом событии, чтобы сравнивать удержание по языкам:
  *   lang        на каком языке игра идёт сейчас
  *   first_lang  язык первого запуска — по нему делят игроков на группы: сменивший язык
  *               на второй день остаётся в своей группе, и группы не перетекают
- * В session_start ещё lang_source (url | settings | auto) и browser_lang — язык браузера:
- * видно, сколько игроков пришло с языком, на который игра не переведена.
  *
- * Площадка ещё не выбрана, поэтому наружу события сейчас не уходят: копятся в
- * localStorage (последние 200, видно в консоли — `__gameEvents()`) и раздаются
- * приёмникам. Сессия выпуска подключает сеть площадки одной строкой:
- * `addAnalyticsSink((e) => ym(…, "reachGoal", e.name, e.params))`.
+ * Журнал (последние 200 событий) лежит в localStorage, видно в консоли — `__gameEvents()`.
  * Личных данных в событиях нет: ни имени, ни адреса, только счётчики игры.
  */
 
 import { LANG, LANG_SOURCE, systemLangs } from "./i18n";
+import { store } from "./utils/storage";
+
+/** Один раз на игрока: первые шаги, после которых остаются или уходят. */
+export type OnceEvent = "first_merge" | "first_order" | "first_repair";
+export type EventName =
+  | OnceEvent
+  | "session_start"
+  | "session_end"
+  | "tutorial_step"
+  | "tutorial_complete"
+  | "level_up"
+  | "room_complete"
+  | "energy_empty"
+  | "ad_offer"
+  | "ad_request"
+  | "ad_result"
+  | "language_change";
 
 export type AnalyticsEvent = {
-  name: "tutorial_complete" | "level_up" | "room_complete" | "session_start" | "session_end" | "language_change";
+  name: EventName;
   params: Record<string, string | number | boolean>;
   at: number;
 };
@@ -37,6 +44,9 @@ const LOG_KEY = "emh_events_v1";
 const FIRST_KEY = "emh_first_seen_v1";
 const LAST_DAY_KEY = "emh_last_day_v1";
 const FIRST_LANG_KEY = "emh_first_lang_v1";
+/** Какие «первые» события уже были. Живёт рядом с прогрессом: переезжает вместе с ним на другое устройство. */
+const ONCE_KEY = "emh_once_v1";
+const ONCE_ALL: OnceEvent[] = ["first_merge", "first_order", "first_repair"];
 const LOG_MAX = 200;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -103,6 +113,40 @@ export function track(name: AnalyticsEvent["name"], params: AnalyticsEvent["para
   return e;
 }
 
+function readOnce(): string[] | null {
+  try {
+    const raw = store.getItem(ONCE_KEY);
+    const list = raw ? (JSON.parse(raw) as unknown) : null;
+    return Array.isArray(list) ? (list as string[]) : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeOnce(list: string[]): void {
+  try {
+    store.setItem(ONCE_KEY, JSON.stringify(list));
+  } catch {
+    /* ignore */
+  }
+}
+
+/**
+ * Зовётся при запуске. Игрок с сохранением, сделанным до появления этих событий, своё первое
+ * слияние давно сделал — «первым» его сотое слияние не считаем.
+ */
+export function initOnce(hasSave: boolean): void {
+  if (readOnce() === null) writeOnce(hasSave ? [...ONCE_ALL] : []);
+}
+
+/** Событие, которое у игрока бывает один раз за всё время (и после «Новой игры» не повторяется). */
+export function trackOnce(name: OnceEvent, params: AnalyticsEvent["params"] = {}, now = Date.now()): void {
+  const done = readOnce() ?? [];
+  if (done.includes(name)) return;
+  writeOnce([...done, name]);
+  track(name, params, now);
+}
+
 /** День с первого запуска (0 — день установки). Первый запуск запоминается здесь. */
 export function daysSinceFirstSeen(now = Date.now()): { day: number; first: boolean } {
   const st = storage();
@@ -128,7 +172,7 @@ export function trackSessionStart(now = Date.now()): AnalyticsEvent {
   const returning = !first && (!Number.isFinite(lastDay) || day > lastDay);
   st?.setItem(LAST_DAY_KEY, String(day));
   const browser = (systemLangs()[0] ?? "").toLowerCase().split(/[-_]/)[0] || "unknown";
-  return track("session_start", { day, returning, lang_source: LANG_SOURCE, browser_lang: browser }, now);
+  return track("session_start", { day, first, returning, lang_source: LANG_SOURCE, browser_lang: browser }, now);
 }
 
 /** Комнаты, обставленные целиком, которых не было в `before`. */

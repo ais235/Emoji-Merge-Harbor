@@ -18,6 +18,8 @@ async function start() {
   const { LANG, loadDict } = await import('./i18n');
   await loadDict();
   if (LANG !== 'ru') document.title = "Lena's Cafe"; // заголовок вкладки; в самой игре названия нет
+  // Адаптер аналитики — до игры: первое же событие (session_start) должно его застать.
+  (await import('./analyticsAdapters')).initAnalyticsAdapters();
   const { default: App } = await import('./App.tsx');
   createRoot(document.getElementById('root')!).render(
     <StrictMode>

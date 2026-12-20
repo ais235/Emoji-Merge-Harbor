@@ -1,0 +1,18 @@
+{
+  "Статистика игры": "Estatísticas do jogo",
+  "Можно собирать статистику игры?": "Podemos coletar estatísticas do jogo?",
+  "Так мы видим, где игра слишком сложная. Имя и почту не собираем. Только для игроков от 16 лет.": "Assim vemos onde o jogo está difícil demais. Não coletamos nome nem e-mail. Só para jogadores com 16 anos ou mais.",
+  "Что именно собирается": "O que exatamente é coletado",
+  "Нет": "Não",
+  "Можно": "Sim",
+  "Прогресс и настройки хранятся на устройстве, а после входа на площадку — в аккаунте на ней.": "Seu progresso e suas configurações ficam no seu dispositivo ou, se você entrar no site de jogos, na sua conta nesse site.",
+  "С твоего разрешения игра отправляет сервису ByteBrew (США) случайный номер игрока, события игры (обучение, уровни, заказы, энергия, реклама), язык, размер окна и версию игры. Как любой сайт, сервис видит IP-адрес и браузер.": "Com a sua permissão, o jogo envia ao serviço ByteBrew (EUA) um número de jogador aleatório, eventos do jogo (tutorial, níveis, pedidos, energia, anúncios), seu idioma, o tamanho da janela e a versão do jogo. Como qualquer site, o serviço vê seu endereço IP e seu navegador.",
+  "Игра отправляет счётчику площадки Y8 события игры (обучение, уровни, заказы, энергия, реклама) и язык. Имя и почту мы не отправляем.": "O jogo envia eventos do jogo (tutorial, níveis, pedidos, energia, anúncios) e seu idioma para as estatísticas do próprio site Y8. Não enviamos seu nome nem seu e-mail.",
+  "Мы смотрим на общие цифры: где игра слишком сложная и возвращаются ли игроки. Для рекламы эти данные мы не используем.": "Olhamos números gerais: onde o jogo está difícil demais e se os jogadores voltam. Não usamos esses dados para publicidade.",
+  "ByteBrew хранит данные не дольше 24 месяцев.": "A ByteBrew guarda os dados por no máximo 24 meses.",
+  "Отправку можно выключить в настройках в любой момент.": "Você pode desativar isso nas configurações a qualquer momento.",
+  "Рекламу показывает площадка — по своей политике конфиденциальности.": "Os anúncios são exibidos pelo site de jogos, conforme a política de privacidade dele.",
+  "Конфиденциальность": "Privacidade",
+  "Вопросы и удаление данных:": "Dúvidas e exclusão de dados:",
+  "Номер игрока — укажи его в письме, пока статистика включена:": "Seu número de jogador — inclua-o na mensagem enquanto as estatísticas estiverem ativas:"
+}

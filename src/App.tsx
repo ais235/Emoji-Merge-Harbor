@@ -42,7 +42,10 @@ import CollectionScreen from "./screens/CollectionScreen";
 import { ProgressionManager } from "./progressionManager";
 import { onUpgradePurchased } from "./upgradeDialogs";
 import { cafeRestoration, HUB_ZONES, mergeUnlockedZonesForLevel, migrateLegacyUpgradeIds, UPGRADES, affordableShopUpgrades, roomFurnitureProgress } from "./progressionData";
-import { newlyCompleted, track, trackSessionStart } from "./analytics";
+import { initOnce, newlyCompleted, track, trackOnce, trackSessionStart } from "./analytics";
+import { consentNeeded, setAnalyticsConsent } from "./analyticsAdapters";
+import { adsAvailable } from "./services/AbstractAdService";
+import { ConsentBar, PrivacyModal } from "./components/Privacy";
 import { applyOrderToFame, buyMood, endlessOf, fameGoal, fameReward, isEndlessUnlocked, setActiveMood, type MoodId } from "./endless";
 import {
   hydrateCollectionFromGrid,
@@ -440,6 +443,7 @@ export default function App() {
     } catch {
       /* ignore */
     }
+    initOnce(hasSave);
     return loadTutorialStep(hasSave);
   });
   useEffect(() => saveTutorialStep(tutorialStep), [tutorialStep]);
@@ -487,6 +491,8 @@ export default function App() {
   const currentScreenRef = useRef<AppScreen>("menu");
   const [coinShopOpen, setCoinShopOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [askConsent, setAskConsent] = useState(consentNeeded);
+  const [privacyOpen, setPrivacyOpen] = useState(false);
   const [lastCoinsAdAt, setLastCoinsAdAt] = useState(0);
   const [lastEnergyAdAt, setLastEnergyAdAt] = useState(0);
   const [roomAdTick, setRoomAdTick] = useState(0);
@@ -552,6 +558,23 @@ export default function App() {
     setCoinFly(null);
   }, []);
 
+  /** Реклама за награду с записью в аналитику: запросил → чем кончилось. */
+  const adPendingRef = useRef(false);
+  const showRewardedTracked = useCallback(async (place: "energy" | "coins", onReward: () => void) => {
+    // Второе нажатие, пока ролик не кончился, — не отдельный просмотр.
+    if (adPendingRef.current) return null;
+    adPendingRef.current = true;
+    const t0 = Date.now();
+    track("ad_request", { place, kind: "rewarded" });
+    try {
+      const result = await adService.showRewardedResult(onReward);
+      track("ad_result", { place, kind: "rewarded", result, seconds: Math.round((Date.now() - t0) / 1000) });
+      return result;
+    } finally {
+      adPendingRef.current = false;
+    }
+  }, []);
+
   /**
    * Награда за рекламу: энергия. Раньше кнопка просто прибавляла +15 без показа рекламы
    * и без кулдауна — то есть давала бесконечную энергию в один клик.
@@ -565,14 +588,14 @@ export default function App() {
       return;
     }
 
-    const result = await adService.showRewardedResult(() => {
+    const result = await showRewardedTracked("energy", () => {
       setState((s) => (s ? { ...s, energy: Math.min(s.maxEnergy, s.energy + ENERGY_AD_REWARD) } : s));
       setLastEnergyAdAt(Date.now());
       showToast(t("+{ENERGY_AD_REWARD} энергии за просмотр рекламы", { ENERGY_AD_REWARD }));
     });
     if (result === "skip") showToast(t("Награда — за ролик, досмотренный до конца."));
     if (result === "none") showToast(t("Реклама сейчас недоступна. Попробуйте чуть позже."));
-  }, [lastEnergyAdAt]);
+  }, [lastEnergyAdAt, showRewardedTracked]);
 
   useEffect(() => {
     if (currentScreen !== "room") return;
@@ -643,7 +666,7 @@ export default function App() {
       pushRoomToast(t("Реклама будет доступна через {label}", { label }));
       return;
     }
-    const result = await adService.showRewardedResult(() => {
+    const result = await showRewardedTracked("coins", () => {
       setProgState((ps) => {
         if (!ps) return ps;
         const m = new ProgressionManager(ps);
@@ -655,7 +678,7 @@ export default function App() {
     });
     if (result === "skip") pushRoomToast(t("Награда — за ролик, досмотренный до конца."));
     if (result === "none") pushRoomToast(t("Реклама сейчас недоступна. Попробуйте чуть позже."));
-  }, [coinsAdCooldownMs, pushRoomToast]);
+  }, [coinsAdCooldownMs, pushRoomToast, showRewardedTracked]);
 
   /** Нет слияний, заказов, инструментов и выдачи с генератора. */
   useEffect(() => {
@@ -788,6 +811,8 @@ export default function App() {
   const analyticsLevelRef = useRef<number | null>(null);
   const analyticsRoomsRef = useRef<Set<string> | null>(null);
   const analyticsTutorialRef = useRef<TutorialStep | null>(null);
+  const analyticsTutorialSkippedRef = useRef(false);
+  const analyticsEnergyRef = useRef<number | null>(null);
   useEffect(() => {
     trackSessionStart();
     let shownAt = Date.now();
@@ -818,8 +843,17 @@ export default function App() {
   useEffect(() => {
     const prev = analyticsTutorialRef.current;
     analyticsTutorialRef.current = tutorialStep;
-    if (prev !== null && prev !== "done" && tutorialStep === "done") track("tutorial_complete");
+    if (prev === null || prev === tutorialStep) return;
+    // Шаг, до которого дошли: между соседними шагами видно, где бросают обучение.
+    if (tutorialStep !== "done") track("tutorial_step", { step: tutorialStep });
+    else if (prev !== "done") track("tutorial_complete", { skipped: analyticsTutorialSkippedRef.current });
   }, [tutorialStep]);
+  useEffect(() => {
+    if (!state) return;
+    const prev = analyticsEnergyRef.current;
+    analyticsEnergyRef.current = state.energy;
+    if (prev !== null && prev > 0 && state.energy === 0) track("energy_empty", { level: analyticsLevelRef.current ?? 0, ads: adsAvailable() });
+  }, [state?.energy]);
   useEffect(() => {
     if (!progState) return;
     const prev = analyticsLevelRef.current;
@@ -1159,6 +1193,7 @@ export default function App() {
           ),
         });
         setSelectedCell(null);
+        trackOnce("first_merge", { level: progAfter.level });
         updateQuestProgress("merge", 1);
         // Каждая следующая ступень — на полтона выше: слух ловит рост раньше глаза.
         playSfx("merge_pop", 0.48, Math.min(1.6, 2 ** ((resultLevel - 2) / 12)));
@@ -1607,6 +1642,7 @@ export default function App() {
       ? prev.maxEnergy
       : Math.min(prev.maxEnergy, prev.energy + ENERGY_ORDER_COMPLETE_BONUS);
 
+    trackOnce("first_order", { level: finalProg.level });
     progStateRef.current = finalProg;
     setProgState(finalProg);
     setState({
@@ -1744,6 +1780,7 @@ export default function App() {
     if (success) {
       const u = UPGRADES.find((x) => x.id === upgradeId);
       const nextProg = newProg;
+      if (u?.effectType === "visual") trackOnce("first_repair", { item: upgradeId, level: nextProg.level });
       const bonuses = new ProgressionManager(nextProg).getActiveBonuses();
       const refillGameOrders = Boolean(u && u.effectType === "visual" && currentScreenRef.current === "game");
       setProgState(nextProg);
@@ -1894,7 +1931,12 @@ export default function App() {
    */
   const playFromHubRef = useRef<() => void>(() => {});
   const handlePlayWithBreak = useCallback(async () => {
-    if (interstitialDue(tutorialStep === "done")) await interstitial("play");
+    if (interstitialDue(tutorialStep === "done")) {
+      track("ad_request", { place: "play", kind: "interstitial" });
+      const t0 = Date.now();
+      const shown = await interstitial("play");
+      track("ad_result", { place: "play", kind: "interstitial", result: shown ? "ok" : "none", seconds: Math.round((Date.now() - t0) / 1000) });
+    }
     playFromHubRef.current();
   }, [tutorialStep]);
 
@@ -1926,6 +1968,17 @@ export default function App() {
     if (lastEnergyAdAt <= 0) return 0;
     return Math.max(0, ENERGY_AD_COOLDOWN_MS - (Date.now() - lastEnergyAdAt));
   }, [lastEnergyAdAt, gameEnergyMsTick]);
+
+  // Предложение рекламы — кнопка появилась на экране и её можно нажать. Пишем появление, а не
+  // каждый кадр: доля нажатий считается от него.
+  const energyOffer = currentScreen === "game" && state?.energy === 0 && energyAdCooldownMs === 0 && adsAvailable();
+  const coinsOffer = currentScreen === "room" && coinsAdCooldownMs === 0 && adsAvailable();
+  useEffect(() => {
+    if (energyOffer) track("ad_offer", { place: "energy", kind: "rewarded" });
+  }, [energyOffer]);
+  useEffect(() => {
+    if (coinsOffer) track("ad_offer", { place: "coins", kind: "rewarded" });
+  }, [coinsOffer]);
 
   const msUntilNextEnergy = useMemo(() => {
     if (!state || state.energy >= state.maxEnergy) return 0;
@@ -2000,6 +2053,8 @@ export default function App() {
           <SettingsModal
             open={settingsOpen}
             onClose={() => setSettingsOpen(false)}
+            onOpenPrivacy={() => setPrivacyOpen(true)}
+            onStatsChange={() => setAskConsent(false)}
             soundOn={soundOn}
             onSoundOnChange={(on) => {
               setSoundOn(on);
@@ -2193,6 +2248,18 @@ export default function App() {
         />
       ) : null}
 
+      {/* Вопрос о статистике ждёт, пока «Дом» свободен от других окон. */}
+      {askConsent && currentScreen === "hub" && tutorialStep === "done" && !showFinale && !showHubBeat && !showHubDailyBonus && !coinShopOpen ? (
+        <ConsentBar
+          onAnswer={(yes) => {
+            setAnalyticsConsent(yes);
+            setAskConsent(false);
+          }}
+          onDetails={() => setPrivacyOpen(true)}
+        />
+      ) : null}
+      {privacyOpen ? <PrivacyModal onClose={() => setPrivacyOpen(false)} /> : null}
+
       {/*
         Туториал только в игре, не над главным меню.
         Без AnimatePresence намеренно: exit-анимация не завершалась, узел оставался в DOM
@@ -2252,6 +2319,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => {
+                  analyticsTutorialSkippedRef.current = true;
                   setTutorialStep("done");
                   setShowTutorial(false);
                 }}

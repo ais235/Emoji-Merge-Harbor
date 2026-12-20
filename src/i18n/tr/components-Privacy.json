@@ -1,0 +1,18 @@
+{
+  "Статистика игры": "Oyun istatistikleri",
+  "Можно собирать статистику игры?": "Oyun istatistiklerini toplayabilir miyiz?",
+  "Так мы видим, где игра слишком сложная. Имя и почту не собираем. Только для игроков от 16 лет.": "Böylece oyunun nerede fazla zor olduğunu görüyoruz. Ad ve e-posta toplamıyoruz. Yalnızca 16 yaş ve üzeri oyuncular için.",
+  "Что именно собирается": "Tam olarak neler toplanıyor",
+  "Нет": "Hayır",
+  "Можно": "Evet",
+  "Прогресс и настройки хранятся на устройстве, а после входа на площадку — в аккаунте на ней.": "İlerlemen ve ayarların cihazında, oyun sitesinde oturum açarsan oradaki hesabında saklanır.",
+  "С твоего разрешения игра отправляет сервису ByteBrew (США) случайный номер игрока, события игры (обучение, уровни, заказы, энергия, реклама), язык, размер окна и версию игры. Как любой сайт, сервис видит IP-адрес и браузер.": "İznin olursa oyun, ByteBrew hizmetine (ABD) rastgele bir oyuncu numarası, oyun olayları (öğretici, seviyeler, siparişler, enerji, reklamlar), dilini, pencere boyutunu ve oyun sürümünü gönderir. Her web sitesi gibi hizmet de IP adresini ve tarayıcını görür.",
+  "Игра отправляет счётчику площадки Y8 события игры (обучение, уровни, заказы, энергия, реклама) и язык. Имя и почту мы не отправляем.": "Oyun, oyun olaylarını (öğretici, seviyeler, siparişler, enerji, reklamlar) ve dilini Y8 sitesinin kendi istatistiklerine gönderir. Adını ve e-postanı göndermeyiz.",
+  "Мы смотрим на общие цифры: где игра слишком сложная и возвращаются ли игроки. Для рекламы эти данные мы не используем.": "Genel rakamlara bakarız: oyun nerede fazla zor ve oyuncular geri dönüyor mu. Bu verileri reklam için kullanmayız.",
+  "ByteBrew хранит данные не дольше 24 месяцев.": "ByteBrew verileri en fazla 24 ay saklar.",
+  "Отправку можно выключить в настройках в любой момент.": "Bunu istediğin zaman ayarlardan kapatabilirsin.",
+  "Рекламу показывает площадка — по своей политике конфиденциальности.": "Reklamları oyun sitesi kendi gizlilik politikasına göre gösterir.",
+  "Конфиденциальность": "Gizlilik",
+  "Вопросы и удаление данных:": "Sorular ve verilerin silinmesi:",
+  "Номер игрока — укажи его в письме, пока статистика включена:": "Oyuncu numaran — istatistikler açıkken mesajında belirt:"
+}

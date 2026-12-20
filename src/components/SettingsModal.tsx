@@ -3,9 +3,11 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { useState } from "react";
 import { X } from "lucide-react";
 
 import { track } from "../analytics";
+import { analyticsOn, analyticsProvider, setAnalyticsConsent } from "../analyticsAdapters";
 import { LANG, LANGS, setLang, t, type Lang } from "../i18n";
 
 function changeLang(to: Lang) {
@@ -21,6 +23,30 @@ export interface SettingsModalProps {
   onSoundOnChange: (on: boolean) => void;
   musicOn: boolean;
   onMusicOnChange: (on: boolean) => void;
+  onOpenPrivacy: () => void;
+  onStatsChange: () => void;
+}
+
+/** Статистика: отозвать согласие так же легко, как дать. Только там, где она куда-то уходит. */
+function StatsRow({ onOpenPrivacy, onStatsChange }: { onOpenPrivacy: () => void; onStatsChange: () => void }) {
+  const [on, setOn] = useState(analyticsOn);
+  return (
+    <div data-stats-row>
+      <ToggleRow
+        label={t("Статистика игры")}
+        hint={analyticsProvider() === "bytebrew" ? t("Только для игроков от 16 лет") : undefined}
+        on={on}
+        onChange={(v) => {
+          setAnalyticsConsent(v);
+          setOn(v);
+          onStatsChange();
+        }}
+      />
+      <button type="button" onClick={onOpenPrivacy} className="min-h-[44px] w-full text-center text-[13px] font-semibold text-[var(--c-brown)] underline">
+        {t("Конфиденциальность")}
+      </button>
+    </div>
+  );
 }
 
 /** Строка-переключатель: нажимается вся строка (≥ 44 px), а не только бегунок. */
@@ -56,6 +82,8 @@ export default function SettingsModal({
   onSoundOnChange,
   musicOn,
   onMusicOnChange,
+  onOpenPrivacy,
+  onStatsChange,
 }: SettingsModalProps) {
   if (!open) return null;
 
@@ -110,6 +138,7 @@ export default function SettingsModal({
               ))}
             </div>
           </div>
+          {analyticsProvider() ? <StatsRow onOpenPrivacy={onOpenPrivacy} onStatsChange={onStatsChange} /> : null}
           {/*
             Титры. Указывать авторов музыки лицензии не требуют — ни Pixabay, ни CC0, —
             но автор CC0-трека просит об этом в описании, и площадке проще, когда

@@ -1,7 +1,7 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
-import { readFileSync } from 'fs';
+import { existsSync, readFileSync } from 'fs';
 import { defineConfig } from 'vite';
 import pkg from './package.json' with { type: 'json' };
 
@@ -9,6 +9,11 @@ import pkg from './package.json' with { type: 'json' };
 // Без режима — самостоятельная сборка без SDK и рекламы.
 const PLATFORMS = ['crazygames', 'gamepix', 'gamemonetize', 'y8'];
 const ids = JSON.parse(readFileSync(path.resolve(__dirname, 'release/ids.json'), 'utf8'));
+// Ключ ByteBrew в репозиторий не попадает: лежит рядом, в release/ids.local.json (.gitignore),
+// или приходит из окружения (так собирает проверка scripts/qa-platforms.mjs).
+const localIds = path.resolve(__dirname, 'release/ids.local.json');
+if (existsSync(localIds)) Object.assign(ids, JSON.parse(readFileSync(localIds, 'utf8')));
+if (process.env.BYTEBREW_APP) Object.assign(ids, { bytebrewApp: process.env.BYTEBREW_APP, bytebrewKey: process.env.BYTEBREW_KEY });
 /** Название на порталах: игра там по умолчанию англоязычная, и заголовок вкладки тоже. */
 export const PORTAL_TITLE = "Lena's Cafe";
 
@@ -25,12 +30,22 @@ export default defineConfig(({ mode }) => {
   const platform = PLATFORMS.includes(mode) ? mode : 'none';
   if (platform === 'y8' && !(ids.y8App && ids.y8Game)) console.warn('\n!!! release/ids.json: нет y8App / y8Game — реклама Y8 не придёт\n');
   if (platform === 'gamemonetize' && !ids.gamemonetizeGame) console.warn('\n!!! release/ids.json: нет gamemonetizeGame — реклама GameMonetize не придёт\n');
+  if (platform === 'crazygames' && !(ids.bytebrewApp && ids.bytebrewKey)) console.warn('\n!!! release/ids.local.json: нет bytebrewApp / bytebrewKey — аналитика ByteBrew выключена (docs/analitika.md)\n');
+  else if (platform === 'crazygames' && !ids.privacyContact) console.warn('\n!!! release/ids.json: нет privacyContact — игроку некуда написать об удалении данных\n');
   return {
   // Портал отдаёт игру из своей подпапки, адрес которой заранее не знаем: пути — относительные.
   base: platform === 'none' ? '/' : './',
   plugins: [
     react(),
     tailwindcss(),
+    {
+      // Файл из `?url` сборщик кладёт в сборку, даже если ветка с ним вырезана. GamePix запрещает
+      // внешнюю аналитику — на всех площадках, кроме CrazyGames, вместо SDK ByteBrew пустышка.
+      name: 'no-bytebrew',
+      enforce: 'pre' as const,
+      resolveId: (id: string) => (platform !== 'crazygames' && id.includes('ByteBrewSDK') ? '\0no-sdk' : null),
+      load: (id: string) => (id === '\0no-sdk' ? 'export default "";' : null),
+    },
     {
       name: 'platform-sdk',
       transformIndexHtml(html: string) {
@@ -43,7 +58,11 @@ export default defineConfig(({ mode }) => {
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
     __PLATFORM__: JSON.stringify(platform),
-    __PLATFORM_IDS__: JSON.stringify({ y8App: ids.y8App, y8Game: ids.y8Game }),
+    __PLATFORM_IDS__: JSON.stringify({
+      ...(platform === 'y8' && { y8App: ids.y8App, y8Game: ids.y8Game }),
+      ...(platform === 'crazygames' && { bytebrewApp: ids.bytebrewApp, bytebrewKey: ids.bytebrewKey }),
+      privacyContact: ids.privacyContact,
+    }),
   },
   resolve: {
     alias: {

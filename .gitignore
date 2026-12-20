@@ -32,3 +32,6 @@ art/guests/*.png
 # Сборки и архивы под площадки (scripts/pack-release.py)
 release/*/build/
 release/*/*.zip
+
+# Ключ ByteBrew (docs/analitika.md)
+release/ids.local.json
