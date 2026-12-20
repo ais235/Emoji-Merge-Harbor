@@ -1,0 +1,23 @@
+{
+  "← Меню": "← Menu",
+  "Дом": "Casa",
+  "Играть": "Jogar",
+  "Задания": "Tarefas",
+  "Улучшения": "Melhorias",
+  "Коллекция": "Coleção",
+  "Слава кафе": "Fama do café",
+  "Все комнаты готовы. Каждый заказ прибавляет славы, а за звезду — награда.": "Todos os cômodos prontos. Cada pedido aumenta a fama, e cada estrela dá uma recompensa.",
+  "Заказов:": "Pedidos:",
+  "Звезда: +": "Estrela: +",
+  "Сдать предмет": "Entregar item",
+  "Нужный предмет не найден на поле": "O item pedido não está no tabuleiro",
+  "Награда:": "Recompensa:",
+  "монет ·": "moedas ·",
+  "опыта": "XP",
+  "Комнаты": "Cômodos",
+  "скоро": "em breve",
+  " · звёзд: {stars}": " · estrelas: {stars}",
+  "{displayName}, обставлено {furnBought} из {furnTotal}": "{displayName}, móveis: {furnBought} de {furnTotal}",
+  "{displayName}, откроется на уровне {unlockLevel}": "{displayName}, abre no nível {unlockLevel}",
+  "ещё {levelsLeft} ур.": "mais {levelsLeft} Nv."
+}

@@ -1,7 +1,9 @@
-# Английский перевод: глоссарий и правила
+# Переводы: глоссарий и правила
 
-Перевод устроен в `src/i18n/index.ts`: ключ — русская строка, словари — `src/i18n/en/**/*.json`
+Перевод устроен в `src/i18n/index.ts`: ключ — русская строка, словари — `src/i18n/<язык>/**/*.json`
 (`{"русская строка": "English string"}`). Полноту держит `npx tsx scripts/check-i18n.ts`.
+
+Ниже — английский; остальные языки — таблицей в конце, тон и длина у них те же.
 
 ## Тон
 
@@ -61,3 +63,35 @@
 | ремонт / восстановление кафе | restoration |
 | слава кафе | Café fame |
 | настроение комнаты | room mood |
+
+## Остальные языки
+
+Обращение к игроку — на «ты»: es «tú» (нейтральный латиноамериканский), pt-BR «você», de «du»,
+fr «tu», tr «sen». Лена говорит старшим героям «вы» (usted / Sie / vous / siz), Тому и маме — «ты».
+
+| Русское | es | pt-BR | de | fr | tr |
+|---|---|---|---|---|---|
+| заказ | pedido | pedido | Bestellung | commande | sipariş |
+| монеты | monedas | moedas | Münzen | pièces | altın |
+| энергия | energía | energia | Energie | énergie | enerji |
+| уровень, ур. | nivel, Nv. | nível, Nv. | Level, Lv. | niveau, Niv. | seviye, Sv. |
+| генератор | generador | gerador | Generator | générateur | üretici |
+| соединить | fusionar | combinar | verbinden | fusionner | birleştir |
+| ящик | caja | caixote | Kiste | caisse | kutu |
+| паутина | telaraña | teia | Spinnweben | toile d’araignée | örümcek ağı |
+| склад | almacén | depósito | Lager | réserve | depo |
+| улучшения | mejoras | melhorias | Upgrades | améliorations | geliştirmeler |
+| коллекция | colección | coleção | Sammlung | collection | koleksiyon |
+| задания дня | misiones diarias | tarefas diárias | Tagesaufgaben | missions du jour | günlük görevler |
+| Дом (экран) | Casa | Casa | Haus | Accueil | Ev |
+| комната | sala | cômodo | Raum | lieu (pièce — это монета) | oda |
+| слава кафе | fama del café | fama do café | Café-Ruhm | renommée du café | kafenin ünü |
+| настроение | ambiente | clima | Raumstimmung | ambiance | odanın havası |
+| Отдать | Entregar | Entregar | Abgeben | Servir | Ver |
+| Незнакомка | La Desconocida | A Desconhecida | Die Fremde | L’Inconnue | Yabancı Kadın |
+| Гриша, Зоя | Grisha, Zoya | Grisha, Zoya | Grischa, Zoja | Gricha, Zoïa | Grişa, Zoya |
+| Лев, Ося | Lev, Osya | Lev, Osya | Lew, Osja | Lev, Ossia | Lev, Osya |
+| Пётр Ильич | Piotr Ilich | Piotr Ilitch | Pjotr Iljitsch | Piotr Ilitch | Pyotr İlyiç |
+
+Падеж к параметру `{name}` не приклеивать (турецкий): слово может быть любым, гармония
+гласных сломается. Французский — с неразрывным пробелом перед `! ? : ;` и внутри « ».

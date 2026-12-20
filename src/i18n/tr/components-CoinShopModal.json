@@ -1,0 +1,21 @@
+{
+  "Энергия": "Enerji",
+  "Находки": "Buluntu",
+  "Бесплатный спавн": "Bedava üretim",
+  "Доход": "Gelir",
+  "Чаевые": "Bahşiş",
+  "Бонус": "Bonus",
+  "Улучшения за": "Altınla geliştir",
+  "Закрыть": "Kapat",
+  "Эффект:": "Etki:",
+  "Куплено": "Alındı",
+  "Ур.": "Sv.",
+  "Не хватает": "Yetmiyor",
+  "В наличии": "Sende var",
+  "Купить": "Satın al",
+  "+{effectValue} к макс. энергии": "Maks. enerji +{effectValue}",
+  "+{pct}% к шансу находки в ящике": "Kutudan buluntu çıkma şansı +%{pct}",
+  "+{pct}% бесплатного спавна": "Bedava üretim +%{pct}",
+  "+{pct}% монет за заказ": "Sipariş başına altın +%{pct}",
+  "+{pct}% к шансу двойных монет": "Çift altın şansı +%{pct}"
+}

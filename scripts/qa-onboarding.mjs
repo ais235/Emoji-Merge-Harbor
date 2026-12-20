@@ -11,7 +11,8 @@
 //   QA_W=360 QA_H=487 node scripts/with-server.mjs scripts/qa-onboarding.mjs
 import { chromium } from 'playwright';
 
-const URL = process.env.GAME_URL ?? 'http://127.0.0.1:5174/';
+// QA_LANG=de … — другой язык; без него игра сама берёт язык браузера (английский).
+const URL = (process.env.GAME_URL ?? 'http://127.0.0.1:5174/') + (process.env.QA_LANG ? `?lang=${process.env.QA_LANG}` : '');
 const W = Number(process.env.QA_W ?? 390), H = Number(process.env.QA_H ?? 760);
 const MAX_WORDS = Number(process.env.MAX_WORDS ?? 9);
 const LIMIT_MS = 120_000, STALL_MS = 8_000;
@@ -24,7 +25,10 @@ const fails = [];
 const check = (ok, msg) => { console.log(`${ok ? '  ok ' : 'FAIL '} ${msg}`); if (!ok) fails.push(msg); };
 
 await p.goto(URL);
-await p.waitForTimeout(1200);
+// Ждём по условию: холодный dev-сервер собирает модули дольше любой круглой паузы.
+// Стартовый экран вместо поля по-прежнему провал — поле само не появится.
+await p.waitForSelector('[data-grid-cell-index]', { timeout: 60_000 }).catch(() => {});
+await p.waitForTimeout(600);
 check(await p.locator('[data-grid-cell-index]').count() > 0, 'новый игрок сразу на поле, без стартового экрана');
 
 const step = () => p.evaluate(() => localStorage.getItem('tutorialStep'));

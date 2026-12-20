@@ -985,7 +985,10 @@ body {
 
 .ss-sup {
   font-size: 11px;
-  letter-spacing: 0.28em;
+  letter-spacing: 0.22em;
+  padding: 0 12px;
+  text-align: center;
+  text-wrap: balance;
   text-transform: uppercase;
   color: #a88060;
   margin-bottom: 8px;
@@ -1123,8 +1126,8 @@ body {
 }
 
 .ss-btn-secondary {
-  flex: 1;
-  padding: 13px 16px;
+  flex: 1 1 auto;
+  padding: 13px 10px;
   background: rgba(255, 250, 244, 0.7);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -1846,3 +1849,9 @@ body {
 .mood-btn--poor { opacity: 0.6; }
 .mood-btn__text { display: flex; flex-direction: column; min-width: 0; font-size: 12px; line-height: 1.25; }
 .mood-btn__text b { font-size: 13px; }
+
+/* Коллекция: плитка не уже самого длинного слова в названии (немецкие — до 14 букв). */
+.collection-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+@media (min-width: 900px) {
+  .collection-grid { grid-template-columns: repeat(auto-fill, minmax(106px, 1fr)); }
+}

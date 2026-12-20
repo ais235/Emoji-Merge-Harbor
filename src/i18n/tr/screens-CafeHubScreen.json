@@ -1,0 +1,23 @@
+{
+  "← Меню": "← Menü",
+  "Дом": "Ev",
+  "Играть": "Oyna",
+  "Задания": "Görevler",
+  "Улучшения": "Geliştirmeler",
+  "Коллекция": "Koleksiyon",
+  "Слава кафе": "Kafenin ünü",
+  "Все комнаты готовы. Каждый заказ прибавляет славы, а за звезду — награда.": "Bütün odalar hazır. Her sipariş kafenin ününü artırır, her yıldız ödül getirir.",
+  "Заказов:": "Sipariş:",
+  "Звезда: +": "Yıldız: +",
+  "Сдать предмет": "Eşyayı teslim et",
+  "Нужный предмет не найден на поле": "Gereken eşya tahtada yok",
+  "Награда:": "Ödül:",
+  "монет ·": "altın ·",
+  "опыта": "XP",
+  "Комнаты": "Odalar",
+  "скоро": "yakında",
+  " · звёзд: {stars}": " · yıldız: {stars}",
+  "{displayName}, обставлено {furnBought} из {furnTotal}": "{displayName}, döşenen: {furnBought} / {furnTotal}",
+  "{displayName}, откроется на уровне {unlockLevel}": "{displayName}, açılış seviyesi: {unlockLevel}",
+  "ещё {levelsLeft} ур.": "{levelsLeft} Sv. daha"
+}

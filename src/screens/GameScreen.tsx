@@ -498,7 +498,7 @@ function GameScreenContent({
 
   return (
     <div
-      className="app-desktop-bg-clear flex h-[100dvh] max-h-[100dvh] w-full items-start justify-center overflow-hidden font-sans select-none"
+      className="app-desktop-bg-clear flex h-[100dvh] max-h-[100dvh] w-full items-start justify-center overflow-hidden select-none"
     >
       <div
         ref={gameColumnRef}

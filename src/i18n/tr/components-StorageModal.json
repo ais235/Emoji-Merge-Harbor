@@ -1,0 +1,14 @@
+{
+  "Склад ·": "Depo ·",
+  "из": "/",
+  "Выделите предмет на поле, чтобы убрать его сюда.": "Buraya koymak için tahtadan bir eşya seç.",
+  "Места склада": "Depo yerleri",
+  "пусто": "boş",
+  "На поле нет свободной клетки — освободите место, чтобы достать предмет.": "Tahtada boş kare yok. Eşyayı çıkarmak için yer aç.",
+  "Нажмите на предмет — он вернётся на свободную клетку поля.": "Bir eşyaya dokun, tahtadaki boş bir kareye dönsün.",
+  "Ещё место · {cost} монет": "Yeni yer · {cost} altın",
+  "Больше мест не бывает ({STORAGE_MAX_SLOTS})": "En fazla bu kadar yer var ({STORAGE_MAX_SLOTS})",
+  "Ещё место · {cost} монет (не хватает)": "Yeni yer · {cost} altın (yetmiyor)",
+  "Убрать на склад: {selName}": "Depoya koy: {selName}",
+  "Достать на поле: {p0}": "Tahtaya çıkar: {p0}"
+}

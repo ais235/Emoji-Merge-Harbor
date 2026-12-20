@@ -1,0 +1,21 @@
+{
+  "Энергия": "Énergie",
+  "Находки": "Trouvailles",
+  "Бесплатный спавн": "Objet gratuit",
+  "Доход": "Revenus",
+  "Чаевые": "Pourboires",
+  "Бонус": "Bonus",
+  "Улучшения за": "Améliorations contre",
+  "Закрыть": "Fermer",
+  "Эффект:": "Effet :",
+  "Куплено": "Acheté",
+  "Ур.": "Niv.",
+  "Не хватает": "Pas assez",
+  "В наличии": "Acquis",
+  "Купить": "Acheter",
+  "+{effectValue} к макс. энергии": "+{effectValue} énergie max",
+  "+{pct}% к шансу находки в ящике": "+{pct} % de trouvailles dans les caisses",
+  "+{pct}% бесплатного спавна": "+{pct} % d’objets gratuits",
+  "+{pct}% монет за заказ": "+{pct} % de pièces par commande",
+  "+{pct}% к шансу двойных монет": "+{pct} % de chances de pièces doublées"
+}

@@ -23,7 +23,7 @@ Lena has inherited her grandmother's cafe: boarded windows, a torn awning and a 
 
 **Controls:** Mouse: click and drag. Touch: tap and drag. No keyboard needed.
 
-**Category:** Casual / Merge (Puzzle where there is no Merge). **Orientation:** landscape and portrait. **Mobile:** yes. **Languages:** English, Russian.
+**Category:** Casual / Merge (Puzzle where there is no Merge). **Orientation:** landscape and portrait. **Mobile:** yes. **Languages:** English, Spanish, Portuguese (Brazil), German, French, Turkish, Russian.
 
 **Tags:** merge, casual, cafe, cooking, decorating, renovation, story, cozy, relaxing, girl
 

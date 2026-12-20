@@ -1,0 +1,14 @@
+{
+  "Склад ·": "Lager ·",
+  "из": "von",
+  "Выделите предмет на поле, чтобы убрать его сюда.": "Wähle einen Gegenstand auf dem Brett, um ihn hier abzulegen.",
+  "Места склада": "Lagerplätze",
+  "пусто": "leer",
+  "На поле нет свободной клетки — освободите место, чтобы достать предмет.": "Kein freies Feld auf dem Brett – mach Platz, um etwas herauszuholen.",
+  "Нажмите на предмет — он вернётся на свободную клетку поля.": "Tippe auf einen Gegenstand, dann kommt er zurück auf ein freies Feld.",
+  "Ещё место · {cost} монет": "Neuer Platz · {cost} Münzen",
+  "Больше мест не бывает ({STORAGE_MAX_SLOTS})": "Mehr Plätze gibt es nicht ({STORAGE_MAX_SLOTS})",
+  "Ещё место · {cost} монет (не хватает)": "Neuer Platz · {cost} Münzen (zu wenig)",
+  "Убрать на склад: {selName}": "Ins Lager: {selName}",
+  "Достать на поле: {p0}": "Aufs Brett: {p0}"
+}

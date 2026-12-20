@@ -1,0 +1,18 @@
+{
+  "Готово": "Fait",
+  "Все задания дня выполнены!": "Missions du jour terminées !",
+  "Новые — завтра": "Les prochaines demain",
+  "Награда ждёт — забери монеты": "Ta récompense attend : prends tes pièces",
+  "Играй — и звёзды загорятся": "Joue, et les étoiles s’allumeront",
+  "Ежедневные задания": "Missions du jour",
+  "Цель недели": "Objectif de la semaine",
+  "Ежедневный вход": "Connexion du jour",
+  "получено": "reçu",
+  "Сегодня:": "Aujourd’hui :",
+  "Забрать бонус": "Prendre le bonus",
+  "Следующий бонус через": "Prochain bonus dans",
+  "Забрать {reward} монет": "Prendre {reward} pièces",
+  "Награда {reward} монет": "Récompense : {reward} pièces",
+  "Задания дня: {claimedCount} из {length}": "Missions du jour : {claimedCount} sur {length}",
+  "День {i}": "Jour {i}"
+}

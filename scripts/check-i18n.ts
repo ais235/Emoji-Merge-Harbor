@@ -2,15 +2,16 @@
  * Полнота перевода: `tsx scripts/check-i18n.ts` (входит в `npm run check`).
  *
  * Падает, если:
- *   - у русской строки игрока нет английского перевода (словари src/i18n/en/**);
- *   - русская строка в коде не стоит внутри t(), plural() или translateDeep() —
- *     значит, в английской версии она останется русской;
+ *   - у русской строки игрока нет перевода на один из языков (словари src/i18n/<язык>/**);
+ *   - русская строка в коде не стоит внутри t() или translateDeep() — значит, на
+ *     других языках она останется русской;
  *   - шаблонная строка `…${x}…` с кириллицей: её нельзя найти в словаре, нужна
  *     t("… {x} …", { x });
- *   - одна русская строка переведена в двух словарях по-разному.
+ *   - одна русская строка переведена в двух словарях по-разному;
+ *   - перевод слово в слово равен английскому (три слова и больше) — забыли перевести.
  *
  * `--write` дописывает недостающие ключи с пустым переводом в словарь по файлу-
- * источнику (src/i18n/en/<путь>.json, пакеты зон — src/i18n/en/zones/<id>.json):
+ * источнику (src/i18n/<язык>/<путь>.json, пакеты зон — …/zones/<id>.json):
  * так видно, что осталось перевести, и перевод раздаётся по частям.
  *
  * Не проверяются: комментарии, вызовы console.*, словари и сам модуль перевода,
@@ -19,10 +20,12 @@
 import ts from "typescript";
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
+import { LANGS } from "../src/i18n";
 
 const ROOT = join(import.meta.dirname, "..");
 const SRC = join(ROOT, "src");
-const EN_DIR = join(SRC, "i18n", "en");
+/** Языки — из src/i18n/index.ts, русский — исходный. */
+const LANGS_TO = LANGS.map((l) => l.id).filter((l) => l !== "ru");
 const CY = /[А-Яа-яЁё]/;
 const WRITE = process.argv.includes("--write");
 
@@ -34,7 +37,10 @@ const SKIP = [
   // Таблица прогрессии — расчёт темпа и документация (docs/tablica-progressii.md), игрок её строк не видит.
   /^progressionTable\.ts$/,
 ];
-const WRAPPERS = new Set(["t", "plural", "translateDeep"]);
+const WRAPPERS = new Set(["t", "translateDeep"]);
+
+/** Строки, которые на всех языках одинаковы: имена авторов музыки. */
+const SAME_OK = /^Музыка: /;
 
 const rel = (p: string) => relative(SRC, p).replace(/\\/g, "/");
 const files: string[] = [];
@@ -128,68 +134,76 @@ for (const f of files) {
   visit(sf);
 }
 
-/** Словари: имя → {ru: en}. */
-const dicts = new Map<string, Record<string, string>>();
-const readDicts = (d: string) => {
-  if (!existsSync(d)) return;
-  for (const f of readdirSync(d)) {
-    const p = join(d, f);
-    if (statSync(p).isDirectory()) readDicts(p);
-    else if (f.endsWith(".json")) dicts.set(relative(EN_DIR, p).replace(/\\/g, "/").replace(/\.json$/, ""), JSON.parse(readFileSync(p, "utf8")));
+let missingTotal = 0;
+const english = new Map<string, string>();
+for (const lang of LANGS_TO) {
+  const dir = join(SRC, "i18n", lang);
+  const err = (m: string) => errors.push(`${lang}: ${m}`);
+  /** Словари: имя → {ru: перевод}. */
+  const dicts = new Map<string, Record<string, string>>();
+  const readDicts = (d: string) => {
+    if (!existsSync(d)) return;
+    for (const f of readdirSync(d)) {
+      const p = join(d, f);
+      if (statSync(p).isDirectory()) readDicts(p);
+      else if (f.endsWith(".json")) dicts.set(relative(dir, p).replace(/\\/g, "/").replace(/\.json$/, ""), JSON.parse(readFileSync(p, "utf8")));
+    }
+  };
+  readDicts(dir);
+
+  const all = new Map<string, { value: string; dict: string }>();
+  const ph = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(",");
+  for (const [name, d] of dicts) {
+    for (const [ru, tr] of Object.entries(d)) {
+      if (!tr) continue;
+      const prev = all.get(ru);
+      if (prev && prev.value !== tr) err(`«${ru.slice(0, 40)}» переведено по-разному: ${prev.dict} «${prev.value.slice(0, 30)}» и ${name} «${tr.slice(0, 30)}»`);
+      else all.set(ru, { value: tr, dict: name });
+      if (CY.test(tr)) err(`${name}: в переводе «${ru.slice(0, 30)}» осталась кириллица`);
+      if (ph(ru) !== ph(tr)) err(`${name}: параметры не совпадают в «${ru.slice(0, 40)}» → «${tr.slice(0, 40)}»`);
+      if (lang === "en") english.set(ru, tr);
+      else if (english.get(ru) === tr && (tr.match(/\p{L}{2,}/gu)?.length ?? 0) >= 3 && !SAME_OK.test(ru)) err(`${name}: не переведено с английского: «${tr.slice(0, 50)}»`);
+    }
   }
-};
-readDicts(EN_DIR);
 
-const all = new Map<string, { value: string; dict: string }>();
-for (const [name, d] of dicts) {
-  for (const [ru, en] of Object.entries(d)) {
-    if (!en) continue;
-    const prev = all.get(ru);
-    if (prev && prev.value !== en) errors.push(`«${ru.slice(0, 40)}» переведено по-разному: ${prev.dict} «${prev.value.slice(0, 30)}» и ${name} «${en.slice(0, 30)}»`);
-    else all.set(ru, { value: en, dict: name });
-    if (CY.test(en)) errors.push(`${name}: в переводе «${ru.slice(0, 30)}» осталась кириллица`);
-    const ph = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(",");
-    if (ph(ru) !== ph(en)) errors.push(`${name}: параметры не совпадают в «${ru.slice(0, 40)}» → «${en.slice(0, 40)}»`);
-  }
-}
-
-// Ключи, которых больше нет в игре: строку переписали или убрали. С --write они удаляются.
-const unused: [string, string][] = [];
-for (const [name, d] of dicts) for (const ru of Object.keys(d)) if (!need.has(ru)) unused.push([ru, name]);
-if (WRITE && unused.length) {
-  const byDict = new Map<string, string[]>();
-  for (const [ru, d] of unused) byDict.set(d, [...(byDict.get(d) ?? []), ru]);
-  for (const [d, keys] of byDict) {
-    const p = join(EN_DIR, `${d}.json`);
-    const cur = JSON.parse(readFileSync(p, "utf8"));
-    for (const k of keys) delete cur[k];
-    writeFileSync(p, JSON.stringify(cur, null, 2) + "\n");
-  }
-  console.log(`Удалено лишних ключей: ${unused.length}`);
-} else if (unused.length) {
-  errors.push(`в словарях ${unused.length} строк, которых нет в игре (первая: «${unused[0][0].slice(0, 40)}» в ${unused[0][1]}) — удалить: --write`);
-}
-
-const missing: [string, string][] = [];
-for (const [ru, srcs] of need) if (!all.has(ru)) missing.push([ru, [...srcs][0]]);
-
-if (WRITE) {
-  const byDict = new Map<string, string[]>();
-  for (const [ru, d] of missing) byDict.set(d, [...(byDict.get(d) ?? []), ru]);
-  for (const [d, keys] of byDict) {
-    const p = join(EN_DIR, `${d}.json`);
+  // Ключи, которых больше нет в игре: строку переписали или убрали. С --write они удаляются.
+  const edit = (name: string, f: (cur: Record<string, string>) => void) => {
+    const p = join(dir, `${name}.json`);
     mkdirSync(dirname(p), { recursive: true });
     const cur = existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : {};
-    for (const k of keys) if (!(k in cur)) cur[k] = "";
+    f(cur);
     writeFileSync(p, JSON.stringify(cur, null, 2) + "\n");
+  };
+  let unused = 0;
+  for (const [name, d] of dicts) {
+    const dead = Object.keys(d).filter((ru) => !need.has(ru));
+    if (!dead.length) continue;
+    unused += dead.length;
+    if (WRITE) edit(name, (cur) => dead.forEach((k) => delete cur[k]));
+    else err(`в словаре ${name} ${dead.length} строк, которых нет в игре (первая: «${dead[0].slice(0, 40)}») — удалить: --write`);
   }
-  console.log(`Заготовки: ${missing.length} ключей в ${byDict.size} словарях`);
+
+  const byDict = new Map<string, string[]>();
+  let missing = 0;
+  for (const [ru, srcs] of need)
+    if (!all.has(ru)) {
+      missing++;
+      const d = [...srcs][0];
+      byDict.set(d, [...(byDict.get(d) ?? []), ru]);
+    }
+  missingTotal += missing;
+  if (WRITE) {
+    for (const [d, keys] of byDict) edit(d, (cur) => keys.forEach((k) => (cur[k] ??= "")));
+    console.log(`${lang}: заготовок ${missing} в ${byDict.size} словарях, удалено лишних ${unused}`);
+  }
+  if (missing) {
+    const [d, keys] = [...byDict][0];
+    err(`без перевода ${missing} строк (первая: «${keys[0].slice(0, 50)}» из ${d})`);
+  }
 }
 
 const shown = errors.slice(0, Number(process.env.I18N_SHOW ?? 60));
 for (const e of shown) console.log(`  FAIL ${e}`);
 if (errors.length > shown.length) console.log(`  … и ещё ${errors.length - shown.length}`);
-if (missing.length) console.log(`  FAIL без перевода: ${missing.length} строк (первая: «${missing[0][0].slice(0, 50)}» из ${missing[0][1]})`);
-const bad = errors.length + (missing.length ? 1 : 0);
-console.log(bad ? `\nПеревод: ${errors.length} ошибок, ${missing.length} строк без перевода.` : `Перевод: ${need.size} строк, все переведены и обёрнуты.`);
-process.exit(bad ? 1 : 0);
+console.log(errors.length ? `\nПеревод: ${errors.length} ошибок, ${missingTotal} строк без перевода.` : `Перевод: ${need.size} строк × ${LANGS_TO.length} языков (${LANGS_TO.join(", ")}), все переведены и обёрнуты.`);
+process.exit(errors.length ? 1 : 0);

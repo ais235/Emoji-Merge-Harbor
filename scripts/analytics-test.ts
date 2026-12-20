@@ -14,6 +14,8 @@ const mem = new Map<string, string>();
   },
 } as Storage;
 
+const L = { lang: "ru", first_lang: "ru" };
+const S = { lang_source: "auto", browser_lang: "unknown", ...L };
 const { track, trackSessionStart, readEventLog, addAnalyticsSink, newlyCompleted } = await import("../src/analytics");
 
 const fail: string[] = [];
@@ -26,11 +28,11 @@ const t0 = Date.UTC(2026, 11, 1, 10);
 const seen: string[] = [];
 addAnalyticsSink((e) => seen.push(e.name));
 
-eq("первый заход", trackSessionStart(t0).params, { day: 0, returning: false });
-eq("второй заход в тот же день", trackSessionStart(t0 + 3600_000).params, { day: 0, returning: false });
-eq("заход на следующий день", trackSessionStart(t0 + DAY + 60_000).params, { day: 1, returning: true });
-eq("повтор в тот же день", trackSessionStart(t0 + DAY + 7200_000).params, { day: 1, returning: false });
-eq("через неделю", trackSessionStart(t0 + 7 * DAY).params, { day: 7, returning: true });
+eq("первый заход", trackSessionStart(t0).params, { day: 0, returning: false, ...S });
+eq("второй заход в тот же день", trackSessionStart(t0 + 3600_000).params, { day: 0, returning: false, ...S });
+eq("заход на следующий день", trackSessionStart(t0 + DAY + 60_000).params, { day: 1, returning: true, ...S });
+eq("повтор в тот же день", trackSessionStart(t0 + DAY + 7200_000).params, { day: 1, returning: false, ...S });
+eq("через неделю", trackSessionStart(t0 + 7 * DAY).params, { day: 7, returning: true, ...S });
 
 track("level_up", { level: 2 }, t0);
 eq("приёмник получил всё", seen.length, 6);
@@ -39,6 +41,10 @@ for (let i = 0; i < 250; i++) track("level_up", { level: i }, t0);
 eq("журнал не растёт бесконечно", readEventLog().length, 200);
 
 eq("новые комнаты", newlyCompleted(new Set(["hall"]), new Set(["hall", "kitchen"])), ["kitchen"]);
+
+// Группа по языку не меняется, когда игрок сменил язык: первый язык уже записан.
+mem.set("emh_first_lang_v1", "de");
+eq("язык первого запуска остаётся", track("level_up", { level: 3 }, t0).params, { level: 3, lang: "ru", first_lang: "de" });
 
 const bad = addAnalyticsSink(() => {
   throw new Error("приёмник упал");

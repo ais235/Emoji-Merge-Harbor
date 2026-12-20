@@ -14,6 +14,10 @@ import './index.css';
 // а прогресс игрока там приходит вместе с init(). На остальных площадках ждать нечего.
 async function start() {
   if (PLATFORM === 'crazygames') await bootCrazyGames();
+  // Словарь — до игры: данные комнат и сюжет переводятся один раз, при загрузке модулей.
+  const { LANG, loadDict } = await import('./i18n');
+  await loadDict();
+  if (LANG !== 'ru') document.title = "Lena's Cafe"; // заголовок вкладки; в самой игре названия нет
   const { default: App } = await import('./App.tsx');
   createRoot(document.getElementById('root')!).render(
     <StrictMode>

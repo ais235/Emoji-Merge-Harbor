@@ -138,7 +138,7 @@ for (const P of ONLY) {
       if (P === 'crazygames') {
         const L = await log(), a = ['init', 'loadingStart', 'loadingStop', 'gameplayStart'].map(x => L.indexOf(x));
         if (a.includes(-1)) f(`жизненный цикл CrazyGames: ${L.join(' ')}`);
-        const own = await S(() => Object.keys(localStorage).filter(k => !k.startsWith('cg:') && !/^emh_(events|first_seen|last_day)_/.test(k)));
+        const own = await S(() => Object.keys(localStorage).filter(k => !k.startsWith('cg:') && !/^emh_(events|first_seen|first_lang|last_day)_/.test(k)));
         if (own.length) f('прогресс мимо модуля данных: ' + own.join(', '));
         if (!await S(k => !!window.__st.getItem(k), KEY)) f('в модуле данных нет сохранения');
         if (await S(() => document.documentElement.lang) !== 'en') f('язык взят не из SDK');

@@ -1,0 +1,18 @@
+{
+  "Готово": "Tamam",
+  "Все задания дня выполнены!": "Bugünkü görevlerin hepsi tamam!",
+  "Новые — завтра": "Yenileri yarın",
+  "Награда ждёт — забери монеты": "Ödülün hazır, altınını al",
+  "Играй — и звёзды загорятся": "Oyna, yıldızlar yansın",
+  "Ежедневные задания": "Günlük görevler",
+  "Цель недели": "Haftanın hedefi",
+  "Ежедневный вход": "Günlük giriş",
+  "получено": "alındı",
+  "Сегодня:": "Bugün:",
+  "Забрать бонус": "Bonusu al",
+  "Следующий бонус через": "Sonraki bonusa kalan:",
+  "Забрать {reward} монет": "{reward} altın al",
+  "Награда {reward} монет": "Ödül: {reward} altın",
+  "Задания дня: {claimedCount} из {length}": "Günlük görevler: {claimedCount} / {length}",
+  "День {i}": "{i}. gün"
+}

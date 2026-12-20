@@ -5,13 +5,14 @@
 
 import { X } from "lucide-react";
 
-import { LANG, setLang, t, type Lang } from "../i18n";
+import { track } from "../analytics";
+import { LANG, LANGS, setLang, t, type Lang } from "../i18n";
 
-/** Названия языков пишутся на самих языках — их не переводят. */
-const LANGS: { id: Lang; label: string }[] = [
-  { id: "ru", label: "Русский" }, // i18n-keep
-  { id: "en", label: "English" },
-];
+function changeLang(to: Lang) {
+  if (to === LANG) return;
+  track("language_change", { to });
+  setLang(to);
+}
 
 export interface SettingsModalProps {
   open: boolean;
@@ -96,7 +97,8 @@ export default function SettingsModal({
                   type="button"
                   data-lang={l.id}
                   aria-pressed={LANG === l.id ? "true" : "false"}
-                  onClick={() => (LANG === l.id ? undefined : setLang(l.id))}
+                  lang={l.html}
+                  onClick={() => changeLang(l.id)}
                   className={`min-h-[44px] rounded-lg border-2 text-[15px] font-semibold ${
                     LANG === l.id
                       ? "border-[var(--c-green)] bg-[var(--c-cream)] text-[var(--c-browndark)]"

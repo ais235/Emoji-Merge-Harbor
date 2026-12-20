@@ -6,7 +6,7 @@
 import { spawn } from 'node:child_process';
 import { createServer } from 'vite';
 
-const HOST = '127.0.0.1', PORT = 5174;
+const HOST = '127.0.0.1', PORT = Number(process.env.QA_PORT ?? 5174);
 const url = `http://${HOST}:${PORT}/`;
 const [script, ...args] = process.argv.slice(2);
 if (!script) { console.error('with-server: не указан скрипт'); process.exit(2); }

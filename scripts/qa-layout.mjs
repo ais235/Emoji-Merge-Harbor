@@ -12,30 +12,39 @@
 //  - нажимаемое закрыто чужим элементом (elementFromPoint по центру);
 //  - текст вылез из своей коробки (scrollWidth > clientWidth + 4, без намеренных усечений);
 //  - текст мельче MIN_FONT (на окнах шире 900 px — MIN_FONT_DESKTOP);
+//  - строка обрезана: многоточием, рамкой с overflow:hidden или краем окна; вылезла за свою
+//    плитку; слово разорвано посередине без дефиса; две надписи одной плитки друг на друге.
+//    Смотрится весь текст экрана, и прокрученный за край списка тоже;
 //  - клетка поля мельче MIN_CELL.
 //
 // Пороги переопределяются: MIN_TAP=60 node ... — прогон обязан упасть.
 //
 //   node scripts/with-server.mjs scripts/qa-layout.mjs
 //   QA_ONLY=360x487 QA_SCREENS=game,hub node scripts/with-server.mjs scripts/qa-layout.mjs
-//   QA_LANG=en … — английская версия; заодно ищет на экране русский текст.
+//   QA_LANG=en|es|pt|de|fr|tr … — другой язык; заодно ищет на экране русский текст.
 import { chromium } from 'playwright';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync, readdirSync } from 'node:fs';
 
 // Язык — параметр прогона: у английских строк другая длина, и матрицу гоняют на каждом.
 const LANG = process.env.QA_LANG ?? 'ru';
 const BASE_URL = process.env.GAME_URL ?? 'http://127.0.0.1:5174/';
 const URL = `${BASE_URL}${BASE_URL.includes('?') ? '&' : '?'}lang=${LANG}`;
-// Подписи кнопок, по которым ходит проверка, — на языке прогона.
-const EN = LANG === 'en';
+// Подписи кнопок, по которым ходит проверка, — из словаря языка прогона.
+const dict = {};
+if (LANG !== 'ru') {
+  const dir = new globalThis.URL(`../src/i18n/${LANG}/`, import.meta.url);
+  for (const f of readdirSync(dir, { recursive: true })) if (f.endsWith('.json')) Object.assign(dict, JSON.parse(readFileSync(new globalThis.URL(f.replace(/\\/g, '/'), dir), 'utf8')));
+}
+const tr = ru => dict[ru] ?? ru;
+const rx = ru => new RegExp(tr(ru).replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s/g, '\\s'));
 const RX = {
-  cont: EN ? /Continue/ : /Продолжить/,
-  contExact: EN ? 'Continue' : 'Продолжить',
-  tasks: EN ? /Tasks/ : /Задания/,
-  collection: EN ? /Collection/ : /Коллекция/,
-  upgrades: EN ? /Upgrades/ : /Улучшения/,
-  menu: EN ? /Menu/ : /Меню/,
-  settings: EN ? /^Settings$/ : /^Настройки$/,
+  cont: rx('Продолжить →'),
+  contExact: tr('Продолжить'),
+  tasks: rx('Задания'),
+  collection: rx('Коллекция'),
+  upgrades: rx('Улучшения'),
+  menu: rx('← Меню'),
+  settings: new RegExp(`^${rx('Настройки').source}$`),
 };
 const MIN_TAP = Number(process.env.MIN_TAP ?? 44);
 const MIN_FONT = Number(process.env.MIN_FONT ?? 11);
@@ -52,7 +61,7 @@ const WINDOWS = [
 ];
 const only = process.env.QA_ONLY?.split(',');
 const windows = only ? WINDOWS.filter(([w, h]) => only.includes(`${w}x${h}`)) : WINDOWS;
-const SCREENS = (process.env.QA_SCREENS ?? 'newgame,dialog,menu,settings,game,orderready,iteminfo,geninfo,storage,hub,room,roomdone,roomshop,roomtoast,endlesshub,endlessroom,daily,collection,shop').split(',');
+const SCREENS = (process.env.QA_SCREENS ?? 'newgame,dialog,menu,settings,game,orderready,iteminfo,geninfo,storage,hub,room,roomdone,roomshop,roomtoast,endlesshub,endlessroom,daily,collection,shop,help,dailybonus,collectionall,roomlong,finale').split(',');
 
 mkdirSync(SHOTS, { recursive: true });
 // Браузер — свой на каждое окно: за весь обход он съедал память и падал посреди матрицы,
@@ -277,6 +286,62 @@ const NAV = {
   daily: async p => { await NAV.hub(p); await clickText(p, RX.tasks); },
   collection: async p => { await NAV.hub(p); await clickText(p, RX.collection); },
   shop: async p => { await NAV.hub(p); await clickText(p, RX.upgrades); },
+  // «Как играть» — самый длинный связный текст интерфейса.
+  help: async p => { await NAV.game(p); await p.getByRole('button', { name: tr('Справка по игре') }).first().click({ timeout: 5000 }); await p.waitForTimeout(500); },
+  dailybonus: async p => {
+    await NAV.hub(p);
+    await p.evaluate(() => localStorage.removeItem('lastDailyBonus'));
+    await p.reload();
+    await p.getByRole('button', { name: RX.cont }).first().click({ timeout: 15_000 });
+    await p.getByRole('button', { name: rx('Забрать!') }).first().waitFor({ timeout: 8_000 });
+  },
+  // Коллекция целиком открыта: у нового игрока вместо названий предметов «Ур. 3», и длинные
+  // названия не мерил никто.
+  collectionall: async p => {
+    await p.evaluate(async () => {
+      const { ALL_ITEMS } = await import('/src/types.ts');
+      const key = 'emoji_merge_harbor_state_v2';
+      const save = JSON.parse(localStorage.getItem(key));
+      save.progState.collectedItems = Object.fromEntries(Object.keys(ALL_ITEMS).map(id => [id, true]));
+      localStorage.setItem(key, JSON.stringify(save));
+    });
+    await p.reload();
+    await p.getByRole('button', { name: RX.cont }).first().click({ timeout: 15_000 });
+    await p.waitForTimeout(500);
+    await closeOverlays(p);
+    await NAV.collection(p);
+  },
+  // Комната с самыми длинными подписями мебели на языке прогона, ничего не куплено.
+  roomlong: async p => {
+    const zone = await p.evaluate(async () => {
+      const { UPGRADES, HUB_ZONES } = await import('/src/progressionData.ts');
+      const { STORY_BEATS } = await import('/src/story/storyData.ts');
+      const { progressZoneId } = await import('/src/types.ts');
+      const len = id => Math.max(0, ...UPGRADES.filter(u => u.effectType === 'visual' && u.zone === progressZoneId(id)).flatMap(u => [...`${u.name} ${u.description ?? ''}`.split(/\s+/).map(x => x.length * 4), `${u.name}${u.description ?? ''}`.length]));
+      const zone = HUB_ZONES.map(z => z.id).sort((a, b) => len(b) - len(a))[0];
+      localStorage.setItem('shownBeats', JSON.stringify(STORY_BEATS.map(b => b.id)));
+      const key = 'emoji_merge_harbor_state_v2';
+      const save = JSON.parse(localStorage.getItem(key));
+      save.progState.level = 100;
+      save.progState.coins = 98765;
+      save.progState.unlockedZones = HUB_ZONES.map(z => progressZoneId(z.id));
+      localStorage.setItem(key, JSON.stringify(save));
+      return zone;
+    });
+    await p.reload();
+    await p.getByRole('button', { name: RX.cont }).first().click({ timeout: 15_000 });
+    await p.waitForTimeout(500);
+    await closeOverlays(p);
+    await p.locator(`[data-tut="room-${zone}"]`).first().click({ timeout: 8_000 });
+    await p.waitForSelector('.room-list', { timeout: 8_000 });
+  },
+  finale: async p => {
+    await seedEndless(p);
+    await p.evaluate(() => localStorage.removeItem('finaleShown'));
+    await p.reload();
+    await p.getByRole('button', { name: RX.cont }).first().click({ timeout: 15_000 });
+    await p.getByRole('button', { name: rx('Продолжить играть') }).first().waitFor({ timeout: 10_000 });
+  },
   menu: async p => { await NAV.hub(p); await clickText(p, RX.menu); },
   settings: async p => { await NAV.menu(p); await clickText(p, RX.settings); },
 };
@@ -303,7 +368,7 @@ async function seedEndless(p) {
 }
 
 async function audit(p, w, h) {
-  return p.evaluate(({ MIN_TAP, MIN_FONT, MIN_FONT_DESKTOP, MIN_CELL, w, EN }) => {
+  return p.evaluate(({ MIN_TAP, MIN_FONT, MIN_FONT_DESKTOP, MIN_CELL, w, FOREIGN }) => {
     const out = [];
     const vw = innerWidth, vh = innerHeight;
     const name = el => (el.getAttribute('aria-label') || el.innerText || el.getAttribute('title') || el.className?.toString?.() || el.tagName).trim().replace(/\s+/g, ' ').slice(0, 40);
@@ -424,6 +489,65 @@ async function audit(p, w, h) {
         out.push(['overflow', `текст «${t.slice(0, 30)}» вылез из коробки: ${el.scrollWidth} > ${el.clientWidth}`]);
       }
     }
+    // Текст целиком: длинный перевод режется, вылезает из плитки и рвётся посреди слова.
+    {
+      const opaque = c => { const m = c.match(/[\d.]+/g); return m && (m.length < 4 || Number(m[3]) > 0.05); };
+      const tileOf = el => {
+        for (let a = el; a && a !== document.body; a = a.parentElement) {
+          const cs = getComputedStyle(a);
+          if (cs.display === 'inline' || cs.display === 'contents') continue;
+          // Прокрученное за край списка — не вылезло: сама плитка дальше не считается.
+          if (/(auto|scroll)/.test(cs.overflowY + cs.overflowX)) return null;
+          if (opaque(cs.backgroundColor) || cs.backgroundImage !== 'none' || parseFloat(cs.borderTopWidth) > 0 && cs.borderTopStyle !== 'none') return a;
+        }
+        return null;
+      };
+      const byTile = new Map();
+      const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      for (let n = tw.nextNode(); n; n = tw.nextNode()) {
+        const raw = n.textContent, txt = raw.trim();
+        const el = n.parentElement;
+        if (!txt || !/[\p{L}\d]/u.test(txt) || !el || el.closest('style,script,.tut-layer') || !visible(el) || !inScope(el)) continue;
+        const short = `«${txt.replace(/\s+/g, ' ').slice(0, 40)}»`;
+        const cs = getComputedStyle(el), fs = parseFloat(cs.fontSize);
+        if (cs.textOverflow === 'ellipsis' && el.scrollWidth > el.clientWidth + 1 && el.clientWidth) out.push(['cut', `${short} обрезан многоточием`]);
+        if (cs.webkitLineClamp !== 'none' && el.scrollHeight > el.clientHeight + 2) out.push(['cut', `${short} обрезан по строкам`]);
+        const rg = document.createRange();
+        for (const m of raw.matchAll(/[^\s\-–—/·]+/g)) {
+          if (m[0].length < 4) continue;
+          rg.setStart(n, m.index); rg.setEnd(n, m.index + m[0].length);
+          if (new Set([...rg.getClientRects()].map(r => Math.round(r.top))).size > 1) out.push(['word', `слово «${m[0]}» разорвано`]);
+        }
+        rg.selectNodeContents(n);
+        const r = rg.getBoundingClientRect();
+        if (r.width < 1) continue;
+        const vt = Math.max(4, fs * 0.35);
+        const tile = tileOf(el);
+        if (tile) {
+          const t = tile.getBoundingClientRect();
+          if ((r.left < t.left - 2 || r.right > t.right + 2 || r.top < t.top - vt || r.bottom > t.bottom + vt)) out.push(['spill', `${short} вылез за плитку «${name(tile)}»`]);
+          const list = byTile.get(tile) ?? []; byTile.set(tile, list);
+          for (const o of list) {
+            if (o.el === el) continue;
+            const ox = Math.min(r.right, o.r.right) - Math.max(r.left, o.r.left), oy = Math.min(r.bottom, o.r.bottom) - Math.max(r.top, o.r.top);
+            // Инлайновые куски одной фразы (<b> внутри абзаца) перекрываются рамками по замыслу.
+            const inline = getComputedStyle(el).display === 'inline' || getComputedStyle(o.el).display === 'inline';
+            if (!inline && ox > 3 && oy > vt) out.push(['overlap', `${short} поверх ${o.short}`]);
+          }
+          list.push({ el, r, short });
+        }
+        for (let a = el; a && a !== document.documentElement; a = a.parentElement) {
+          const c = getComputedStyle(a);
+          if (/(auto|scroll)/.test(c.overflowY + c.overflowX)) break;
+          if (/(hidden|clip)/.test(c.overflowX + c.overflowY)) {
+            const t = a.getBoundingClientRect();
+            if (r.left < t.left - 2 || r.right > t.right + 2 || r.top < t.top - vt || r.bottom > t.bottom + vt) { out.push(['cut', `${short} срезан рамкой`]); break; }
+          }
+          if (c.position === 'fixed') break;
+        }
+        if (r.left < -2 || r.right > vw + 2) if (!scroller(el)) out.push(['cut', `${short} за краем окна`]);
+      }
+    }
     // Эмодзи в интерфейсе: под нарисованным артом они читаются как заглушка, и на каждой
     // системе выглядят по-своему. Иконки — картинки предметов или lucide. Типографские
     // знаки (✓ ✦ → ·) не пиктограммы и сюда не попадают.
@@ -443,8 +567,8 @@ async function audit(p, w, h) {
       if (hits.size) out.push(['emoji', `эмодзи в интерфейсе: ${[...hits].slice(0, 5).map(x => `«${x}»`).join(', ')}`]);
     }
     for (const [k, list] of fontHits) out.push(['font', `кегль ${k} < ${minFont}: ${list.map(s => `«${s}»`).join(', ')}`]);
-    // Английская версия: ни одной видимой русской строки — ни в тексте, ни в подписях для чтеца.
-    if (EN) {
+    // Не русская версия: ни одной видимой русской строки — ни в тексте, ни в подписях для чтеца.
+    if (FOREIGN) {
       const ru = new Set();
       const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
       for (let n = tw.nextNode(); n; n = tw.nextNode()) {
@@ -457,10 +581,10 @@ async function audit(p, w, h) {
         const t = el.getAttribute('aria-label') || el.getAttribute('title') || el.getAttribute('alt') || '';
         if (/[А-Яа-яЁё]/.test(t) && visible(el)) ru.add(t.trim().slice(0, 40));
       }
-      if (ru.size) out.push(['lang', `русский текст в английской версии (${ru.size}): ${[...ru].slice(0, 6).map(x => `«${x}»`).join(', ')}`]);
+      if (ru.size) out.push(['lang', `русский текст в переводе (${ru.size}): ${[...ru].slice(0, 6).map(x => `«${x}»`).join(', ')}`]);
     }
     return out;
-  }, { MIN_TAP, MIN_FONT, MIN_FONT_DESKTOP, MIN_CELL, w, EN });
+  }, { MIN_TAP, MIN_FONT, MIN_FONT_DESKTOP, MIN_CELL, w, FOREIGN: LANG !== 'ru' });
 }
 
 for (const [w, h] of windows) {
@@ -482,6 +606,7 @@ for (const [w, h] of windows) {
     } catch (e) {
       findings.push({ win: `${w}x${h}`, screen, kind: 'nav', msg: `не дошёл до экрана: ${e.message.split('\n')[0]}` });
       console.log(`FAIL ${w}x${h} ${screen} — не дошёл до экрана`);
+      await ctx?.pages()[0]?.screenshot({ path: `${SHOTS}/${w}x${h}-${screen}-nav.png` }).catch(() => {});
     }
     await ctx?.close().catch(() => {});
   }

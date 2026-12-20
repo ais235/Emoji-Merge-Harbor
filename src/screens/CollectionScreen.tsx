@@ -73,13 +73,13 @@ export default function CollectionScreen({ progState, onBack }: CollectionScreen
                   <span>+{reward.energy}</span>
                 </div>
               ) : null}
-              <div className="flex flex-wrap gap-2.5">
+              <div className="collection-grid">
                 {mergeables.map((it) => {
                   const open = progState.collectedItems[it.id] === true;
                   return (
                     <div
                       key={it.id}
-                      className="flex w-[86px] flex-col items-center rounded-[var(--ds-radius-btn)] border px-2 py-2"
+                      className="flex min-w-0 flex-col items-center rounded-[var(--ds-radius-btn)] border px-1 py-2"
                       style={
                         open
                           ? { background: "var(--c-cream)", borderColor: "var(--c-peach2)" }
@@ -96,7 +96,7 @@ export default function CollectionScreen({ progState, onBack }: CollectionScreen
                         />
                       </span>
                       <span
-                        className="mt-1 line-clamp-2 min-h-[2.1em] text-center text-[11px] font-medium leading-tight"
+                        className="mt-1 min-h-[2.1em] w-full hyphens-auto break-words text-center text-[11px] font-medium leading-tight"
                         style={{ color: open ? "var(--c-browndark)" : "var(--c-muted)" }}
                       >
                         {open ? it.name : "level" in it ? t("Ур. {level}", { level: it.level }) : "—"}
