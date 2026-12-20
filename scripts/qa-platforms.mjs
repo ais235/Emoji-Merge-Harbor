@@ -11,18 +11,22 @@
 //     звук молчит во время ролика и возвращается после, поле открывается;
 //   - награда (GamePix, Y8): «нет рекламы», «закрыл», «досмотрел» — у каждого
 //     ответ на экране, энергия начислена только за досмотренный, звук молчал;
-//   - GameMonetize: кнопок рекламы за награду нет.
+//   - GameMonetize: кнопок рекламы за награду нет;
+//   - CrazyGames: язык — из SDK, а не из браузера; прогресс целиком в модуле данных;
+//     кнопок награды нет, пока SDK не подтвердил рекламу; muteAudio глушит звук;
+//     отдельно — Basic Launch (реклама отключена) и чужой домен (SDK disabled).
 //
-//   node scripts/qa-platforms.mjs [gamepix,gamemonetize,y8]
+//   node scripts/qa-platforms.mjs [crazygames,gamepix,gamemonetize,y8]
 import { chromium } from 'playwright';
 import { execSync } from 'node:child_process';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ONLY = (process.argv[2] || 'gamepix,gamemonetize,y8').split(',');
+const ONLY = (process.argv[2] || 'crazygames,gamepix,gamemonetize,y8').split(',');
 const PORT = 5660;
 const SDK = {
+  crazygames: 'https://sdk.crazygames.com/crazygames-sdk-v3.js',
   gamepix: 'https://integration.gamepix.com/sdk/v3/gamepix.sdk.js',
   y8: 'https://cdn.y8.com/minimal-sdk/2-0/y8.min.js',
   gamemonetize: 'https://api.gamemonetize.com/sdk.js',
@@ -31,6 +35,22 @@ const SDK = {
 // записывает замки звука в window.__duringAd.
 const locks = `(window.__audioLocks ? window.__audioLocks().join() : '?')`;
 const STUB = {
+  // Как настоящий: до init() любой вызов бросает; данные — в своём ящике, не в ключах игры.
+  crazygames: `(() => { const log = window.__sdkLog = [], st = () => window.__stub || {}, mode = sessionStorage.getItem('cgMode') || 'on', L = [];
+    let ready = false; const need = f => (...a) => { if (!ready || mode === 'foreign') throw new Error('sdkNotInitialized'); return f(...a); };
+    const data = { getItem: need(k => localStorage.getItem('cg:' + k)), setItem: need((k, v) => localStorage.setItem('cg:' + k, String(v))), removeItem: need(k => localStorage.removeItem('cg:' + k)) };
+    const settings = { muteAudio: false, disableChat: false };
+    const requestAd = need((type, cb) => { log.push(type); const r = mode === 'basic' ? 'disabled' : type === 'rewarded' ? (st().reward || 'ok') : 'ok';
+      if (r === 'disabled') return setTimeout(() => cb.adError({ code: 'adsDisabled', message: 'basic launch' }), 50);
+      if (r === 'nofill') return setTimeout(() => cb.adError({ code: 'unfilled', message: '' }), 50);
+      setTimeout(() => { cb.adStarted(); window.__duringAd = ${locks};
+        setTimeout(() => r === 'ok' ? cb.adFinished() : cb.adError({ code: 'other', message: 'closed' }), st().ad || 1700); }, 30); });
+    const g = n => need(() => { log.push(n); });
+    window.CrazyGames = { SDK: { get environment() { return !ready ? 'uninitialized' : mode === 'foreign' ? 'disabled' : 'crazygames'; },
+      init: () => new Promise(r => setTimeout(() => { ready = true; log.push('init'); if (mode !== 'foreign') window.__st = data; r(); }, 300)),
+      data, user: { systemInfo: { locale: 'en-US' } }, ad: { requestAd, hasAdblock: async () => false },
+      game: { settings, addSettingsChangeListener: need(f => L.push(f)), loadingStart: g('loadingStart'), loadingStop: g('loadingStop'), gameplayStart: g('gameplayStart'), gameplayStop: g('gameplayStop'), happytime: g('happytime') } } };
+    window.__mute = on => { settings.muteAudio = on; L.forEach(f => f({ ...settings })); }; })();`,
   gamepix: `(() => { const log = window.__sdkLog = [], H = {}, st = () => window.__stub || {};
     const ad = kind => { log.push(kind); const r = kind === 'reward' ? (st().reward || 'ok') : 'ok';
       if (r === 'nofill') return Promise.resolve({ success: false });
@@ -53,7 +73,7 @@ const STUB = {
       setTimeout(() => ev('SDK_GAME_START'), st().ad || 1700); } };
     window.SDK_OPTIONS && window.SDK_OPTIONS.onEvent({ name: 'SDK_READY' }); })();`,
 };
-const AD_RX = /^(interstitial|next|banner)$/;
+const AD_RX = /^(interstitial|next|banner|midgame)$/;
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.json': 'application/json', '.svg': 'image/svg+xml' };
 
 // Все сюжетные сцены — показанными, иначе реплика Лены встаёт на пути к полю.
@@ -80,8 +100,10 @@ for (const P of ONLY) {
   await new Promise(res => srv.listen(PORT, '127.0.0.1', res));
   for (const [W, H] of [[1280, 720], [390, 844]]) {
     const tag = `${P}/${W}x${H}`, f = m => fails.push(`${tag}: ${m}`);
-    const ctx = await browser.newContext({ viewport: { width: W, height: H }, hasTouch: W < 768, locale: 'en-US' });
+    const ctx = await browser.newContext({ viewport: { width: W, height: H }, hasTouch: W < 768, locale: P === 'crazygames' ? 'ru-RU' : 'en-US' });
     const p = await ctx.newPage();
+    // Хранилище игры на этой площадке: localStorage или модуль данных SDK (его ставит заглушка).
+    await p.addInitScript(() => { window.__st = localStorage; });
     const errs = [], ext = [], missing = [];
     p.on('pageerror', e => errs.push(e.message));
     p.on('console', m => m.type() === 'error' && !/Failed to load resource/.test(m.text()) && errs.push(m.text()));
@@ -113,13 +135,26 @@ for (const P of ONLY) {
       }
       if (P === 'y8' && !(await log()).includes('init')) f('Y8 SDK не инициализирован');
 
+      if (P === 'crazygames') {
+        const L = await log(), a = ['init', 'loadingStart', 'loadingStop', 'gameplayStart'].map(x => L.indexOf(x));
+        if (a.includes(-1)) f(`жизненный цикл CrazyGames: ${L.join(' ')}`);
+        const own = await S(() => Object.keys(localStorage).filter(k => !k.startsWith('cg:') && !/^emh_(events|first_seen|last_day)_/.test(k)));
+        if (own.length) f('прогресс мимо модуля данных: ' + own.join(', '));
+        if (!await S(k => !!window.__st.getItem(k), KEY)) f('в модуле данных нет сохранения');
+        if (await S(() => document.documentElement.lang) !== 'en') f('язык взят не из SDK');
+        await S(() => window.__mute(true));
+        if (!(await S(() => window.__audioLocks().join())).includes('mute')) f('muteAudio площадки не глушит звук');
+        await S(() => window.__mute(false));
+        if ((await S(() => window.__audioLocks())).length) f('muteAudio снят, а звук не вернулся');
+      }
+
       // Игрок прошёл обучение: кафе, кнопка «Играть».
       step = 'сохранение «обучение пройдено»';
       await S(([beats]) => {
-        localStorage.setItem('tutorialStep', 'done');
-        localStorage.setItem('lastDailyBonus', String(Date.now()));
-        localStorage.setItem('finaleShown', '1');
-        localStorage.setItem('shownBeats', JSON.stringify(beats));
+        window.__st.setItem('tutorialStep', 'done');
+        window.__st.setItem('lastDailyBonus', String(Date.now()));
+        window.__st.setItem('finaleShown', '1');
+        window.__st.setItem('shownBeats', JSON.stringify(beats));
       }, [BEATS]);
       const toHub = async () => {
         await p.reload();
@@ -167,19 +202,31 @@ for (const P of ONLY) {
 
       // Награда за энергию.
       step = 'награда';
-      await S(k => { const s = JSON.parse(localStorage.getItem(k)); s.gameState.energy = 0; localStorage.setItem(k, JSON.stringify(s)); }, KEY);
+      await S(k => { const s = JSON.parse(window.__st.getItem(k)); s.gameState.energy = 0; window.__st.setItem(k, JSON.stringify(s)); }, KEY);
       await toHub();
       await p.locator('[data-tut="play"]').first().click();
       await p.waitForSelector('[data-grid-cell-index]', { timeout: 15000 });
       await p.waitForTimeout(400);
       const adBtn = btn(/Watch an ad/);
+      if (P === 'crazygames') {
+        // Реклама ещё не подтверждена — кнопки быть не должно; после первого ролика она есть.
+        if (await adBtn.count()) f('кнопка награды до подтверждения рекламы');
+        await btn(/Home/).click({ timeout: 10000 });
+        await p.waitForSelector('[data-tut="play"]', { timeout: 15000 });
+        await S(() => { window.__adGap = 0; window.__adStart = 0; window.__stub = { ad: 300 }; });
+        await p.locator('[data-tut="play"]').first().click();
+        await p.waitForSelector('[data-grid-cell-index]', { timeout: 15000 });
+        await p.waitForTimeout(300);
+        const L = await log();
+        if (L.lastIndexOf('gameplayStart') < L.lastIndexOf('midgame') || L.lastIndexOf('gameplayStop') < 0) f(`gameplayStart/Stop: ${L.join(' ')}`);
+      }
       const hasAdBtn = (await adBtn.count()) > 0;
       if (P === 'gamemonetize') {
         if (hasAdBtn) f('на GameMonetize есть кнопка рекламы за награду');
       } else if (!hasAdBtn) {
         f('нет кнопки рекламы за энергию при нуле энергии');
       } else {
-        const energy = () => S(k => JSON.parse(localStorage.getItem(k)).gameState.energy, KEY);
+        const energy = () => S(k => JSON.parse(window.__st.getItem(k)).gameState.energy, KEY);
         for (const [r, text, gain] of [['nofill', 'No ads available', false], ['cancel', 'watching the video to the end', false], ['ok', 'energy for watching an ad', true]]) {
           step = `награда «${r}»`;
           await S(r => { window.__stub = { reward: r, ad: 1700 }; window.__duringAd = null; }, r);
@@ -195,6 +242,25 @@ for (const P of ONLY) {
         }
       }
       await clearTail();
+      if (P === 'crazygames') for (const mode of ['basic', 'foreign']) {
+        step = `режим ${mode}`;
+        await S(m => sessionStorage.setItem('cgMode', m), mode);
+        await S(([k, beats]) => {   // чужой домен: прогресс в localStorage
+          for (const x of Object.keys(localStorage)) if (x.startsWith('cg:')) localStorage.setItem(x.slice(3), localStorage.getItem(x));
+        }, [KEY, BEATS]);
+        await S(k => { const s = JSON.parse(window.__st.getItem(k)); s.gameState.energy = 0; for (const x of [k, 'cg:' + k]) localStorage.setItem(x, JSON.stringify(s)); }, KEY);
+        // На чужом домене язык берётся из браузера (ru) — Continue по-русски.
+        await p.reload();
+        await btn(/^(Continue|Продолжить)/).click({ timeout: 15000 });
+        await p.waitForSelector('[data-tut="play"]', { timeout: 15000 });
+        await S(() => { window.__adGap = 0; window.__adStart = 0; });
+        await p.locator('[data-tut="play"]').first().click();
+        await p.waitForSelector('[data-grid-cell-index]', { timeout: 5000 });
+        await p.waitForTimeout(400);
+        if (await btn(/Watch an ad|Смотреть рекламу/).count()) f(`${mode}: кнопка рекламы без действия`);
+        if ((await S(() => window.__audioLocks())).length) f(`${mode}: звук не вернулся`);
+        if (mode === 'basic' && !(await log()).includes('midgame')) f('basic: реклама не запрашивалась');
+      }
     } catch (e) {
       f(`сценарий прерван на «${step}»: ` + e.message.split('\n')[0].slice(0, 160));
       fs.mkdirSync('qa-shots', { recursive: true });

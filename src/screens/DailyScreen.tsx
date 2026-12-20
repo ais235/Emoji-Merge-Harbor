@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { store } from "../utils/storage";
 import { useEffect, useState } from "react";
 import { Check, Coins, Home, Star, Zap, Package, Sparkles, Sofa } from "lucide-react";
 import { DAILY_REWARDS } from "../dailyQuests";
@@ -130,7 +131,7 @@ export default function DailyScreen({
     return () => window.clearInterval(id);
   }, []);
 
-  const lastRaw = typeof localStorage !== "undefined" ? localStorage.getItem(LAST_DAILY_BONUS_KEY) : null;
+  const lastRaw = typeof localStorage !== "undefined" ? store.getItem(LAST_DAILY_BONUS_KEY) : null;
   const lastTs = lastRaw ? Number(lastRaw) : null;
   const eligible =
     !lastTs || Number.isNaN(lastTs) || nowTick - lastTs > 20 * 60 * 60 * 1000;

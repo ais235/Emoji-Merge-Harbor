@@ -47,13 +47,17 @@ const WINDOWS = [
   [320, 430], [360, 487], [360, 603], [360, 636], [375, 503], [390, 523], [390, 760], [412, 915],
   [568, 260], [712, 292], [743, 360], [767, 330], [844, 320],
   [768, 1024], [1186, 700], [1366, 768], [1600, 900], [1920, 1080],
+  // 640×480 — окно проверки GamePix; остальные — рамки CrazyGames (docs.crazygames.com/requirements/technical).
+  [640, 480], [800, 450], [821, 462], [907, 510], [1077, 606], [1080, 607], [1216, 684], [1280, 720], [1536, 864],
 ];
 const only = process.env.QA_ONLY?.split(',');
 const windows = only ? WINDOWS.filter(([w, h]) => only.includes(`${w}x${h}`)) : WINDOWS;
 const SCREENS = (process.env.QA_SCREENS ?? 'newgame,dialog,menu,settings,game,orderready,iteminfo,geninfo,storage,hub,room,roomdone,roomshop,roomtoast,endlesshub,endlessroom,daily,collection,shop').split(',');
 
 mkdirSync(SHOTS, { recursive: true });
-const b = await chromium.launch();
+// Браузер — свой на каждое окно: за весь обход он съедал память и падал посреди матрицы,
+// а упавшие сцены выглядели дефектами игры.
+let b = await chromium.launch();
 const findings = [];
 const pageErrors = [];
 
@@ -460,6 +464,8 @@ async function audit(p, w, h) {
 }
 
 for (const [w, h] of windows) {
+  await b.close().catch(() => {});
+  b = await chromium.launch();
   for (const screen of SCREENS) {
     let ctx = null;
     try {

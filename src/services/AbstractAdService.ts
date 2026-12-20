@@ -9,7 +9,7 @@ const YANDEX_SESSION_BLOCK_MS = 30_000;
 
 function detectAdPlatform(): AdPlatform {
   if (typeof window === "undefined") return "itch";
-  // Сборка под портал (vite --mode gamepix|gamemonetize|y8): площадку задаёт сборка.
+  // Сборка под портал (vite --mode crazygames|gamepix|gamemonetize|y8): площадку задаёт сборка.
   if (PLATFORM !== "none") return "portal";
   const w = window as Window & {
     YaGames?: unknown;

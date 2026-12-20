@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { store } from "./storage";
 import { publicAssetUrl } from "./assetUrl";
 import { isAudioLocked, onAudioLockChange } from "./audioLock";
 
@@ -72,7 +73,7 @@ export function playBackgroundMusicIfAllowed(): Promise<void> {
 
 export function initMusicPreferenceFromStorage(): void {
   try {
-    const v = localStorage.getItem(MUSIC_STORAGE_KEY);
+    const v = store.getItem(MUSIC_STORAGE_KEY);
     musicEnabled = v == null ? true : v === "1";
   } catch {
     musicEnabled = true;
@@ -86,7 +87,7 @@ export function isMusicEnabled(): boolean {
 export function setMusicEnabled(enabled: boolean): void {
   musicEnabled = enabled;
   try {
-    localStorage.setItem(MUSIC_STORAGE_KEY, enabled ? "1" : "0");
+    store.setItem(MUSIC_STORAGE_KEY, enabled ? "1" : "0");
   } catch {
     /* ignore */
   }

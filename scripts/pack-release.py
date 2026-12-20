@@ -3,7 +3,7 @@
   lenas-cafe.zip    — архив для кабинета, index.html в корне (в .gitignore).
                       Без точек в имени: GameMonetize отвергает «-0.13.0.zip».
 
-  python scripts/pack-release.py [gamepix,gamemonetize,y8]
+  python scripts/pack-release.py [crazygames,gamepix,gamemonetize,y8]
 
 Проверяет: index.html в корне архива, внешние адреса в сборке — только SDK своей
 площадки, номера игры из release/ids.json заполнены, размер архива.
@@ -15,13 +15,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 VER = json.loads((ROOT / 'package.json').read_text(encoding='utf-8'))['version']
 IDS = json.loads((ROOT / 'release/ids.json').read_text(encoding='utf-8'))
-SDK_HOST = {'gamepix': 'integration.gamepix.com', 'y8': 'cdn.y8.com', 'gamemonetize': 'api.gamemonetize.com'}
-NEED_IDS = {'y8': ['y8App', 'y8Game'], 'gamemonetize': ['gamemonetizeGame'], 'gamepix': []}
+SDK_HOST = {'crazygames': 'sdk.crazygames.com', 'gamepix': 'integration.gamepix.com', 'y8': 'cdn.y8.com', 'gamemonetize': 'api.gamemonetize.com'}
+NEED_IDS = {'y8': ['y8App', 'y8Game'], 'gamemonetize': ['gamemonetizeGame'], 'gamepix': [], 'crazygames': []}
 # Адреса из строк лицензий, пространств имён SVG и документации React ссылками не являются.
 NOT_LINKS = {'www.w3.org', 'react.dev', 'reactjs.org', 'fb.me', 'github.com', 'motion.dev'}
 
 problems = []
-for p in (sys.argv[1].split(',') if len(sys.argv) > 1 else ['gamepix', 'gamemonetize', 'y8']):
+for p in (sys.argv[1].split(',') if len(sys.argv) > 1 else ['crazygames', 'gamepix', 'gamemonetize', 'y8']):
     d = ROOT / 'release' / p
     subprocess.run(f'npx vite build --mode {p} --logLevel error', shell=True, check=True, cwd=ROOT)
     build = d / 'build'

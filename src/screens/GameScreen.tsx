@@ -2,6 +2,7 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
+import { store } from "../utils/storage";
 import type React from "react";
 import { adsAvailable } from "../services/AbstractAdService";
 
@@ -33,6 +34,8 @@ import OrderItemInfoModal from "../components/OrderItemInfoModal";
 import MergeBurstParticles from "../components/MergeBurstParticles";
 import { OrderCard } from "../components/OrderCard";
 import { ItemIcon } from "../components/ItemIcon";
+import { FacadeScene } from "../components/FacadeHero";
+import { cafeRestoration } from "../progressionData";
 import { ENERGY_AD_REWARD, ENERGY_REGEN_INTERVAL_MS } from "../gameBalance";
 import { anyGeneratorUpgradeReady, generatorLevelOf } from "../generators";
 import StorageModal from "../components/StorageModal";
@@ -55,6 +58,10 @@ const GRID_GAP_PX = 2;
 /** Держать синхронно с `.game-col` в index.css: в этом окне шапка и заказы слева, поле справа. */
 const GAME_LANDSCAPE_MQ = "(max-height: 520px) and (min-width: 480px), (min-width: 1024px) and (min-aspect-ratio: 5/4)";
 const GAME_SIDE_MIN_PX = 214;
+/** Большой монитор: клетка крупнее, иначе поле занимало треть экрана. Синхронно с `.game-col` в index.css. */
+const GAME_BIG_MQ = "(min-width: 1500px) and (min-height: 800px) and (min-aspect-ratio: 5/4)";
+const GAME_BIG_CELL_MAX_PX = 84;
+const GAME_BIG_SIDE_MIN_PX = 400;
 
 /** Ниже этого поле не сжимается, а прокручивается внутри своей рамки (если позволяет ширина). */
 const GRID_CELL_MIN_PX = 40;
@@ -69,13 +76,14 @@ function computeGridCellSize(
   columnContentWidth: number,
   regionHeight: number,
   gridW: number,
-  gridH: number
+  gridH: number,
+  maxCell: number
 ): number {
   const usableW = Math.max(120, columnContentWidth - GRID_WRAP_CHROME_PX);
   const byWidth = Math.floor((usableW - (gridW - 1) * GRID_GAP_PX) / gridW);
   const byHeight = Math.floor((regionHeight - GRID_WRAP_CHROME_PX - (gridH - 1) * GRID_GAP_PX) / gridH);
   const floor = Math.min(byWidth, GRID_CELL_MIN_PX);
-  return Math.max(24, Math.min(GRID_CELL_MAX_PX, byWidth, Math.max(byHeight, floor)));
+  return Math.max(24, Math.min(maxCell, byWidth, Math.max(byHeight, floor)));
 }
 
 /**
@@ -206,8 +214,9 @@ function GameScreenContent({
       // Ландшафт: поле во второй колонке, слева шапка и заказы (GAME_SIDE_MIN_PX).
       // Портрет: поле шире колонки на её отступ (.game-field-area в index.css) — меряем само поле.
       const sideBySide = window.matchMedia(GAME_LANDSCAPE_MQ).matches;
-      const fieldW = sideBySide ? innerW - GAME_SIDE_MIN_PX : region.clientWidth;
-      setCellSize(computeGridCellSize(fieldW, region.clientHeight, gridWidth, gridHeight));
+      const big = window.matchMedia(GAME_BIG_MQ).matches;
+      const fieldW = sideBySide ? innerW - (big ? GAME_BIG_SIDE_MIN_PX : GAME_SIDE_MIN_PX) : region.clientWidth;
+      setCellSize(computeGridCellSize(fieldW, region.clientHeight, gridWidth, gridHeight, big ? GAME_BIG_CELL_MAX_PX : GRID_CELL_MAX_PX));
     };
     measure();
     const ro = new ResizeObserver(measure);
@@ -259,14 +268,14 @@ function GameScreenContent({
     // Реплика при входе — один раз на зону за всю игру, а не каждый раз.
     let seen: string[] = [];
     try {
-      seen = JSON.parse(localStorage.getItem("roomEnterLinesSeen") ?? "[]");
+      seen = JSON.parse(store.getItem("roomEnterLinesSeen") ?? "[]");
     } catch {
       /* ignore */
     }
     if (seen.includes(z)) return;
     if (quietRef.current) return;
     try {
-      localStorage.setItem("roomEnterLinesSeen", JSON.stringify([...seen, z]));
+      store.setItem("roomEnterLinesSeen", JSON.stringify([...seen, z]));
     } catch {
       /* ignore */
     }
@@ -310,11 +319,11 @@ function GameScreenContent({
     );
     if (!hasCobweb) return;
     try {
-      if (localStorage.getItem("cobwebHintSeen") === "1") {
+      if (store.getItem("cobwebHintSeen") === "1") {
         cobwebHintShownRef.current = true;
         return;
       }
-      localStorage.setItem("cobwebHintSeen", "1");
+      store.setItem("cobwebHintSeen", "1");
     } catch {
       /* ignore */
     }
@@ -592,6 +601,8 @@ function GameScreenContent({
           )}
         </div>
       </div>
+
+      <FacadeScene restoration={cafeRestoration(progState.purchasedUpgrades)} />
 
       <OrderItemInfoModal
         open={orderItemInfoId != null}

@@ -9,6 +9,7 @@
  * монет на первую мебель) → дом → комната → купить. Потом обучение больше не появляется.
  */
 
+import { store } from "./utils/storage";
 import {
   ALL_ITEMS,
   itemIsMergeable,
@@ -24,7 +25,7 @@ const STEPS: TutorialStep[] = ["spawn", "merge", "deliver", "free", "decorate", 
 
 export function loadTutorialStep(hasExistingSave: boolean): TutorialStep {
   try {
-    const raw = localStorage.getItem(TUTORIAL_KEY);
+    const raw = store.getItem(TUTORIAL_KEY);
     if (raw && (STEPS as string[]).includes(raw)) return raw as TutorialStep;
   } catch {
     /* ignore */
@@ -35,7 +36,7 @@ export function loadTutorialStep(hasExistingSave: boolean): TutorialStep {
 
 export function saveTutorialStep(step: TutorialStep): void {
   try {
-    localStorage.setItem(TUTORIAL_KEY, step);
+    store.setItem(TUTORIAL_KEY, step);
   } catch {
     /* ignore */
   }

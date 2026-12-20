@@ -9,7 +9,7 @@ let soundMuted = false;
 
 export function initSoundPreferenceFromStorage(): void {
   try {
-    soundMuted = localStorage.getItem(SOUND_STORAGE_KEY) === "0";
+    soundMuted = store.getItem(SOUND_STORAGE_KEY) === "0";
   } catch {
     soundMuted = false;
   }
@@ -18,7 +18,7 @@ export function initSoundPreferenceFromStorage(): void {
 export function setSoundMuted(muted: boolean): void {
   soundMuted = muted;
   try {
-    localStorage.setItem(SOUND_STORAGE_KEY, muted ? "0" : "1");
+    store.setItem(SOUND_STORAGE_KEY, muted ? "0" : "1");
   } catch {
     /* ignore */
   }
@@ -28,6 +28,7 @@ export function isSoundMuted(): boolean {
   return soundMuted;
 }
 
+import { store } from "./storage";
 import { publicAssetUrl } from "./assetUrl";
 import { isAudioLocked, onAudioLockChange } from "./audioLock";
 

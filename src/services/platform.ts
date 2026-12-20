@@ -1,7 +1,7 @@
 /**
- * Порталы: GamePix, GameMonetize, Y8. Единственное место, где игра говорит с площадкой.
+ * Порталы: CrazyGames, GamePix, GameMonetize, Y8. Единственное место, где игра говорит с площадкой.
  *
- * Площадка выбирается при сборке: `vite build --mode gamepix|gamemonetize|y8`
+ * Площадка выбирается при сборке: `vite build --mode crazygames|gamepix|gamemonetize|y8`
  * (см. docs/vypusk-portaly.md). Без режима — самостоятельная сборка без SDK и рекламы.
  *
  * Правила (те же, что у «Отеля для чудищ», выросли из требований площадок):
@@ -13,12 +13,13 @@
  *   обучении, не в первые 3 минуты и не чаще раза в 150 с;
  * - любой вызов SDK страхуется таймаутом: потерянный колбэк не оставит игру без звука.
  */
+import { crazyAd, crazyAdsOn, crazyGameplay, crazyHappy, crazyLoaded } from "./crazygames";
 import { setAudioLock } from "../utils/audioLock";
 
 declare const __PLATFORM__: string;
 declare const __PLATFORM_IDS__: { y8App?: string; y8Game?: string };
 
-export type Platform = "gamepix" | "gamemonetize" | "y8" | "none";
+export type Platform = "crazygames" | "gamepix" | "gamemonetize" | "y8" | "none";
 export type RewardResult = "ok" | "skip" | "none";
 
 export const PLATFORM: Platform =
@@ -35,8 +36,11 @@ type W = Window & {
 };
 const w = (typeof window !== "undefined" ? window : {}) as W;
 
-/** Реклама за награду: у GameMonetize она в открытой документации не описана — кнопки прячем. */
-export const portalRewardAvailable = (): boolean => PLATFORM === "gamepix" || PLATFORM === "y8";
+/**
+ * Реклама за награду: у GameMonetize она в открытой документации не описана — кнопки прячем.
+ * На CrazyGames — только когда SDK подтвердил рекламу: в Basic Launch её нет.
+ */
+export const portalRewardAvailable = (): boolean => PLATFORM === "gamepix" || PLATFORM === "y8" || (PLATFORM === "crazygames" && crazyAdsOn());
 
 const withTimeout = <T,>(p: Promise<T>, ms: number, fallback: T): Promise<T> =>
   Promise.race([p, new Promise<T>((r) => setTimeout(() => r(fallback), ms))]);
@@ -91,6 +95,7 @@ export function initPlatform(): void {
 
 /** Игра отрисовала первый экран. */
 export function platformLoaded(): void {
+  if (PLATFORM === "crazygames") crazyLoaded();
   if (PLATFORM === "gamepix" && w.GamePix) {
     try {
       w.GamePix.lifecycle.loading(100);
@@ -115,8 +120,14 @@ export function gameplayStart(): void {
   }
 }
 
+/** Игрок на поле (true) или в меню, кафе, комнате (false) — нужно CrazyGames. */
+export function gameplayActive(active: boolean): void {
+  if (PLATFORM === "crazygames") crazyGameplay(active);
+}
+
 /** Достижение (комната отделана): GamePix просит отмечать «счастливые моменты». */
 export function happyMoment(level?: number): void {
+  if (PLATFORM === "crazygames") crazyHappy();
   if (PLATFORM === "gamepix" && w.GamePix) {
     try {
       w.GamePix.happyMoment?.("room_done");
@@ -128,7 +139,8 @@ export function happyMoment(level?: number): void {
 }
 
 // ---------- Межстраничная ----------
-const MIN_GAP_S = 150;
+/** CrazyGames сам не даёт чаще раза в 3 минуты. */
+const MIN_GAP_S = PLATFORM === "crazygames" ? 180 : 150;
 const FIRST_AFTER_S = 180;
 const t0 = typeof performance !== "undefined" ? performance.now() : 0;
 let lastAd = t0;
@@ -145,9 +157,11 @@ export function interstitialDue(tutorialDone: boolean): boolean {
 export async function interstitial(place: string): Promise<boolean> {
   if (PLATFORM === "none" || busy) return false;
   busy = true;
-  setAudioLock("ad", true);
+  // CrazyGames глушит сам, с начала ролика (crazyAd): так требует площадка.
+  if (PLATFORM !== "crazygames") setAudioLock("ad", true);
   let shown = false;
   try {
+    if (PLATFORM === "crazygames") shown = (await crazyAd("midgame")) === "ok";
     if (PLATFORM === "gamepix" && w.GamePix) {
       const r = await withTimeout<{ success?: boolean }>(w.GamePix.ads.interstitial(), 60000, { success: false });
       shown = !!r?.success;
@@ -200,10 +214,11 @@ export async function rewarded(place: string, onReward: () => void): Promise<Rew
   if (busy) return "skip";
   if (!portalRewardAvailable()) return "none";
   busy = true;
-  setAudioLock("ad", true);
+  if (PLATFORM !== "crazygames") setAudioLock("ad", true);
   let r: RewardResult = "none";
   const started = performance.now();
   try {
+    if (PLATFORM === "crazygames") r = await crazyAd("rewarded");
     if (PLATFORM === "gamepix" && w.GamePix) {
       const res = await withTimeout<{ success?: boolean }>(w.GamePix.ads.reward(), 60000, { success: false });
       // Неуспех почти сразу — ролика не было; иначе игрок закрыл.

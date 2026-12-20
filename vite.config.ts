@@ -5,9 +5,9 @@ import { readFileSync } from 'fs';
 import { defineConfig } from 'vite';
 import pkg from './package.json' with { type: 'json' };
 
-// Площадка — режим сборки: vite build --mode gamepix|gamemonetize|y8 (docs/vypusk-portaly.md).
+// Площадка — режим сборки: vite build --mode crazygames|gamepix|gamemonetize|y8 (docs/vypusk-portaly.md).
 // Без режима — самостоятельная сборка без SDK и рекламы.
-const PLATFORMS = ['gamepix', 'gamemonetize', 'y8'];
+const PLATFORMS = ['crazygames', 'gamepix', 'gamemonetize', 'y8'];
 const ids = JSON.parse(readFileSync(path.resolve(__dirname, 'release/ids.json'), 'utf8'));
 /** Название на порталах: игра там по умолчанию англоязычная, и заголовок вкладки тоже. */
 export const PORTAL_TITLE = "Lena's Cafe";
@@ -15,6 +15,7 @@ export const PORTAL_TITLE = "Lena's Cafe";
 // SDK встаёт в <head> до кода игры: GamePix требует загрузиться раньше всякого
 // localStorage, GameMonetize читает SDK_OPTIONS при загрузке.
 const SDK_TAGS: Record<string, string> = {
+  crazygames: `<script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>`,
   gamepix: `<script>window.GamePixConfig={lifecycle:'manual'};</script>\n    <script src="https://integration.gamepix.com/sdk/v3/gamepix.sdk.js"></script>`,
   y8: `<script src="https://cdn.y8.com/minimal-sdk/2-0/y8.min.js" async></script>`,
   gamemonetize: `<script>window.SDK_OPTIONS={gameId:${JSON.stringify(ids.gamemonetizeGame)},onEvent:function(e){window.__gmEvent&&window.__gmEvent(e.name);}};</script>\n    <script src="https://api.gamemonetize.com/sdk.js" id="gamemonetize-sdk" async></script>`,
@@ -49,6 +50,9 @@ export default defineConfig(({ mode }) => {
       '@': path.resolve(__dirname, '.'),
     },
   },
+  // Игра подгружается после SDK (src/main.tsx): без списка dev-сервер находит эти библиотеки
+  // на ходу, пересобирает и роняет открытую страницу — и проверку вместе с ней.
+  optimizeDeps: { include: ['react', 'react-dom', 'react-dom/client', 'motion/react', 'lucide-react'] },
   build: {
     outDir: platform === 'none' ? 'dist' : `release/${platform}/build`,
     emptyOutDir: true,

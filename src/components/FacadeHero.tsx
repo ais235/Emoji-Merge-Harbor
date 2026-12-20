@@ -9,6 +9,7 @@
  * Новый этап игрок видит переходом: хаб помнит последний показанный (`localStorage.facadeStageSeen`),
  * открывается на нём и через полсекунды проявляет новый со вспышкой и плашкой «Новый этап ремонта!».
  */
+import { store } from "../utils/storage";
 import { useEffect, useState } from "react";
 import { publicAssetUrl as asset } from "../utils/assetUrl";
 
@@ -23,7 +24,7 @@ export function facadeStage(restoration: number): number {
 
 function readSeen(fallback: number): number {
   try {
-    const raw = localStorage.getItem(FACADE_STAGE_SEEN_KEY);
+    const raw = store.getItem(FACADE_STAGE_SEEN_KEY);
     if (raw === null) return fallback;
     const n = Number(raw);
     return Number.isFinite(n) ? Math.max(0, Math.min(4, n)) : fallback;
@@ -34,10 +35,24 @@ function readSeen(fallback: number): number {
 
 function writeSeen(stage: number): void {
   try {
-    localStorage.setItem(FACADE_STAGE_SEEN_KEY, String(stage));
+    store.setItem(FACADE_STAGE_SEEN_KEY, String(stage));
   } catch {
     /* ignore */
   }
+}
+
+/**
+ * Фасад под заказами на широком ПК: там под ними пустовала половина окна. Только картинка —
+ * показывает последний этап, который игрок уже видел в кафе, и новый не «съедает».
+ */
+export function FacadeScene({ restoration }: { restoration: number }) {
+  const stage = facadeStage(restoration);
+  const [shown] = useState(() => Math.min(readSeen(stage), stage));
+  return (
+    <div className="game-scene" aria-hidden data-game-scene={shown}>
+      <img src={asset(`hub/${FACADE_STAGES[shown]}.webp`)} alt="" draggable={false} loading="lazy" />
+    </div>
+  );
 }
 
 export default function FacadeHero({ restoration }: { restoration: number }) {

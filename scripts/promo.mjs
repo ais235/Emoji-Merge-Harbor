@@ -2,7 +2,8 @@
 // Ролик пишется CDP screencast в настоящем времени и собирается ffmpeg'ом по меткам кадров.
 //
 //   node scripts/with-server.mjs scripts/promo.mjs
-//   PROMO_ORIENT=landscape|portrait|both (по умолчанию both), PROMO_SEC=20
+//   PROMO_ORIENT=landscape|portrait|tall23|both|all (по умолчанию all), PROMO_SEC=20
+//   tall23 — вертикаль 2:3 (1080×1620): её требует CrazyGames.
 //
 // Сцены: кафе → поле, бот сливает одинаковые предметы и жмёт генератор → кафе → зал.
 // Окна — те, в которых играют: ноутбук 1280×720 (плотность 1.5 → 1920×1080) и
@@ -16,11 +17,12 @@ const URL = process.env.GAME_URL || 'http://127.0.0.1:5174/';
 const VERSION = JSON.parse(readFileSync('package.json', 'utf8')).version;
 const SHOTS = `promo/shots-${VERSION}`;
 const OUT = `promo/video-${VERSION}`;
-const ORIENTS = (process.env.PROMO_ORIENT || 'both') === 'both' ? ['landscape', 'portrait'] : [process.env.PROMO_ORIENT];
+const ORIENTS = { all: ['landscape', 'portrait', 'tall23'], both: ['landscape', 'portrait'] }[process.env.PROMO_ORIENT || 'all'] ?? [process.env.PROMO_ORIENT];
 const MAX_SEC = Number(process.env.PROMO_SEC || 20);
 const WIN = {
   landscape: { width: 1280, height: 720, dpr: 1.5, out: [1920, 1080] },
   portrait: { width: 360, height: 640, dpr: 3, out: [1080, 1920] },
+  tall23: { width: 360, height: 540, dpr: 3, out: [1080, 1620] },
 };
 const KEY = 'emoji_merge_harbor_state_v2';
 const FIXTURE = readFileSync('scripts/save-fixtures/v0-midgame.json', 'utf8');
@@ -34,7 +36,7 @@ async function record(orient) {
   const dir = `${OUT}/${orient}-frames`;
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true });
-  const ctx = await browser.newContext({ viewport: { width: w.width, height: w.height }, deviceScaleFactor: w.dpr, locale: 'en-US', hasTouch: orient === 'portrait', isMobile: orient === 'portrait' });
+  const ctx = await browser.newContext({ viewport: { width: w.width, height: w.height }, deviceScaleFactor: w.dpr, locale: 'en-US', hasTouch: orient !== 'landscape', isMobile: orient !== 'landscape' });
   const page = await ctx.newPage();
   await page.goto(URL);
   await page.waitForTimeout(1500);
@@ -61,6 +63,8 @@ async function record(orient) {
       const id = pool[k++ % pool.length];
       g[i] = { ...c, cellType: 'item', item: id, itemLevel: Number(id.slice(2)), chainId: id.startsWith('hl') ? 'hall_tea' : 'kitchen_meal', boxItem: null, boxItemLevel: 0, boxChainId: null, bubbled: false };
     }
+    // В старом сохранении портрета первого гостя уже нет — в кадре был силуэт.
+    save.gameState.orders[0].customerAvatar = '/avatars/customer_medic.webp';
     save.gameState.fieldProgress.unlockQueues.zone_1 = [];
     localStorage.setItem(key, JSON.stringify(save));
   }, [KEY, FIXTURE]);
@@ -111,8 +115,8 @@ async function record(orient) {
   await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: w.out[0], maxHeight: w.out[1], everyNthFrame: 1 });
 
   scene('кафе');
-  await page.waitForTimeout(2200);
   await shot('1-cafe');
+  await page.waitForTimeout(1200);
   await tap(page.locator('[data-tut="play"]').first());
   await page.waitForSelector('[data-grid-cell-index]', { timeout: 15000 });
   scene('поле');
@@ -122,13 +126,13 @@ async function record(orient) {
   await shot('2-board');
 
   // Бот: пара одинаковых видимых предметов — перетащить одну на другую; пар нет — генератор.
-  const FIELD_UNTIL = MAX_SEC - 6.5;
-  let merges = 0, shotMid = false;
-  while (elapsed() < FIELD_UNTIL) {
+  const FIELD_UNTIL = MAX_SEC - 8;
+  let merges = 0, gives = 0, shotMid = false;
+  while (elapsed() < FIELD_UNTIL + 14 && merges < 8) {
     const move = await page.evaluate(key => {
       const s = JSON.parse(localStorage.getItem(key));
       const g = s.gameState.grid;
-      const vis = i => { const el = document.querySelector(`[data-grid-cell-index="${i}"]`); if (!el) return false; const r = el.getBoundingClientRect(); return r.width > 8 && r.bottom < innerHeight && r.top >= 0; };
+      const vis = i => { const el = document.querySelector(`[data-grid-cell-index="${i}"]`); if (!el) return false; const r = el.getBoundingClientRect(); const x = r.x + r.width / 2, y = r.y + r.height / 2; return r.width > 8 && [y - r.height * .3, y, y + r.height * .3].every(q => el.contains(document.elementFromPoint(x, q))); };
       const seen = new Map();
       for (let i = 0; i < g.length; i++) {
         const c = g[i];
@@ -155,13 +159,19 @@ async function record(orient) {
     await page.mouse.up();
     merges++;
     await page.waitForTimeout(520);
+    // Отдать заказ — вторая половина игры: монеты летят в кошелёк.
+    if (merges === 3 || merges === 6) {
+      const give = page.getByRole('button', { name: /Give/ }).first();
+      if (await give.count() && await give.isEnabled()) { await tap(give); gives++; await page.waitForTimeout(900); }
+    }
     if (merges === 4 && !shotMid) { shotMid = true; await shot('3-merge'); }
     // Окно поверх поля (повышение уровня, сцена) — закрываем его же кнопкой.
     const fb = page.locator('[data-tut-fallback]');
     if (await fb.count() && await fb.first().isVisible()) await tap(fb.first());
     await closeModal();
   }
-  scene(`поле: слияний ${merges}`);
+  const tailFrom = frames.length;
+  scene(`поле: слияний ${merges}, отдано ${gives}`);
   await closeModal();
   await tap(page.locator('[data-tut="home"]').first());
   await page.waitForTimeout(600);
@@ -177,17 +187,32 @@ async function record(orient) {
   await page.waitForTimeout(1500);
   // Покупка мебели — то, ради чего игрок сливает: лампа встаёт в зал.
   const buy = page.locator('button').filter({ hasText: /^\s*110\s*$/ }).first();
-  if (await buy.count()) { await tap(buy); await page.waitForTimeout(1200); }
+  if (await buy.count()) {
+    await buy.evaluate(el => el.scrollIntoView({ behavior: 'smooth', block: 'center' }));
+    await page.waitForTimeout(600);
+    await tap(buy);
+    await page.waitForTimeout(300);
+    await page.locator('.room-scene').first().evaluate(el => el.scrollIntoView({ behavior: 'smooth', block: 'center' }));
+    await page.waitForTimeout(1800);
+  }
   await shot('4-room');
-  while (elapsed() < MAX_SEC + 0.5) await page.waitForTimeout(200);
+  await page.waitForTimeout(600);
   await cdp.send('Page.stopScreencast');
   await page.waitForTimeout(300);
   await ctx.close();
 
+  // Съёмка идёт с запасом: замершие кадры (скриншот, медленная машина) ужимаем до 0.1 с, а
+  // лишнее вырезаем из середины поля — вход в кафе и финал с покупкой остаются целиком.
+  const dur = frames.map((f, i) => i + 1 < frames.length ? Math.min(0.1, Math.max(0.001, frames[i + 1].t - f.t)) : 0.1);
+  const sum = (x, y) => dur.slice(x, y).reduce((m, d) => m + d, 0);
+  const head = MAX_SEC - sum(tailFrom);
+  let cut = 0;
+  for (let t = 0; cut < tailFrom && t + dur[cut] <= head; cut++) t += dur[cut];
+  console.log(`${orient}: поле ${sum(0, tailFrom).toFixed(1)} с → ${head.toFixed(1)} с, финал ${sum(tailFrom).toFixed(1)} с`);
   const lines = [];
   for (let i = 0; i < frames.length; i++) {
-    const d = i + 1 < frames.length ? Math.max(0.001, frames[i + 1].t - frames[i].t) : 0.1;
-    lines.push(`file '${frames[i].file.split('/').pop()}'`, `duration ${d.toFixed(4)}`);
+    if (i >= cut && i < tailFrom) continue;
+    lines.push(`file '${frames[i].file.split('/').pop()}'`, `duration ${dur[i].toFixed(4)}`);
   }
   lines.push(`file '${frames.at(-1).file.split('/').pop()}'`);
   writeFileSync(`${dir}/list.txt`, lines.join('\n'));

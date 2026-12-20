@@ -18,6 +18,8 @@
  * кириллицы.
  */
 
+import { isExternalStorage, store } from "../utils/storage";
+
 export type Lang = "ru" | "en";
 export const LANG_KEY = "emh_lang";
 
@@ -28,12 +30,14 @@ function detectLang(): Lang {
   try {
     const q = new URLSearchParams(window.location.search).get("lang");
     if (q === "ru" || q === "en") return q;
-    const saved = localStorage.getItem(LANG_KEY);
+    const saved = store.getItem(LANG_KEY);
     if (saved === "ru" || saved === "en") return saved;
   } catch {
     /* ignore */
   }
-  const nav = typeof navigator !== "undefined" ? navigator.languages?.[0] ?? navigator.language ?? "ru" : "ru";
+  // CrazyGames сообщает язык игрока сам (src/services/crazygames.ts).
+  const portal = (window as Window & { __portalLocale?: string }).__portalLocale;
+  const nav = portal ? portal : typeof navigator !== "undefined" ? navigator.languages?.[0] ?? navigator.language ?? "ru" : "ru";
   return RU_FAMILY.test(nav) ? "ru" : "en";
 }
 
@@ -91,11 +95,12 @@ export function plural(n: number, one: string, few: string, many: string): strin
 
 export function setLang(lang: Lang): void {
   try {
-    localStorage.setItem(LANG_KEY, lang);
+    store.setItem(LANG_KEY, lang);
   } catch {
     /* ignore */
   }
   const url = new URL(window.location.href);
   url.searchParams.delete("lang");
-  window.location.replace(url.toString());
+  // Модуль данных CrazyGames отправляет запись с задержкой в секунду — не обгоняем её.
+  setTimeout(() => window.location.replace(url.toString()), isExternalStorage() ? 1300 : 0);
 }

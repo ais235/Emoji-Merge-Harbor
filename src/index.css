@@ -1313,6 +1313,30 @@ body {
   .game-col > .game-field-area { grid-column: 2; grid-row: 1 / span 2; width: auto; height: 100%; margin-inline: 0; }
 }
 
+/* ПК: место под заказами занимает фасад кафе — туда уходит всё, что игрок зарабатывает. */
+.game-scene { display: none; }
+@media (min-width: 1024px) and (min-height: 600px) and (min-aspect-ratio: 5/4) {
+  .game-col { grid-template-rows: auto auto minmax(0, 1fr); }
+  .game-col > .game-field-area { grid-row: 1 / span 3; }
+  .game-col > .game-scene {
+    display: block;
+    grid-column: 1;
+    grid-row: 3;
+    min-height: 0;
+    margin-top: 4px;
+    overflow: hidden;
+    border-radius: var(--ds-radius-card);
+    border: 2px solid var(--c-peach2);
+    pointer-events: none;
+  }
+  .game-scene img { width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
+}
+
+/* Большой монитор: поле крупнее (GAME_BIG_MQ в GameScreen). */
+@media (min-width: 1500px) and (min-height: 800px) and (min-aspect-ratio: 5/4) {
+  .game-col { max-width: min(100%, 1260px); }
+}
+
 /*
  * Комната в низком ландшафте: картинка слева на всю высоту, покупки справа.
  * В одну колонку картинка съедала окно, и «Купить» оказывалась за краем.

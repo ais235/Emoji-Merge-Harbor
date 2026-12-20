@@ -2,6 +2,7 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
+import { store } from "./utils/storage";
 import { translateDeep } from "./i18n";
 
 export const DAILY_QUEST_STORAGE_KEY = "dailyQuests";
@@ -106,7 +107,7 @@ export function normalizeDailyQuestsState(data: DailyQuestsState): DailyQuestsSt
 
 export function loadDailyQuests(): DailyQuestsState {
   try {
-    const raw = localStorage.getItem(DAILY_QUEST_STORAGE_KEY);
+    const raw = store.getItem(DAILY_QUEST_STORAGE_KEY);
     if (!raw) return createBlankDailyQuests();
     const p = JSON.parse(raw) as Partial<DailyQuestsState>;
     if (!p || typeof p !== "object") return createBlankDailyQuests();
@@ -130,7 +131,7 @@ export function loadDailyQuests(): DailyQuestsState {
 
 export function saveDailyQuests(data: DailyQuestsState): void {
   try {
-    localStorage.setItem(DAILY_QUEST_STORAGE_KEY, JSON.stringify(data));
+    store.setItem(DAILY_QUEST_STORAGE_KEY, JSON.stringify(data));
   } catch {
     /* ignore */
   }

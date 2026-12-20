@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { store } from "./utils/storage";
 import { useState, useEffect, useLayoutEffect, useCallback, useRef, useMemo } from "react";
 import { flushSync } from "react-dom";
 import { motion, AnimatePresence } from "motion/react";
@@ -113,7 +114,7 @@ import {
   ENERGY_REGEN_INTERVAL_MS,
 } from "./gameBalance";
 import { AbstractAdService } from "./services/AbstractAdService";
-import { gameplayStart, happyMoment, initPlatform, interstitial, interstitialDue, platformLoaded } from "./services/platform";
+import { gameplayActive, gameplayStart, happyMoment, initPlatform, interstitial, interstitialDue, platformLoaded } from "./services/platform";
 import { audioLocks } from "./utils/audioLock";
 import {
   upgradeZoneToActiveZone,
@@ -149,7 +150,7 @@ const DAILY_STREAK_BREAK_MS = 48 * 60 * 60 * 1000;
  * то есть «7 дней подряд» можно было собрать с любыми перерывами.
  */
 function dailyStreakDayForNextClaim(lastClaimAt: number | null, now: number): number {
-  const stored = Number(localStorage.getItem(DAILY_STREAK_KEY) || "0");
+  const stored = Number(store.getItem(DAILY_STREAK_KEY) || "0");
   const prevDay = Number.isFinite(stored) ? Math.min(7, Math.max(0, Math.floor(stored))) : 0;
   if (lastClaimAt == null || now - lastClaimAt > DAILY_STREAK_BREAK_MS) return 1;
   return prevDay >= 7 ? 1 : prevDay + 1;
@@ -160,7 +161,7 @@ const FINALE_SHOWN_KEY = "finaleShown";
 
 function readShownBeats(): string[] {
   try {
-    const raw = localStorage.getItem(SHOWN_BEATS_KEY);
+    const raw = store.getItem(SHOWN_BEATS_KEY);
     if (!raw) return [];
     const p = JSON.parse(raw);
     return Array.isArray(p) ? p.filter((x): x is string => typeof x === "string") : [];
@@ -186,7 +187,7 @@ const STORAGE_KEY = SAVE_KEY;
 function readSaveAgeMinutes(): number | null {
   if (typeof localStorage === "undefined") return null;
   try {
-    const t = localStorage.getItem(LAST_SAVE_AT_KEY);
+    const t = store.getItem(LAST_SAVE_AT_KEY);
     if (!t) return null;
     const n = Number(t);
     if (Number.isNaN(n)) return null;
@@ -435,7 +436,7 @@ export default function App() {
   const [tutorialStep, setTutorialStep] = useState<TutorialStep>(() => {
     let hasSave = false;
     try {
-      hasSave = localStorage.getItem(STORAGE_KEY) != null;
+      hasSave = store.getItem(STORAGE_KEY) != null;
     } catch {
       /* ignore */
     }
@@ -500,7 +501,7 @@ export default function App() {
   const [lenaHint, setLenaHint] = useState<{ id: number; text: string } | null>(null);
   const [shownUpgradeHints, setShownUpgradeHints] = useState<string[]>(() => {
     try {
-      const raw = localStorage.getItem(SHOWN_UPGRADE_HINTS_KEY);
+      const raw = store.getItem(SHOWN_UPGRADE_HINTS_KEY);
       if (!raw) return [];
       const parsed = JSON.parse(raw);
       return Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === "string") : [];
@@ -510,7 +511,7 @@ export default function App() {
   });
   const [shownRoomHints, setShownRoomHints] = useState<string[]>(() => {
     try {
-      const raw = localStorage.getItem(SHOWN_ROOM_HINTS_KEY);
+      const raw = store.getItem(SHOWN_ROOM_HINTS_KEY);
       if (!raw) return [];
       const parsed = JSON.parse(raw);
       return Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === "string") : [];
@@ -615,7 +616,7 @@ export default function App() {
 
   useEffect(() => {
     try {
-      localStorage.setItem(SHOWN_UPGRADE_HINTS_KEY, JSON.stringify(shownUpgradeHints));
+      store.setItem(SHOWN_UPGRADE_HINTS_KEY, JSON.stringify(shownUpgradeHints));
     } catch {
       /* ignore */
     }
@@ -623,7 +624,7 @@ export default function App() {
 
   useEffect(() => {
     try {
-      localStorage.setItem(SHOWN_ROOM_HINTS_KEY, JSON.stringify(shownRoomHints));
+      store.setItem(SHOWN_ROOM_HINTS_KEY, JSON.stringify(shownRoomHints));
     } catch {
       /* ignore */
     }
@@ -879,10 +880,10 @@ export default function App() {
     setCurrentBeat(null);
     setTutorialStep("spawn");
     try {
-      localStorage.setItem(SHOWN_BEATS_KEY, "[]");
-      localStorage.removeItem(FINALE_SHOWN_KEY);
-      localStorage.removeItem("roomEnterLinesSeen");
-      localStorage.removeItem(FACADE_STAGE_SEEN_KEY);
+      store.setItem(SHOWN_BEATS_KEY, "[]");
+      store.removeItem(FINALE_SHOWN_KEY);
+      store.removeItem("roomEnterLinesSeen");
+      store.removeItem(FACADE_STAGE_SEEN_KEY);
     } catch {
       /* ignore */
     }
@@ -903,8 +904,8 @@ export default function App() {
       } else if (read.status === "invalid") {
         // Нечитаемое сохранение не выбрасываем молча: новая игра его перезапишет, поэтому копия.
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw != null) localStorage.setItem(`${STORAGE_KEY}_unreadable`, raw);
+          const raw = store.getItem(STORAGE_KEY);
+          if (raw != null) store.setItem(`${STORAGE_KEY}_unreadable`, raw);
         } catch {
           /* ignore */
         }
@@ -931,8 +932,8 @@ export default function App() {
           )!;
           setSaveLoadedFromDisk(true);
           try {
-            if (!localStorage.getItem(LAST_SAVE_AT_KEY)) {
-              localStorage.setItem(LAST_SAVE_AT_KEY, String(Date.now()));
+            if (!store.getItem(LAST_SAVE_AT_KEY)) {
+              store.setItem(LAST_SAVE_AT_KEY, String(Date.now()));
             }
           } catch {
             /* ignore */
@@ -955,7 +956,7 @@ export default function App() {
               : 0
           );
           setShownBeats(sb);
-          const lastBonusRaw = localStorage.getItem(LAST_DAILY_BONUS_KEY);
+          const lastBonusRaw = store.getItem(LAST_DAILY_BONUS_KEY);
           setDailyBonusDay(
             dailyStreakDayForNextClaim(lastBonusRaw ? Number(lastBonusRaw) : null, Date.now())
           );
@@ -978,8 +979,8 @@ export default function App() {
     if (state && progState && !saveWriteLockedRef.current) {
       try {
         const payload = serializeSave(state, progState, ordersCompleted);
-        localStorage.setItem(STORAGE_KEY, payload);
-        localStorage.setItem(LAST_SAVE_AT_KEY, String(Date.now()));
+        store.setItem(STORAGE_KEY, payload);
+        store.setItem(LAST_SAVE_AT_KEY, String(Date.now()));
       } catch (e) {
         console.error("Failed to save state:", e);
       }
@@ -988,7 +989,7 @@ export default function App() {
 
   useEffect(() => {
     try {
-      localStorage.setItem(SHOWN_BEATS_KEY, JSON.stringify(shownBeats));
+      store.setItem(SHOWN_BEATS_KEY, JSON.stringify(shownBeats));
     } catch {
       /* ignore */
     }
@@ -1030,6 +1031,8 @@ export default function App() {
     window.addEventListener("pointerdown", onFirst, { once: true });
     return () => window.removeEventListener("pointerdown", onFirst);
   }, []);
+
+  useEffect(() => gameplayActive(currentScreen === "game"), [currentScreen]);
 
   useLayoutEffect(() => {
     if (skipScreenTransitionRef.current) {
@@ -1213,7 +1216,7 @@ export default function App() {
     // в том же кадре, и проверки одного currentBeat мало — оба окна открывались разом.
     if (new StoryEngine(shownBeats).getNextBeat(progState, ordersCompleted)) return;
     try {
-      if (localStorage.getItem(FINALE_SHOWN_KEY)) return;
+      if (store.getItem(FINALE_SHOWN_KEY)) return;
     } catch {
       /* ignore */
     }
@@ -1222,7 +1225,7 @@ export default function App() {
 
   const closeFinale = useCallback(() => {
     try {
-      localStorage.setItem(FINALE_SHOWN_KEY, "1");
+      store.setItem(FINALE_SHOWN_KEY, "1");
     } catch {
       /* ignore */
     }
@@ -1237,7 +1240,7 @@ export default function App() {
     // по полю, и на шаге «обставь зал» окно бонуса на 568×260 уводило «Забрать!» за край,
     // а рука обучения пряталась под ним (оценка 06.12.2026).
     if (tutorialStep !== "done") return;
-    const last = localStorage.getItem(LAST_DAILY_BONUS_KEY);
+    const last = store.getItem(LAST_DAILY_BONUS_KEY);
     const now = Date.now();
     if (last && now - Number(last) <= DAILY_BONUS_COOLDOWN_MS) return;
     setDailyBonusDay(dailyStreakDayForNextClaim(last ? Number(last) : null, now));
@@ -1808,7 +1811,7 @@ export default function App() {
   };
 
   const handleClaimDaily = (coins: number, energy: number) => {
-    const lastRaw = localStorage.getItem(LAST_DAILY_BONUS_KEY);
+    const lastRaw = store.getItem(LAST_DAILY_BONUS_KEY);
     const last = lastRaw ? Number(lastRaw) : null;
     const now = Date.now();
     if (last && now - last <= DAILY_BONUS_COOLDOWN_MS) return;
@@ -1821,8 +1824,8 @@ export default function App() {
     setProgState(manager.getState());
     setState((s) => (s ? { ...s, energy: Math.min(s.maxEnergy, s.energy + energy) } : s));
     try {
-      localStorage.setItem(LAST_DAILY_BONUS_KEY, String(now));
-      localStorage.setItem(DAILY_STREAK_KEY, String(claimedDay));
+      store.setItem(LAST_DAILY_BONUS_KEY, String(now));
+      store.setItem(DAILY_STREAK_KEY, String(claimedDay));
     } catch {
       /* ignore */
     }

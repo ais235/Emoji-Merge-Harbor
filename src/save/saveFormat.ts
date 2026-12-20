@@ -16,6 +16,7 @@
  *
  * Проверка: `scripts/save-test.ts` грузит сохранение каждой прошлой версии из `scripts/save-fixtures/`.
  */
+import { store } from "../utils/storage";
 import { ALL_ITEMS } from "../types";
 import { tableXpForLevel } from "../progressionTable";
 
@@ -210,7 +211,7 @@ export type ReadSaveResult =
   | { status: "from_future"; version: number };
 
 /** Прочитать сохранение: разбор, перенос до текущей версии с резервной копией, чистка. */
-export function readSave(storage: Pick<Storage, "getItem" | "setItem"> = localStorage): ReadSaveResult {
+export function readSave(storage: Pick<Storage, "getItem" | "setItem"> = store): ReadSaveResult {
   const raw = storage.getItem(SAVE_KEY);
   if (raw == null) return { status: "none" };
   let parsed: unknown;
