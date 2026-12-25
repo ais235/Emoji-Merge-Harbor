@@ -35,3 +35,9 @@ release/*/*.zip
 
 # Ключ ByteBrew (docs/analitika.md)
 release/ids.local.json
+
+# Android: сборка для Google Play
+release/android/
+*.jks
+*.keystore
+keystore.properties

@@ -7,6 +7,7 @@ import { Coins, X } from "lucide-react";
 import { META_COIN_UPGRADES, UPGRADES } from "../progressionData";
 import type { Upgrade } from "../types";
 
+import { useBack } from "../utils/backButton";
 import { t } from "../i18n";
 const SHOP_UPGRADES: Upgrade[] = META_COIN_UPGRADES.map((id) => UPGRADES.find((u) => u.id === id)).filter(
   (u): u is Upgrade => u != null
@@ -64,6 +65,7 @@ export default function CoinShopModal({
   purchasedUpgrades,
   onPurchaseUpgrade,
 }: CoinShopModalProps) {
+  useBack(open, onClose);
   if (!open) return null;
 
   return (

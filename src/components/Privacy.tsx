@@ -8,6 +8,7 @@
  */
 import { X } from "lucide-react";
 import { analyticsPlayerId, analyticsProvider } from "../analyticsAdapters";
+import { useBack } from "../utils/backButton";
 import { t } from "../i18n";
 import { IDS } from "../services/platform";
 
@@ -41,6 +42,7 @@ export function ConsentBar({ onAnswer, onDetails }: { onAnswer: (yes: boolean) =
 }
 
 export function PrivacyModal({ onClose }: { onClose: () => void }) {
+  useBack(true, onClose);
   const bytebrew = analyticsProvider() === "bytebrew";
   const id = analyticsPlayerId();
   const lines = [

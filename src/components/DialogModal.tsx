@@ -10,6 +10,7 @@ import type React from "react";
  */
 
 import { useEffect, useState } from "react";
+import { useBack } from "../utils/backButton";
 import type { StoryBeat } from "../story/storyData";
 import { ZONE_PACKS } from "../content/zones";
 import { publicAssetUrl } from "../utils/assetUrl";
@@ -249,6 +250,8 @@ export interface DialogModalProps {
 }
 
 export default function DialogModal({ beat, onChoice, onDismiss }: DialogModalProps) {
+  // Реплику с выбором «Назад» не закрывает: ответ меняет сюжет, пропустить его нельзя.
+  useBack(true, () => {});
   const npc = NPC_STYLE[beat.npc];
   const [avatarBroken, setAvatarBroken] = useState(false);
 

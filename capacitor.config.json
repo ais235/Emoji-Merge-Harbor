@@ -1,0 +1,17 @@
+{
+  "appId": "com.ais235.lenascafe",
+  "appName": "Lena's Cafe",
+  "webDir": "release/android/build",
+  "backgroundColor": "#fbf3e6",
+  "android": {
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "SystemBars": {
+      "style": "LIGHT"
+    },
+    "App": {
+      "disableBackButtonHandler": false
+    }
+  }
+}

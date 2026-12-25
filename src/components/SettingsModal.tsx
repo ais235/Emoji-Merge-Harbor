@@ -6,6 +6,7 @@
 import { useState } from "react";
 import { X } from "lucide-react";
 
+import { useBack } from "../utils/backButton";
 import { track } from "../analytics";
 import { analyticsOn, analyticsProvider, setAnalyticsConsent } from "../analyticsAdapters";
 import { LANG, LANGS, setLang, t, type Lang } from "../i18n";
@@ -85,6 +86,7 @@ export default function SettingsModal({
   onOpenPrivacy,
   onStatsChange,
 }: SettingsModalProps) {
+  useBack(open, onClose);
   if (!open) return null;
 
   return (

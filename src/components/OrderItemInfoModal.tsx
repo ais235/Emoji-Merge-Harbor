@@ -8,6 +8,7 @@ import { ALL_ITEMS, ITEM_CHAINS, itemIsMergeable, type ItemId } from "../types";
 import { ROOM_GENERATOR_DEFS } from "../roomMergeCatalog";
 import { ItemIcon } from "./ItemIcon";
 
+import { useBack } from "../utils/backButton";
 import { t } from "../i18n";
 export interface OrderItemInfoModalProps {
   open: boolean;
@@ -21,6 +22,7 @@ export interface OrderItemInfoModalProps {
  * прокручивается — на окне 568×260 карточка выше экрана.
  */
 export default function OrderItemInfoModal({ open, onClose, itemId }: OrderItemInfoModalProps) {
+  useBack(open && !!itemId, onClose);
   if (!open || !itemId) return null;
   const def = ALL_ITEMS[itemId];
   if (!def) return null;

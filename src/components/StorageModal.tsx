@@ -7,6 +7,7 @@ import { ALL_ITEMS, type GridCell, type ItemId } from "../types";
 import { ItemIcon } from "./ItemIcon";
 import { cellIsStorable, checkBuyStorageSlot, nearestEmptyCell, STORAGE_MAX_SLOTS } from "../storage";
 
+import { useBack } from "../utils/backButton";
 import { t } from "../i18n";
 export interface StorageModalProps {
   open: boolean;
@@ -37,6 +38,7 @@ export default function StorageModal({
   onTake,
   onBuySlot,
 }: StorageModalProps) {
+  useBack(open, onClose);
   if (!open) return null;
   const selected = selectedCell != null ? grid[selectedCell] : undefined;
   const canStoreSelected = selectedCell != null && cellIsStorable(selected);

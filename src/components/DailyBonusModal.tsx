@@ -7,6 +7,7 @@ import { Coins, Zap } from "lucide-react";
 
 import { DAILY_REWARDS } from "../dailyQuests";
 
+import { useBack } from "../utils/backButton";
 import { t } from "../i18n";
 export { DAILY_REWARDS };
 
@@ -23,6 +24,7 @@ export default function DailyBonusModal({
   onClaim,
   onClose,
 }: DailyBonusModalProps) {
+  useBack(true, onClose);
   const safeDay = Math.min(7, Math.max(1, day));
   const reward = DAILY_REWARDS[safeDay];
 

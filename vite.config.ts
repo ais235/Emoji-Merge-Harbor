@@ -27,6 +27,8 @@ const SDK_TAGS: Record<string, string> = {
 };
 
 export default defineConfig(({ mode }) => {
+  // android — обёртка для Google Play (docs/vypusk-google-play.md): без SDK, рекламы и внешней аналитики.
+  const android = mode === 'android';
   const platform = PLATFORMS.includes(mode) ? mode : 'none';
   if (platform === 'y8' && !(ids.y8App && ids.y8Game)) console.warn('\n!!! release/ids.json: нет y8App / y8Game — реклама Y8 не придёт\n');
   if (platform === 'gamemonetize' && !ids.gamemonetizeGame) console.warn('\n!!! release/ids.json: нет gamemonetizeGame — реклама GameMonetize не придёт\n');
@@ -34,7 +36,7 @@ export default defineConfig(({ mode }) => {
   else if (platform === 'crazygames' && !ids.privacyContact) console.warn('\n!!! release/ids.json: нет privacyContact — игроку некуда написать об удалении данных\n');
   return {
   // Портал отдаёт игру из своей подпапки, адрес которой заранее не знаем: пути — относительные.
-  base: platform === 'none' ? '/' : './',
+  base: platform === 'none' && !android ? '/' : './',
   plugins: [
     react(),
     tailwindcss(),
@@ -49,6 +51,9 @@ export default defineConfig(({ mode }) => {
     {
       name: 'platform-sdk',
       transformIndexHtml(html: string) {
+        // Обёртка: без viewport-fit=cover отступы под строку состояния, вырез и жесты ставит сам
+        // Capacitor (SystemBars), одинаково на всех экранах игры. Масштаб щипком в приложении не нужен.
+        if (android) return html.replace('<!--sdk-->', '').replace('initial-scale=1.0, viewport-fit=cover', 'initial-scale=1.0, maximum-scale=1.0, user-scalable=no');
         if (platform === 'none') return html.replace('<!--sdk-->', '');
         return html.replace('<title>Кафе Лены</title>', `<title>${PORTAL_TITLE}</title>`).replace('<!--sdk-->', SDK_TAGS[platform]);
       },
@@ -58,6 +63,7 @@ export default defineConfig(({ mode }) => {
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
     __PLATFORM__: JSON.stringify(platform),
+    __ANDROID__: JSON.stringify(android),
     __PLATFORM_IDS__: JSON.stringify({
       ...(platform === 'y8' && { y8App: ids.y8App, y8Game: ids.y8Game }),
       ...(platform === 'crazygames' && { bytebrewApp: ids.bytebrewApp, bytebrewKey: ids.bytebrewKey }),
@@ -73,7 +79,7 @@ export default defineConfig(({ mode }) => {
   // на ходу, пересобирает и роняет открытую страницу — и проверку вместе с ней.
   optimizeDeps: { include: ['react', 'react-dom', 'react-dom/client', 'motion/react', 'lucide-react'] },
   build: {
-    outDir: platform === 'none' ? 'dist' : `release/${platform}/build`,
+    outDir: android ? 'release/android/build' : platform === 'none' ? 'dist' : `release/${platform}/build`,
     emptyOutDir: true,
     rollupOptions: {
       output: {

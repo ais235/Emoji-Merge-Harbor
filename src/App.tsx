@@ -45,6 +45,7 @@ import { cafeRestoration, HUB_ZONES, mergeUnlockedZonesForLevel, migrateLegacyUp
 import { initOnce, newlyCompleted, track, trackOnce, trackSessionStart } from "./analytics";
 import { consentNeeded, setAnalyticsConsent } from "./analyticsAdapters";
 import { adsAvailable } from "./services/AbstractAdService";
+import { listenBackButton, useBack } from "./utils/backButton";
 import { ConsentBar, PrivacyModal } from "./components/Privacy";
 import { applyOrderToFame, buyMood, endlessOf, fameGoal, fameReward, isEndlessUnlocked, setActiveMood, type MoodId } from "./endless";
 import {
@@ -1956,6 +1957,19 @@ export default function App() {
   playFromHubRef.current = handlePlayFromHub;
 
   /** Тик раз в секунду для пересчёта ms до следующей энергии на экране игры — должен быть до early return (Rules of Hooks). */
+  // Кнопка «Назад» на Android: окно → экран → «Дом» → меню → свернуть.
+  useBack(showTutorial && currentScreen === "game", () => setShowTutorial(false));
+  useEffect(
+    () =>
+      listenBackButton(() => {
+        const screen = currentScreenRef.current;
+        if (screen === "menu") return false;
+        setCurrentScreen(screen === "hub" ? "menu" : "hub");
+        return true;
+      }),
+    []
+  );
+
   const [gameEnergyMsTick, setGameEnergyMsTick] = useState(0);
   useEffect(() => {
     if (currentScreen !== "game") return;

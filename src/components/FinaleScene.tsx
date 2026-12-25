@@ -10,6 +10,7 @@
 
 import { publicAssetUrl as asset } from "../utils/assetUrl";
 
+import { useBack } from "../utils/backButton";
 import { t } from "../i18n";
 const LINES: { who: string; file: string; text: string }[] = [
   { who: t("Лена"), file: "lena_happy", text: t("Все столики заняты. Бабушка, у нас получилось.") },
@@ -18,6 +19,7 @@ const LINES: { who: string; file: string; text: string }[] = [
 ];
 
 export default function FinaleScene({ onClose }: { onClose: () => void }) {
+  useBack(true, onClose);
   return (
     <div className="finale" role="dialog" aria-modal="true" aria-labelledby="finale-title">
       <img className="finale__bg" src={asset("hub/facade-new.webp")} alt="" draggable={false} />

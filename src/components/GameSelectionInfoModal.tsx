@@ -20,6 +20,7 @@ import { checkGeneratorUpgrade, generatorChainLength, generatorLevelOf, generato
 import { useState } from "react";
 import { cellIsStorable, sellPrice, storageUnlocked } from "../storage";
 
+import { useBack } from "../utils/backButton";
 import { t } from "../i18n";
 /**
  * «На склад» и «Продать» для выделенного предмета. Продажа предмета 4-й ступени и выше —
@@ -185,6 +186,7 @@ export default function GameSelectionInfoModal({
   onOpenTutorial,
   storageFull = false,
 }: GameSelectionInfoModalProps) {
+  useBack(open, onClose);
   if (!open) return null;
 
   const cell = selectedCell != null ? grid[selectedCell] : null;

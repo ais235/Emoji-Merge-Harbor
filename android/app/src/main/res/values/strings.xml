@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Lena\'s Cafe</string>
+    <string name="title_activity_main">Lena\'s Cafe</string>
+    <string name="package_name">com.ais235.lenascafe</string>
+    <string name="custom_url_scheme">com.ais235.lenascafe</string>
+</resources>
